@@ -1,0 +1,408 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_sharepointonline": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "nut_srv_sharepoint"
+    },
+    "api": {
+     "name": "shared_sharepointonline"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    }
+   },
+   "triggers": {
+    "manual": {
+     "type": "Request",
+     "kind": "Button",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "title": "URL del sitio",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "https://<inquilino>.sharepoint.com/sites/<sitio>",
+         "x-ms-content-hint": "TEXT"
+        },
+        "file": {
+         "title": "Archivo de pasos",
+         "type": "object",
+         "x-ms-dynamically-added": true,
+         "description": "solicitudes-aprovisionamiento.json, solicitudes-datos-sinteticos.json o solicitudes-permisos-vehiculos.json",
+         "x-ms-content-hint": "FILE",
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "contentBytes": {
+           "type": "string",
+           "format": "byte"
+          }
+         }
+        }
+       },
+       "required": [
+        "text",
+        "file"
+       ]
+      }
+     }
+    }
+   },
+   "actions": {
+    "Inicializar_Resultados": {
+     "type": "InitializeVariable",
+     "runAfter": {},
+     "inputs": {
+      "variables": [
+       {
+        "name": "arr_Resultados",
+        "type": "array",
+        "value": []
+       }
+      ]
+     }
+    },
+    "Inicializar_IdLista": {
+     "type": "InitializeVariable",
+     "runAfter": {
+      "Inicializar_Resultados": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "variables": [
+       {
+        "name": "str_IdLista",
+        "type": "string",
+        "value": ""
+       }
+      ]
+     }
+    },
+    "Inicializar_Id": {
+     "type": "InitializeVariable",
+     "runAfter": {
+      "Inicializar_IdLista": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "variables": [
+       {
+        "name": "str_Id",
+        "type": "string",
+        "value": ""
+       }
+      ]
+     }
+    },
+    "Sitio": {
+     "type": "Compose",
+     "runAfter": {
+      "Inicializar_Id": [
+       "Succeeded"
+      ]
+     },
+     "inputs": "@{if(endsWith(trim(triggerBody()?['text']), '/'), substring(trim(triggerBody()?['text']), 0, sub(length(trim(triggerBody()?['text'])), 1)), trim(triggerBody()?['text']))}"
+    },
+    "RutaSitio": {
+     "type": "Compose",
+     "runAfter": {
+      "Sitio": [
+       "Succeeded"
+      ]
+     },
+     "inputs": "@{uriPath(outputs('Sitio'))}"
+    },
+    "Pasos": {
+     "type": "Compose",
+     "runAfter": {
+      "RutaSitio": [
+       "Succeeded"
+      ]
+     },
+     "inputs": "@json(base64ToString(triggerBody()?['file']?['contentBytes']))"
+    },
+    "Cada_paso": {
+     "type": "Foreach",
+     "foreach": "@outputs('Pasos')?['pasos']",
+     "runAfter": {
+      "Pasos": [
+       "Succeeded"
+      ]
+     },
+     "runtimeConfiguration": {
+      "concurrency": {
+       "repetitions": 1
+      }
+     },
+     "actions": {
+      "Necesita_Id_de_lista": {
+       "type": "If",
+       "expression": {
+        "not": {
+         "equals": [
+          "@coalesce(items('Cada_paso')?['idDe'], '')",
+          ""
+         ]
+        }
+       },
+       "actions": {
+        "Obtener_Id": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@outputs('Sitio')",
+           "parameters/method": "GET",
+           "parameters/uri": "@{concat('_api/web/lists/getbytitle(''', encodeUriComponent(items('Cada_paso')?['idDe']), ''')?$select=Id')}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata"
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Guardar_Id": {
+         "type": "SetVariable",
+         "runAfter": {
+          "Obtener_Id": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "name": "str_IdLista",
+          "value": "@{body('Obtener_Id')?['Id']}"
+         }
+        }
+       },
+       "else": {
+        "actions": {}
+       },
+       "runAfter": {}
+      },
+      "Necesita_Id_de_consulta": {
+       "type": "If",
+       "expression": {
+        "not": {
+         "equals": [
+          "@coalesce(items('Cada_paso')?['idDesde'], '')",
+          ""
+         ]
+        }
+       },
+       "actions": {
+        "Obtener_Id_consulta": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@outputs('Sitio')",
+           "parameters/method": "GET",
+           "parameters/uri": "@{items('Cada_paso')?['idDesde']}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata"
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Guardar_Id_consulta": {
+         "type": "SetVariable",
+         "runAfter": {
+          "Obtener_Id_consulta": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "name": "str_Id",
+          "value": "@{body('Obtener_Id_consulta')?['Id']}"
+         }
+        }
+       },
+       "else": {
+        "actions": {
+         "Limpiar_Id_consulta": {
+          "type": "SetVariable",
+          "runAfter": {},
+          "inputs": {
+           "name": "str_Id",
+           "value": ""
+          }
+         }
+        }
+       },
+       "runAfter": {
+        "Necesita_Id_de_lista": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Anotar_sin_id": {
+       "type": "AppendToArrayVariable",
+       "runAfter": {
+        "Necesita_Id_de_consulta": [
+         "Failed",
+         "TimedOut"
+        ]
+       },
+       "inputs": {
+        "name": "arr_Resultados",
+        "value": {
+         "paso": "@items('Cada_paso')?['paso']",
+         "estado": "ERROR",
+         "detalle": "@{concat('No se obtuvo el Id de ', items('Cada_paso')?['idDesde'])}"
+        }
+       }
+      },
+      "Cuerpo": {
+       "type": "Compose",
+       "inputs": "@replace(replace(replace(if(empty(items('Cada_paso')?['cuerpo']), '', string(items('Cada_paso')?['cuerpo'])), '@@ID_LISTA@@', variables('str_IdLista')), '@@RUTA_SITIO@@', outputs('RutaSitio')), '@@ID@@', variables('str_Id'))",
+       "runAfter": {
+        "Necesita_Id_de_consulta": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Solicitud": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Cuerpo": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@outputs('Sitio')",
+         "parameters/method": "@items('Cada_paso')?['metodo']",
+         "parameters/uri": "@{replace(replace(items('Cada_paso')?['uri'], '@@RUTA_SITIO@@', outputs('RutaSitio')), '@@ID@@', variables('str_Id'))}",
+         "parameters/headers": "@union(json('{\"Accept\":\"application/json;odata=nometadata\",\"Content-Type\":\"application/json;odata=verbose\"}'), coalesce(items('Cada_paso')?['encabezados'], json('{}')))",
+         "parameters/body": "@outputs('Cuerpo')"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Anotar_resultado": {
+       "type": "AppendToArrayVariable",
+       "runAfter": {
+        "Solicitud": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "name": "arr_Resultados",
+        "value": {
+         "paso": "@items('Cada_paso')?['paso']",
+         "estado": "@if(contains(string(body('Solicitud')), '\"HasException\":true'), 'ERROR', 'OK')",
+         "detalle": "@if(contains(string(body('Solicitud')), '\"HasException\":true'), take(string(body('Solicitud')), 500), '')"
+        }
+       }
+      },
+      "Anotar_error": {
+       "type": "AppendToArrayVariable",
+       "runAfter": {
+        "Solicitud": [
+         "Failed",
+         "TimedOut"
+        ]
+       },
+       "inputs": {
+        "name": "arr_Resultados",
+        "value": {
+         "paso": "@items('Cada_paso')?['paso']",
+         "estado": "@if(or(contains(toLower(string(body('Solicitud'))), 'exist'), contains(toLower(string(body('Solicitud'))), 'duplica'), contains(toLower(string(body('Solicitud'))), 'ya se usa')), 'EXISTE', 'ERROR')",
+         "detalle": "@{take(string(body('Solicitud')), 500)}"
+        }
+       }
+      }
+     }
+    },
+    "Errores": {
+     "type": "Query",
+     "runAfter": {
+      "Cada_paso": [
+       "Succeeded",
+       "Failed"
+      ]
+     },
+     "inputs": {
+      "from": "@variables('arr_Resultados')",
+      "where": "@equals(item()?['estado'], 'ERROR')"
+     }
+    },
+    "Ids_de_listas": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Errores": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@outputs('Sitio')",
+       "parameters/method": "GET",
+       "parameters/uri": "_api/web/lists?$select=Title,Id&$filter=startswith(Title,'LST - Servicios')",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Resumen": {
+     "type": "Compose",
+     "runAfter": {
+      "Ids_de_listas": [
+       "Succeeded",
+       "Failed"
+      ]
+     },
+     "inputs": {
+      "total": "@length(variables('arr_Resultados'))",
+      "errores": "@length(body('Errores'))",
+      "detalleErrores": "@body('Errores')",
+      "listas": "@body('Ids_de_listas')?['value']"
+     }
+    }
+   }
+  },
+  "templateName": null
+ },
+ "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,52 @@
+{
+  "archivos": [
+    {
+      "script": "3-Desarrollo\\sharepoint\\cargar-datos-sinteticos.ps1",
+      "errores": [
+        {
+          "regla": "SP-GUARDA-DEV",
+          "mensaje": "Sin guarda que rechace URL de QA/PRD: if ($SitioDev -match '(?i)(-qa|-prd|prod)') { throw … }.",
+          "linea": null
+        },
+        {
+          "regla": "SP-CLIENTID",
+          "mensaje": "Connect-PnPOnline sin -ClientId (obligatorio desde 2024-09-09): use el del registro de aplicación de la organización NUT-PP-DEV-CLAUDE (RegistroApp.ps1 o registro_app.py ver). Nunca registre otra app.",
+          "linea": 22
+        },
+        {
+          "regla": "SP-TENANT",
+          "mensaje": "Connect-PnPOnline sin -Tenant: agregue -Tenant con el del registro de aplicación de la organización NUT-PP-DEV-CLAUDE (RegistroApp.ps1 o registro_app.py ver).",
+          "linea": 22
+        },
+        {
+          "regla": "SP-AVISO-PNP",
+          "mensaje": "Falta el aviso: PnP PowerShell es open source, sin SLA de soporte de Microsoft.",
+          "linea": null
+        }
+      ],
+      "avisos": [
+        {
+          "regla": "SP-TRY",
+          "mensaje": "Sin try/finally (o catch) alrededor de las operaciones.",
+          "linea": null
+        },
+        {
+          "regla": "SP-DESCONECTAR",
+          "mensaje": "Sin Disconnect-PnPOnline al final.",
+          "linea": null
+        },
+        {
+          "regla": "SP-VERSION",
+          "mensaje": "Sin #Requires -Version 7.4 (PnP.PowerShell 3.x requiere PowerShell 7.4+).",
+          "linea": null
+        },
+        {
+          "regla": "SP-CARGA",
+          "mensaje": "Carga de elementos sin manejo de 429/503 con Retry-After, lotes (New-PnPBatch), clave IdOrigen: una carga larga puede fallar por limitación o duplicar al reanudar. Use aprovisionar.ps1 -CargarDatos (lotes, Retry-After, IdOrigen y archivo de avance).",
+          "linea": null
+        }
+      ]
+    }
+  ],
+  "total_errores": 4
+}

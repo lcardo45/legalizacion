@@ -1,0 +1,18 @@
+{
+ "fecha": "2026-12-15",
+ "sesion": "hija 11 · Habilitar cuatro ciudades",
+ "entorno": "PowerPagesDeveloper-113026-155638 · sitio de nut_SRV_SitioUrl · datos sintéticos",
+ "prueba": "App de captura en el celular con las cuentas regionales ([cuenta-regional]), tras reimportar con nut_SRV_CiudadesHabilitadas = Cali;Medellín;Bogotá;Barranquilla;Cartagena",
+ "aperturas (Configuracion Captura, informadas por la persona)": {
+  "Antioquia/Eje Cafetero": "PASA: «Ciudad: Medellín»",
+  "Oriente/Altillanos": "PASA: «Ciudad: Bogotá»",
+  "Costa/Santander": "PASA: «Cuenta del vehículo» (dos ciudades; conductores de Barranquilla y Cartagena)"
+ },
+ "envios (leídos en SharePoint con PnP)": {
+  "Antioquia/Eje Cafetero": "PASA: Legalizaciones Id 61, manifiesto 730205201, Ciudad Medellín, carpeta Medellín, canal APP_CAPTURA, PENDIENTE; líneas 710-713 en carpeta Medellín",
+  "Costa/Santander positivo de derivación": "PASA (derivación): evento 709, manifiesto 730205401 con conductor y ruta de Cartagena → Ciudad Cartagena, carpeta Cartagena; único motivo «El valor de manifiesto de contado no coincide con Celuweb» (valor digitado de prueba, rechazo correcto)",
+  "Costa/Santander negativo entre regiones": "PASA: evento 708, conductor de Cartagena con manifiesto de Bogotá → ciudad derivada Bogotá y rechazo «El conductor no pertenece a la ciudad del vehículo» y «Ruta no autorizada para la ciudad»",
+  "Oriente/Altillanos": "NO EJECUTADO: la persona decidió no probar el envío (la apertura sí pasa; misma lógica que Medellín, una ciudad por cuenta)"
+ },
+ "pendiente": "Envío registrado de Costa (730205401, contado 700.000) y de Oriente (730205101, contado 1.800.000), a decisión de la persona"
+}

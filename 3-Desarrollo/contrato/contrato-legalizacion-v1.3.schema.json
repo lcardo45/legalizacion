@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nut-srv-legalizacion/contrato/1.3",
+  "title": "Contrato de datos App Captura -> Flow Registrar Legalizacion (v1.3)",
+  "description": "Lo envía la app de captura (o la prueba de contrato / la migración) al flujo común. La app NO envía ciudad, cuenta ni operación: el flujo las toma de la identidad de la invocación (D-20, D-22). v1.3 = v1.2 (comprobantes, D-23) + origen del manifiesto Celuweb (D-25). Reglas: 3-Desarrollo/reglas/reglas_legalizacion.py.",
+  "type": "object",
+  "required": ["versionContrato", "idOrigen", "canal", "cabecera", "detalles"],
+  "additionalProperties": false,
+  "properties": {
+    "versionContrato": { "const": "1.3" },
+    "idOrigen": { "type": "string", "description": "GUID generado por la app al pulsar Enviar (GUID()). Único en Legalizaciones.IdOrigen: evita duplicar en reproceso." },
+    "canal": { "enum": ["APP_CAPTURA", "MIGRACION", "CONTINGENCIA", "PRUEBA_CONTRATO"] },
+    "enviadoEn": { "type": "string", "format": "date-time" },
+    "cabecera": {
+      "type": "object",
+      "required": ["fechaOperacion", "manifiesto", "cedulaAuxiliar", "ruta", "tipoRuta", "aceptoAvisoDatos"],
+      "additionalProperties": false,
+      "properties": {
+        "fechaOperacion": { "type": "string", "format": "date" },
+        "manifiesto": { "type": "string", "pattern": "^[0-9]{9}$" },
+        "origenManifiesto": { "enum": ["CELUWEB", "MANUAL"], "description": "Informativo: lo recalcula el flujo contra la lista de manifiestos precargados (D-25)." },
+        "placa": { "type": ["string", "null"], "description": "Placa del vehículo (D-27). La app la precarga desde Celuweb; si no hay precarga, el conductor la digita. El flujo valida que coincida con Celuweb." },
+        "cedulaAuxiliar": { "type": "string", "pattern": "^[0-9]+$" },
+        "nombreConductor": { "type": "string", "description": "Informativo: el flujo toma el nombre de Auxiliares." },
+        "ruta": { "type": "string", "description": "Title de LST - Servicios - Rutas" },
+        "tipoRuta": { "enum": ["CONTADO", "CREDITO"] },
+        "tieneCreditoMixto": { "type": "boolean", "default": false },
+        "valorManifiestoContado": { "type": ["number", "null"] },
+        "valorManifiestoCredito": { "type": ["number", "null"] },
+        "control10M": { "enum": ["SI", "NO", null] },
+        "observaciones": { "type": ["string", "null"] },
+        "aceptoAvisoDatos": { "const": true, "description": "Ley 1581 de 2012 (CA-01.9)" }
+      }
+    },
+    "detalles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipoLinea", "numeroFila"],
+        "additionalProperties": false,
+        "properties": {
+          "tipoLinea": { "enum": ["EFECTIVO", "DEVOLUCION", "CONSIGNACION", "RETENCION", "NOTA_CREDITO", "DESASIGNADO", "FALTANTE_SK", "SOBRANTE_DINERO", "DOC_CONTADO_ESPECIAL", "CONTROL_10M", "CREDITO", "SOBRANTE_MERCANCIA"] },
+          "numeroFila": { "type": "integer", "minimum": 1, "description": "Fila dentro de su tabla/pestaña en la app; se usa en los mensajes de error." },
+          "tipoDenominacion": { "enum": ["BILLETE", "MONEDA", null] },
+          "denominacion": { "type": ["number", "null"] },
+          "cantidad": { "type": ["number", "null"] },
+          "codigoCliente": { "type": ["string", "null"] },
+          "nombreCliente": { "type": ["string", "null"] },
+          "estadoMercancia": { "enum": ["BUENO", "MAL", null] },
+          "tipoConsignacion": { "type": ["string", "null"] },
+          "factura": { "type": ["string", "null"] },
+          "numeroSK": { "type": ["string", "null"] },
+          "referencia": { "type": ["string", "null"] },
+          "tipoComponenteCredito": { "enum": ["CREDITO_SOPORTADO", "DEVOLUCION_CREDITO_MALA", "DEVOLUCION_CREDITO_BUENA", "DESASIGNADO_CREDITO", "FALTANTE_CREDITO", null] },
+          "valor": { "type": ["number", "null"], "description": "En EFECTIVO lo ignora el flujo: calcula denominación x cantidad." },
+          "observacion": { "type": ["string", "null"] },
+          "comprobante": {
+            "type": ["object", "null"],
+            "description": "Solo en CONSIGNACION o CREDITO (D-23). El flujo lo guarda como dato adjunto de la línea.",
+            "required": ["nombreArchivo", "tamanoBytes", "contenidoBase64"],
+            "additionalProperties": false,
+            "properties": {
+              "nombreArchivo": { "type": "string", "pattern": "(?i)\\.(jpg|jpeg|png|pdf)$" },
+              "tamanoBytes": { "type": "integer", "minimum": 1 },
+              "contenidoBase64": { "type": "string", "description": "Sin el prefijo data:...;base64, (la app lo quita con Mid/Find)." }
+            }
+          }
+        }
+      }
+    }
+  }
+}

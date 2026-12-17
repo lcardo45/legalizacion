@@ -1,0 +1,23 @@
+{
+ "fecha": "2026-12-15",
+ "ejecucion": "Flow - Servicios - Aprovisionar Listas con solicitudes-permisos-vehiculos.json (9 pasos, fuera del repositorio), 15/12/2026 09:26, Succeeded (13 s)",
+ "verificacion": "REST de SharePoint, solo lectura (getusereffectivepermissions, bit ViewListItems)",
+ "grupo": {"titulo": "Vehículos - Cali", "solo_miembros_ven_membresia": true, "miembros": 1, "contiene_cuenta_Sur_Suroccidente": true},
+ "asignaciones": {
+  "Auxiliares/Cali": "herencia propia: Propietarios, Visitantes, Integrantes (copiados) + Vehículos - Cali = Leer",
+  "Auxiliares/<otras ciudades>": "hereda",
+  "Rutas": "herencia propia: copiados + Vehículos - Cali = Leer",
+  "Manifiestos": "herencia propia: copiados + Vehículos - Cali = Leer",
+  "Legalizaciones": "hereda (Vehículos - Cali solo Acceso limitado en el sitio)",
+  "Legalizacion Lineas": "hereda"
+ },
+ "permisos_efectivos": {
+  "cuenta Sur/Suroccidente": {"Aux/Medellín": "no", "Aux/Barranquilla": "no", "Aux/Bogotá": "no", "Aux/Pereira": "no", "Aux/Cartagena": "no", "Aux/Cali": "LEE", "Rutas": "LEE", "Manifiestos": "LEE", "Legalizaciones": "no", "Legalizacion Lineas": "no"},
+  "cuenta Oriente/Altillanos": {"todas las carpetas y listas": "no"}
+ },
+ "resultado": {
+  "una_ciudad_por_cuenta": "PASA: la cuenta Sur/Suroccidente lee exactamente una carpeta de ciudad (Cali) → el adaptador deriva Cali",
+  "CA-15.5": "PASA: las cuentas de vehículo no leen Legalizaciones ni Líneas",
+  "sin_perdida_de_accesos": "PASA: se copiaron las asignaciones existentes"
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "objetivo": "3-Desarrollo\\solucion\\empaquetado\\export-20261214-app.zip",
+  "apps": [
+    {
+      "msapp": "cr392_appservicioscapturalegalizacin_18a73_DocumentUri.msapp",
+      "controles_por_elemento": {
+        "scrResumen": 14,
+        "scrSinAcceso": 4,
+        "scrCarga": 5,
+        "scrDetalle": 48,
+        "scrDatos": 35,
+        "cmpCargando": 3,
+        "cmpFondoModal": 0,
+        "cmpEncabezado": 6
+      },
+      "total_controles": 115,
+      "hallazgos": []
+    }
+  ],
+  "resultado": "conforme"
+}

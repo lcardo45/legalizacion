@@ -1,0 +1,331 @@
+{
+  "esquema": "acelerador-nutresa/memoria@1",
+  "iniciativa": "SD-2026-0015",
+  "hu": {
+    "HU-01": {
+      "estado": "validada",
+      "componentes": [
+        "App - Servicios - Captura Legalización"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-01-18/",
+      "version_solucion": "",
+      "fecha": "2026-12-14",
+      "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+      "tamano": "L"
+    },
+    "HU-02": {
+      "estado": "validada",
+      "componentes": [
+        "Flow - Servicios - Registrar Legalizacion",
+        "Flow - Servicios - Recepcion Captura Legalizacion"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-02/",
+      "version_solucion": "",
+      "fecha": "2026-12-14",
+      "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+      "tamano": "L"
+    },
+    "HU-03": {
+      "estado": "validada",
+      "componentes": [
+        "Flow - Servicios - Registrar Legalizacion"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-03/",
+      "version_solucion": "",
+      "fecha": "2026-12-14",
+      "titulo": "Validar los componentes de contado y las novedades",
+      "tamano": "L"
+    },
+    "HU-04": {
+      "estado": "validada",
+      "componentes": [
+        "Flujo"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-04/",
+      "version_solucion": "",
+      "fecha": "2026-12-14",
+      "titulo": "Validar los componentes de crédito",
+      "tamano": "M"
+    },
+    "HU-05": {
+      "estado": "validada",
+      "componentes": [
+        "Flow - Servicios - Registrar Legalizacion"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-05/",
+      "version_solucion": "",
+      "fecha": "2026-12-15",
+      "titulo": "Calcular los balances y aplicar la tolerancia de más o menos mil pesos",
+      "tamano": "L"
+    },
+    "HU-06": {
+      "estado": "en_construccion",
+      "componentes": [
+        "Flow - Servicios - Registrar Legalizacion"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-06/",
+      "version_solucion": "",
+      "fecha": "2026-12-15",
+      "titulo": "Versionar la legalización tras un rechazo",
+      "tamano": "L"
+    },
+    "HU-07": {
+      "estado": "pendiente",
+      "componentes": [
+        "App"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "",
+      "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+      "tamano": "M"
+    },
+    "HU-08": {
+      "estado": "en_construccion",
+      "componentes": [
+        "App"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "2026-12-15",
+      "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+      "tamano": "L"
+    },
+    "HU-09": {
+      "estado": "pendiente",
+      "componentes": [
+        "App"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "",
+      "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+      "tamano": "M"
+    },
+    "HU-10": {
+      "estado": "pendiente",
+      "componentes": [
+        "Flujo"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "",
+      "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+      "tamano": "L"
+    },
+    "HU-11": {
+      "estado": "pendiente",
+      "componentes": [
+        "Reporte"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "",
+      "titulo": "Ver el tablero informativo de legalizaciones",
+      "tamano": "L"
+    },
+    "HU-12": {
+      "estado": "pendiente",
+      "componentes": [
+        "Lista"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "",
+      "titulo": "Administrar el personal activo de auxiliares",
+      "tamano": "M"
+    },
+    "HU-13": {
+      "estado": "validada",
+      "componentes": [
+        "LST - Servicios - Rutas",
+        "LST - Servicios - Clientes",
+        "LST - Servicios - Causales",
+        "Flow - Servicios - Registrar Legalizacion",
+        "Flow - Servicios - Configuracion Captura"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-13/",
+      "version_solucion": "",
+      "fecha": "2026-12-14",
+      "titulo": "Disponer de los catálogos de rutas, clientes, causales y tipos de consignación",
+      "tamano": "S"
+    },
+    "HU-14": {
+      "estado": "pendiente",
+      "componentes": [
+        "Flujo"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "",
+      "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+      "tamano": "L"
+    },
+    "HU-15": {
+      "estado": "en_construccion",
+      "componentes": [
+        "Flujo"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "2026-12-15",
+      "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+      "tamano": "L"
+    },
+    "HU-16": {
+      "estado": "pendiente",
+      "componentes": [
+        "Flujo"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "",
+      "titulo": "Notificar pendientes y rechazos",
+      "tamano": "M"
+    },
+    "HU-17": {
+      "estado": "validada",
+      "componentes": [
+        "Flow - Servicios - Registrar Legalizacion"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-17/",
+      "version_solucion": "",
+      "fecha": "2026-12-14",
+      "titulo": "Registrar y avisar los envíos rechazados por validación",
+      "tamano": "M"
+    },
+    "HU-18": {
+      "estado": "validada",
+      "componentes": [
+        "App - Servicios - Captura Legalización"
+      ],
+      "evidencia": "3-Desarrollo/evidence/HU-01-18/",
+      "version_solucion": "",
+      "fecha": "2026-12-14",
+      "titulo": "Adjuntar comprobantes de pago en la legalización",
+      "tamano": "M"
+    },
+    "HU-19": {
+      "estado": "pendiente",
+      "componentes": [
+        "app"
+      ],
+      "evidencia": "",
+      "version_solucion": "",
+      "fecha": "2026-11-25",
+      "titulo": "Validar los comprobantes de pago en el dictamen",
+      "tamano": "M"
+    }
+  },
+  "hu_en_curso": {
+    "hu": "HU-08",
+    "archivos": [],
+    "inicio": "2026-12-15 16:01:01-0500",
+    "paso": 5,
+    "paso_nombre": "Construir con generadores y scripts",
+    "falta": "Solución importada (7 flujos activos) y 4 variables nut_SRV_Datos* con Id de lista; pantallas scrCargaVal, scrSinAccesoVal, scrBandejaVal, scrDetalleVal escritas (validar_pa_yaml --strict ok). Falta: la persona crea la app en Studio con listas y flujos, coautoría, compilar con MCP, publicar y probar HU-07, HU-08 (CA-06.7) y HU-19",
+    "actualizado": "2026-12-15 16:21:40-0500"
+  },
+  "incremento": {
+    "numero": 2,
+    "hu": [
+      "HU-02",
+      "HU-03",
+      "HU-04",
+      "HU-13"
+    ],
+    "puntos": 9,
+    "inicio": "2026-12-14 14:19:07-0500",
+    "cerrado": true,
+    "cierre": "2026-12-14 15:50:41-0500"
+  },
+  "incrementos": {
+    "1": {
+      "numero": 1,
+      "hu": [
+        "HU-01",
+        "HU-18",
+        "HU-17"
+      ],
+      "puntos": 7,
+      "inicio": "2026-12-14 14:06:18-0500",
+      "cerrado": false
+    },
+    "2": {
+      "numero": 2,
+      "hu": [
+        "HU-02",
+        "HU-03",
+        "HU-04",
+        "HU-13"
+      ],
+      "puntos": 9,
+      "inicio": "2026-12-14 14:19:07-0500",
+      "cerrado": true,
+      "cierre": "2026-12-14 15:50:41-0500"
+    },
+    "3": {
+      "numero": 3,
+      "hu": [
+        "HU-05",
+        "HU-06",
+        "HU-16"
+      ],
+      "puntos": 8,
+      "inicio": "2026-12-14 14:06:18-0500",
+      "cerrado": false
+    },
+    "4": {
+      "numero": 4,
+      "hu": [
+        "HU-07",
+        "HU-08",
+        "HU-09",
+        "HU-19"
+      ],
+      "puntos": 9,
+      "inicio": "2026-12-14 14:06:19-0500",
+      "cerrado": false
+    },
+    "5": {
+      "numero": 5,
+      "hu": [
+        "HU-10",
+        "HU-12",
+        "HU-15"
+      ],
+      "puntos": 8,
+      "inicio": "2026-12-14 14:06:19-0500",
+      "cerrado": false
+    },
+    "6": {
+      "numero": 6,
+      "hu": [
+        "HU-11",
+        "HU-14"
+      ],
+      "puntos": 6,
+      "inicio": "2026-12-14 14:06:19-0500",
+      "cerrado": false
+    }
+  },
+  "bloqueos": [
+    {
+      "id": "B-01",
+      "descripcion": "Falta el código del Apps Script vinculado a 'Legalización Cali' (y activadores) y captura del formulario 'formato legalizacion abonos'; estructura de hojas ya extraída en 1-Entendimiento/extraccion-google",
+      "responsable": "Acelerador (dueño del proceso)",
+      "hu": "",
+      "fecha": "2026-11-19",
+      "estado": "abierto"
+    }
+  ],
+  "entorno": {
+    "nombre": "PowerPagesDeveloper-113026-155638",
+    "url": "https://orgc18482b9.crm.dynamics.com",
+    "url_verificada": true,
+    "perfil_pac": "",
+    "sitio_dev": "https://serviciosnutresa.sharepoint.com/sites/opperar_legalizacion"
+  },
+  "actualizado": "2026-12-15 16:21:40-0500",
+  "autorizaciones": []
+}

@@ -1,0 +1,37 @@
+{
+  "archivos": [
+    {
+      "script": "3-Desarrollo\\sharepoint\\aprovisionar-listas.ps1",
+      "errores": [
+        {
+          "regla": "SP-CLIENTID",
+          "mensaje": "Connect-PnPOnline sin -ClientId (obligatorio desde 2024-09-09): use el del registro de aplicación de la organización NUT-PP-DEV-CLAUDE (RegistroApp.ps1 o registro_app.py ver). Nunca registre otra app.",
+          "linea": 57
+        },
+        {
+          "regla": "SP-TENANT",
+          "mensaje": "Connect-PnPOnline sin -Tenant: agregue -Tenant con el del registro de aplicación de la organización NUT-PP-DEV-CLAUDE (RegistroApp.ps1 o registro_app.py ver).",
+          "linea": 57
+        }
+      ],
+      "avisos": [
+        {
+          "regla": "SP-TRY",
+          "mensaje": "Sin try/finally (o catch) alrededor de las operaciones.",
+          "linea": null
+        },
+        {
+          "regla": "SP-DESCONECTAR",
+          "mensaje": "Sin Disconnect-PnPOnline al final.",
+          "linea": null
+        },
+        {
+          "regla": "SP-VERSION",
+          "mensaje": "Sin #Requires -Version 7.4 (PnP.PowerShell 3.x requiere PowerShell 7.4+).",
+          "linea": null
+        }
+      ]
+    }
+  ],
+  "total_errores": 2
+}

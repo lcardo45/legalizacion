@@ -1,0 +1,129 @@
+{
+  "carpeta": "C:\\Users\\ocjrcardona\\Soluciones\\Iniciativas\\SD-2026-0015-liquidador-y-legalizacion-de-caja-cali\\1-Entendimiento",
+  "fecha": "2026-11-19 09:16:43-0500",
+  "scripts": [
+    {
+      "archivo": "cliente.html",
+      "lineas": 2748,
+      "funciones": [
+        "actualizarControl10M",
+        "setTxt",
+        "modificarCant",
+        "showEl",
+        "switchPrintMirror",
+        "autocompletarAuxiliar",
+        "mostrarPantallaInicio",
+        "abrirSeccionImpresion",
+        "abrirSeccionIngreso",
+        "cargarTablasHistorial",
+        "poblarTablasHistorial",
+        "mostrarErrorTablas",
+        "buscarManifiestoParaImprimir",
+        "poblarTablaImpresion",
+        "dibujarPlantillaImpresionHtml",
+        "abreviarTipoConsignacion",
+        "cargarParametros",
+        "switchTab",
+        "agregarFila",
+        "agregarFilaDevoluciones",
+        "agregarFilaCredito",
+        "agregarFilaDevolucionesCredito",
+        "agregarFilaDevolucionesCreditoBuenas",
+        "agregarFilaFaltantesCredito",
+        "agregarFilaSoportes",
+        "agregarFilaSK",
+        "agregarFilaSobrantesMercancia",
+        "agregarFilaSobrantesDinero",
+        "agregarFilaRecaudo10M",
+        "eliminarFila",
+        "formatMoney",
+        "calcularSumaTabla",
+        "actualizarTipoRuta",
+        "actualizarTieneCreditoMixto",
+        "calcularTodo",
+        "obtenerEstructuraDatosTablas",
+        "obtenerSobrantesMercancia",
+        "obtenerSobrantesDinero",
+        "enviarFormulario",
+        "cerrarConfirmacion",
+        "ejecutarEnvioFormulario",
+        "limpiarFormulario",
+        "guardarBorradorLocal",
+        "obtenerDatosTablaBorrador",
+        "abrirModalBorradores",
+        "cerrarModalBorradores",
+        "eliminarBorrador",
+        "cargarBorrador",
+        "repoblarTabla",
+        "showToast"
+      ],
+      "servicios": {
+        "Sheets.": 1
+      },
+      "desencadenadores_instalables": [],
+      "desencadenadores_simples": [],
+      "urls_externas": [],
+      "ids_google_literales": 0,
+      "correos_literales": 2,
+      "genera_pdf": false,
+      "envia_correo": false,
+      "correos": [],
+      "secretos": 0
+    }
+  ],
+  "manifiestos": [],
+  "hojas": [],
+  "otros": [
+    {
+      "archivo": "extraccion-google/apps-script/resumen-codigo.md",
+      "tipo": "Otro",
+      "bytes": 8876
+    },
+    {
+      "archivo": "extraccion-google/apps-script/webapp-1-portal/funciones-servidor.json",
+      "tipo": "Otro",
+      "bytes": 286
+    },
+    {
+      "archivo": "extraccion-google/formato-legalizacion-abonos/estructura-formulario.md",
+      "tipo": "Google Forms",
+      "bytes": 1934
+    },
+    {
+      "archivo": "extraccion-google/formato-legalizacion-abonos/estructura-hoja-y-formulario.md",
+      "tipo": "Google Forms",
+      "bytes": 2648
+    },
+    {
+      "archivo": "extraccion-google/legalizacion-cali/estructura-hoja.md",
+      "tipo": "Otro",
+      "bytes": 5870
+    }
+  ],
+  "appsheet": [],
+  "formularios": [],
+  "plantillas": [],
+  "sitios": [],
+  "resumen": {
+    "archivos_script": 1,
+    "lineas_script": 2748,
+    "servicios_google": {
+      "Sheets.": 1
+    },
+    "desencadenadores": 0,
+    "urls_externas": [],
+    "secretos_en_origen": 0,
+    "pestanas": 0,
+    "filas_max": 0,
+    "pestanas_por_clase": {},
+    "apps_appsheet": 0,
+    "tablas_appsheet": 0,
+    "bots_appsheet": 0,
+    "formularios": 0,
+    "preguntas": 0,
+    "plantillas": 0,
+    "paginas_sitios": 0,
+    "correos_en_codigo": 0
+  },
+  "alertas": []
+}

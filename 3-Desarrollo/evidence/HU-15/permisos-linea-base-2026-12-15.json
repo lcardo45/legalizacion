@@ -1,0 +1,12 @@
+{
+ "fecha": "2026-12-15",
+ "fuente": "REST de SharePoint (solo lectura) en el sitio de nut_SRV_SitioUrl, sesión de la persona",
+ "sitio": {"herencia_propia": true, "asignaciones": ["Propietarios = Control total", "Visitantes = Leer", "Integrantes = Editar"],
+           "miembros": {"Propietarios": "responsable de la iniciativa + cuenta del sistema", "Integrantes": "vacío", "Visitantes": "vacío"}},
+ "listas": {"Auxiliares": "hereda", "Rutas": "hereda", "Manifiestos": "hereda", "Legalizaciones": "hereda", "Legalizacion Lineas": "hereda"},
+ "carpetas_auxiliares": ["Medellín", "Barranquilla", "Bogotá", "Pereira", "Cartagena", "Cali"],
+ "carpeta_cali_herencia_propia": false,
+ "grupos_vehiculos_existentes": [],
+ "permisos_efectivos_carpeta_cali": {"cuenta Sur/Suroccidente": {"High": "0", "Low": "0"}, "cuenta Oriente/Altillanos": {"High": "0", "Low": "0"}},
+ "conclusion": "Nadie fuera de Propietarios tiene acceso. Romper herencia con copia no quita accesos. Tras el flujo, la cuenta Sur/Suroccidente leerá solo la carpeta Cali (las demás heredan del sitio, sin miembros) y la de Oriente/Altillanos ninguna (Bogotá no está habilitada)."
+}

@@ -1,0 +1,53 @@
+# Usuario que no es auditor de ninguna ciudad ni del grupo nacional (CA-07.5, CA-08.6).
+# La lista también lo impide: las carpetas de ciudad solo dan Leer a los grupos de auditores.
+Screens:
+  scrSinAccesoVal:
+    Properties:
+      Fill: =nfTema.Fondo
+    Children:
+      - cntRaizSinAccesoVal:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Fondo
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio4
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =nfTema.Espacio5
+            PaddingLeft: =nfTema.Espacio5
+            PaddingRight: =nfTema.Espacio5
+            PaddingTop: =nfTema.Espacio5
+            Width: =Parent.Width
+          Children:
+            - lblTituloSinAccesoVal:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  Color: =nfTema.Primario
+                  Font: =nfTema.FuenteTitulos
+                  FontWeight: =FontWeight.Semibold
+                  Height: =48
+                  Size: =nfTema.TamXL
+                  Text: =nombreApp
+            - lblMensajeSinAccesoVal:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  Color: =nfTema.Texto
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  Size: =nfTema.TamLG
+                  Text: ="No tiene acceso a la validación de legalizaciones. Solicítelo a su coordinador."
+            - lblCuentaSinAccesoVal:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  Color: =nfTema.TextoSecundario
+                  Font: =nfTema.Fuente
+                  Text: |-
+                    ="Cuenta: " & currentUser.Email

@@ -1,0 +1,426 @@
+{
+  "version": 4,
+  "fecha": "2026-11-30",
+  "estado": "Propuesta para C1-ARQ",
+  "solucion": "Sol - SRV - Liquidador y Legalización de Caja - Cali",
+  "publicador_prefijo": "nut",
+  "nota": "Todo lo que cambia entre ambientes. Ningún valor literal de URL, Id, correo ni GUID en flujos o app: se leen de estas variables y de las referencias de conexión. Los valores de DEV se toman de config/DEV.json o se fijan al construir; los de QA y PRD los entrega el CoE en el archivo de configuración de despliegue (settings) de Azure DevOps. 'por_confirmar' = dato que debe entregar el dueño indicado. Sesión 2 (2026-11-24): se retiran las variables y la referencia de Microsoft Forms; se agregan nut_SRV_GrupoVehiculos y nut_SRV_LogoFormatoUrl; dos apps (captura y validación). Sesión 3 (2026-11-25): alcance nacional (D-22) y comprobantes de pago (D-23); se retira nut_SRV_OperacionPiloto. Versión 4 (2026-11-30): + nut_SRV_ListaManifiestos (precarga Celuweb, D-25); contrato 1.3; directiva solo estándar (D-26).",
+  "variables_entorno": [
+    {
+      "nombre": "nut_SRV_SitioUrl",
+      "tipo": "Text",
+      "descripcion": "URL del sitio de SharePoint que aloja las 6 listas",
+      "valor_dev": "config/DEV.json › sitio_sharepoint_dev",
+      "qa_prd": "CoE (sitio regional de cada ambiente)",
+      "usada_por": [
+        "todos los flujos",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ListaLegalizaciones",
+      "tipo": "Data source (lista de SharePoint)",
+      "descripcion": "Id de LST - Servicios - Legalizaciones",
+      "valor_dev": "Se resuelve al aprovisionar (listas.generado.json)",
+      "usada_por": [
+        "Registrar",
+        "Dictaminar",
+        "Generar Formato",
+        "Indicadores",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ListaLegalizacionLineas",
+      "tipo": "Data source (lista de SharePoint)",
+      "descripcion": "Id de LST - Servicios - Legalizacion Lineas",
+      "valor_dev": "Se resuelve al aprovisionar",
+      "usada_por": [
+        "Registrar",
+        "Dictaminar",
+        "Generar Formato",
+        "Indicadores",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ListaAuxiliares",
+      "tipo": "Data source (lista de SharePoint)",
+      "descripcion": "Id de LST - Servicios - Auxiliares",
+      "valor_dev": "Se resuelve al aprovisionar",
+      "usada_por": [
+        "Registrar",
+        "Dictaminar",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ListaRutas",
+      "tipo": "Data source (lista de SharePoint)",
+      "descripcion": "Id de la lista reutilizada LST - Servicios - Rutas",
+      "valor_dev": "Lista existente del sitio regional",
+      "usada_por": [
+        "Registrar",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ListaClientes",
+      "tipo": "Data source (lista de SharePoint)",
+      "descripcion": "Id de la lista reutilizada LST - Servicios - Clientes",
+      "valor_dev": "Lista existente del sitio regional",
+      "usada_por": [
+        "Registrar",
+        "Generar Formato",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ListaCausales",
+      "tipo": "Data source (lista de SharePoint)",
+      "descripcion": "Id de la lista reutilizada LST - Servicios - Causales",
+      "valor_dev": "Lista existente del sitio regional",
+      "usada_por": [
+        "Dictaminar",
+        "Indicadores",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ListaManifiestos",
+      "tipo": "Data source (lista de SharePoint)",
+      "descripcion": "Id de LST - Servicios - Manifiestos (precarga Celuweb, D-25)",
+      "valor_dev": "Se resuelve al aprovisionar",
+      "usada_por": [
+        "Registrar",
+        "App Captura",
+        "Cargar Manifiestos Celuweb"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_VersionContrato",
+      "tipo": "Text",
+      "descripcion": "Versión vigente del contrato de datos del flujo común (1.3: origen del manifiesto Celuweb, D-25; 1.2: comprobantes, D-23)",
+      "valor_dev": "1.3",
+      "usada_por": [
+        "App Captura",
+        "Registrar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ToleranciaCOP",
+      "tipo": "Number",
+      "descripcion": "Tolerancia de cada balance en pesos (±)",
+      "valor_dev": 1000,
+      "usada_por": [
+        "Registrar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_UmbralControlEfectivoCOP",
+      "tipo": "Number",
+      "descripcion": "Umbral del control de recaudo en efectivo",
+      "valor_dev": 10000000,
+      "usada_por": [
+        "Registrar",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_MaxEnviosDiaCedula",
+      "tipo": "Number",
+      "descripcion": "Envíos por cédula y día a partir de los cuales se alerta a los auditores (sin bloquear)",
+      "valor_dev": 3,
+      "por_confirmar": "Valor propuesto; lo fija el dueño del proceso (HU-17)",
+      "usada_por": [
+        "Registrar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_MaxFilasDetalle",
+      "tipo": "JSON",
+      "descripcion": "Tope técnico de filas por tipo de detalle en la app de captura (ya no lo limita el canal; se fija desde el histórico). Lo valida también el flujo común",
+      "valor_dev": {
+        "DEVOLUCION": 30,
+        "CONSIGNACION": 30,
+        "RETENCION": 30,
+        "NOTA_CREDITO": 30,
+        "DESASIGNADO": 30,
+        "FALTANTE_SK": 30,
+        "SOBRANTE_DINERO": 30,
+        "DOC_CONTADO_ESPECIAL": 30,
+        "CONTROL_10M": 30,
+        "CREDITO": 30,
+        "SOBRANTE_MERCANCIA": 30
+      },
+      "por_confirmar": "Ajustar con el percentil 95 del histórico de 3.782 filas (dueño del proceso)",
+      "usada_por": [
+        "App Captura",
+        "Registrar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_CorreoAuditores",
+      "tipo": "Text",
+      "descripcion": "Buzón o grupo de correo de los auditores de control",
+      "valor_dev": "Grupo de DEV (al construir HU-16/HU-17)",
+      "usada_por": [
+        "Notificar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_CorreoInformacion",
+      "tipo": "Text",
+      "descripcion": "Buzón o grupo de correo de los auxiliares de información",
+      "valor_dev": "Grupo de DEV",
+      "usada_por": [
+        "Notificar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_GrupoAuditores",
+      "tipo": "Text",
+      "descripcion": "Nombre del grupo de SharePoint de auditores (autorización del dictamen y de la bandeja). Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad",
+      "valor_dev": "SRV Legalización Auditores DEV",
+      "usada_por": [
+        "Dictaminar",
+        "Roles"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_GrupoInformacion",
+      "tipo": "Text",
+      "descripcion": "Grupo de SharePoint de consulta e impresión. Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad",
+      "valor_dev": "SRV Legalización Información DEV",
+      "usada_por": [
+        "Generar Formato",
+        "Roles"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_GrupoTablero",
+      "tipo": "Text",
+      "descripcion": "Grupo de SharePoint del tablero (coordinadores y jefes). Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad",
+      "valor_dev": "SRV Legalización Tablero DEV",
+      "usada_por": [
+        "Indicadores",
+        "Roles"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_GrupoAdministracion",
+      "tipo": "Text",
+      "descripcion": "Grupo de SharePoint de administración del personal de auxiliares (Contribuir en Auxiliares). Debe ser disjunto de nut_SRV_GrupoAuditores (D-18). Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad",
+      "valor_dev": "SRV Legalización Administración DEV",
+      "qa_prd": "CoE (grupo de cada ambiente)",
+      "usada_por": [
+        "Roles",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_GrupoVehiculos",
+      "tipo": "Text",
+      "descripcion": "Grupo de seguridad de las cuentas corporativas de los teléfonos de vehículo: comparte la app de captura, lee Auxiliares activos y Rutas, y el flujo común verifica la pertenencia antes de registrar (D-20). Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad D-27: mientras dure la cuenta genérica, el grupo contiene solo las cuentas genéricas (una nacional o una por ciudad).",
+      "valor_dev": "SRV Legalización Vehículos DEV (cuentas de prueba)",
+      "qa_prd": "CoE / TI (grupo de cada ambiente)",
+      "usada_por": [
+        "Registrar",
+        "App Captura"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_LogoFormatoUrl",
+      "tipo": "Text",
+      "descripcion": "Ubicación del logo que llevan los formatos F-0073 y F-0092 (archivo en una biblioteca del sitio, no la URL de Google actual)",
+      "valor_dev": "Biblioteca del sitio DEV (al construir HU-10)",
+      "por_confirmar": "Logo vigente (Opperar) con el dueño del proceso",
+      "usada_por": [
+        "Generar Formato",
+        "App Validación"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_HoraCorteManana",
+      "tipo": "Text",
+      "descripcion": "Hora (HH:mm) que separa el corte de mañana del de tarde para el tiempo de validación (RN-10)",
+      "valor_dev": "12:00",
+      "por_confirmar": "Dueño del proceso",
+      "usada_por": [
+        "Indicadores"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ZonaHoraria",
+      "tipo": "Text",
+      "descripcion": "Zona horaria para fechas y cortes",
+      "valor_dev": "SA Pacific Standard Time",
+      "usada_por": [
+        "Registrar",
+        "Indicadores",
+        "Generar Formato"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_VentanaConsultaMeses",
+      "tipo": "Number",
+      "descripcion": "Meses máximos por consulta en la app (mantiene cada consulta bajo el umbral de 5.000 elementos)",
+      "valor_dev": 3,
+      "usada_por": [
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_CarpetaTemporalPdf",
+      "tipo": "Text",
+      "descripcion": "Carpeta del OneDrive de la cuenta de servicio para el archivo HTML temporal de la conversión a PDF (se borra al terminar)",
+      "valor_dev": "/Temporal-Legalizacion",
+      "usada_por": [
+        "Generar Formato"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_UrlApp",
+      "tipo": "Text",
+      "descripcion": "Vínculo a la app de validación para los correos de notificación (N-01 a N-06)",
+      "valor_dev": "Se toma al publicar la app en el entorno personal",
+      "qa_prd": "CoE (URL de la app en cada ambiente)",
+      "usada_por": [
+        "Flow - Notificar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_CorreoSoporte",
+      "tipo": "Text",
+      "descripcion": "Buzón o grupo de soporte que recibe fallos de los flujos y dudas de los usuarios",
+      "valor_dev": "Grupo de prueba del entorno personal",
+      "qa_prd": "Definir con el dueño del proceso",
+      "usada_por": [
+        "Flow - Notificar",
+        "Flow - Registrar Legalizacion"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_CiudadesHabilitadas",
+      "tipo": "Text",
+      "descripcion": "Ciudades que ya operan, separadas por punto y coma; el flujo común rechaza envíos de otras ciudades («La ciudad aún no está habilitada»). Reemplaza a nut_SRV_OperacionPiloto (D-22, D-24)",
+      "valor_dev": "Cali;Medellín;Bogotá;Barranquilla;Cartagena",
+      "por_confirmar": "Orden de habilitación en producción (dueño del proceso). DEV: Cali (hija 10) y Medellín, Bogotá, Barranquilla y Cartagena (hija 11, D-32); Pereira pendiente",
+      "usada_por": [
+        "Registrar",
+        "Roles",
+        "app"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_GruposPorCiudad",
+      "tipo": "JSON",
+      "descripcion": "Por ciudad: Id de los grupos de vehículos, auditores, información, tablero y administración del personal, y correo de auditores de la ciudad. La usan el adaptador (ciudad del vehículo), Dictaminar (auditor de la ciudad), Roles y Notificar (D-22)",
+      "valor_dev": "Grupos de prueba del entorno personal (se fijan al construir)",
+      "qa_prd": "TI y CoE (grupos de Entra por ciudad)",
+      "usada_por": [
+        "Recepcion Captura",
+        "Registrar",
+        "Dictaminar",
+        "Roles",
+        "Indicadores",
+        "Notificar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_MaxComprobantes",
+      "tipo": "Number",
+      "descripcion": "Máximo de comprobantes de pago por legalización (D-23, HU-18)",
+      "valor_dev": 10,
+      "por_confirmar": "Dueño del proceso",
+      "usada_por": [
+        "App Captura",
+        "Registrar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_MaxTamanoComprobanteMB",
+      "tipo": "Number",
+      "descripcion": "Tamaño máximo de cada comprobante en MB (D-23, HU-18)",
+      "valor_dev": 5,
+      "por_confirmar": "Dueño del proceso",
+      "usada_por": [
+        "App Captura",
+        "Registrar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_ExigirPrecargaCeluweb",
+      "tipo": "Boolean",
+      "descripcion": "Si es Sí, el flujo común rechaza manifiestos que no estén precargados desde Celuweb (control compensatorio de la cuenta genérica, D-27)",
+      "valor_dev": false,
+      "por_confirmar": "Encenderla cuando la carga de Celuweb sea confiable (dueño del proceso)",
+      "usada_por": [
+        "Registrar",
+        "App Captura"
+      ]
+    }
+  ],
+  "referencias_conexion": [
+    {
+      "nombre": "nut_SRV_SharePoint",
+      "nombre_logico": "nut_srv_sharepoint",
+      "nota_nombre": "nombre = nombre para mostrar; nombre_logico en minúscula como lo guarda Dataverse (D-30, ajuste 2026-12-14)",
+      "conector": "shared_sharepointonline",
+      "clase": "Estándar · Business en NUT-PP-DLP-BASE y NEGOCIO",
+      "cuenta": "Cuenta de servicio del proceso (no personal)",
+      "usada_por": [
+        "todos los flujos"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_Outlook",
+      "nombre_logico": "nut_srv_outlook",
+      "nota_nombre": "nombre = nombre para mostrar; nombre_logico en minúscula como lo guarda Dataverse (D-30, ajuste 2026-12-14)",
+      "conector": "shared_office365",
+      "clase": "Estándar · Business en BASE y NEGOCIO",
+      "cuenta": "Cuenta de servicio o buzón compartido del proceso",
+      "usada_por": [
+        "Notificar"
+      ]
+    },
+    {
+      "nombre": "nut_SRV_OneDrive",
+      "conector": "shared_onedriveforbusiness",
+      "clase": "Estándar · Business en BASE; NO figura en NEGOCIO (referencia): pedir al CoE incluirlo antes de aplicar NEGOCIO (D-09)",
+      "cuenta": "Cuenta de servicio",
+      "usada_por": [
+        "Generar Formato"
+      ]
+    }
+  ],
+  "app": [
+    {
+      "nombre": "App - Servicios - Captura Legalización",
+      "usuarios": "Grupos de vehículos de cada ciudad (nut_SRV_GruposPorCiudad), anidados en nut_SRV_GrupoVehiculos (cuenta por teléfono de vehículo)",
+      "diseño": "Teléfono, vertical",
+      "orígenes_de_datos": [
+        "SharePoint: Auxiliares (activos, lectura) y Rutas (lectura); opciones de TipoConsignacion",
+        "Flujo Registrar Legalizacion (Power Apps V2)"
+      ],
+      "nota": "No lee Legalizaciones ni Líneas y no escribe en listas; borrador local con SaveData/LoadData."
+    },
+    {
+      "nombre": "App - Servicios - Validación Legalización",
+      "usuarios": "Auditores, información, tablero y administración de cada ciudad y grupos nacionales (nut_SRV_GruposPorCiudad)",
+      "diseño": "Tableta/computador, horizontal",
+      "orígenes_de_datos": [
+        "SharePoint (nut_SRV_SitioUrl + listas por variable, lectura delegable)",
+        "Flujos Dictaminar, Generar Formato, Indicadores y Roles"
+      ],
+      "nota": "Conserva la estructura del módulo de validación actual (proyecto 2) y el módulo de impresión del portal; toda escritura por flujos (salvo la excepción D-18 propuesta)."
+    }
+  ],
+  "excluidos": [
+    "Conector Office 365 Groups (no está en el grupo Business de BASE: mezclarlo con SharePoint lo bloquea la DLP; la pertenencia a grupos se consulta con «Enviar una solicitud HTTP a SharePoint»)",
+    "HTTP premium",
+    "Word Online (Business) · premium",
+    "Dataverse como origen",
+    "conectores de Google"
+  ]
+}

@@ -1,0 +1,57 @@
+# Cuenta sin permiso para registrar (CA-01.1): la app no deja capturar.
+Screens:
+  scrSinAcceso:
+    Properties:
+      Fill: =nfTema.Fondo
+    Children:
+      - cntRaizSinAcceso:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Fondo
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio4
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =nfTema.Espacio5
+            PaddingLeft: =nfTema.Espacio5
+            PaddingRight: =nfTema.Espacio5
+            PaddingTop: =nfTema.Espacio5
+            Width: =Parent.Width
+          Children:
+            - lblTituloSinAcceso:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  Color: =nfTema.Primario
+                  Font: =nfTema.FuenteTitulos
+                  FontWeight: =FontWeight.Semibold
+                  Height: =48
+                  Size: =nfTema.TamXL
+                  Text: =nombreApp
+            - lblAvisoSinAcceso:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  Color: =nfTema.Error
+                  Fill: =nfTema.ErrorFondo
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  PaddingBottom: =nfTema.Espacio4
+                  PaddingLeft: =nfTema.Espacio4
+                  PaddingRight: =nfTema.Espacio4
+                  PaddingTop: =nfTema.Espacio4
+                  Size: =nfTema.TamMD
+                  Text: ="Esta cuenta no está habilitada para registrar legalizaciones."
+            - lblCuentaSinAcceso:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  Color: =nfTema.TextoSecundario
+                  Font: =nfTema.Fuente
+                  Text: |-
+                    ="Cuenta: " & currentUser.Email & ". Si crees que es un error, avisa a tu coordinador."

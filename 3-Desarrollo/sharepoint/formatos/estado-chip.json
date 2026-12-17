@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "padding": "2px 12px",
+    "border-radius": "999px",
+    "font-weight": "600",
+    "font-size": "12px",
+    "background-color": "=if(@currentField == 'PENDIENTE', '#F5D940', if(@currentField == 'APROBADO', '#375738', if(@currentField == 'RECHAZADO', '#FBE9E7', '#E6E8E3')))",
+    "color": "=if(@currentField == 'PENDIENTE', '#000000', if(@currentField == 'APROBADO', '#FFFFFF', if(@currentField == 'RECHAZADO', '#B3261E', '#000000')))"
+  },
+  "attributes": {
+    "aria-label": "='Estado: ' + @currentField"
+  },
+  "txtContent": "@currentField"
+}

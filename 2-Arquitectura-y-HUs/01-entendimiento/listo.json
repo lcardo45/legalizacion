@@ -1,0 +1,66 @@
+{
+  "fecha": "2026-12-14 14:06:00-0500",
+  "listo": false,
+  "pendientes_confirmacion": [
+    "Compuerta C1-HU aprobada",
+    "Compuerta C1-ARQ aprobada",
+    "Compuerta C1-PROTO aprobada",
+    "Prerrequisitos bloqueantes en ok / n/a"
+  ],
+  "criterios": [
+    {
+      "criterio": "Compuerta C1-HU aprobada",
+      "ok": false,
+      "detalle": "pendiente de confirmación",
+      "tipo": "aviso"
+    },
+    {
+      "criterio": "Compuerta C1-ARQ aprobada",
+      "ok": false,
+      "detalle": "pendiente de confirmación",
+      "tipo": "aviso"
+    },
+    {
+      "criterio": "Compuerta C1-PROTO aprobada",
+      "ok": false,
+      "detalle": "pendiente de confirmación",
+      "tipo": "aviso"
+    },
+    {
+      "criterio": "Entendimiento sin errores",
+      "ok": true,
+      "detalle": "",
+      "tipo": "tecnico"
+    },
+    {
+      "criterio": "Sin preguntas bloqueantes abiertas",
+      "ok": true,
+      "detalle": "",
+      "tipo": "tecnico"
+    },
+    {
+      "criterio": "HU válidas y trazadas al modelo",
+      "ok": true,
+      "detalle": "",
+      "tipo": "tecnico"
+    },
+    {
+      "criterio": "HU por archivo (hu/HU-xx.md) y consolidado al día",
+      "ok": true,
+      "detalle": "",
+      "tipo": "aviso"
+    },
+    {
+      "criterio": "Modelo de datos válido",
+      "ok": false,
+      "detalle": "- Más de 6 listas relacionadas: regla de corte A9=4 (Rojo). Revisar con el Arquitecto.",
+      "tipo": "tecnico"
+    },
+    {
+      "criterio": "Prerrequisitos bloqueantes en ok / n/a",
+      "ok": false,
+      "detalle": "falta prerrequisitos.json",
+      "tipo": "aviso"
+    }
+  ]
+}

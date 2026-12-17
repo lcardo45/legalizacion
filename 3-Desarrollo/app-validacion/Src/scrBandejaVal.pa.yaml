@@ -1,0 +1,970 @@
+# Bandeja del auditor · estructura del módulo «Validación Física de Soportes» (D-21, CA-07.9).
+# Pestañas: Pendientes por validar (CA-07.1, 07.2, 07.4, 07.7) · Historial auditado (CA-08.4, 19.7) · Envíos rechazados (CA-07.8).
+# Ciudad: sede del auditor; el grupo nacional o quien audita varias ciudades elige la ciudad o «Todas» (CA-07.10).
+# Filas generadas con gen_bandeja.py (scratchpad de la hija 16); los filtros son fórmulas con nombre de App.Formulas.
+Screens:
+  scrBandejaVal:
+    Properties:
+      Fill: =nfTema.Superficie
+    Children:
+      - cntRaizBandejaVal:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Superficie
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio3
+            PaddingBottom: =nfTema.Espacio4
+            PaddingLeft: =nfTema.Espacio5
+            PaddingRight: =nfTema.Espacio5
+            PaddingTop: =nfTema.Espacio4
+            Width: =Parent.Width
+          Children:
+            - cntEncabezadoBandejaVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTema.Primario
+                  FillPortions: =0
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio4
+                  PaddingLeft: =nfTema.Espacio4
+                  PaddingRight: =nfTema.Espacio4
+                  RadiusBottomLeft: =nfTema.RadioMd
+                  RadiusBottomRight: =nfTema.RadioMd
+                  RadiusTopLeft: =nfTema.RadioMd
+                  RadiusTopRight: =nfTema.RadioMd
+                Children:
+                  - lblTituloBandejaVal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.SobrePrimario
+                        FillPortions: =1
+                        Font: =nfTema.FuenteTitulos
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        Size: =nfTema.TamLG
+                        Text: =nombreApp
+                  - lblSedeBandejaVal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.SobrePrimario
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        Text: |-
+                          ="Sede: " & If(CountRows(opcionesCiudad) > 1, "", gblCiudad)
+                        Width: =If(CountRows(opcionesCiudad) > 1, 60, 220)
+                  - drpCiudadBandeja:
+                      Control: ModernCombobox
+                      Properties:
+                        AccessibleLabel: ="Ciudad"
+                        DefaultSelectedItems: =Filter(opcionesCiudad, Value = gblCiudad)
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =opcionesCiudad
+                        OnChange: =Set(gblCiudad, Self.Selected.Value)
+                        SelectMultiple: =false
+                        Visible: =CountRows(opcionesCiudad) > 1
+                        Width: =200
+                  - lblFechaHoyBandejaVal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Align: =Align.Right
+                        Color: =nfTema.SobrePrimario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Text: =Text(Today(), "dddd, dd/mm/yyyy")
+                        Width: =220
+            - cntPestanasBandejaVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =48
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio2
+                Children:
+                  - btnPendientesBandejaVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Pestaña Pendientes por validar"
+                        Appearance: =If(gblTab = 1, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: =Set(gblTab, 1)
+                        Text: ="Pendientes por validar"
+                        Width: =220
+                  - btnHistorialBandejaVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Pestaña Historial auditado"
+                        Appearance: =If(gblTab = 2, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: =Set(gblTab, 2)
+                        Text: ="Historial auditado"
+                        Width: =200
+                  - btnRechazadosBandejaVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Pestaña Envíos rechazados por validación"
+                        Appearance: =If(gblTab = 3, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: =Set(gblTab, 3)
+                        Text: ="Envíos rechazados por validación"
+                        Width: =300
+            - cntFiltrosBandejaVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTema.Fondo
+                  FillPortions: =0
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio3
+                  PaddingLeft: =nfTema.Espacio3
+                  PaddingRight: =nfTema.Espacio3
+                  RadiusBottomLeft: =nfTema.RadioMd
+                  RadiusBottomRight: =nfTema.RadioMd
+                  RadiusTopLeft: =nfTema.RadioMd
+                  RadiusTopRight: =nfTema.RadioMd
+                Children:
+                  - txtManifiestoBandeja:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Filtrar por manifiesto"
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Placeholder: ="Manifiesto"
+                        TriggerOutput: =TriggerOutput.Delayed
+                        Width: =180
+                  - dtpFechaBandeja:
+                      Control: ModernDatePicker@1.0.2
+                      Properties:
+                        AccessibleLabel: ="Filtrar por fecha de operación"
+                        DefaultDate: =Blank()
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Placeholder: ="Fecha de operación"
+                        Width: =200
+                  - drpTipoRutaBandeja:
+                      Control: ModernCombobox
+                      Properties:
+                        AccessibleLabel: ="Filtrar por tipo de ruta"
+                        DefaultSelectedItems: =["Todas"]
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =["Todas", "Contado / Mixta", "Crédito exclusiva"]
+                        SelectMultiple: =false
+                        Width: =200
+                  - chkToleranciaBandeja:
+                      Control: ModernCheckbox@1.0.2
+                      Properties:
+                        BasePaletteColor: =nfTema.Primario
+                        Default: =false
+                        Height: =40
+                        Label: ="Solo fuera de tolerancia"
+                        Visible: =gblTab = 1
+                        Width: =230
+                  - btnActualizarBandeja:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Actualizar la bandeja"
+                        Appearance: =ButtonAppearance.Secondary
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: |-
+                          =Refresh('LST - Servicios - Legalizaciones');
+                          Refresh('LST - Servicios - Legalizacion Lineas')
+                        Text: ="Actualizar"
+                        Width: =140
+            - cntPendientesVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTema.Fondo
+                  FillPortions: =1
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  Visible: =gblTab = 1
+                Children:
+                  - cntHdrPendientesVal:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTema.SuperficieAcento
+                        FillPortions: =0
+                        Height: =36
+                      Children:
+                        - lblHManifPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Manifiesto"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =130
+                                X: =8
+                                Y: =0
+                        - lblHVerPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Versión"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =60
+                                X: =146
+                                Y: =0
+                        - lblHFechaPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Fecha de operación"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =110
+                                X: =214
+                                Y: =0
+                        - lblHCiudadPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Ciudad"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Visible: =esNacional || CountRows(ciudadesUsuario) > 1
+                                Width: =100
+                                X: =332
+                                Y: =0
+                        - lblHRutaPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Ruta"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =110
+                                X: =440
+                                Y: =0
+                        - lblHAuxPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Auxiliar"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =200
+                                X: =558
+                                Y: =0
+                        - lblHTipoPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Tipo de ruta"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =90
+                                X: =766
+                                Y: =0
+                        - lblHDifCPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Dif. contado"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =120
+                                X: =864
+                                Y: =0
+                        - lblHDifCrPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Dif. crédito"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =120
+                                X: =992
+                                Y: =0
+                        - lblHC10MPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Control $10M"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =100
+                                X: =1120
+                                Y: =0
+                        - lblHMarcasPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Marcas"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =250
+                                X: =1228
+                                Y: =0
+                  - galPendientesVal:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        AccessibleLabel: ="Legalizaciones pendientes por validar"
+                        FillPortions: =1
+                        Items: |-
+                          =SortByColumns(
+                              Filter(
+                                  'LST - Servicios - Legalizaciones',
+                                  Estado.Value = "PENDIENTE" && (Vigente || PosibleDuplicado) && (ciudadFiltro = "" || Ciudad.Value = ciudadFiltro) && StartsWith(Manifiesto, filtroManifiesto) && FechaOperacion >= filtroDesde && FechaOperacion < filtroHasta && (filtroTipo = "" || TipoRuta.Value = filtroTipo) && (!filtroTolerancia || FueraTolerancia)
+                              ),
+                              "Created",
+                              SortOrder.Ascending
+                          )
+                        OnSelect: |-
+                          =Set(gblLeg, ThisItem);
+                          Set(gblSoloLectura, false);
+                          Navigate(scrDetalleVal, ScreenTransition.Fade)
+                        TemplateSize: =48
+                      Children:
+                        - lblManifPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.Manifiesto
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =130
+                                X: =8
+                                Y: =0
+                        - lblVerPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =Text(ThisItem.Version)
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =60
+                                X: =146
+                                Y: =0
+                        - lblFechaPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =fecha(ThisItem.FechaOperacion)
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =110
+                                X: =214
+                                Y: =0
+                        - lblCiudadPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.Ciudad.Value
+                                VerticalAlign: =VerticalAlign.Middle
+                                Visible: =esNacional || CountRows(ciudadesUsuario) > 1
+                                Width: =100
+                                X: =332
+                                Y: =0
+                        - lblRutaPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =Coalesce(ThisItem.RutaCapturada, ThisItem.Ruta.Value)
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =110
+                                X: =440
+                                Y: =0
+                        - lblAuxPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.NombreConductor
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =200
+                                X: =558
+                                Y: =0
+                        - lblTipoPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =If(ThisItem.TipoRuta.Value = "CREDITO", "Crédito", If(ThisItem.TieneCreditoMixto, "Mixta", "Contado"))
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =90
+                                X: =766
+                                Y: =0
+                        - lblDifCPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Align: =Align.Right
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =If(ThisItem.ResultadoContado.Value = "NO_APLICA", "—", pesos(ThisItem.DiferenciaContado))
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =120
+                                X: =864
+                                Y: =0
+                        - lblDifCrPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Align: =Align.Right
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =If(ThisItem.ResultadoCredito.Value = "NO_APLICA", "—", pesos(ThisItem.DiferenciaCredito))
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =120
+                                X: =992
+                                Y: =0
+                        - lblC10MPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Align: =Align.Center
+                                Color: =If(ThisItem.Control10M.Value = "SI", nfTema.AdvertenciaTexto, nfTema.Texto)
+                                Fill: =If(ThisItem.Control10M.Value = "SI", nfTema.AdvertenciaFondo, If(ThisItem.Control10M.Value = "NO", nfTema.InfoFondo, Color.Transparent))
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =Switch(ThisItem.Control10M.Value, "SI", "SI", "NO", "NO", "—")
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =100
+                                X: =1120
+                                Y: =0
+                        - lblMarcasPendVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Error
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: |-
+                                  =Concat(Filter(Table({t: If(ThisItem.FueraTolerancia, "Fuera de tolerancia")}, {t: If(ThisItem.PosibleDuplicado && !ThisItem.Vigente, "Posible duplicado")}), !IsBlank(t)), t, " · ")
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =250
+                                X: =1228
+                                Y: =0
+                  - lblVacioPendientesVal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Align: =Align.Center
+                        Color: =nfTema.TextoSecundario
+                        FillPortions: =0
+                        Font: =nfTema.Fuente
+                        Height: =If(IsEmpty(galPendientesVal.AllItems), 64, 0)
+                        Size: =nfTema.TamMD
+                        Text: ="No hay legalizaciones pendientes."
+                        Visible: =IsEmpty(galPendientesVal.AllItems)
+            - cntHistorialVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTema.Fondo
+                  FillPortions: =1
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  Visible: =gblTab = 2
+                Children:
+                  - cntHdrHistorialVal:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTema.SuperficieAcento
+                        FillPortions: =0
+                        Height: =36
+                      Children:
+                        - lblHManifHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Manifiesto"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =130
+                                X: =8
+                                Y: =0
+                        - lblHVerHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Versión"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =60
+                                X: =146
+                                Y: =0
+                        - lblHFechaHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Fecha de operación"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =120
+                                X: =214
+                                Y: =0
+                        - lblHCiudadHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Ciudad"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Visible: =esNacional || CountRows(ciudadesUsuario) > 1
+                                Width: =100
+                                X: =342
+                                Y: =0
+                        - lblHEstadoHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Estado"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =110
+                                X: =450
+                                Y: =0
+                        - lblHAprobHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Aprobador"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =200
+                                X: =568
+                                Y: =0
+                        - lblHFValHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Fecha de validación"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =140
+                                X: =776
+                                Y: =0
+                        - lblHComentHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Comentario"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =380
+                                X: =924
+                                Y: =0
+                  - galHistVal:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        AccessibleLabel: ="Historial auditado"
+                        FillPortions: =1
+                        Items: |-
+                          =SortByColumns(
+                              Filter(
+                                  'LST - Servicios - Legalizaciones',
+                                  (Estado.Value = "APROBADO" || Estado.Value = "RECHAZADO") && (ciudadFiltro = "" || Ciudad.Value = ciudadFiltro) && StartsWith(Manifiesto, filtroManifiesto) && FechaOperacion >= filtroDesde && FechaOperacion < filtroHasta && (filtroTipo = "" || TipoRuta.Value = filtroTipo)
+                              ),
+                              "FechaValidacion",
+                              SortOrder.Descending
+                          )
+                        OnSelect: |-
+                          =Set(gblLeg, ThisItem);
+                          Set(gblSoloLectura, true);
+                          Navigate(scrDetalleVal, ScreenTransition.Fade)
+                        TemplateSize: =48
+                      Children:
+                        - lblManifHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.Manifiesto
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =130
+                                X: =8
+                                Y: =0
+                        - lblVerHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =Text(ThisItem.Version)
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =60
+                                X: =146
+                                Y: =0
+                        - lblFechaHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =fecha(ThisItem.FechaOperacion)
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =120
+                                X: =214
+                                Y: =0
+                        - lblCiudadHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.Ciudad.Value
+                                VerticalAlign: =VerticalAlign.Middle
+                                Visible: =esNacional || CountRows(ciudadesUsuario) > 1
+                                Width: =100
+                                X: =342
+                                Y: =0
+                        - lblEstadoHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =If(ThisItem.Estado.Value = "APROBADO", nfTema.Exito, nfTema.Error)
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =If(ThisItem.Estado.Value = "APROBADO", "Aprobado", "Rechazado")
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =110
+                                X: =450
+                                Y: =0
+                        - lblAprobHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.Auditor.DisplayName
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =200
+                                X: =568
+                                Y: =0
+                        - lblFValHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =fechaHora(ThisItem.FechaValidacion)
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =140
+                                X: =776
+                                Y: =0
+                        - lblComentHistVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.ComentarioAuditor
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =380
+                                X: =924
+                                Y: =0
+            - cntRechazadosVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTema.Fondo
+                  FillPortions: =1
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  Visible: =gblTab = 3
+                Children:
+                  - cntHdrRechazadosVal:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTema.SuperficieAcento
+                        FillPortions: =0
+                        Height: =36
+                      Children:
+                        - lblHFEvRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Fecha"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =140
+                                X: =8
+                                Y: =0
+                        - lblHManifRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Manifiesto"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =130
+                                X: =156
+                                Y: =0
+                        - lblHCiudadRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Ciudad"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Visible: =esNacional || CountRows(ciudadesUsuario) > 1
+                                Width: =100
+                                X: =294
+                                Y: =0
+                        - lblHMotRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Motivo de cada error"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =700
+                                X: =402
+                                Y: =0
+                        - lblHAtenRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.TextoSecundario
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =36
+                                Size: =nfTema.TamSM
+                                Text: ="Atendido"
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =100
+                                X: =1110
+                                Y: =0
+                  - galRechVal:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        AccessibleLabel: ="Envíos rechazados por validación (solo lectura)"
+                        FillPortions: =1
+                        Items: |-
+                          =SortByColumns(
+                              Filter(
+                                  'LST - Servicios - Legalizacion Lineas',
+                                  Accion.Value = "ENVIO_RECHAZADO_VALIDACION" && (ciudadFiltro = "" || Ciudad.Value = ciudadFiltro) && StartsWith(Manifiesto, filtroManifiesto)
+                              ),
+                              "FechaEvento",
+                              SortOrder.Descending
+                          )
+                        TemplateSize: =56
+                      Children:
+                        - lblFEvRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =fechaHora(ThisItem.FechaEvento)
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =140
+                                X: =8
+                                Y: =0
+                        - lblManifRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.Manifiesto
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =130
+                                X: =156
+                                Y: =0
+                        - lblCiudadRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.Ciudad.Value
+                                VerticalAlign: =VerticalAlign.Middle
+                                Visible: =esNacional || CountRows(ciudadesUsuario) > 1
+                                Width: =100
+                                X: =294
+                                Y: =0
+                        - lblMotRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =ThisItem.MotivosValidacion
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =700
+                                X: =402
+                                Y: =0
+                        - lblAtenRechVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                                Color: =nfTema.Texto
+                                Font: =nfTema.Fuente
+                                FontWeight: =FontWeight.Semibold
+                                Height: =Parent.TemplateHeight
+                                OnSelect: =Select(Parent)
+                                Size: =nfTema.TamSM
+                                Text: =If(ThisItem.Atendido, "Sí", "No")
+                                VerticalAlign: =VerticalAlign.Middle
+                                Width: =100
+                                X: =1110
+                                Y: =0

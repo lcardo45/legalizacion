@@ -1,0 +1,306 @@
+{
+  "app": "App - Servicios - Legalización de Caja Cali",
+  "descripcion": "Dictaminar, consultar, imprimir y analizar las legalizaciones de caja de Nutrefríos Cali, y administrar el personal de auxiliares.",
+  "entidad": "Legalización",
+  "version_prototipo": "v2",
+  "campos": [
+    {
+      "nombre": "Manifiesto",
+      "etiqueta": "Manifiesto",
+      "tipo": "texto",
+      "requerido": true
+    },
+    {
+      "nombre": "Version",
+      "etiqueta": "Versión",
+      "tipo": "numero"
+    },
+    {
+      "nombre": "FechaOperacion",
+      "etiqueta": "Fecha de operación",
+      "tipo": "fecha",
+      "requerido": true
+    },
+    {
+      "nombre": "Ruta",
+      "etiqueta": "Ruta",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Auxiliar",
+      "etiqueta": "Auxiliar",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "TipoRuta",
+      "etiqueta": "Tipo de ruta",
+      "tipo": "opcion",
+      "opciones": [
+        "CONTADO",
+        "CREDITO"
+      ]
+    },
+    {
+      "nombre": "DiferenciaContado",
+      "etiqueta": "Diferencia de contado",
+      "tipo": "numero"
+    },
+    {
+      "nombre": "DiferenciaCredito",
+      "etiqueta": "Diferencia de crédito",
+      "tipo": "numero"
+    },
+    {
+      "nombre": "FueraTolerancia",
+      "etiqueta": "Fuera de tolerancia",
+      "tipo": "sino"
+    },
+    {
+      "nombre": "PosibleDuplicado",
+      "etiqueta": "Posible duplicado",
+      "tipo": "sino"
+    },
+    {
+      "nombre": "Estado",
+      "etiqueta": "Estado",
+      "tipo": "opcion",
+      "opciones": [
+        "PENDIENTE",
+        "APROBADO",
+        "RECHAZADO"
+      ]
+    },
+    {
+      "nombre": "Auditor",
+      "etiqueta": "Auditor",
+      "tipo": "persona"
+    },
+    {
+      "nombre": "FechaValidacion",
+      "etiqueta": "Fecha de validación",
+      "tipo": "fecha"
+    },
+    {
+      "nombre": "MotivoRechazo",
+      "etiqueta": "Motivo de rechazo",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "ComentarioAuditor",
+      "etiqueta": "Comentario del auditor",
+      "tipo": "texto"
+    }
+  ],
+  "roles": {
+    "Auditor de control": [
+      "scrBandeja",
+      "scrDetalle",
+      "scrRechazados",
+      "scrConsulta"
+    ],
+    "Auxiliar de información": [
+      "scrConsulta",
+      "scrDetalle",
+      "scrVistaPrevia",
+      "scrRechazados",
+      "scrTablero"
+    ],
+    "Coordinador o jefe": [
+      "scrTablero"
+    ],
+    "Administrador del personal": [
+      "scrAuxiliares"
+    ],
+    "Sin rol (Caja, auxiliar de distribución)": [
+      "scrSinAcceso"
+    ]
+  },
+  "formulario_forms": {
+    "nombre": "Legalización de caja · Nutrefríos Cali (Microsoft Forms, versión 1 temporal)",
+    "decision": "D-02, D-14, D-15",
+    "secciones_en_prototipo": 59,
+    "preguntas_en_prototipo": 185,
+    "limite_forms": 200,
+    "recorrido": [
+      "Aviso Ley 1581 con aceptación",
+      "Datos generales",
+      "Valor del manifiesto de contado",
+      "Efectivo por denominación (12)",
+      "Una entrada por tipo de detalle y hasta N filas con «¿Agregar otra fila?»",
+      "Control de $ 10.000.000",
+      "Crédito mixto",
+      "Valor del manifiesto de crédito",
+      "Crédito (hasta 8 filas)",
+      "Sobrante de mercancía",
+      "Observaciones",
+      "Confirmación",
+      "Mensaje de Forms"
+    ]
+  },
+  "pantallas": [
+    {
+      "id": "scrCarga",
+      "titulo": "Cargando",
+      "tipo": "bienvenida",
+      "rol": "Todos",
+      "descripcion": "Bienvenida y consulta de roles al abrir (flujo Roles).",
+      "hu": [
+        "HU-15"
+      ],
+      "lista_origen": [
+        "flujo Roles"
+      ]
+    },
+    {
+      "id": "scrBandeja",
+      "titulo": "Bandeja de pendientes",
+      "tipo": "bandeja-aprobacion",
+      "filtro": {
+        "Estado": "PENDIENTE"
+      },
+      "rol": "Auditor de control",
+      "descripcion": "Pendientes vigentes y posibles duplicados, de la más antigua a la más reciente, con filtros y marcas.",
+      "hu": [
+        "HU-07"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizaciones"
+      ]
+    },
+    {
+      "id": "scrDetalle",
+      "titulo": "Detalle y dictamen",
+      "tipo": "detalle",
+      "rol": "Auditor de control; Auxiliar de información (sin dictamen)",
+      "descripcion": "Cabecera, balances, componentes con todas sus filas y dictamen con confirmación.",
+      "columnas": [
+        "Manifiesto",
+        "Version",
+        "FechaOperacion",
+        "Ruta",
+        "Auxiliar",
+        "TipoRuta",
+        "DiferenciaContado",
+        "DiferenciaCredito",
+        "Estado"
+      ],
+      "hu": [
+        "HU-07",
+        "HU-08",
+        "HU-09"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizaciones",
+        "LST - Servicios - Legalizacion Lineas",
+        "LST - Servicios - Causales",
+        "flujo Dictaminar"
+      ]
+    },
+    {
+      "id": "scrRechazados",
+      "titulo": "Envíos rechazados por validación",
+      "tipo": "lista",
+      "rol": "Auditor de control; Auxiliar de información",
+      "descripcion": "Eventos ENVIO_RECHAZADO_VALIDACION en solo lectura.",
+      "columnas": [
+        "Manifiesto",
+        "FechaOperacion",
+        "MotivoRechazo",
+        "Estado"
+      ],
+      "hu": [
+        "HU-07",
+        "HU-17"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizacion Lineas"
+      ]
+    },
+    {
+      "id": "scrConsulta",
+      "titulo": "Consulta e impresión",
+      "tipo": "lista",
+      "rol": "Auxiliar de información; Auditor de control",
+      "descripcion": "Búsqueda por manifiesto con todas las versiones y la vigente marcada, o con filtros de los últimos 3 meses.",
+      "columnas": [
+        "Manifiesto",
+        "Version",
+        "Estado",
+        "FechaOperacion",
+        "Auditor",
+        "FechaValidacion",
+        "MotivoRechazo"
+      ],
+      "hu": [
+        "HU-09",
+        "HU-10"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizaciones"
+      ]
+    },
+    {
+      "id": "scrVistaPrevia",
+      "titulo": "Vista previa del F-0073 o F-0092",
+      "tipo": "detalle",
+      "rol": "Auxiliar de información",
+      "descripcion": "PDF del formato con todas las filas y la marca PENDIENTE DE VALIDACIÓN o RECHAZADO.",
+      "columnas": [
+        "Manifiesto",
+        "Version",
+        "Estado"
+      ],
+      "hu": [
+        "HU-10"
+      ],
+      "lista_origen": [
+        "flujo Generar Formato"
+      ]
+    },
+    {
+      "id": "scrTablero",
+      "titulo": "Tablero",
+      "tipo": "tablero",
+      "agrupar_por": "Estado",
+      "rol": "Coordinador o jefe; Auxiliar de información",
+      "descripcion": "Indicadores informativos, tiempo de validación por corte, rechazo por motivo y ranking informativo. Sin semáforos.",
+      "hu": [
+        "HU-11"
+      ],
+      "lista_origen": [
+        "flujo Indicadores"
+      ]
+    },
+    {
+      "id": "scrAuxiliares",
+      "titulo": "Personal de auxiliares",
+      "tipo": "lista",
+      "rol": "Administrador del personal",
+      "descripcion": "Alta, edición e inactivación de auxiliares, con empleador y usuario auditor vinculado.",
+      "columnas": [
+        "Auxiliar",
+        "Estado"
+      ],
+      "hu": [
+        "HU-12"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Auxiliares"
+      ]
+    },
+    {
+      "id": "scrSinAcceso",
+      "titulo": "Sin acceso",
+      "tipo": "detalle",
+      "rol": "Sin rol",
+      "descripcion": "Mensaje para quien no pertenece a ningún grupo (Caja, auxiliares de distribución).",
+      "hu": [
+        "HU-15"
+      ],
+      "lista_origen": [
+        "flujo Roles"
+      ]
+    }
+  ],
+  "datos_ejemplo": []
+}

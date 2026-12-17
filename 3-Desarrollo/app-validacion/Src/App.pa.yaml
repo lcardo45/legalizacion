@@ -1,0 +1,158 @@
+# App - Servicios - Validación Legalización (HU-07, HU-08, HU-19) · SD-2026-0015 · hija 15 (2026-12-15).
+# Estructura del módulo actual «Validación Física de Soportes» (D-21). Fuente de las fórmulas: ../formulas-validacion.txt.
+# El tema es el mismo bloque generado por generar_tema.py de la app de captura (no editar a mano).
+# La app solo LEE las listas; el dictamen y el estado de los comprobantes los escribe «Dictaminar Legalizacion».
+App:
+  Properties:
+    Formulas: |-
+      =//─── App.Formulas · Validación Legalización ───
+      //─── TEMA ONE NUTRESA · inicio (GENERADO por generar_tema.py; no editar a mano) ───
+      // nfTemaHex: los mismos colores como texto HEX (para SVG en línea e HTML). nfTema: colores tipados para los controles.
+      nfTemaHex = {
+          Primario: "#375738",
+          PrimarioHover: "#2C462D",
+          PrimarioPresionado: "#223623",
+          SobrePrimario: "#FFFFFF",
+          Texto: "#000000",
+          TextoSecundario: "#5B5E60",
+          Fondo: "#FFFFFF",
+          Superficie: "#F3F6EE",
+          SuperficieAcento: "#E9F1D3",
+          Seleccion: "#E9F1D3",
+          Borde: "#C9D1C2",
+          Foco: "#375738",
+          Acento: "#94BB20",
+          Destacado: "#F5D940",
+          SobreDestacado: "#000000",
+          Exito: "#375738",
+          ExitoFondo: "#E9F1D3",
+          AdvertenciaFondo: "#F5D940",
+          AdvertenciaTexto: "#000000",
+          Error: "#B3261E",
+          ErrorFondo: "#FBE9E7",
+          Info: "#375738",
+          InfoFondo: "#F3F6EE",
+          Neutro: "#5B5E60",
+          NeutroFondo: "#E6E8E3",
+          DeshabilitadoFondo: "#E6E8E3",
+          DeshabilitadoTexto: "#6B6E70"
+      };
+      nfTema = {
+          Primario: ColorValue(nfTemaHex.Primario),
+          PrimarioHover: ColorValue(nfTemaHex.PrimarioHover),
+          PrimarioPresionado: ColorValue(nfTemaHex.PrimarioPresionado),
+          SobrePrimario: ColorValue(nfTemaHex.SobrePrimario),
+          Texto: ColorValue(nfTemaHex.Texto),
+          TextoSecundario: ColorValue(nfTemaHex.TextoSecundario),
+          Fondo: ColorValue(nfTemaHex.Fondo),
+          Superficie: ColorValue(nfTemaHex.Superficie),
+          SuperficieAcento: ColorValue(nfTemaHex.SuperficieAcento),
+          Seleccion: ColorValue(nfTemaHex.Seleccion),
+          Borde: ColorValue(nfTemaHex.Borde),
+          Foco: ColorValue(nfTemaHex.Foco),
+          Acento: ColorValue(nfTemaHex.Acento),
+          Destacado: ColorValue(nfTemaHex.Destacado),
+          SobreDestacado: ColorValue(nfTemaHex.SobreDestacado),
+          Exito: ColorValue(nfTemaHex.Exito),
+          ExitoFondo: ColorValue(nfTemaHex.ExitoFondo),
+          AdvertenciaFondo: ColorValue(nfTemaHex.AdvertenciaFondo),
+          AdvertenciaTexto: ColorValue(nfTemaHex.AdvertenciaTexto),
+          Error: ColorValue(nfTemaHex.Error),
+          ErrorFondo: ColorValue(nfTemaHex.ErrorFondo),
+          Info: ColorValue(nfTemaHex.Info),
+          InfoFondo: ColorValue(nfTemaHex.InfoFondo),
+          Neutro: ColorValue(nfTemaHex.Neutro),
+          NeutroFondo: ColorValue(nfTemaHex.NeutroFondo),
+          DeshabilitadoFondo: ColorValue(nfTemaHex.DeshabilitadoFondo),
+          DeshabilitadoTexto: ColorValue(nfTemaHex.DeshabilitadoTexto),
+          Overlay: RGBA(0, 0, 0, 0.4),
+          Fuente: Font.'Segoe UI',
+          FuenteTitulos: Font.'Segoe UI',
+          TamXS: 12,
+          TamSM: 14,
+          TamMD: 16,
+          TamLG: 20,
+          TamXL: 24,
+          TamXXL: 32,
+          Espacio1: 4,
+          Espacio2: 8,
+          Espacio3: 12,
+          Espacio4: 16,
+          Espacio5: 24,
+          Espacio6: 32,
+          Espacio7: 40,
+          Espacio8: 48,
+          RadioSm: 4,
+          RadioMd: 8,
+          RadioLg: 16,
+          RadioPastilla: 999
+      };
+      // Accesibilidad: verde medio (#628A38) solo en texto grande; verde claro, lima y amarillo nunca como texto sobre blanco.
+      nfTextoGrandeVerde = ColorValue("#628A38");
+      //─── TEMA ONE NUTRESA · fin ───
+
+      //─── Identidad ───
+      nombreApp = "Validación Física de Soportes";
+      currentUser = User();
+      modoPruebas = Param("pruebas") = "1";
+      pesos(valor: Number): Text = "$ " & Text(valor, "#,##0");
+      fecha(f: DateTime): Text = If(IsBlank(f), "", Text(f, "dd/mm/yyyy"));
+      fechaHora(f: DateTime): Text = If(IsBlank(f), "", Text(f, "dd/mm/yyyy hh:mm"));
+
+      //─── Configuración que entrega el flujo «Configuracion Validacion» al abrir (gblConfig) ───
+      // Auditor de ciudad = miembro de «Auditores - <Ciudad>»; nacional = miembro del grupo de nut_SRV_GrupoAuditores.
+      esNacional = gblConfig.nacional = "1";
+      ciudadesUsuario = Filter(Split(gblConfig.ciudades, ";"), !IsBlank(Value));
+      opcionesCiudad = If(esNacional, Table({Value: "Todas"}, ciudadesUsuario), ciudadesUsuario);
+      ciudadFiltro = If(IsBlank(gblCiudad) || gblCiudad = "Todas", "", gblCiudad);
+      tolerancia = Value(gblConfig.tolerancia);
+      motivoSuplantacion = gblConfig.motivoSuplantacion;
+
+      //─── Filtros de la bandeja (delegables: columnas indexadas; vacío = sin filtro) ───
+      filtroManifiesto = Trim(txtManifiestoBandeja.Text);
+      filtroDesde = If(IsBlank(dtpFechaBandeja.SelectedDate), Date(2000, 1, 1), dtpFechaBandeja.SelectedDate);
+      filtroHasta = If(IsBlank(dtpFechaBandeja.SelectedDate), Date(2100, 1, 1), DateAdd(dtpFechaBandeja.SelectedDate, 1, TimeUnit.Days));
+      filtroTipo = Switch(drpTipoRutaBandeja.Selected.Value, "Contado / Mixta", "CONTADO", "Crédito exclusiva", "CREDITO", "");
+      filtroTolerancia = chkToleranciaBandeja.Checked;
+
+      //─── Catálogo de categorías del detalle (mismas tablas que la app de captura y el formato) ───
+      categoriasDetalle = Table(
+          {orden: 1, tipo: "EFECTIVO", comp: "", titulo: "Efectivo"},
+          {orden: 2, tipo: "DEVOLUCION", comp: "", titulo: "Devoluciones"},
+          {orden: 3, tipo: "RETENCION", comp: "", titulo: "Retenciones"},
+          {orden: 4, tipo: "CONSIGNACION", comp: "", titulo: "Consignaciones y comprobantes de pago"},
+          {orden: 5, tipo: "NOTA_CREDITO", comp: "", titulo: "Notas crédito"},
+          {orden: 6, tipo: "DESASIGNADO", comp: "", titulo: "Desasignados"},
+          {orden: 7, tipo: "DOC_CONTADO_ESPECIAL", comp: "", titulo: "Intercompañía / salida varia"},
+          {orden: 8, tipo: "FALTANTE_SK", comp: "", titulo: "Faltantes SK"},
+          {orden: 9, tipo: "SOBRANTE_DINERO", comp: "", titulo: "Sobrantes de dinero"},
+          {orden: 10, tipo: "CONTROL_10M", comp: "", titulo: "Control $10M · clientes"},
+          {orden: 11, tipo: "CREDITO", comp: "CREDITO_SOPORTADO", titulo: "Créditos entregados"},
+          {orden: 12, tipo: "CREDITO", comp: "DEVOLUCION_CREDITO_BUENA", titulo: "Devolución crédito buen estado"},
+          {orden: 13, tipo: "CREDITO", comp: "DEVOLUCION_CREDITO_MALA", titulo: "Devolución crédito mal estado"},
+          {orden: 14, tipo: "CREDITO", comp: "DESASIGNADO_CREDITO", titulo: "Desasignados crédito"},
+          {orden: 15, tipo: "CREDITO", comp: "FALTANTE_CREDITO", titulo: "Faltantes crédito"},
+          {orden: 16, tipo: "SOBRANTE_MERCANCIA", comp: "", titulo: "Sobrantes de mercancía"}
+      );
+      estadoComprobanteTexto(e: Text): Text = Switch(e, "VALIDO", "Válido", "NO_VALIDO", "No válido", "Pendiente");
+
+      //─── Legalización abierta (gblLeg) y dictamen ───
+      esPendiente = gblLeg.Estado.Value = "PENDIENTE";
+      puedeDictaminar = esPendiente && gblLeg.Vigente && !gblSoloLectura;
+      compTotal = CountRows(colComp);
+      compValidados = CountRows(Filter(colComp, estado <> "PENDIENTE"));
+      compPendientes = compTotal - compValidados;
+      compNoValidos = CountRows(Filter(colComp, estado = "NO_VALIDO"));
+      motivosDictamen = Filter('LST - Servicios - Causales', TipoCausal.Value = "Legalización" && Activa);
+      erroresDictamen = Filter(
+          Table(
+              {m: If(IsBlank(gblDecision), "Elija Autorizar o Rechazar.")},
+              {m: If(gblDecision = "APROBADO" && !chkConfirmoDictamen.Checked, "Confirme la identidad del conductor y los soportes físicos para autorizar.")},
+              {m: If(gblDecision = "APROBADO" && compPendientes > 0, "Valide todos los comprobantes de pago antes de autorizar.")},
+              {m: If(gblDecision = "RECHAZADO" && (IsBlank(drpMotivoDictamen.Selected.ID) || IsBlank(Trim(txtComentarioDictamen.Text))), "Para rechazar seleccione un motivo e indique un comentario.")}
+          ),
+          !IsBlank(m)
+      );
+      comprobantesJson = JSON(ForAll(colComp As c, {id: c.id, estado: c.estado, observacion: c.obs}), JSONFormat.Compact);
+    StartScreen: =scrCargaVal
+    Theme: =PowerAppsTheme

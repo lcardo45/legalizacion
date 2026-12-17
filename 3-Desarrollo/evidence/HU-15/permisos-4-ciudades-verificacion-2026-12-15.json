@@ -1,0 +1,70 @@
+{
+  "fecha": "2026-12-15",
+  "sesion": "hija 11 · Habilitar cuatro ciudades",
+  "ejecucion": "Flow - Servicios - Aprovisionar Listas con solicitudes-permisos-vehiculos-4-ciudades.json (30 pasos, fuera del repositorio): total 30, errores 0",
+  "verificacion": "PnP (NUT-PP-DEV-CLAUDE, delegado), solo lectura: getusereffectivepermissions, bit ViewListItems",
+  "variable": "nut_SRV_CiudadesHabilitadas = Cali;Medellín;Bogotá;Barranquilla;Cartagena (valor por omisión, reimportado con pac; sin valor actual en el entorno)",
+  "datos_sinteticos": "Auxiliares 900000301 (Barranquilla), 900000401 (Cartagena); Rutas MEDELLIN/BARRANQUILLA/CARTAGENA 01; Manifiestos 730205201 (Medellín), 730205101 (Bogotá), 730205301 (Barranquilla), 730205401 (Cartagena)",
+  "grupos": {
+    "Vehículos - Medellín": "existe · miembros 1 · cuenta Antioquia/Eje Cafetero · solo miembros ven membresía True",
+    "Vehículos - Bogotá": "existe · miembros 1 · cuenta Oriente/Altillanos · solo miembros ven membresía True",
+    "Vehículos - Barranquilla": "existe · miembros 1 · cuenta Costa/Santander · solo miembros ven membresía True",
+    "Vehículos - Cartagena": "existe · miembros 1 · cuenta Costa/Santander · solo miembros ven membresía True"
+  },
+  "permisos_efectivos": {
+    "cuenta Antioquia/Eje Cafetero": {
+      "Aux/Cali": "no",
+      "Aux/Medellín": "LEE",
+      "Aux/Bogotá": "no",
+      "Aux/Barranquilla": "no",
+      "Aux/Cartagena": "no",
+      "Aux/Pereira": "no",
+      "Rutas": "LEE",
+      "Manifiestos": "LEE",
+      "Legalizaciones": "no",
+      "Legalizacion Lineas": "no"
+    },
+    "cuenta Oriente/Altillanos": {
+      "Aux/Cali": "no",
+      "Aux/Medellín": "no",
+      "Aux/Bogotá": "LEE",
+      "Aux/Barranquilla": "no",
+      "Aux/Cartagena": "no",
+      "Aux/Pereira": "no",
+      "Rutas": "LEE",
+      "Manifiestos": "LEE",
+      "Legalizaciones": "no",
+      "Legalizacion Lineas": "no"
+    },
+    "cuenta Costa/Santander": {
+      "Aux/Cali": "no",
+      "Aux/Medellín": "no",
+      "Aux/Bogotá": "no",
+      "Aux/Barranquilla": "LEE",
+      "Aux/Cartagena": "LEE",
+      "Aux/Pereira": "no",
+      "Rutas": "LEE",
+      "Manifiestos": "LEE",
+      "Legalizaciones": "no",
+      "Legalizacion Lineas": "no"
+    },
+    "cuenta Sur/Suroccidente": {
+      "Aux/Cali": "LEE",
+      "Aux/Medellín": "no",
+      "Aux/Bogotá": "no",
+      "Aux/Barranquilla": "no",
+      "Aux/Cartagena": "no",
+      "Aux/Pereira": "no",
+      "Rutas": "LEE",
+      "Manifiestos": "LEE",
+      "Legalizaciones": "no",
+      "Legalizacion Lineas": "no"
+    }
+  },
+  "resultado": {
+    "una_ciudad_por_cuenta": "PASA: Antioquia lee solo Medellín, Oriente solo Bogotá → el adaptador deriva esa ciudad",
+    "cuenta_dos_ciudades": "Costa lee Barranquilla y Cartagena → ciudad vacía; Registrar la deriva del manifiesto o del conductor (D-27/D-32)",
+    "CA-15.5": "PASA: ninguna cuenta lee Legalizaciones ni Líneas",
+    "Cali_sin_cambios": "PASA"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "resumen": {
+    "historias": 16,
+    "criterios": 108,
+    "prioridad": {
+      "Alta": 12,
+      "Media": 3,
+      "Baja": 1
+    },
+    "tamano": {
+      "L": 10,
+      "M": 5,
+      "S": 1
+    },
+    "propuestas": [
+      "HU-16"
+    ],
+    "por_confirmar": 41
+  },
+  "errores": [],
+  "avisos": [],
+  "ok": true
+}

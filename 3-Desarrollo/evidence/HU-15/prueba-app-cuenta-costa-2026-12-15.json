@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-15",
+  "sesion": "hija 13 · Prueba app cuenta Costa",
+  "hu": "HU-15 (D-32), CA-02.10 · confirma de extremo a extremo el cambio de la hija 12 (commit f383533)",
+  "entorno": "PowerPagesDeveloper-113026-155638 · sitio de nut_SRV_SitioUrl · datos sintéticos",
+  "metodo": "La persona envía desde la app de captura en el celular con la cuenta regional de Costa ([cuenta-regional]); Claude lee en SharePoint con PnP lo creado por encima de la línea base (líneas > 902, legalizaciones > 75)",
+  "envios": {
+    "A · válido (conductor de Cartagena)": {
+      "datos": "Conductor Sintético Cartagena (900000401), manifiesto 730205401 (Celuweb, Cartagena), RUTA PRUEBA CARTAGENA 01, contado 700.000",
+      "resultado": "PASA",
+      "evidencia": "Legalizaciones Id 76 '730205401-SIN401-v1': Ciudad Cartagena, carpeta Cartagena, Canal APP_CAPTURA, Estado PENDIENTE, ResultadoValidacion VALIDADO, ResultadoContado CUADRADO (diferencia 0), Vigente; línea 903 EFECTIVO 700.000 en carpeta Cartagena; eventos 904 ENVIO_RECIBIDO y 905 REGISTRO (actor [cuenta-regional])",
+      "observacion": "Evento 906 ERROR_PROCESO 'Registro compensado' sin compensación real: defecto previo del flujo, ver hallazgo H-13-01"
+    },
+    "B · rechazo (manifiesto de otra región)": {
+      "datos": "Conductor Sintético Barranquilla (900000301), manifiesto 730205201 (Medellín), RUTA PRUEBA BARRANQUILLA 01",
+      "resultado": "PASA",
+      "evidencia": "Eventos 907 y 908 ENVIO_RECHAZADO_VALIDACION (dos envíos de la persona), carpeta Medellín, actor [cuenta-regional]; motivos: 'La ciudad Medellín no corresponde a la cuenta que envía' / 'El conductor no pertenece a la ciudad del vehículo' / 'Ruta no autorizada para la ciudad'; sin legalización creada (máximo de Legalizaciones sigue en 76)"
+    }
+  },
+  "hallazgos": {
+    "H-13-01 (medio, previo, fuera de alcance)": "Flow - Servicios - Registrar Legalizacion escribe un evento ERROR_PROCESO 'Registro compensado' después de cada registro exitoso. Causa: en 3-Desarrollo/solucion/flujo_registrar.py, Evento_error tiene runAfter {Compensar: [Succeeded, Failed, Skipped]} y Compensar se salta (Skipped) cuando Registrar termina bien. Desde el 14/12 a las 22:14 afecta 61 de 69 eventos REGISTRO (incluidos los de la app de la hija 11 y los de contrato de la hija 12). Los datos no se borran, pero la bitácora queda con errores falsos y Responder_error se intenta después de la respuesta correcta. Corrección sugerida: quitar 'Skipped' (y ajustar la prueba de contrato para que falle ante un ERROR_PROCESO en un caso válido)."
+  }
+}

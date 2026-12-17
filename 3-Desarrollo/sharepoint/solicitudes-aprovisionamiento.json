@@ -1,0 +1,2731 @@
+{
+ "generado_desde": "data-model.json v4",
+ "nota": "Se puede ejecutar varias veces: lo que ya existe se reporta como EXISTE.",
+ "total": 155,
+ "pasos": [
+  {
+   "paso": "Lista LST - Servicios - Rutas",
+   "metodo": "POST",
+   "uri": "_api/web/lists/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ListCreationInformation"
+     },
+     "Title": "LST - Servicios - Rutas",
+     "Url": "Lists/Rutas",
+     "TemplateType": 100,
+     "Description": "REUTILIZADA del sitio regional (otra iniciativa): catálogo de rutas autorizadas. Solo lectura desde esta solución; su dueño la administra. 82 elementos en DEV. Sesión 3 (D-22): para el alcance nacional necesita la columna Ciudad y las rutas de las se"
+    }
+   }
+  },
+  {
+   "paso": "Configurar Rutas (versiones y carpetas)",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Rutas')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.List"
+    },
+    "EnableVersioning": true,
+    "EnableFolderCreation": true
+   }
+  },
+  {
+   "paso": "Rutas: Title -> Nombre de la ruta",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Rutas')/fields/getbyinternalnameortitle('Title')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "Title": "Nombre de la ruta"
+   }
+  },
+  {
+   "paso": "Lista LST - Servicios - Clientes",
+   "metodo": "POST",
+   "uri": "_api/web/lists/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ListCreationInformation"
+     },
+     "Title": "LST - Servicios - Clientes",
+     "Url": "Lists/Clientes",
+     "TemplateType": 100,
+     "Description": "REUTILIZADA del sitio regional: catálogo de clientes (razón social y código). Solo lectura desde esta solución. Hoy 12 elementos frente a ~1.300 del origen: la carga se acuerda con su dueño (HU-13). Sesión 3 (D-22): la columna Ciudad ya existe; la ca"
+    }
+   }
+  },
+  {
+   "paso": "Configurar Clientes (versiones y carpetas)",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.List"
+    },
+    "EnableVersioning": true,
+    "EnableFolderCreation": true
+   }
+  },
+  {
+   "paso": "Clientes: Title -> Razón social",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/fields/getbyinternalnameortitle('Title')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "Title": "Razón social"
+   }
+  },
+  {
+   "paso": "Lista LST - Servicios - Causales",
+   "metodo": "POST",
+   "uri": "_api/web/lists/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ListCreationInformation"
+     },
+     "Title": "LST - Servicios - Causales",
+     "Url": "Lists/Causales",
+     "TemplateType": 100,
+     "Description": "REUTILIZADA del sitio regional: motivos de rechazo del dictamen con TipoCausal = «Legalización». La opción «Legalización» no existe hoy: agregarla requiere acuerdo con el dueño de la lista (pendiente). Solo lectura desde esta solución."
+    }
+   }
+  },
+  {
+   "paso": "Configurar Causales (versiones y carpetas)",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Causales')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.List"
+    },
+    "EnableVersioning": true,
+    "EnableFolderCreation": true
+   }
+  },
+  {
+   "paso": "Causales: Title -> Causal",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Causales')/fields/getbyinternalnameortitle('Title')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "Title": "Causal"
+   }
+  },
+  {
+   "paso": "Lista LST - Servicios - Manifiestos",
+   "metodo": "POST",
+   "uri": "_api/web/lists/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ListCreationInformation"
+     },
+     "Title": "LST - Servicios - Manifiestos",
+     "Url": "Lists/Manifiestos",
+     "TemplateType": 100,
+     "Description": "PROPIA (propuesta D-25). Precarga diaria de manifiestos desde Celuweb (servicio service_effectiveness_deliverer, ventana de 24 h). La escribe solo el proceso de carga; la app de captura la lee para precargar los valores del manifiesto y el flujo comú"
+    }
+   }
+  },
+  {
+   "paso": "Configurar Manifiestos (versiones y carpetas)",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.List"
+    },
+    "EnableVersioning": true,
+    "EnableFolderCreation": true
+   }
+  },
+  {
+   "paso": "Manifiestos: Title -> Manifiesto",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/getbyinternalnameortitle('Title')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "Title": "Manifiesto"
+   }
+  },
+  {
+   "paso": "Lista LST - Servicios - Auxiliares",
+   "metodo": "POST",
+   "uri": "_api/web/lists/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ListCreationInformation"
+     },
+     "Title": "LST - Servicios - Auxiliares",
+     "Url": "Lists/Auxiliares",
+     "TemplateType": 100,
+     "Description": "PROPIA. Personal activo de auxiliares de distribución (solo ellos; los auditores son un grupo aparte). La edita el administrador del personal desde la vista de la lista. Baja lógica (Activo = No). Datos personales (documento y nombre): acceso mínimo "
+    }
+   }
+  },
+  {
+   "paso": "Configurar Auxiliares (versiones y carpetas)",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.List"
+    },
+    "EnableVersioning": true,
+    "EnableFolderCreation": true
+   }
+  },
+  {
+   "paso": "Auxiliares: Title -> Nombre",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/getbyinternalnameortitle('Title')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "Title": "Nombre"
+   }
+  },
+  {
+   "paso": "Lista LST - Servicios - Legalizaciones",
+   "metodo": "POST",
+   "uri": "_api/web/lists/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ListCreationInformation"
+     },
+     "Title": "LST - Servicios - Legalizaciones",
+     "Url": "Lists/Legalizaciones",
+     "TemplateType": 100,
+     "Description": "PROPIA. Cabecera de cada versión de legalización (una fila por envío válido): balances de contado y crédito, estado, dictamen, versionamiento, marcas y trazabilidad de origen. Title = LegalizacionId único. Datos financieros y personales (cédula): acc"
+    }
+   }
+  },
+  {
+   "paso": "Configurar Legalizaciones (versiones y carpetas)",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.List"
+    },
+    "EnableVersioning": true,
+    "EnableFolderCreation": true
+   }
+  },
+  {
+   "paso": "Legalizaciones: Title -> Id de legalización",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/getbyinternalnameortitle('Title')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "Title": "Id de legalización"
+   }
+  },
+  {
+   "paso": "Lista LST - Servicios - Legalizacion Lineas",
+   "metodo": "POST",
+   "uri": "_api/web/lists/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ListCreationInformation"
+     },
+     "Title": "LST - Servicios - Legalizacion Lineas",
+     "Url": "Lists/LegalizacionLineas",
+     "TemplateType": 100,
+     "Description": "PROPIA. Una fila por detalle de la legalización (los 12 detalles del Modelo físico v1.2, distinguidos por TipoLinea y AfectaBalance) y, con TipoLinea = EVENTO, la bitácora de auditoría y los envíos rechazados por validación (sin Legalizacion asociada"
+    }
+   }
+  },
+  {
+   "paso": "Configurar LegalizacionLineas (versiones y carpetas)",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.List"
+    },
+    "EnableVersioning": true,
+    "EnableFolderCreation": true
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: Title -> Descripción",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/getbyinternalnameortitle('Title')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "Title": "Descripción"
+   }
+  },
+  {
+   "paso": "Rutas.CodigoOperacion (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Rutas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Código de operación\" Name=\"CodigoOperacion\" StaticName=\"CodigoOperacion\" Required=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Rutas.Activa (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Rutas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Activa\" Name=\"Activa\" StaticName=\"Activa\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Rutas.Ciudad (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Rutas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Ciudad\" Name=\"Ciudad\" StaticName=\"Ciudad\" Format=\"Dropdown\"><CHOICES><CHOICE>Bogotá</CHOICE><CHOICE>Medellín</CHOICE><CHOICE>Pereira</CHOICE><CHOICE>Cartagena</CHOICE><CHOICE>Barranquilla</CHOICE><CHOICE>Cali</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Clientes.CodigoCliente (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Código de cliente\" Name=\"CodigoCliente\" StaticName=\"CodigoCliente\" Required=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Clientes.Ciudad (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Ciudad\" Name=\"Ciudad\" StaticName=\"Ciudad\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Clientes.Activo (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Activo\" Name=\"Activo\" StaticName=\"Activo\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Causales.TipoCausal (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Causales')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Tipo de causal\" Name=\"TipoCausal\" StaticName=\"TipoCausal\" Format=\"Dropdown\"><CHOICES><CHOICE>Legalización</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Causales.Definicion (Note)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Causales')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Note\" DisplayName=\"Definición\" Name=\"Definicion\" StaticName=\"Definicion\" NumLines=\"6\" RichText=\"FALSE\" RichTextMode=\"Compatible\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Causales.Activa (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Causales')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Activa\" Name=\"Activa\" StaticName=\"Activa\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.Placa (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Placa\" Name=\"Placa\" StaticName=\"Placa\" Required=\"TRUE\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.Entregador (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Entregador\" Name=\"Entregador\" StaticName=\"Entregador\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.Ciudad (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Ciudad\" Name=\"Ciudad\" StaticName=\"Ciudad\" Indexed=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>Bogotá</CHOICE><CHOICE>Medellín</CHOICE><CHOICE>Pereira</CHOICE><CHOICE>Cartagena</CHOICE><CHOICE>Barranquilla</CHOICE><CHOICE>Cali</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.FechaCarga (DateTime)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"DateTime\" DisplayName=\"Fecha de carga\" Name=\"FechaCarga\" StaticName=\"FechaCarga\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.ValorContado (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Valor factura contado\" Name=\"ValorContado\" StaticName=\"ValorContado\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.ValorCredito (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Valor factura crédito\" Name=\"ValorCredito\" StaticName=\"ValorCredito\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.ValorRecogidas (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Valor recogidas\" Name=\"ValorRecogidas\" StaticName=\"ValorRecogidas\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.ValorCobros (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Valor cobros\" Name=\"ValorCobros\" StaticName=\"ValorCobros\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.ValorCobrosNoProgramados (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Valor cobros no programados\" Name=\"ValorCobrosNoProgramados\" StaticName=\"ValorCobrosNoProgramados\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.Figura (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Figura Celuweb\" Name=\"Figura\" StaticName=\"Figura\" Format=\"Dropdown\"><CHOICES><CHOICE>deliverers</CHOICE><CHOICE>meals_deliverers</CHOICE><CHOICE>zenu_deliverers</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos.Legalizado (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Legalizado\" Name=\"Legalizado\" StaticName=\"Legalizado\" Indexed=\"TRUE\"><Default>0</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Manifiestos: vista Pendientes de legalizar",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/views/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ViewCreationInformation"
+     },
+     "Title": "Pendientes de legalizar",
+     "ViewFields": {
+      "__metadata": {
+       "type": "Collection(Edm.String)"
+      },
+      "results": [
+       "LinkTitle",
+       "Placa",
+       "Ciudad",
+       "FechaCarga",
+       "ValorContado",
+       "ValorCredito"
+      ]
+     },
+     "Query": "<Where><Eq><FieldRef Name='Legalizado'/><Value Type='Boolean'>0</Value></Eq></Where><OrderBy><FieldRef Name='FechaCarga' Ascending='FALSE'/></OrderBy>",
+     "RowLimit": 100,
+     "Paged": true,
+     "PersonalView": false,
+     "SetAsDefaultView": true,
+     "ViewTypeKind": 1
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.Documento (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Documento\" Name=\"Documento\" StaticName=\"Documento\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.TipoDocumento (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Tipo de documento\" Name=\"TipoDocumento\" StaticName=\"TipoDocumento\" Format=\"Dropdown\"><Default>CC</Default><CHOICES><CHOICE>CC</CHOICE><CHOICE>CE</CHOICE><CHOICE>PPT</CHOICE><CHOICE>PAS</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.Cargo (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Cargo\" Name=\"Cargo\" StaticName=\"Cargo\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.Ciudad (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Ciudad\" Name=\"Ciudad\" StaticName=\"Ciudad\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>Bogotá</CHOICE><CHOICE>Medellín</CHOICE><CHOICE>Pereira</CHOICE><CHOICE>Cartagena</CHOICE><CHOICE>Barranquilla</CHOICE><CHOICE>Cali</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.Operacion (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Operación\" Name=\"Operacion\" StaticName=\"Operacion\" Required=\"TRUE\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.Empleador (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Empleador\" Name=\"Empleador\" StaticName=\"Empleador\" Required=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.Activo (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Activo\" Name=\"Activo\" StaticName=\"Activo\" Indexed=\"TRUE\"><Default>1</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.UsuarioAuditorVinculado (User)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"User\" DisplayName=\"Usuario auditor vinculado\" Name=\"UsuarioAuditorVinculado\" StaticName=\"UsuarioAuditorVinculado\" List=\"UserInfo\" ShowField=\"ImnName\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares.Documento: solo dígitos",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/fields/getbyinternalnameortitle('Documento')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "ValidationFormula": "=AND(LEN([Documento])>=5,ISNUMBER(VALUE([Documento])),ISERROR(FIND(\".\",[Documento])),ISERROR(FIND(\",\",[Documento])),ISERROR(FIND(\"-\",[Documento])),ISERROR(FIND(\"+\",[Documento])),ISERROR(FIND(\" \",[Documento])))",
+    "ValidationMessage": "El documento debe tener solo dígitos (sin puntos, comas ni espacios)."
+   }
+  },
+  {
+   "paso": "Auxiliares: vista Activos",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/views/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ViewCreationInformation"
+     },
+     "Title": "Activos",
+     "ViewFields": {
+      "__metadata": {
+       "type": "Collection(Edm.String)"
+      },
+      "results": [
+       "LinkTitle",
+       "Documento",
+       "Ciudad",
+       "Operacion",
+       "Empleador",
+       "Activo"
+      ]
+     },
+     "Query": "<Where><Eq><FieldRef Name='Activo'/><Value Type='Boolean'>1</Value></Eq></Where>",
+     "RowLimit": 100,
+     "Paged": true,
+     "PersonalView": false,
+     "SetAsDefaultView": true,
+     "ViewTypeKind": 1
+    }
+   }
+  },
+  {
+   "paso": "Auxiliares: carpeta Bogotá",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Bogotá"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Bogotá"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliares: carpeta Medellín",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Medellín"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Medellín"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliares: carpeta Pereira",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Pereira"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Pereira"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliares: carpeta Cartagena",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Cartagena"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Cartagena"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliares: carpeta Barranquilla",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Barranquilla"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Barranquilla"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliares: carpeta Cali",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Cali"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Cali"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Legalizaciones.IdOrigen (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Id de origen\" Name=\"IdOrigen\" StaticName=\"IdOrigen\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Manifiesto (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Manifiesto\" Name=\"Manifiesto\" StaticName=\"Manifiesto\" Required=\"TRUE\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Placa (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Placa\" Name=\"Placa\" StaticName=\"Placa\" Required=\"TRUE\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Version (Number)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Number\" DisplayName=\"Versión\" Name=\"Version\" StaticName=\"Version\" Required=\"TRUE\"><Default>1</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.RegistroOrigen (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Registro origen\" Name=\"RegistroOrigen\" StaticName=\"RegistroOrigen\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.RegistroAnterior (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Registro anterior\" Name=\"RegistroAnterior\" StaticName=\"RegistroAnterior\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Vigente (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Vigente\" Name=\"Vigente\" StaticName=\"Vigente\" Indexed=\"TRUE\"><Default>1</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.PosibleDuplicado (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Posible duplicado\" Name=\"PosibleDuplicado\" StaticName=\"PosibleDuplicado\" Indexed=\"TRUE\"><Default>0</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Ciudad (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Ciudad\" Name=\"Ciudad\" StaticName=\"Ciudad\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>Bogotá</CHOICE><CHOICE>Medellín</CHOICE><CHOICE>Pereira</CHOICE><CHOICE>Cartagena</CHOICE><CHOICE>Barranquilla</CHOICE><CHOICE>Cali</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Operacion (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Operación\" Name=\"Operacion\" StaticName=\"Operacion\" Required=\"TRUE\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.FechaOperacion (DateTime)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"DateTime\" DisplayName=\"Fecha de operación\" Name=\"FechaOperacion\" StaticName=\"FechaOperacion\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.FechaRegistro (DateTime)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"DateTime\" DisplayName=\"Fecha de registro\" Name=\"FechaRegistro\" StaticName=\"FechaRegistro\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.CedulaAuxiliar (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Cédula del auxiliar\" Name=\"CedulaAuxiliar\" StaticName=\"CedulaAuxiliar\" Required=\"TRUE\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Auxiliar (Lookup)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Lookup\" DisplayName=\"Auxiliar\" Name=\"Auxiliar\" StaticName=\"Auxiliar\" Indexed=\"TRUE\" List=\"{@@ID_LISTA@@}\" ShowField=\"Title\" />",
+     "Options": 24
+    }
+   },
+   "idDe": "LST - Servicios - Auxiliares"
+  },
+  {
+   "paso": "Legalizaciones.NombreConductor (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Nombre del conductor\" Name=\"NombreConductor\" StaticName=\"NombreConductor\" Required=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.CuentaVehiculo (User)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"User\" DisplayName=\"Cuenta que registró\" Name=\"CuentaVehiculo\" StaticName=\"CuentaVehiculo\" Indexed=\"TRUE\" List=\"UserInfo\" ShowField=\"ImnName\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Ruta (Lookup)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Lookup\" DisplayName=\"Ruta\" Name=\"Ruta\" StaticName=\"Ruta\" Indexed=\"TRUE\" List=\"{@@ID_LISTA@@}\" ShowField=\"Title\" />",
+     "Options": 24
+    }
+   },
+   "idDe": "LST - Servicios - Rutas"
+  },
+  {
+   "paso": "Legalizaciones.RutaCapturada (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Ruta capturada\" Name=\"RutaCapturada\" StaticName=\"RutaCapturada\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.TipoRuta (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Tipo de ruta\" Name=\"TipoRuta\" StaticName=\"TipoRuta\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>CONTADO</CHOICE><CHOICE>CREDITO</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.TieneCreditoMixto (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Tiene crédito mixto\" Name=\"TieneCreditoMixto\" StaticName=\"TieneCreditoMixto\"><Default>0</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.ValorManifiestoContado (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Valor manifiesto contado\" Name=\"ValorManifiestoContado\" StaticName=\"ValorManifiestoContado\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.ValorManifiestoCredito (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Valor manifiesto crédito\" Name=\"ValorManifiestoCredito\" StaticName=\"ValorManifiestoCredito\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.OrigenManifiesto (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Origen del manifiesto\" Name=\"OrigenManifiesto\" StaticName=\"OrigenManifiesto\" Indexed=\"TRUE\" Format=\"Dropdown\"><Default>MANUAL</Default><CHOICES><CHOICE>CELUWEB</CHOICE><CHOICE>MANUAL</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Control10M (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Recaudo en efectivo ≥ umbral\" Name=\"Control10M\" StaticName=\"Control10M\" Format=\"Dropdown\"><Default>NO_APLICA</Default><CHOICES><CHOICE>SI</CHOICE><CHOICE>NO</CHOICE><CHOICE>NO_APLICA</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.ObservacionesLegalizacion (Note)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Note\" DisplayName=\"Observaciones del auxiliar\" Name=\"ObservacionesLegalizacion\" StaticName=\"ObservacionesLegalizacion\" NumLines=\"6\" RichText=\"FALSE\" RichTextMode=\"Compatible\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.TotalLegalizadoContado (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Total legalizado contado\" Name=\"TotalLegalizadoContado\" StaticName=\"TotalLegalizadoContado\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.DiferenciaContado (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Diferencia contado\" Name=\"DiferenciaContado\" StaticName=\"DiferenciaContado\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.ResultadoContado (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Resultado contado\" Name=\"ResultadoContado\" StaticName=\"ResultadoContado\" Format=\"Dropdown\"><Default>NO_APLICA</Default><CHOICES><CHOICE>CUADRADO</CHOICE><CHOICE>SOBRA</CHOICE><CHOICE>FALTA</CHOICE><CHOICE>NO_APLICA</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.TotalLegalizadoCredito (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Total legalizado crédito\" Name=\"TotalLegalizadoCredito\" StaticName=\"TotalLegalizadoCredito\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.DiferenciaCredito (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Diferencia crédito\" Name=\"DiferenciaCredito\" StaticName=\"DiferenciaCredito\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.ResultadoCredito (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Resultado crédito\" Name=\"ResultadoCredito\" StaticName=\"ResultadoCredito\" Format=\"Dropdown\"><Default>NO_APLICA</Default><CHOICES><CHOICE>CUADRADO</CHOICE><CHOICE>SOBRA</CHOICE><CHOICE>FALTA</CHOICE><CHOICE>NO_APLICA</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.FueraTolerancia (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Fuera de tolerancia\" Name=\"FueraTolerancia\" StaticName=\"FueraTolerancia\" Indexed=\"TRUE\"><Default>0</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Estado (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Estado\" Name=\"Estado\" StaticName=\"Estado\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\"><Default>PENDIENTE</Default><CHOICES><CHOICE>PENDIENTE</CHOICE><CHOICE>APROBADO</CHOICE><CHOICE>RECHAZADO</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Estado: formato estado-chip.json",
+   "metodo": "POST",
+   "encabezados": {
+    "X-HTTP-Method": "MERGE",
+    "IF-MATCH": "*"
+   },
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/getbyinternalnameortitle('Estado')",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Field"
+    },
+    "CustomFormatter": "{\n  \"$schema\": \"https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json\",\n  \"elmType\": \"div\",\n  \"style\": {\n    \"display\": \"inline-flex\",\n    \"align-items\": \"center\",\n    \"padding\": \"2px 12px\",\n    \"border-radius\": \"999px\",\n    \"font-weight\": \"600\",\n    \"font-size\": \"12px\",\n    \"background-color\": \"=if(@currentField == 'PENDIENTE', '#F5D940', if(@currentField == 'APROBADO', '#375738', if(@currentField == 'RECHAZADO', '#FBE9E7', '#E6E8E3')))\",\n    \"color\": \"=if(@currentField == 'PENDIENTE', '#000000', if(@currentField == 'APROBADO', '#FFFFFF', if(@currentField == 'RECHAZADO', '#B3261E', '#000000')))\"\n  },\n  \"attributes\": {\n    \"aria-label\": \"='Estado: ' + @currentField\"\n  },\n  \"txtContent\": \"@currentField\"\n}\n"
+   }
+  },
+  {
+   "paso": "Legalizaciones.Auditor (User)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"User\" DisplayName=\"Auditor\" Name=\"Auditor\" StaticName=\"Auditor\" Indexed=\"TRUE\" List=\"UserInfo\" ShowField=\"ImnName\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.FechaValidacion (DateTime)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"DateTime\" DisplayName=\"Fecha de validación\" Name=\"FechaValidacion\" StaticName=\"FechaValidacion\" Format=\"DateTime\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.MotivoRechazo (Lookup)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Lookup\" DisplayName=\"Motivo de rechazo\" Name=\"MotivoRechazo\" StaticName=\"MotivoRechazo\" List=\"{@@ID_LISTA@@}\" ShowField=\"Title\" />",
+     "Options": 24
+    }
+   },
+   "idDe": "LST - Servicios - Causales"
+  },
+  {
+   "paso": "Legalizaciones.ComentarioAuditor (Note)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Note\" DisplayName=\"Comentario del auditor\" Name=\"ComentarioAuditor\" StaticName=\"ComentarioAuditor\" NumLines=\"6\" RichText=\"FALSE\" RichTextMode=\"Compatible\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.ConfirmacionIdentidad (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Confirmó identidad y soportes\" Name=\"ConfirmacionIdentidad\" StaticName=\"ConfirmacionIdentidad\"><Default>0</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Canal (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Canal\" Name=\"Canal\" StaticName=\"Canal\" Required=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>APP_CAPTURA</CHOICE><CHOICE>MIGRACION</CHOICE><CHOICE>CONTINGENCIA</CHOICE><CHOICE>PRUEBA_CONTRATO</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.VersionContrato (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Versión del contrato\" Name=\"VersionContrato\" StaticName=\"VersionContrato\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.ResultadoValidacion (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Resultado de validación\" Name=\"ResultadoValidacion\" StaticName=\"ResultadoValidacion\" Format=\"Dropdown\"><Default>VALIDADO</Default><CHOICES><CHOICE>VALIDADO</CHOICE><CHOICE>MIGRADO</CHOICE><CHOICE>RECONSTRUIDO</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.Reconstruido (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Reconstruido\" Name=\"Reconstruido\" StaticName=\"Reconstruido\"><Default>0</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones.FechaMigracion (DateTime)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"DateTime\" DisplayName=\"Fecha de migración\" Name=\"FechaMigracion\" StaticName=\"FechaMigracion\" Format=\"DateTime\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones: vista Bandeja pendientes",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/views/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ViewCreationInformation"
+     },
+     "Title": "Bandeja pendientes",
+     "ViewFields": {
+      "__metadata": {
+       "type": "Collection(Edm.String)"
+      },
+      "results": [
+       "LinkTitle",
+       "Manifiesto",
+       "Version",
+       "FechaOperacion",
+       "Ruta",
+       "Auxiliar",
+       "TipoRuta",
+       "DiferenciaContado",
+       "DiferenciaCredito",
+       "FueraTolerancia",
+       "Control10M"
+      ]
+     },
+     "Query": "<Where><And><Eq><FieldRef Name='Estado'/><Value Type='Choice'>PENDIENTE</Value></Eq><Eq><FieldRef Name='Vigente'/><Value Type='Boolean'>1</Value></Eq></And></Where><OrderBy><FieldRef Name='FechaRegistro' Ascending='TRUE'/></OrderBy>",
+     "RowLimit": 100,
+     "Paged": true,
+     "PersonalView": false,
+     "SetAsDefaultView": true,
+     "ViewTypeKind": 1
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones: vista Fuera de tolerancia",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/views/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ViewCreationInformation"
+     },
+     "Title": "Fuera de tolerancia",
+     "ViewFields": {
+      "__metadata": {
+       "type": "Collection(Edm.String)"
+      },
+      "results": [
+       "LinkTitle",
+       "Manifiesto",
+       "Version",
+       "FechaOperacion",
+       "DiferenciaContado",
+       "DiferenciaCredito",
+       "Estado"
+      ]
+     },
+     "Query": "<Where><And><Eq><FieldRef Name='FueraTolerancia'/><Value Type='Boolean'>1</Value></Eq><Eq><FieldRef Name='Estado'/><Value Type='Choice'>PENDIENTE</Value></Eq></And></Where>",
+     "RowLimit": 100,
+     "Paged": true,
+     "PersonalView": false,
+     "SetAsDefaultView": false,
+     "ViewTypeKind": 1
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones: vista Posibles duplicados",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/views/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ViewCreationInformation"
+     },
+     "Title": "Posibles duplicados",
+     "ViewFields": {
+      "__metadata": {
+       "type": "Collection(Edm.String)"
+      },
+      "results": [
+       "LinkTitle",
+       "Manifiesto",
+       "Version",
+       "FechaRegistro",
+       "Estado",
+       "Vigente"
+      ]
+     },
+     "Query": "<Where><And><Eq><FieldRef Name='PosibleDuplicado'/><Value Type='Boolean'>1</Value></Eq><Eq><FieldRef Name='Estado'/><Value Type='Choice'>PENDIENTE</Value></Eq></And></Where>",
+     "RowLimit": 100,
+     "Paged": true,
+     "PersonalView": false,
+     "SetAsDefaultView": false,
+     "ViewTypeKind": 1
+    }
+   }
+  },
+  {
+   "paso": "Legalizaciones: carpeta Bogotá",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Legalizaciones"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Bogotá"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Bogotá"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Legalizaciones: carpeta Medellín",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Legalizaciones"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Medellín"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Medellín"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Legalizaciones: carpeta Pereira",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Legalizaciones"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Pereira"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Pereira"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Legalizaciones: carpeta Cartagena",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Legalizaciones"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Cartagena"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Cartagena"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Legalizaciones: carpeta Barranquilla",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Legalizaciones"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Barranquilla"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Barranquilla"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Legalizaciones: carpeta Cali",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizaciones')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Legalizaciones"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Cali"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Cali"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.IdOrigen (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Id de origen\" Name=\"IdOrigen\" StaticName=\"IdOrigen\" Required=\"TRUE\" Indexed=\"TRUE\" EnforceUniqueValues=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Legalizacion (Lookup)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Lookup\" DisplayName=\"Legalización\" Name=\"Legalizacion\" StaticName=\"Legalizacion\" Indexed=\"TRUE\" List=\"{@@ID_LISTA@@}\" ShowField=\"Title\" />",
+     "Options": 24
+    }
+   },
+   "idDe": "LST - Servicios - Legalizaciones"
+  },
+  {
+   "paso": "LegalizacionLineas.Manifiesto (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Manifiesto\" Name=\"Manifiesto\" StaticName=\"Manifiesto\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Ciudad (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Ciudad\" Name=\"Ciudad\" StaticName=\"Ciudad\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>Bogotá</CHOICE><CHOICE>Medellín</CHOICE><CHOICE>Pereira</CHOICE><CHOICE>Cartagena</CHOICE><CHOICE>Barranquilla</CHOICE><CHOICE>Cali</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.TipoLinea (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Tipo de detalle\" Name=\"TipoLinea\" StaticName=\"TipoLinea\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>EFECTIVO</CHOICE><CHOICE>DEVOLUCION</CHOICE><CHOICE>CONSIGNACION</CHOICE><CHOICE>RETENCION</CHOICE><CHOICE>NOTA_CREDITO</CHOICE><CHOICE>DESASIGNADO</CHOICE><CHOICE>FALTANTE_SK</CHOICE><CHOICE>SOBRANTE_DINERO</CHOICE><CHOICE>DOC_CONTADO_ESPECIAL</CHOICE><CHOICE>CONTROL_10M</CHOICE><CHOICE>CREDITO</CHOICE><CHOICE>SOBRANTE_MERCANCIA</CHOICE><CHOICE>EVENTO</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Componente (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Componente\" Name=\"Componente\" StaticName=\"Componente\" Required=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>CONTADO</CHOICE><CHOICE>CREDITO</CHOICE><CHOICE>TRANSVERSAL</CHOICE><CHOICE>AUDITORIA</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.AfectaBalance (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Afecta balance\" Name=\"AfectaBalance\" StaticName=\"AfectaBalance\" Required=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>SUMA</CHOICE><CHOICE>RESTA</CHOICE><CHOICE>NO</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.NumeroFila (Number)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Number\" DisplayName=\"Número de fila\" Name=\"NumeroFila\" StaticName=\"NumeroFila\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.TipoComponenteCredito (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Tipo de componente crédito\" Name=\"TipoComponenteCredito\" StaticName=\"TipoComponenteCredito\" Format=\"Dropdown\"><CHOICES><CHOICE>CREDITO_SOPORTADO</CHOICE><CHOICE>DEVOLUCION_CREDITO_MALA</CHOICE><CHOICE>DEVOLUCION_CREDITO_BUENA</CHOICE><CHOICE>DESASIGNADO_CREDITO</CHOICE><CHOICE>FALTANTE_CREDITO</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.TipoDenominacion (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Tipo de denominación\" Name=\"TipoDenominacion\" StaticName=\"TipoDenominacion\" Format=\"Dropdown\"><CHOICES><CHOICE>BILLETE</CHOICE><CHOICE>MONEDA</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Denominacion (Number)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Number\" DisplayName=\"Denominación\" Name=\"Denominacion\" StaticName=\"Denominacion\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Cantidad (Number)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Number\" DisplayName=\"Cantidad\" Name=\"Cantidad\" StaticName=\"Cantidad\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.CodigoCliente (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Código de cliente\" Name=\"CodigoCliente\" StaticName=\"CodigoCliente\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.NombreCliente (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Nombre del cliente\" Name=\"NombreCliente\" StaticName=\"NombreCliente\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.EstadoMercancia (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Estado de la mercancía\" Name=\"EstadoMercancia\" StaticName=\"EstadoMercancia\" Format=\"Dropdown\"><CHOICES><CHOICE>BUENO</CHOICE><CHOICE>MAL</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.TipoConsignacion (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Tipo de consignación\" Name=\"TipoConsignacion\" StaticName=\"TipoConsignacion\" Format=\"Dropdown\"><CHOICES><CHOICE>BANCOLOMBIA</CHOICE><CHOICE>DAVIVIENDA</CHOICE><CHOICE>BANCO DE BOGOTA</CHOICE><CHOICE>NEQUI</CHOICE><CHOICE>POR_CONFIRMAR</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Factura (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Factura\" Name=\"Factura\" StaticName=\"Factura\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.NumeroSK (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Número SK\" Name=\"NumeroSK\" StaticName=\"NumeroSK\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Referencia (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Referencia\" Name=\"Referencia\" StaticName=\"Referencia\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Valor (Currency)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Currency\" DisplayName=\"Valor\" Name=\"Valor\" StaticName=\"Valor\" LCID=\"9226\" Decimals=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Observacion (Note)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Note\" DisplayName=\"Observación\" Name=\"Observacion\" StaticName=\"Observacion\" NumLines=\"6\" RichText=\"FALSE\" RichTextMode=\"Compatible\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.ComprobanteAdjunto (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Comprobante adjunto\" Name=\"ComprobanteAdjunto\" StaticName=\"ComprobanteAdjunto\"><Default>0</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.EstadoComprobante (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Estado del comprobante\" Name=\"EstadoComprobante\" StaticName=\"EstadoComprobante\" Format=\"Dropdown\"><CHOICES><CHOICE>PENDIENTE</CHOICE><CHOICE>VALIDO</CHOICE><CHOICE>NO_VALIDO</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.ObservacionComprobante (Note)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Note\" DisplayName=\"Observación del comprobante\" Name=\"ObservacionComprobante\" StaticName=\"ObservacionComprobante\" NumLines=\"6\" RichText=\"FALSE\" RichTextMode=\"Compatible\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Accion (Choice)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Choice\" DisplayName=\"Acción\" Name=\"Accion\" StaticName=\"Accion\" Indexed=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>ENVIO_RECIBIDO</CHOICE><CHOICE>REGISTRO</CHOICE><CHOICE>NUEVA_VERSION</CHOICE><CHOICE>MARCA_DUPLICADO</CHOICE><CHOICE>CAMBIO_VIGENCIA</CHOICE><CHOICE>APROBACION</CHOICE><CHOICE>RECHAZO</CHOICE><CHOICE>DICTAMEN_DENEGADO</CHOICE><CHOICE>ENVIO_RECHAZADO_VALIDACION</CHOICE><CHOICE>ALERTA_ENVIOS_CEDULA</CHOICE><CHOICE>MIGRACION</CHOICE><CHOICE>ERROR_PROCESO</CHOICE><CHOICE>VALIDACION_COMPROBANTE</CHOICE></CHOICES></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.FechaEvento (DateTime)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"DateTime\" DisplayName=\"Fecha del evento\" Name=\"FechaEvento\" StaticName=\"FechaEvento\" Indexed=\"TRUE\" Format=\"DateTime\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.UsuarioAccion (User)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"User\" DisplayName=\"Usuario\" Name=\"UsuarioAccion\" StaticName=\"UsuarioAccion\" List=\"UserInfo\" ShowField=\"ImnName\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Actor (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Actor\" Name=\"Actor\" StaticName=\"Actor\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.EstadoAnterior (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Estado anterior\" Name=\"EstadoAnterior\" StaticName=\"EstadoAnterior\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.EstadoNuevo (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Estado nuevo\" Name=\"EstadoNuevo\" StaticName=\"EstadoNuevo\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.VersionEvento (Number)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Number\" DisplayName=\"Versión\" Name=\"VersionEvento\" StaticName=\"VersionEvento\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.IdOrigenEnvio (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Id del envío\" Name=\"IdOrigenEnvio\" StaticName=\"IdOrigenEnvio\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.CedulaEnvio (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Cédula del envío\" Name=\"CedulaEnvio\" StaticName=\"CedulaEnvio\" Indexed=\"TRUE\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.MotivosValidacion (Note)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Note\" DisplayName=\"Motivos\" Name=\"MotivosValidacion\" StaticName=\"MotivosValidacion\" NumLines=\"6\" RichText=\"FALSE\" RichTextMode=\"Compatible\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.Atendido (Boolean)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Boolean\" DisplayName=\"Atendido\" Name=\"Atendido\" StaticName=\"Atendido\" Indexed=\"TRUE\"><Default>0</Default></Field>",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas.LegalizacionResultante (Text)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/fields/CreateFieldAsXml",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.XmlSchemaFieldCreationInformation"
+     },
+     "SchemaXml": "<Field Type=\"Text\" DisplayName=\"Legalización resultante\" Name=\"LegalizacionResultante\" StaticName=\"LegalizacionResultante\" />",
+     "Options": 24
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: vista Envíos rechazados por validación",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/views/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ViewCreationInformation"
+     },
+     "Title": "Envíos rechazados por validación",
+     "ViewFields": {
+      "__metadata": {
+       "type": "Collection(Edm.String)"
+      },
+      "results": [
+       "Manifiesto",
+       "FechaEvento",
+       "MotivosValidacion",
+       "IdOrigenEnvio",
+       "Atendido"
+      ]
+     },
+     "Query": "<Where><Eq><FieldRef Name='Accion'/><Value Type='Choice'>ENVIO_RECHAZADO_VALIDACION</Value></Eq></Where><OrderBy><FieldRef Name='FechaEvento' Ascending='FALSE'/></OrderBy>",
+     "RowLimit": 100,
+     "Paged": true,
+     "PersonalView": false,
+     "SetAsDefaultView": false,
+     "ViewTypeKind": 1
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: vista Bitácora últimos 30 días",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/views/add",
+   "cuerpo": {
+    "parameters": {
+     "__metadata": {
+      "type": "SP.ViewCreationInformation"
+     },
+     "Title": "Bitácora últimos 30 días",
+     "ViewFields": {
+      "__metadata": {
+       "type": "Collection(Edm.String)"
+      },
+      "results": [
+       "Legalizacion",
+       "Manifiesto",
+       "Accion",
+       "FechaEvento",
+       "UsuarioAccion",
+       "Actor",
+       "EstadoAnterior",
+       "EstadoNuevo",
+       "VersionEvento"
+      ]
+     },
+     "Query": "<Where><And><Geq><FieldRef Name='FechaEvento'/><Value Type='DateTime'><Today OffsetDays='-30'/></Value></Geq><Eq><FieldRef Name='TipoLinea'/><Value Type='Choice'>EVENTO</Value></Eq></And></Where><OrderBy><FieldRef Name='FechaEvento' Ascending='FALSE'/></OrderBy>",
+     "RowLimit": 100,
+     "Paged": true,
+     "PersonalView": false,
+     "SetAsDefaultView": false,
+     "ViewTypeKind": 1
+    }
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: carpeta Bogotá",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/LegalizacionLineas"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Bogotá"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Bogotá"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: carpeta Medellín",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/LegalizacionLineas"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Medellín"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Medellín"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: carpeta Pereira",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/LegalizacionLineas"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Pereira"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Pereira"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: carpeta Cartagena",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/LegalizacionLineas"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Cartagena"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Cartagena"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: carpeta Barranquilla",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/LegalizacionLineas"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Barranquilla"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Barranquilla"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "LegalizacionLineas: carpeta Cali",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Legalizacion%20Lineas')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/LegalizacionLineas"
+     },
+     "UnderlyingObjectType": 1,
+     "LeafName": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "Cali"
+     }
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Cali"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+  "esquema": "acelerador-nutresa/solapamientos@1",
+  "version_script": "1.0",
+  "fecha": "2026-11-25 14:18:45-0500",
+  "inventario": "inventario-programa-2026-11-25.csv",
+  "comparados": 1531,
+  "umbrales": {
+    "alto": 0.45,
+    "medio": 0.3,
+    "contenido_minimo": {
+      "Alto": 0.25,
+      "Medio": 0.15
+    }
+  },
+  "pesos": {
+    "contenido": 0.65,
+    "contexto": {
+      "datos": 0.15,
+      "herramientas": 0.1,
+      "organizacion": 0.1,
+      "personas": 0.05
+    },
+    "escala_coseno": 0.5
+  },
+  "perfil": {
+    "id": "SD-2026-0015",
+    "nombre": "Liquidador y Legalización de Caja - Cali",
+    "unidad": "SRV",
+    "unidad_nombre": "Servicios",
+    "fuentes": [
+      "estado.json",
+      "entendimiento.json",
+      "proceso-as-is.md",
+      "inventario-origen.md",
+      "inventario-automatico.json",
+      "historias-usuario.md"
+    ],
+    "herramientas": [
+      "apps script",
+      "forms",
+      "sheets"
+    ],
+    "registro_propio": null
+  },
+  "candidatos": [
+    {
+      "id": "",
+      "nombre": "Liquidador y Legalización de Caja - Cali",
+      "negocio": "Servicios",
+      "compania": "",
+      "estado": "",
+      "clasificacion": "",
+      "prioridad": "Sí",
+      "esquema": "Responsable técnico con formación previa",
+      "equipo": "Automatización",
+      "estado_transformacion": "",
+      "fase": "",
+      "herramientas": "Apps script",
+      "descripcion_breve": "Registra, calcula y autoliquida las legalizaciones de caja de contado y crédito, con validación física de documentos y control de devoluciones por ruta, consulta histórica y genera",
+      "clave": "N:liquidador y legalizacion de caja - cali|servicios",
+      "puntaje": 1.0,
+      "nivel": "Alto",
+      "tipo": "Registro repetido en el inventario",
+      "senales": {
+        "texto": 0.234,
+        "proceso": 0.46,
+        "datos": null,
+        "herramientas": 0.333,
+        "organizacion": 0.6,
+        "personas": null
+      },
+      "marcas": [
+        "registro_repetido"
+      ],
+      "terminos_comunes": [
+        "legalizacion",
+        "contado",
+        "caja",
+        "credito",
+        "cali",
+        "liquidador",
+        "ruta",
+        "calcula"
+      ],
+      "en_transformacion": false,
+      "hojas": [
+        "inventario-programa-2026-11-25"
+      ],
+      "recomendacion": "Confirmar con el CoE si es la misma solución registrada dos veces; si lo es, trabajar sobre un solo ID.",
+      "decision": null
+    },
+    {
+      "id": "",
+      "nombre": "Gestión Logística del turno - Opperar Cali",
+      "negocio": "Servicios",
+      "compania": "",
+      "estado": "",
+      "clasificacion": "",
+      "prioridad": "",
+      "esquema": "Responsable técnico con formación previa",
+      "equipo": "",
+      "estado_transformacion": "6. Desarrollo",
+      "fase": "",
+      "herramientas": "Apps script",
+      "descripcion_breve": "SD-[número] · Gestión Logística del turno - Opperar Cali: Control integral del turno: checklist de funciones, bitácora de novedades, mantenimiento correctivo/preventivo de vehículo",
+      "clave": "N:gestion logistica del turno - opperar cali|servicios",
+      "puntaje": 0.366,
+      "nivel": "Medio",
+      "tipo": "Similitud parcial",
+      "senales": {
+        "texto": 0.082,
+        "proceso": 0.156,
+        "datos": null,
+        "herramientas": 0.333,
+        "organizacion": 0.6,
+        "personas": null
+      },
+      "marcas": [],
+      "terminos_comunes": [
+        "cali",
+        "auxiliar",
+        "funcion",
+        "documento",
+        "novedad",
+        "correo",
+        "seguimiento",
+        "vehiculo"
+      ],
+      "en_transformacion": false,
+      "hojas": [
+        "inventario-programa-2026-11-25"
+      ],
+      "recomendacion": "Revisar el detalle; si no hay relación real, registrar «descartado».",
+      "decision": null
+    },
+    {
+      "id": "256",
+      "nombre": "Tablero Mi Caja Nutresa",
+      "negocio": "Servicios",
+      "compania": "",
+      "estado": "",
+      "clasificacion": "",
+      "prioridad": "Sí",
+      "esquema": "NA",
+      "equipo": "Analitica",
+      "estado_transformacion": "9. Cancelada",
+      "fase": "",
+      "herramientas": "Looker Studio/Data Studio, BigQuery",
+      "descripcion_breve": "Genera reportes continuos del comportamiento del canal tradicional en Colombia, puede tener actualización mensual, pero la información que se transmite tiene alcance ticket.",
+      "clave": "ID:256",
+      "puntaje": 0.332,
+      "nivel": "Medio",
+      "tipo": "Similitud parcial",
+      "senales": {
+        "texto": 0.056,
+        "proceso": 0.175,
+        "datos": null,
+        "herramientas": 0.0,
+        "organizacion": 0.6,
+        "personas": null
+      },
+      "marcas": [],
+      "terminos_comunes": [
+        "caja",
+        "tablero",
+        "alcance",
+        "genera",
+        "canal"
+      ],
+      "en_transformacion": false,
+      "hojas": [
+        "inventario-programa-2026-11-25"
+      ],
+      "recomendacion": "Revisar el detalle; si no hay relación real, registrar «descartado».",
+      "decision": null
+    },
+    {
+      "id": "",
+      "nombre": "Informe Recaudo Cajas GN",
+      "negocio": "Servicios",
+      "compania": "",
+      "estado": "",
+      "clasificacion": "",
+      "prioridad": "[correo]",
+      "esquema": "Responsable técnico con formación previa",
+      "equipo": "Automatización",
+      "estado_transformacion": "4. Construcción Arquitectura",
+      "fase": "",
+      "herramientas": "Looker Studio/Data Studio",
+      "descripcion_breve": "Se reporta todo los datos consolidados de las cajas de grupo, donde se incluye datos del efectivo GMF, transporte de valores, cheques , facturación , cobros por Bancolombia , arque",
+      "clave": "N:informe recaudo cajas gn|servicios",
+      "puntaje": 0.316,
+      "nivel": "Medio",
+      "tipo": "Similitud parcial",
+      "senales": {
+        "texto": 0.096,
+        "proceso": 0.162,
+        "datos": null,
+        "herramientas": 0.0,
+        "organizacion": 0.6,
+        "personas": null
+      },
+      "marcas": [],
+      "terminos_comunes": [
+        "caja",
+        "recaudo",
+        "efectivo",
+        "valor",
+        "arqueo",
+        "auditoria",
+        "seguimiento"
+      ],
+      "en_transformacion": false,
+      "hojas": [
+        "inventario-programa-2026-11-25"
+      ],
+      "recomendacion": "Revisar el detalle; si no hay relación real, registrar «descartado».",
+      "decision": null
+    },
+    {
+      "id": "",
+      "nombre": "Informe recaudo cajas",
+      "negocio": "Servicios",
+      "compania": "",
+      "estado": "",
+      "clasificacion": "",
+      "prioridad": "",
+      "esquema": "Aceleración Digital y usuario dueño del proceso/técnico",
+      "equipo": "Automatización",
+      "estado_transformacion": "2. Entendimiento",
+      "fase": "",
+      "herramientas": "Looker Studio/Data Studio",
+      "descripcion_breve": "Es un consolidado de todos los informes que se manejan en el proceso de cajas . Objetivo:Reportar a la gerencia de tesorería y cartera de los negocios, los consolidados de recaudo ",
+      "clave": "N:informe recaudo cajas|servicios",
+      "puntaje": 0.303,
+      "nivel": "Medio",
+      "tipo": "Similitud parcial",
+      "senales": {
+        "texto": 0.086,
+        "proceso": 0.152,
+        "datos": null,
+        "herramientas": 0.0,
+        "organizacion": 0.6,
+        "personas": null
+      },
+      "marcas": [],
+      "terminos_comunes": [
+        "caja",
+        "recaudo",
+        "efectivo",
+        "cartera"
+      ],
+      "en_transformacion": false,
+      "hojas": [
+        "inventario-programa-2026-11-25"
+      ],
+      "recomendacion": "Revisar el detalle; si no hay relación real, registrar «descartado».",
+      "decision": null
+    }
+  ],
+  "decisiones": {}
+}

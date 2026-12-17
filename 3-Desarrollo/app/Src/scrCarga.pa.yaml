@@ -1,0 +1,105 @@
+# Pantalla de arranque (StartScreen): prepara las colecciones, pide la configuración al flujo
+# «Configuracion Captura» y lleva a la captura (cuenta autorizada) o a scrSinAcceso (CA-01.1, CA-01.10).
+# btnReintentarCarga tiene la lógica; OnVisible la ejecuta con Select. Mientras carga, cmpCargandoCarga la tapa.
+Screens:
+  scrCarga:
+    Properties:
+      Fill: =nfTema.Fondo
+      OnVisible: =Select(btnReintentarCarga)
+    Children:
+      - cntRaizCarga:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Fondo
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio4
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =nfTema.Espacio5
+            PaddingLeft: =nfTema.Espacio5
+            PaddingRight: =nfTema.Espacio5
+            PaddingTop: =nfTema.Espacio5
+            Width: =Parent.Width
+          Children:
+            - lblTituloCarga:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  Color: =nfTema.Primario
+                  Font: =nfTema.FuenteTitulos
+                  FontWeight: =FontWeight.Semibold
+                  Height: =48
+                  Size: =nfTema.TamXL
+                  Text: =nombreApp
+            - lblAvisoCarga:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  Color: =nfTema.Error
+                  Fill: =nfTema.ErrorFondo
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  PaddingBottom: =nfTema.Espacio3
+                  PaddingLeft: =nfTema.Espacio3
+                  PaddingRight: =nfTema.Espacio3
+                  PaddingTop: =nfTema.Espacio3
+                  Text: =locMensaje
+                  Visible: =!IsBlank(locMensaje)
+            - btnReintentarCarga:
+                Control: ModernButton@1.0.0
+                Properties:
+                  AccessibleLabel: ="Reintentar la carga de la configuración"
+                  AlignInContainer: =AlignInContainer.Center
+                  Appearance: =ButtonAppearance.Primary
+                  BasePaletteColor: =nfTema.Primario
+                  Font: =nfTema.Fuente
+                  Height: =44
+                  OnSelect: |-
+                    =UpdateContext({locCargando: true, locMensaje: ""});
+                    //Forma de las colecciones y variables que usan las fórmulas con nombre
+                    ClearCollect(
+                        colEfectivo,
+                        ForAll(denominaciones As d, {orden: d.orden, tipo: d.tipo, den: d.den, cantidad: ""})
+                    );
+                    ClearCollect(
+                        colLineas,
+                        {id: "", tabla: "", fila: 0, codigo: "", nombre: "", factura: "", sk: "", referencia: "", tipoCons: "", estado: "", valor: "", cantidad: "", archivo: "", tamano: 0, base64: ""}
+                    );
+                    Clear(colLineas);
+                    ClearCollect(colBorradorCab, borradorVacio);
+                    Clear(colBorradorCab);
+                    Set(gblBorrador, borradorVacio);
+                    Set(gblConductor, {Title: "", Documento: ""});
+                    Set(gblPestana, 0);
+                    Set(gblTabla, "");
+                    Set(gblFilaComp, "");
+                    Set(gblReiniciar, false);
+                    Set(gblResetDetalle, false);
+                    //Configuración y autorización de la cuenta (flujo «Configuracion Captura»)
+                    IfError(
+                        Set(gblConfig, 'Flow-Servicios-ConfiguracionCaptura'.Run()),
+                        UpdateContext({locMensaje: "No se pudo leer la configuración. Revisa la conexión e intenta de nuevo. (" & FirstError.Message & ")"})
+                    );
+                    UpdateContext({locCargando: false});
+                    If(
+                        IsBlank(locMensaje) && gblConfig.autorizada = "1",
+                        Navigate(scrDatos, ScreenTransition.Fade),
+                        IsBlank(locMensaje) && gblConfig.autorizada = "0",
+                        Navigate(scrSinAcceso, ScreenTransition.Fade)
+                    )
+                  RadiusBottomLeft: =nfTema.RadioPastilla
+                  RadiusBottomRight: =nfTema.RadioPastilla
+                  RadiusTopLeft: =nfTema.RadioPastilla
+                  RadiusTopRight: =nfTema.RadioPastilla
+                  Text: ="Reintentar"
+                  Width: =200
+      - cmpCargandoCarga:
+          Control: CanvasComponent
+          ComponentName: cmpCargando
+          Properties:
+            MensajeEspera: ="Preparando la captura…"
+            Visible: =locCargando

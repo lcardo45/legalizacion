@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "borrador": true,
+  "generado_por": "analista-entendimiento (manual: el inventario automático no leyó los .md)",
+  "fecha": "2026-11-19",
+  "unidad": "SRV",
+  "sitio": "Variable nut_SRV_SitioUrl (sitio DEV en config/DEV.json)",
+  "nota": "Borrador del analista desde extraccion-google. El arquitecto lo revisa en Fase 1 · arquitectura: reutilizar listas del sitio regional sur (auxiliares, rutas, clientes) y confirmar columna Operacion para la regional. No incluir cédulas reales.",
+  "avisos": [
+    "Catálogos de auxiliares, rutas y clientes: verificar si ya existen en el sitio regional sur antes de crearlos.",
+    "JSON Detalle se descompone en la lista de líneas; no se replica la columna JSON.",
+    "2026-11-20: se retiran las listas de abonos (fuera de alcance). Pendiente C1-ARQ: alinear con el Modelo físico v1.2 (13 entidades) consolidando detalles en Legalizacion Lineas con TipoDetalle y AfectaBalance, y reutilizar Rutas/Clientes del sitio regional.",
+    "2026-11-23: 6 listas = 3 propias (Legalizaciones con versionamiento y motivo; Legalizacion Lineas con TipoDetalle de los 12 detalles del Modelo físico v1.2; Auxiliares = personal activo editable) + 3 reutilizadas (Rutas, Clientes, Causales). Operación como código de texto (igual que Rutas.CodigoOperacion), no lookup a Operaciones, para no pasar de 6. Tipos de consignación y denominaciones como Choice. Clientes del sitio tiene 12 registros frente a ~1.300 del origen: acordar la carga con su dueño."
+  ],
+  "listas": [
+    {
+      "clave": "legalizaciones",
+      "titulo": "LST - Servicios - Legalizaciones",
+      "descripcion": "Encabezado de cada legalización (una fila por manifiesto)",
+      "origen_google": "Historial_Legalizaciones",
+      "registros_estimados": 3782,
+      "titulo_columna_title": "Manifiesto",
+      "columnas": [
+        {
+          "interno": "IdOrigen",
+          "titulo": "Id de origen",
+          "tipo": "Text",
+          "unica": true
+        },
+        {
+          "interno": "Operacion",
+          "titulo": "Operación",
+          "tipo": "Text"
+        },
+        {
+          "interno": "FechaOperacion",
+          "titulo": "Fecha de operación",
+          "tipo": "DateTime"
+        },
+        {
+          "interno": "Ruta",
+          "titulo": "Ruta",
+          "tipo": "Text"
+        },
+        {
+          "interno": "TipoRuta",
+          "titulo": "Tipo de ruta",
+          "tipo": "Choice",
+          "opciones": [
+            "CONTADO",
+            "MIXTA",
+            "CREDITO"
+          ]
+        },
+        {
+          "interno": "Auxiliar",
+          "titulo": "Auxiliar de distribución",
+          "tipo": "Text"
+        },
+        {
+          "interno": "ValorRuta",
+          "titulo": "Valor ruta",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "TotalEfectivo",
+          "titulo": "Total efectivo",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "TotalDevoluciones",
+          "titulo": "Total devoluciones",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "TotalConsignaciones",
+          "titulo": "Total consignaciones",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "TotalDesasignados",
+          "titulo": "Total desasignados",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "TotalNotasCredito",
+          "titulo": "Total notas crédito",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "TotalRetenciones",
+          "titulo": "Total retenciones",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "TotalFaltantesSK",
+          "titulo": "Total faltantes SK",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "TotalSobrantes",
+          "titulo": "Total sobrantes",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "Diferencia",
+          "titulo": "Diferencia",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "Control10M",
+          "titulo": "Recaudo en efectivo de 10 millones o más",
+          "tipo": "Boolean"
+        },
+        {
+          "interno": "Estado",
+          "titulo": "Estado de aprobación",
+          "tipo": "Choice",
+          "opciones": [
+            "PENDIENTE",
+            "APROBADO",
+            "RECHAZADO"
+          ]
+        },
+        {
+          "interno": "Validador",
+          "titulo": "Validador",
+          "tipo": "User"
+        },
+        {
+          "interno": "FechaValidacion",
+          "titulo": "Fecha de validación",
+          "tipo": "DateTime"
+        },
+        {
+          "interno": "ComentarioValidador",
+          "titulo": "Comentario del validador",
+          "tipo": "Note"
+        },
+        {
+          "interno": "Observaciones",
+          "titulo": "Observaciones",
+          "tipo": "Note"
+        }
+      ]
+    },
+    {
+      "clave": "legalizacion-lineas",
+      "titulo": "LST - Servicios - Legalizacion Lineas",
+      "descripcion": "Líneas de detalle: efectivo por denominación y soportes por tipo (devolución, consignación, nota crédito, desasignado, retención, faltante SK, crédito, sobrante)",
+      "origen_google": "JSON Detalle de Historial_Legalizaciones",
+      "columnas": [
+        {
+          "interno": "IdOrigen",
+          "titulo": "Id de origen",
+          "tipo": "Text",
+          "unica": true
+        },
+        {
+          "interno": "Legalizacion",
+          "titulo": "Legalización",
+          "tipo": "Lookup",
+          "lista": "legalizaciones",
+          "campo": "Title"
+        },
+        {
+          "interno": "TipoLinea",
+          "titulo": "Tipo de línea",
+          "tipo": "Choice",
+          "opciones": [
+            "EFECTIVO_BILLETE",
+            "EFECTIVO_MONEDA",
+            "DEVOLUCION",
+            "DEVOLUCION_CREDITO",
+            "CONSIGNACION",
+            "NOTA_CREDITO",
+            "DESASIGNADO",
+            "RETENCION",
+            "FALTANTE_SK",
+            "CREDITO",
+            "SOBRANTE_DINERO",
+            "SOBRANTE_MERCANCIA",
+            "CLIENTE_10M"
+          ]
+        },
+        {
+          "interno": "CodigoCliente",
+          "titulo": "Código de cliente",
+          "tipo": "Text"
+        },
+        {
+          "interno": "Valor",
+          "titulo": "Valor",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "Cantidad",
+          "titulo": "Cantidad",
+          "tipo": "Number"
+        },
+        {
+          "interno": "Denominacion",
+          "titulo": "Denominación",
+          "tipo": "Number"
+        },
+        {
+          "interno": "EstadoMercancia",
+          "titulo": "Estado de la mercancía",
+          "tipo": "Choice",
+          "opciones": [
+            "BUENO",
+            "MAL"
+          ]
+        },
+        {
+          "interno": "TipoConsignacion",
+          "titulo": "Tipo de consignación",
+          "tipo": "Text"
+        },
+        {
+          "interno": "Factura",
+          "titulo": "Factura",
+          "tipo": "Text"
+        },
+        {
+          "interno": "SK",
+          "titulo": "SK",
+          "tipo": "Text"
+        }
+      ]
+    },
+    {
+      "clave": "auxiliares",
+      "titulo": "LST - Servicios - Auxiliares",
+      "descripcion": "Catálogo de auxiliares de distribución (verificar reutilización en el sitio regional sur)",
+      "origen_google": "Configuracion A-B; base auxiliares",
+      "titulo_columna_title": "Nombre",
+      "columnas": [
+        {
+          "interno": "Documento",
+          "titulo": "Documento",
+          "tipo": "Text",
+          "unica": true,
+          "descripcion": "Dato personal: sintético en DEV"
+        },
+        {
+          "interno": "Cargo",
+          "titulo": "Cargo",
+          "tipo": "Text"
+        },
+        {
+          "interno": "Operacion",
+          "titulo": "Operación",
+          "tipo": "Text"
+        },
+        {
+          "interno": "Empleador",
+          "titulo": "Empleador",
+          "tipo": "Text"
+        }
+      ]
+    },
+    {
+      "clave": "rutas",
+      "titulo": "LST - Servicios - Rutas",
+      "descripcion": "REUTILIZADA del sitio regional (creada por otra iniciativa): no se crea ni se modifica sin acordarlo con su dueño. Catálogo de rutas autorizadas",
+      "origen_google": "Configuracion D",
+      "titulo_columna_title": "Código de ruta",
+      "columnas": [
+        {
+          "interno": "CodigoOperacion",
+          "titulo": "Código de operación",
+          "tipo": "Text"
+        }
+      ],
+      "existente_en_sitio": true
+    },
+    {
+      "clave": "clientes",
+      "titulo": "LST - Servicios - Clientes",
+      "descripcion": "REUTILIZADA del sitio regional (creada por otra iniciativa): no se crea ni se modifica sin acordarlo con su dueño. Catálogo de clientes (código y nombre)",
+      "origen_google": "Configuracion H-I",
+      "titulo_columna_title": "Código de cliente",
+      "columnas": [
+        {
+          "interno": "CodigoCliente",
+          "titulo": "Código de cliente",
+          "tipo": "Text"
+        }
+      ],
+      "existente_en_sitio": true
+    },
+    {
+      "clave": "causales",
+      "titulo": "LST - Servicios - Causales",
+      "descripcion": "REUTILIZADA del sitio regional: motivos de rechazo con TipoCausal = «Legalización» (agregar la opción, acordado con el dueño de la lista).",
+      "existente_en_sitio": true,
+      "origen_google": "No existe (nuevo en la versión 1)",
+      "titulo_columna_title": "Causal",
+      "columnas": [
+        {
+          "interno": "TipoCausal",
+          "titulo": "Tipo de causal",
+          "tipo": "Choice",
+          "opciones": [
+            "Legalización"
+          ]
+        }
+      ]
+    }
+  ]
+}

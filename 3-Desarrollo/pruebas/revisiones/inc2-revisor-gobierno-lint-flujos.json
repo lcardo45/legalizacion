@@ -1,0 +1,109 @@
+{
+  "fecha": "2026-12-14 15:25:23-0500",
+  "objetivo": "3-Desarrollo\\flujos",
+  "flujos": [
+    {
+      "flujo": "FlowServicios-AprovisionarListas.definicion.json",
+      "nombre": "",
+      "errores": [],
+      "avisos": [
+        {
+          "id": "L-MANEJO-ERRORES",
+          "mensaje": "Hay manejo puntual (runAfter Failed) pero no un Scope «Procesar» con rama «Capturar_error»: revise si basta."
+        },
+        {
+          "id": "L-TERMINAR",
+          "mensaje": "La rama de error no termina con Terminate en Failed: la ejecución quedará como correcta y nadie verá el fallo."
+        }
+      ],
+      "estadisticas": {
+        "acciones": 16,
+        "bucles": 1,
+        "desencadenadores": 1,
+        "manejo_errores": false,
+        "llamado_por_agente": false
+      }
+    },
+    {
+      "flujo": "FlowServicios-ConfiguracionCaptura.definicion.json",
+      "nombre": "",
+      "errores": [],
+      "avisos": [
+        {
+          "id": "L-MANEJO-ERRORES",
+          "mensaje": "Hay manejo puntual (runAfter Failed) pero no un Scope «Procesar» con rama «Capturar_error»: revise si basta."
+        },
+        {
+          "id": "L-TERMINAR",
+          "mensaje": "La rama de error no termina con Terminate en Failed: la ejecución quedará como correcta y nadie verá el fallo."
+        }
+      ],
+      "estadisticas": {
+        "acciones": 12,
+        "bucles": 1,
+        "desencadenadores": 1,
+        "manejo_errores": false,
+        "llamado_por_agente": false
+      }
+    },
+    {
+      "flujo": "FlowServicios-PruebaContratoLegalizacion.definicion.json",
+      "nombre": "",
+      "errores": [],
+      "avisos": [
+        {
+          "id": "L-MANEJO-ERRORES",
+          "mensaje": "Hay manejo puntual (runAfter Failed) pero no un Scope «Procesar» con rama «Capturar_error»: revise si basta."
+        },
+        {
+          "id": "L-TERMINAR",
+          "mensaje": "La rama de error no termina con Terminate en Failed: la ejecución quedará como correcta y nadie verá el fallo."
+        }
+      ],
+      "estadisticas": {
+        "acciones": 11,
+        "bucles": 1,
+        "desencadenadores": 1,
+        "manejo_errores": false,
+        "llamado_por_agente": false
+      }
+    },
+    {
+      "flujo": "FlowServicios-RecepcionCapturaLegalizacion.definicion.json",
+      "nombre": "",
+      "errores": [],
+      "avisos": [
+        {
+          "id": "L-MANEJO-ERRORES",
+          "mensaje": "Hay manejo puntual (runAfter Failed) pero no un Scope «Procesar» con rama «Capturar_error»: revise si basta."
+        },
+        {
+          "id": "L-TERMINAR",
+          "mensaje": "La rama de error no termina con Terminate en Failed: la ejecución quedará como correcta y nadie verá el fallo."
+        }
+      ],
+      "estadisticas": {
+        "acciones": 14,
+        "bucles": 1,
+        "desencadenadores": 1,
+        "manejo_errores": false,
+        "llamado_por_agente": false
+      }
+    },
+    {
+      "flujo": "FlowServicios-RegistrarLegalizacion.definicion.json",
+      "nombre": "",
+      "errores": [],
+      "avisos": [],
+      "estadisticas": {
+        "acciones": 73,
+        "bucles": 4,
+        "desencadenadores": 1,
+        "manejo_errores": true,
+        "llamado_por_agente": false
+      }
+    }
+  ],
+  "errores": 0,
+  "avisos": 8
+}

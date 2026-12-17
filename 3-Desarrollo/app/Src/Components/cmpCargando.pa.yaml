@@ -1,0 +1,58 @@
+# Plantilla One Nutresa — capa de procesamiento (spinner + mensaje) durante operaciones largas.
+ComponentDefinitions:
+  cmpCargando:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      MensajeEspera:
+        PropertyKind: Input
+        DisplayName: MensajeEspera
+        Description: Propiedad personalizada
+        DataType: Text
+        Default: ="Procesando solicitud. Por favor espere..."
+    Properties:
+      Height: =App.Height
+      Width: =App.Width
+    Children:
+      - cntCargando:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =nfTema.Overlay
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =10
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            Width: =Parent.Width
+          Children:
+            - spnCargando:
+                Control: ModernSpinner@1.1.0
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Font: =nfTema.FuenteTitulos
+                  FontWeight: =FontWeight.Bold
+                  Height: =Parent.Height * 0.2
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LineHeight: =10
+                  SpinnerColor: =nfTema.Primario
+                  TrackColor: =nfTema.Fondo
+            - lblMensajeCargando:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Color: =nfTema.SobrePrimario
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  Height: =70
+                  Italic: =true
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =29
+                  Text: =cmpCargando.MensajeEspera

@@ -1,0 +1,243 @@
+{
+  "titulo": "Arquitectura de componentes",
+  "subtitulo": "Liquidador y Legalización de Caja - Cali — Servicios · vista lógica (DLP NUT-PP-DLP-BASE)",
+  "direccion": "LR",
+  "grupos": [
+    {
+      "id": "canales",
+      "titulo": "Usuarios y canales",
+      "nodos": [
+        {
+          "id": "aux",
+          "texto": "Conductores",
+          "detalle": "Teléfono del vehículo · cuenta corporativa del vehículo",
+          "icono": "persona"
+        },
+        {
+          "id": "internos",
+          "texto": "Usuarios internos",
+          "detalle": "Auditores · información · tablero · administración",
+          "icono": "grupo"
+        }
+      ]
+    },
+    {
+      "id": "presentacion",
+      "titulo": "Presentación",
+      "nodos": [
+        {
+          "id": "cap",
+          "texto": "App - Captura Legalización",
+          "detalle": "Lienzo de teléfono · borrador local",
+          "icono": "power-apps",
+          "destacado": true
+        },
+        {
+          "id": "app",
+          "texto": "App - Validación Legalización",
+          "detalle": "Módulo actual + impresión",
+          "icono": "power-apps",
+          "destacado": true
+        }
+      ]
+    },
+    {
+      "id": "logica",
+      "titulo": "Lógica",
+      "nodos": [
+        {
+          "id": "rec",
+          "texto": "Recepción Captura",
+          "detalle": "Cuenta del vehículo → contrato",
+          "icono": "power-automate"
+        },
+        {
+          "id": "reg",
+          "texto": "Registrar Legalización",
+          "detalle": "Flujo común (hijo)",
+          "icono": "power-automate",
+          "destacado": true
+        },
+        {
+          "id": "dic",
+          "texto": "Dictaminar Legalización",
+          "detalle": "Grupo, segregación, ETag",
+          "icono": "power-automate"
+        },
+        {
+          "id": "fmt",
+          "texto": "Generar Formato",
+          "detalle": "F-0073 / F-0092 formato actual → PDF",
+          "icono": "power-automate"
+        },
+        {
+          "id": "ind",
+          "texto": "Indicadores y Roles",
+          "detalle": "Tablero y permisos de la app",
+          "icono": "power-automate"
+        },
+        {
+          "id": "not",
+          "texto": "Notificar",
+          "detalle": "Outlook a grupos",
+          "icono": "outlook"
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "titulo": "Datos",
+      "nodos": [
+        {
+          "id": "leg",
+          "texto": "LST - Servicios - Legalizaciones",
+          "detalle": "Cabecera y versiones",
+          "icono": "sharepoint"
+        },
+        {
+          "id": "lin",
+          "texto": "LST - Servicios - Legalizacion Lineas",
+          "detalle": "Detalles + bitácora EVENTO",
+          "icono": "lista"
+        },
+        {
+          "id": "auxl",
+          "texto": "LST - Servicios - Auxiliares",
+          "detalle": "Personal activo",
+          "icono": "lista"
+        },
+        {
+          "id": "cat",
+          "texto": "Rutas · Clientes · Causales",
+          "detalle": "Reutilizadas del sitio regional",
+          "icono": "lista"
+        },
+        {
+          "id": "od",
+          "texto": "OneDrive cuenta de servicio",
+          "detalle": "Archivo temporal de conversión",
+          "icono": "onedrive"
+        }
+      ]
+    }
+  ],
+  "limites": [
+    {
+      "titulo": "Solución Sol - SRV - Liquidador y Legalización de Caja - Cali",
+      "grupos": [
+        "presentacion",
+        "logica",
+        "datos"
+      ]
+    }
+  ],
+  "conexiones": [
+    {
+      "de": "aux",
+      "a": "cap",
+      "texto": "diligencia"
+    },
+    {
+      "de": "cap",
+      "a": "rec",
+      "texto": "contrato JSON"
+    },
+    {
+      "de": "cap",
+      "a": "auxl",
+      "texto": "conductores activos",
+      "estilo": "secundaria"
+    },
+    {
+      "de": "app",
+      "a": "auxl",
+      "texto": "administra (D-18)"
+    },
+    {
+      "de": "rec",
+      "a": "reg",
+      "texto": "contrato JSON"
+    },
+    {
+      "de": "internos",
+      "a": "app",
+      "texto": "usa"
+    },
+    {
+      "de": "app",
+      "a": "dic",
+      "texto": "dictamen"
+    },
+    {
+      "de": "app",
+      "a": "fmt",
+      "texto": "imprimir"
+    },
+    {
+      "de": "app",
+      "a": "ind",
+      "texto": "indicadores / roles"
+    },
+    {
+      "de": "app",
+      "a": "leg",
+      "estilo": "secundaria"
+    },
+    {
+      "de": "reg",
+      "a": "leg",
+      "texto": "crea versión"
+    },
+    {
+      "de": "reg",
+      "a": "lin",
+      "texto": "líneas"
+    },
+    {
+      "de": "reg",
+      "a": "auxl",
+      "estilo": "secundaria"
+    },
+    {
+      "de": "reg",
+      "a": "cat",
+      "estilo": "secundaria"
+    },
+    {
+      "de": "reg",
+      "a": "not",
+      "texto": "avisa",
+      "estilo": "punteada"
+    },
+    {
+      "de": "dic",
+      "a": "leg",
+      "texto": "dictamen"
+    },
+    {
+      "de": "dic",
+      "a": "not",
+      "texto": "rechazo",
+      "estilo": "punteada"
+    },
+    {
+      "de": "fmt",
+      "a": "od",
+      "texto": "convierte"
+    }
+  ],
+  "leyenda": [
+    {
+      "estilo": "solida",
+      "texto": "Síncrono"
+    },
+    {
+      "estilo": "punteada",
+      "texto": "Por evento"
+    },
+    {
+      "estilo": "secundaria",
+      "texto": "Lectura"
+    }
+  ]
+}

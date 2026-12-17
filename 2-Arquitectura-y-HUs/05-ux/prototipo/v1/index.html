@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legalización de caja Cali · Prototipo v1 (C1-PROTO)</title>
+<style>:root {
+  --nut-primario: #375738;
+  --nut-primario-hover: #2C462D;
+  --nut-primario-presionado: #223623;
+  --nut-sobre-primario: #FFFFFF;
+  --nut-texto: #000000;
+  --nut-texto-secundario: #5B5E60;
+  --nut-fondo: #FFFFFF;
+  --nut-superficie: #F3F6EE;
+  --nut-superficie-acento: #E9F1D3;
+  --nut-borde: #C9D1C2;
+  --nut-foco: #375738;
+  --nut-acento: #94BB20;
+  --nut-destacado: #F5D940;
+  --nut-sobre-destacado: #000000;
+  --nut-exito: #375738;
+  --nut-exito-fondo: #E9F1D3;
+  --nut-advertencia-fondo: #F5D940;
+  --nut-advertencia-texto: #000000;
+  --nut-error: #B3261E;
+  --nut-error-fondo: #FBE9E7;
+  --nut-info: #375738;
+  --nut-info-fondo: #F3F6EE;
+  --nut-neutro: #5B5E60;
+  --nut-neutro-fondo: #E6E8E3;
+  --nut-seleccion: #E9F1D3;
+  --nut-deshabilitado-fondo: #E6E8E3;
+  --nut-deshabilitado-texto: #6B6E70;
+  --nut-marca-verde-oscuro: #375738;
+  --nut-marca-verde-medio: #628A38;
+  --nut-marca-verde-claro: #94BB20;
+  --nut-marca-verde-lima: #D2DE00;
+  --nut-marca-amarillo: #F5D940;
+  --nut-marca-gris: #5B5E60;
+  --nut-marca-negro: #000000;
+  --nut-marca-blanco: #FFFFFF;
+  --nut-fuente: Poppins, 'Segoe UI', Arial, sans-serif;
+  --nut-tam-xs: 12px;
+  --nut-tam-sm: 14px;
+  --nut-tam-md: 16px;
+  --nut-tam-lg: 20px;
+  --nut-tam-xl: 24px;
+  --nut-tam-xxl: 32px;
+  --nut-esp-1: 4px;
+  --nut-esp-2: 8px;
+  --nut-esp-3: 12px;
+  --nut-esp-4: 16px;
+  --nut-esp-5: 24px;
+  --nut-esp-6: 32px;
+  --nut-esp-7: 40px;
+  --nut-esp-8: 48px;
+  --nut-radio-sm: 4px;
+  --nut-radio-md: 8px;
+  --nut-radio-lg: 16px;
+  --nut-radio-pastilla: 999px;
+  --nut-sombra-1: 0 1px 2px rgba(0,0,0,.12);
+  --nut-sombra-2: 0 4px 12px rgba(0,0,0,.12);
+}
+
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--nut-texto);background:#E6E8E3}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+a{color:var(--nut-primario)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--nut-foco);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.salto{position:absolute;left:8px;top:-60px;background:var(--nut-primario);color:#fff;padding:8px 12px;border-radius:8px;z-index:100}
+.salto:focus{top:8px}
+/* marco del prototipo (no es parte de la app) */
+.proto{background:#fff;border-bottom:1px solid var(--nut-borde);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.proto .ins{font-size:13px;color:var(--nut-texto-secundario)}
+.proto .marca{display:inline-block;background:var(--nut-destacado);color:#000;font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px}
+.partes{display:flex;gap:4px;margin-left:auto}
+.partes button{border:2px solid var(--nut-primario);background:#fff;color:var(--nut-primario);padding:6px 14px;border-radius:8px;font-weight:600;cursor:pointer;min-height:40px}
+.partes button[aria-pressed=true]{background:var(--nut-primario);color:#fff}
+.barra-sim{background:var(--nut-superficie);border-bottom:1px dashed var(--nut-neutro);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:14px}
+.barra-sim label{display:flex;gap:6px;align-items:center}
+.barra-sim select{padding:4px 8px;border:1px solid var(--nut-neutro);border-radius:6px;background:#fff;min-height:36px}
+.seg{display:inline-flex;border:1px solid var(--nut-neutro);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 12px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--nut-primario);color:#fff;font-weight:600}
+.escena{padding:16px;display:flex;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px;padding:8px 20px;border-radius:8px;border:2px solid var(--nut-primario);background:var(--nut-primario);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--nut-primario-hover)}
+.btn:active{background:var(--nut-primario-presionado)}
+.btn.sec{background:#fff;color:var(--nut-primario)}
+.btn.sec:hover{background:var(--nut-superficie-acento)}
+.btn.peligro{background:#fff;color:var(--nut-error);border-color:var(--nut-error)}
+.btn.peligro:hover{background:var(--nut-error-fondo)}
+.btn.peligro.lleno{background:var(--nut-error);color:#fff}
+.btn[disabled]{background:var(--nut-deshabilitado-fondo);border-color:var(--nut-deshabilitado-fondo);color:var(--nut-deshabilitado-texto);cursor:not-allowed}
+.btn.peq{min-height:40px;padding:4px 14px;font-size:14px}
+.chev::before{content:"»";font-weight:700}
+/* ===== APP ===== */
+.app{container-type:inline-size;container-name:app;width:100%;max-width:1366px;background:#fff;border:1px solid var(--nut-borde);border-radius:12px;overflow:hidden;box-shadow:var(--nut-sombra-2);position:relative;min-height:640px;display:flex;flex-direction:column}
+.app.movil{max-width:400px;border:10px solid #222;border-radius:36px}
+.enc{display:flex;align-items:center;gap:16px;padding:8px 24px;border-bottom:4px solid var(--nut-primario);background:#fff}
+.enc svg{height:44px;width:auto;flex:none}
+.enc .tit{font-weight:700;color:var(--nut-primario);font-size:18px}
+.enc .usr{margin-left:auto;text-align:right;font-size:14px;color:var(--nut-texto-secundario)}
+.enc .usr b{display:block;color:var(--nut-texto)}
+.cuerpo{display:grid;grid-template-columns:230px 1fr;flex:1;min-height:0}
+.nav{background:var(--nut-superficie);border-right:1px solid var(--nut-borde);padding:16px 8px;display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;font-weight:600;color:var(--nut-texto)}
+.nav button:hover{background:var(--nut-superficie-acento)}
+.nav button[aria-current=page]{background:var(--nut-seleccion);color:var(--nut-primario);box-shadow:inset 4px 0 0 var(--nut-primario)}
+.nav .cont{margin-left:auto;background:var(--nut-primario);color:#fff;border-radius:999px;padding:0 8px;font-size:12px;min-width:24px;text-align:center}
+.pie-nav{margin-top:auto;font-size:12px;color:var(--nut-texto-secundario);padding:8px 12px}
+main{padding:24px 32px;overflow:auto;min-width:0}
+main h1{font-size:24px;color:var(--nut-primario)}
+main h1:focus{outline:none}
+.sub{color:var(--nut-texto-secundario);margin:4px 0 16px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 16px}
+.campo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.campo label,.campo .lbl{font-weight:600;font-size:14px}
+.campo input,.campo select,.campo textarea{padding:8px 12px;min-height:44px;border:1px solid var(--nut-neutro);border-radius:8px;background:#fff}
+.campo textarea{min-height:80px}
+.campo input[aria-invalid=true],.campo select[aria-invalid=true],.campo textarea[aria-invalid=true]{border:2px solid var(--nut-error)}
+.err{color:var(--nut-error);font-size:14px;display:flex;gap:6px}
+.err::before{content:"⚠"}
+.err:empty{display:none}
+.ayuda{font-size:14px;color:var(--nut-texto-secundario)}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0}
+.chk input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--nut-primario)}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.chip.pen{background:var(--nut-advertencia-fondo);color:#000}
+.chip.apr{background:var(--nut-exito-fondo);color:var(--nut-exito);border-color:var(--nut-exito)}
+.chip.rec{background:var(--nut-error-fondo);color:var(--nut-error);border-color:var(--nut-error)}
+.chip.neu{background:var(--nut-neutro-fondo);color:#000}
+.chip.inf{background:var(--nut-info-fondo);color:var(--nut-primario);border-color:var(--nut-primario)}
+.chip.vig{background:var(--nut-primario);color:#fff}
+.chip.tol{background:#fff;color:#000;border:2px solid #000}
+.tarjeta{background:#fff;border:1px solid var(--nut-borde);border-radius:12px;padding:16px}
+.tarjeta h2,.tarjeta h3{font-size:18px;color:var(--nut-primario);margin-bottom:8px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kpi .n{font-size:32px;font-weight:700;color:var(--nut-primario);line-height:1.1}
+.kpi .l{font-size:14px;color:var(--nut-texto-secundario)}
+.tabla{width:100%;border-collapse:collapse}
+.tabla th{text-align:left;font-size:13px;color:var(--nut-texto-secundario);padding:8px;border-bottom:2px solid var(--nut-primario);white-space:nowrap}
+.tabla td{padding:8px;border-bottom:1px solid var(--nut-borde);vertical-align:top}
+.tabla td.num,.tabla th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.55fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px;border:1px solid var(--nut-borde);border-radius:12px;margin-bottom:8px;background:#fff}
+.item:hover{background:var(--nut-superficie)}
+.item .m{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.item .marcas{display:flex;flex-wrap:wrap;gap:4px}
+.item small{display:block;color:var(--nut-texto-secundario);font-size:13px}
+.cab-lista{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.55fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr) 100px;gap:8px 12px;padding:0 12px 4px;font-size:13px;color:var(--nut-texto-secundario);font-weight:600}
+.vacio{border:2px dashed var(--nut-borde);border-radius:16px;padding:32px;text-align:center;color:var(--nut-texto-secundario)}
+.vacio p{margin:0 0 12px}
+.aviso{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:8px;margin:0 0 16px;font-weight:600}
+.aviso.adv{background:var(--nut-destacado);color:#000}
+.aviso.err{background:var(--nut-error-fondo);color:var(--nut-error);border:1px solid var(--nut-error)}
+.aviso.inf{background:var(--nut-info-fondo);color:var(--nut-primario);border:1px solid var(--nut-primario)}
+.aviso.ok{background:var(--nut-exito-fondo);color:var(--nut-exito)}
+.sw{display:flex;gap:0;border:2px solid var(--nut-primario);border-radius:8px;overflow:hidden;width:max-content;max-width:100%}
+.sw button{border:0;background:#fff;color:var(--nut-primario);padding:8px 14px;min-height:40px;font-weight:600;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--nut-primario);color:#fff}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--nut-borde);margin:16px 0 12px}
+.tabs button{border:0;background:transparent;padding:10px 14px;min-height:44px;white-space:nowrap;cursor:pointer;font-weight:600;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--nut-primario);border-bottom-color:var(--nut-primario)}
+.det{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.dictamen{position:sticky;top:0;border:2px solid var(--nut-primario);border-radius:12px;padding:16px;background:#fff}
+.dictamen h2{font-size:18px;color:var(--nut-primario);margin-bottom:12px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
+.dl dt{color:var(--nut-texto-secundario);font-size:14px}.dl dd{margin:0;font-weight:600}
+.bal{border-left:6px solid var(--nut-primario)}
+.bal .res{font-size:20px;font-weight:700}
+.barra-h{height:16px;background:var(--nut-primario);border-radius:4px;min-width:2px}
+.pista{background:var(--nut-neutro-fondo);border-radius:4px;height:16px;width:100%}
+.fondo-modal{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.dialogo{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:24px;max-height:100%;overflow:auto}
+.dialogo h2{font-size:20px;color:var(--nut-primario);margin-bottom:8px}
+.dialogo .acc{display:flex;gap:12px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.msg{position:absolute;top:84px;right:16px;max-width:420px;z-index:30;padding:12px 16px;border-radius:8px;display:flex;gap:10px;align-items:flex-start;box-shadow:var(--nut-sombra-2);font-weight:600}
+.msg.ok{background:var(--nut-primario);color:#fff}
+.msg.err{background:var(--nut-error);color:#fff}
+.msg.adv{background:var(--nut-destacado);color:#000}
+.msg.inf{background:#fff;color:var(--nut-primario);border:2px solid var(--nut-primario)}
+.msg button{margin-left:auto;background:transparent;border:0;color:inherit;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+.cargando{position:absolute;inset:0;background:rgba(255,255,255,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:25;font-weight:600;color:var(--nut-primario)}
+.spin{width:44px;height:44px;border:5px solid var(--nut-superficie-acento);border-top-color:var(--nut-primario);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.hoja-wrap{background:#7a7d7f;padding:16px;border-radius:12px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.visor-barra{width:100%;background:#2f3132;color:#fff;padding:6px 12px;border-radius:8px;display:flex;gap:16px;font-size:14px}
+.hoja{background:#fff;width:100%;max-width:560px;min-height:560px;padding:18px 20px;position:relative;overflow:hidden;font-size:11px;line-height:1.35;color:#000;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.hoja h4{font-size:13px;text-align:center}
+.hoja table{width:100%;border-collapse:collapse;margin:4px 0}
+.hoja th,.hoja td{border:1px solid #444;padding:2px 4px;text-align:left}
+.hoja td.n{text-align:right}
+.marca-agua{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:32px;font-weight:700;color:rgba(179,38,30,.28);white-space:nowrap;pointer-events:none;letter-spacing:2px}
+.marca-agua.pen{color:rgba(0,0,0,.2)}
+.hoja .sec{font-weight:700;background:#E6E8E3}
+/* ===== FORMS (simulado) ===== */
+.forms-zona{width:100%;max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.forms-fondo{background:var(--nut-primario);padding:24px 16px;border-radius:12px;min-height:520px}
+.telefono{width:390px;max-width:100%;margin:0 auto;border:10px solid #222;border-radius:38px;background:var(--nut-primario);overflow:hidden}
+.telefono .estado{background:#222;color:#fff;font-size:12px;display:flex;justify-content:space-between;padding:4px 18px}
+.telefono .pantalla{padding:12px 8px;height:700px;overflow:auto}
+.forms-hoja{background:#fff;max-width:760px;margin:0 auto 12px;border-radius:6px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.telefono .forms-hoja{padding:14px 12px}
+.forms-hoja.titulo{border-top:10px solid var(--nut-acento)}
+.forms-hoja h1{font-size:26px;font-weight:600}
+.telefono .forms-hoja h1{font-size:21px}
+.forms-hoja h2{font-size:18px;font-weight:600;margin-bottom:6px}
+.fq{margin:0 0 20px}
+.fq .et{font-weight:600;margin-bottom:6px;display:block}
+.fq .req{color:var(--nut-error);margin-left:4px}
+.fq .ay{font-size:14px;color:var(--nut-texto-secundario);margin:-2px 0 6px}
+.fq input[type=text],.fq input[type=date],.fq select,.fq textarea{width:100%;max-width:420px;padding:8px 10px;min-height:44px;border:1px solid var(--nut-neutro);border-radius:2px;background:#fff}
+.fq textarea{max-width:100%;min-height:90px}
+.fq .op{display:flex;align-items:center;gap:10px;min-height:44px;padding:2px 0}
+.fq .op input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--nut-primario)}
+.fq .ee{color:var(--nut-error);font-size:14px;margin-top:4px;display:flex;gap:6px}
+.fq .ee:empty{display:none}
+.fq .ee::before{content:"⚠"}
+.fq.mal input[type=text],.fq.mal input[type=date],.fq.mal select,.fq.mal textarea{border:2px solid var(--nut-error)}
+.forms-nav{display:flex;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto}
+.fbtn{min-height:44px;padding:8px 24px;border-radius:2px;border:1px solid #fff;background:#fff;color:var(--nut-primario);font-weight:600;cursor:pointer}
+.fbtn.p{background:var(--nut-acento);color:#000;border-color:var(--nut-acento)}
+.fbtn.p:hover{background:#A6CC33}
+.rama{font-size:12px;background:var(--nut-superficie-acento);color:var(--nut-primario);border-radius:4px;padding:2px 8px;display:inline-block;margin-bottom:8px}
+.lateral h3{font-size:16px;color:var(--nut-primario);margin:12px 0 6px}
+.lateral h3:first-child{margin-top:0}
+.lateral ul{margin:0 0 8px;padding-left:20px}
+.lateral li{margin-bottom:4px;font-size:14px}
+.cuenta{font-size:28px;font-weight:700;color:var(--nut-primario)}
+.contra{border:2px solid var(--nut-primario);border-radius:12px;padding:16px;margin-top:16px;background:#fff;max-width:760px;margin-left:auto;margin-right:auto}
+.diag{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.diag .caja{flex:1;min-width:160px;border:1px solid var(--nut-borde);border-radius:8px;padding:8px 12px;background:var(--nut-superficie);font-size:14px}
+.diag .flecha{align-self:center;font-weight:700;color:var(--nut-primario)}
+@container app (max-width:900px){
+ .det{grid-template-columns:1fr}.dictamen{position:static}
+ .g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .item{grid-template-columns:1fr 1fr}.cab-lista{display:none}
+}
+@container app (max-width:700px){
+ .cuerpo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ .nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--nut-borde);padding:6px}
+ .nav .pie-nav{display:none}.nav button{white-space:nowrap}
+ main{padding:16px}.enc{padding:8px 12px;gap:8px}.enc .tit{font-size:15px}.enc .usr{display:none}.enc svg{height:34px}
+ .g2,.g3,.g4,.g5{grid-template-columns:1fr}
+ .item{grid-template-columns:1fr}
+ .dictamen{position:static}
+ .btn,.btn.peq{min-height:48px}.sw button{min-height:44px}
+ .fila>*{flex:1 1 100%}
+ .msg{left:8px;right:8px;max-width:none}
+}
+@media (max-width:980px){.forms-zona{grid-template-columns:1fr}}
+@media print{.proto,.barra-sim{display:none}}
+
+.rama:empty{display:none}
+
+.det>div{min-width:0}.dl dd{min-width:0;overflow-wrap:anywhere}.marca-agua{font-size:26px}
+.chip{max-width:100%}
+
+.forms-nav :focus-visible,.forms-fondo>:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #000}
+.fbtn:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #000}
+
+@container app (max-width:700px){.ayuda,.item small,.chip{font-size:14px}}
+
+.barra-fija{display:none}
+@container app (max-width:700px){.barra-fija{display:block;position:sticky;bottom:0;padding:8px 0;background:#fff;border-top:1px solid var(--nut-borde);margin-top:12px}.barra-fija .btn{width:100%}}
+</style></head>
+<body>
+<a class="salto" href="#contenidoProto">Ir al prototipo</a>
+<header class="proto"><strong>Legalización de caja · Cali — Prototipo v1 para C1-PROTO</strong><span class="marca">Datos sintéticos</span><span class="ins">Recorre cada parte; los controles de la barra punteada son solo del prototipo.</span>
+ <div class="partes" role="group" aria-label="Parte del prototipo"><button id="pA" aria-pressed="true">A · Formulario de Microsoft Forms (versión 1, temporal)</button><button id="pB" aria-pressed="false">B · App interna de lienzo</button></div></header>
+<div class="barra-sim" id="simB" hidden>
+ <label>Ver como <select id="selRol"><option value="aud">Auditor de control</option><option value="inf">Auxiliar de información</option><option value="coo">Coordinador o jefe</option><option value="adm">Administrador del personal</option><option value="caja">Sin rol (Caja o auxiliar de distribución)</option></select></label>
+ <span class="seg" role="group" aria-label="Dispositivo"><button data-disp="escritorio" aria-pressed="true">Escritorio</button><button data-disp="movil" aria-pressed="false">Teléfono</button></span>
+ <label>Estado de los datos <select id="selEstado"><option value="normal">Con datos</option><option value="cargando">Cargando</option><option value="vacio">Lista vacía (bandeja)</option><option value="error">Error de conexión (bandeja)</option></select></label>
+ <label>Respuesta del flujo al dictaminar <select id="selSim"><option value="ok">Se registra</option><option value="conc">Ya dictaminada (concurrencia)</option><option value="seg">Propia cédula (segregación)</option><option value="perm">Sin permiso</option><option value="fallo">Falla técnica</option></select></label>
+</div>
+<div id="contenidoProto">
+<div class="escena" id="parteA"><div id="formsEscena" style="width:100%;display:flex;justify-content:center"></div></div>
+<div class="escena" id="parteB" hidden><div id="app" class="app"></div></div>
+</div>
+<script>window.__LOGO__="<svg role=\"img\" aria-label=\"One Nutresa\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"779.689\" height=\"350.408\" viewBox=\"0 0 779.689 350.408\">\n<path fill-rule=\"nonzero\" fill=\"rgb(0.784302%, 56.863403%, 22.3526%)\" fill-opacity=\"1\" d=\"M 299.492188 275.539062 L 86.054688 275.539062 L 86.054688 265.933594 L 299.492188 265.933594 Z M 299.492188 275.539062 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(77.6474%, 83.137512%, 12.940979%)\" fill-opacity=\"1\" d=\"M 398.921875 275.539062 L 298.632812 275.539062 L 298.632812 265.933594 L 398.921875 265.933594 Z M 398.921875 275.539062 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(43.136597%, 70.980835%, 17.254639%)\" fill-opacity=\"1\" d=\"M 533.402344 275.539062 L 398.027344 275.539062 L 398.027344 265.933594 L 533.402344 265.933594 Z M 533.402344 275.539062 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(99.607849%, 87.451172%, 3.137207%)\" fill-opacity=\"1\" d=\"M 693.324219 275.539062 L 532.132812 275.539062 L 532.132812 265.933594 L 693.324219 265.933594 Z M 693.324219 275.539062 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0.784302%, 56.863403%, 22.3526%)\" fill-opacity=\"1\" d=\"M 320.234375 129.28125 C 323.421875 125.773438 325.019531 121.390625 325.019531 116.128906 C 325.019531 110.867188 323.421875 106.484375 320.234375 102.976562 C 317.046875 99.46875 312.941406 97.714844 307.917969 97.714844 C 302.898438 97.714844 298.792969 99.46875 295.605469 102.976562 C 292.414062 106.484375 290.820312 110.867188 290.820312 116.128906 C 290.820312 121.390625 292.414062 125.773438 295.605469 129.28125 C 298.792969 132.789062 302.898438 134.542969 307.917969 134.542969 C 312.941406 134.542969 317.046875 132.789062 320.234375 129.28125 M 338.949219 86.414062 C 347.355469 94.503906 351.5625 104.410156 351.5625 116.128906 C 351.5625 127.847656 347.355469 137.75 338.949219 145.839844 C 330.539062 153.933594 320.195312 157.976562 307.917969 157.976562 C 295.644531 157.976562 285.300781 153.933594 276.890625 145.839844 C 268.480469 137.75 264.277344 127.847656 264.277344 116.128906 C 264.277344 104.410156 268.480469 94.503906 276.890625 86.414062 C 285.300781 78.324219 295.644531 74.277344 307.917969 74.277344 C 320.195312 74.277344 330.539062 78.324219 338.949219 86.414062 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0.784302%, 56.863403%, 22.3526%)\" fill-opacity=\"1\" d=\"M 418.34375 100.226562 C 422.371094 104.609375 424.382812 110.628906 424.382812 118.28125 L 424.382812 156.183594 L 398.675781 156.183594 L 398.675781 123.78125 C 398.675781 121.546875 398.058594 119.753906 396.820312 118.398438 C 395.585938 117.042969 393.972656 116.367188 391.976562 116.367188 C 389.667969 116.367188 387.832031 117.203125 386.480469 118.878906 C 385.125 120.550781 384.445312 122.742188 384.445312 125.453125 L 384.445312 156.183594 L 358.738281 156.183594 L 358.738281 95.441406 L 384.445312 95.441406 L 384.445312 102.019531 C 389.308594 96.4375 395.246094 93.648438 402.261719 93.648438 C 408.957031 93.648438 414.316406 95.839844 418.34375 100.226562 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0.784302%, 56.863403%, 22.3526%)\" fill-opacity=\"1\" d=\"M 455.832031 118.996094 L 472.332031 118.996094 C 471.773438 117.085938 470.777344 115.589844 469.339844 114.511719 C 467.90625 113.4375 466.3125 112.898438 464.558594 112.898438 C 460.332031 112.898438 457.425781 114.933594 455.832031 118.996094 M 455.710938 131.910156 C 457.144531 136.613281 460.136719 138.964844 464.679688 138.964844 C 466.671875 138.964844 468.464844 138.527344 470.058594 137.648438 C 471.652344 136.773438 472.730469 135.578125 473.289062 134.0625 L 496.125 138.488281 C 493.734375 144.945312 489.808594 149.804688 484.347656 153.074219 C 478.886719 156.34375 472.332031 157.976562 464.679688 157.976562 C 455.191406 157.976562 447.160156 154.96875 440.585938 148.949219 C 434.007812 142.929688 430.71875 135.21875 430.71875 125.8125 C 430.71875 116.40625 434.007812 108.695312 440.585938 102.675781 C 447.160156 96.660156 455.152344 93.648438 464.558594 93.648438 C 474.363281 93.648438 482.175781 96.617188 487.992188 102.554688 C 493.8125 108.496094 496.722656 117.046875 496.722656 128.203125 L 496.722656 131.910156 Z M 455.710938 131.910156 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 35.293579%, 16.470337%)\" fill-opacity=\"1\" d=\"M 320.296875 186.585938 C 324.640625 191.207031 326.8125 197.265625 326.8125 204.761719 L 326.8125 240.03125 L 317.722656 240.03125 L 317.722656 206.433594 C 317.722656 200.933594 316.210938 196.492188 313.179688 193.101562 C 310.152344 189.714844 306.207031 188.019531 301.34375 188.019531 C 295.046875 188.019531 290.0625 190.09375 286.398438 194.238281 C 282.730469 198.382812 280.898438 204.203125 280.898438 211.695312 L 280.898438 240.03125 L 271.808594 240.03125 L 271.808594 181.085938 L 280.898438 181.085938 L 280.898438 190.890625 C 285.917969 183.398438 293.332031 179.652344 303.136719 179.652344 C 310.230469 179.652344 315.949219 181.960938 320.296875 186.585938 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 35.293579%, 16.470337%)\" fill-opacity=\"1\" d=\"M 399.871094 239.914062 L 390.660156 239.914062 L 390.660156 230.347656 C 385.640625 237.761719 378.226562 241.46875 368.421875 241.46875 C 361.328125 241.46875 355.609375 239.15625 351.265625 234.53125 C 346.917969 229.910156 344.746094 223.851562 344.746094 216.359375 L 344.746094 181.085938 L 353.953125 181.085938 L 353.953125 214.683594 C 353.953125 220.183594 355.449219 224.609375 358.4375 227.957031 C 361.425781 231.304688 365.355469 232.976562 370.214844 232.976562 C 376.511719 232.976562 381.496094 230.925781 385.164062 226.820312 C 388.828125 222.714844 390.660156 216.917969 390.660156 209.421875 L 390.660156 181.085938 L 399.871094 181.085938 Z M 399.871094 239.914062 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 35.293579%, 16.470337%)\" fill-opacity=\"1\" d=\"M 456.1875 236.925781 C 451.722656 240.03125 447.179688 241.585938 442.558594 241.585938 C 436.578125 241.585938 431.835938 239.851562 428.328125 236.386719 C 424.820312 232.917969 423.066406 227.996094 423.066406 221.617188 L 423.066406 188.738281 L 410.273438 188.738281 L 410.273438 181.085938 L 423.066406 181.085938 L 423.066406 159.921875 L 432.273438 159.921875 L 432.273438 181.085938 L 453.320312 181.085938 L 453.320312 188.738281 L 432.273438 188.738281 L 432.273438 221.019531 C 432.273438 224.769531 433.25 227.699219 435.203125 229.808594 C 437.15625 231.921875 439.804688 232.980469 443.15625 232.980469 C 446.503906 232.980469 449.851562 231.78125 453.199219 229.390625 Z M 456.1875 236.925781 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 35.293579%, 16.470337%)\" fill-opacity=\"1\" d=\"M 504.972656 180.964844 L 504.253906 189.695312 C 503.539062 189.613281 502.382812 189.574219 500.789062 189.574219 C 493.214844 189.574219 487.375 192.125 483.269531 197.226562 C 479.164062 202.328125 477.113281 209.023438 477.113281 217.316406 L 477.113281 240.035156 L 467.90625 240.035156 L 467.90625 181.085938 L 477.113281 181.085938 L 477.113281 195.554688 C 482.613281 185.507812 490.503906 180.488281 500.789062 180.488281 C 502.460938 180.488281 503.855469 180.648438 504.972656 180.964844 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 35.293579%, 16.470337%)\" fill-opacity=\"1\" d=\"M 526.914062 192.503906 C 522.808594 195.734375 520.316406 200.097656 519.441406 205.597656 L 560.453125 205.597656 C 559.65625 199.9375 557.425781 195.535156 553.757812 192.382812 C 550.089844 189.234375 545.746094 187.660156 540.722656 187.660156 C 535.625 187.660156 531.019531 189.277344 526.914062 192.503906 M 569.660156 212.414062 L 519.082031 212.414062 C 519.480469 218.789062 521.753906 223.910156 525.898438 227.777344 C 530.042969 231.644531 534.785156 233.574219 540.128906 233.574219 C 549.773438 233.574219 556.46875 229.351562 560.214844 220.902344 L 568.34375 222.816406 C 566.035156 228.871094 562.425781 233.515625 557.523438 236.746094 C 552.621094 239.972656 546.824219 241.585938 540.128906 241.585938 C 531.996094 241.585938 524.980469 238.71875 519.082031 232.976562 C 513.183594 227.238281 510.234375 219.828125 510.234375 210.738281 C 510.234375 201.570312 513.222656 194.097656 519.203125 188.320312 C 525.179688 182.539062 532.355469 179.652344 540.722656 179.652344 C 548.777344 179.652344 555.53125 182.378906 560.992188 187.839844 C 566.453125 193.300781 569.34375 200.375 569.660156 209.0625 Z M 569.660156 212.414062 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 35.293579%, 16.470337%)\" fill-opacity=\"1\" d=\"M 589.390625 222.097656 C 589.789062 225.921875 591.582031 228.875 594.769531 230.945312 C 597.960938 233.019531 601.945312 234.054688 606.726562 234.054688 C 610.953125 234.054688 614.359375 233.136719 616.949219 231.304688 C 619.542969 229.472656 620.835938 227.039062 620.835938 224.011719 C 620.835938 219.785156 617.609375 216.957031 611.152344 215.523438 L 597.640625 212.53125 C 587.4375 210.378906 582.335938 205.359375 582.335938 197.464844 C 582.335938 192.125 584.367188 187.820312 588.433594 184.554688 C 592.5 181.285156 597.921875 179.652344 604.695312 179.652344 C 611.152344 179.652344 616.492188 181.144531 620.71875 184.132812 C 624.941406 187.125 627.613281 191.089844 628.730469 196.03125 L 620 197.945312 C 619.363281 194.675781 617.6875 192.046875 614.976562 190.054688 C 612.269531 188.058594 608.761719 187.0625 604.457031 187.0625 C 600.390625 187.0625 597.203125 187.960938 594.890625 189.753906 C 592.578125 191.546875 591.425781 193.878906 591.425781 196.75 C 591.425781 198.980469 592.160156 200.714844 593.636719 201.949219 C 595.109375 203.1875 597.363281 204.160156 600.390625 204.878906 L 614.621094 207.988281 C 624.742188 210.222656 629.804688 215.363281 629.804688 223.414062 C 629.804688 229.152344 627.632812 233.617188 623.289062 236.804688 C 618.945312 239.992188 613.183594 241.585938 606.011719 241.585938 C 598.996094 241.585938 593.136719 240.074219 588.433594 237.042969 C 583.730469 234.015625 581.019531 229.710938 580.304688 224.128906 Z M 589.390625 222.097656 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0%, 35.293579%, 16.470337%)\" fill-opacity=\"1\" d=\"M 677.933594 228.675781 C 681.957031 225.085938 683.972656 220.664062 683.972656 215.402344 L 683.972656 212.292969 L 664.003906 212.292969 C 659.300781 212.292969 655.652344 213.308594 653.0625 215.339844 C 650.472656 217.375 649.175781 220.066406 649.175781 223.414062 C 649.175781 226.523438 650.453125 229.074219 653 231.066406 C 655.554688 233.058594 658.941406 234.054688 663.164062 234.054688 C 668.984375 234.054688 673.90625 232.261719 677.933594 228.675781 M 686.242188 185.449219 C 690.628906 189.316406 692.820312 194.757812 692.820312 201.769531 L 692.820312 240.03125 L 683.972656 240.03125 L 683.972656 231.066406 C 678.710938 238.078125 671.335938 241.585938 661.851562 241.585938 C 655.394531 241.585938 650.210938 239.914062 646.308594 236.566406 C 642.402344 233.21875 640.449219 228.875 640.449219 223.53125 C 640.449219 218.03125 642.519531 213.589844 646.664062 210.199219 C 650.808594 206.8125 656.628906 205.117188 664.121094 205.117188 L 683.972656 205.117188 L 683.972656 202.367188 C 683.972656 197.824219 682.617188 194.238281 679.90625 191.609375 C 677.195312 188.976562 673.527344 187.660156 668.90625 187.660156 C 664.441406 187.660156 660.734375 188.71875 657.785156 190.828125 C 654.835938 192.941406 653.042969 195.832031 652.40625 199.5 L 643.675781 197.585938 C 644.632812 192.246094 647.382812 187.921875 651.925781 184.613281 C 656.46875 181.304688 661.96875 179.652344 668.425781 179.652344 C 675.921875 179.652344 681.859375 181.582031 686.242188 185.449219 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(100%, 100%, 100%)\" fill-opacity=\"1\" d=\"M 243.570312 157.085938 C 243.570312 198.433594 210.050781 231.949219 168.707031 231.949219 C 127.359375 231.949219 93.839844 198.433594 93.839844 157.085938 C 93.839844 115.738281 127.359375 82.222656 168.707031 82.222656 C 210.050781 82.222656 243.570312 115.738281 243.570312 157.085938 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(43.136597%, 70.980835%, 17.254639%)\" fill-opacity=\"1\" d=\"M 131.308594 221.957031 L 127.421875 228.683594 C 102.699219 214.394531 86.078125 187.679688 86.078125 157.09375 C 86.078125 142.023438 90.105469 127.910156 97.132812 115.746094 C 97.164062 115.761719 97.175781 115.761719 97.191406 115.777344 L 98.269531 116.382812 L 99.046875 116.839844 L 101 117.957031 L 101.863281 118.453125 C 102.457031 118.808594 103.105469 119.183594 103.804688 119.574219 L 103.875 119.617188 C 97.488281 130.632812 93.839844 143.433594 93.839844 157.085938 C 93.839844 184.808594 108.910156 209.015625 131.308594 221.957031 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(77.6474%, 83.137512%, 12.940979%)\" fill-opacity=\"1\" d=\"M 210.164062 85.585938 L 206.265625 92.3125 C 195.230469 85.890625 182.402344 82.21875 168.707031 82.21875 C 141.011719 82.21875 116.828125 97.261719 103.875 119.617188 L 103.804688 119.574219 C 103.105469 119.183594 102.457031 118.808594 101.863281 118.453125 L 101 117.957031 L 99.050781 116.835938 L 98.269531 116.382812 L 97.191406 115.773438 L 97.207031 115.625 C 111.515625 91.007812 138.183594 74.457031 168.710938 74.457031 C 183.8125 74.457031 197.980469 78.511719 210.164062 85.585938 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(0.784302%, 56.863403%, 22.3526%)\" fill-opacity=\"1\" d=\"M 251.335938 157.09375 C 251.335938 187.679688 234.707031 214.394531 210.003906 228.671875 L 206.125 221.945312 C 228.511719 209 243.574219 184.800781 243.574219 157.085938 C 243.574219 129.425781 228.574219 105.277344 206.265625 92.3125 L 210.164062 85.585938 C 234.785156 99.898438 251.335938 126.5625 251.335938 157.09375 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(99.607849%, 87.451172%, 3.137207%)\" fill-opacity=\"1\" d=\"M 209.972656 228.699219 C 197.832031 235.703125 183.742188 239.714844 168.714844 239.714844 C 153.671875 239.714844 139.574219 235.703125 127.421875 228.683594 L 131.308594 221.957031 C 142.308594 228.316406 155.082031 231.953125 168.707031 231.953125 C 182.324219 231.953125 195.089844 228.316406 206.089844 221.964844 Z M 209.972656 228.699219 \"/>\n<path fill-rule=\"nonzero\" fill=\"rgb(43.136597%, 70.980835%, 17.254639%)\" fill-opacity=\"1\" d=\"M 206.3125 198.027344 C 204.976562 197.25 192.359375 190.792969 175.195312 189.726562 C 169.589844 172.265625 179.40625 157.9375 179.773438 157.402344 C 180.21875 156.753906 180.230469 156.371094 179.953125 156.179688 C 179.628906 155.941406 179.222656 156.144531 178.8125 156.542969 C 178.8125 156.542969 163.371094 170.171875 172.007812 189.578125 C 171.085938 189.546875 165.992188 189.523438 163.890625 189.6875 C 167.492188 184.210938 166.867188 176.6875 163.574219 172.46875 C 163.265625 172.054688 162.992188 172.011719 162.722656 172.15625 C 162.429688 172.316406 162.382812 172.71875 162.550781 173.167969 C 162.550781 173.167969 165.796875 181.765625 161.0625 189.898438 C 144.796875 191.308594 132.757812 197.609375 132.152344 198.023438 C 132.003906 198.125 131.910156 198.277344 131.976562 198.464844 C 132.027344 198.605469 132.203125 198.667969 132.511719 198.554688 C 132.875 198.417969 148.164062 192.996094 169.226562 192.988281 C 182.488281 192.984375 194.988281 195.015625 206.0625 198.597656 C 206.324219 198.664062 206.457031 198.644531 206.542969 198.484375 C 206.605469 198.339844 206.53125 198.15625 206.3125 198.027344 M 137.074219 162.480469 C 137.046875 162.019531 136.699219 161.753906 135.996094 161.707031 C 132.082031 161.441406 126.0625 163.300781 123.058594 170.519531 C 123.058594 170.519531 128.597656 164.957031 136.105469 163.355469 C 136.710938 163.222656 137.105469 163.003906 137.074219 162.480469 M 126.03125 148.492188 C 126.03125 148.492188 127.078125 151.679688 129.613281 154.195312 C 133.363281 157.914062 140.347656 161.199219 147.039062 160.300781 C 147.59375 160.226562 147.917969 159.960938 147.902344 159.519531 C 147.894531 159.039062 147.449219 158.933594 146.933594 158.921875 C 137.492188 158.734375 126.03125 148.492188 126.03125 148.492188 M 201.773438 159.972656 C 201.144531 159.960938 200.832031 160.175781 200.75 160.507812 C 200.621094 161.050781 201.03125 161.394531 201.488281 161.550781 C 209.050781 164.207031 213.648438 170.167969 213.648438 170.167969 C 211.464844 162.664062 205.691406 160.105469 201.773438 159.972656 M 188.542969 158.609375 C 188.304688 158.636719 187.953125 158.773438 187.933594 159.054688 C 187.929688 159.335938 188.214844 159.585938 188.941406 159.699219 C 200.394531 160.960938 211.632812 153.414062 209.449219 145.441406 C 207.019531 150.714844 198.976562 157.464844 188.542969 158.609375 M 197.789062 141.519531 C 197.214844 141.980469 197.1875 142.414062 197.402344 142.695312 C 197.675781 143.054688 198.160156 143.066406 198.578125 142.929688 C 206.679688 140.140625 213.441406 141.832031 213.441406 141.832031 C 206.980469 137.433594 200.894531 139.132812 197.789062 141.519531 M 185.683594 147.152344 C 185.683594 147.152344 184.746094 147.738281 185.167969 148.460938 C 185.390625 148.847656 185.894531 148.996094 186.535156 148.753906 C 192.050781 146.0625 196.203125 141.070312 197.847656 134.789062 C 199.1875 129.664062 198.519531 124.46875 196.324219 119.988281 C 196.84375 123.714844 196.640625 127.691406 195.605469 131.671875 C 193.898438 138.175781 190.289062 143.542969 185.683594 147.152344 M 173.140625 126.054688 C 173.140625 126.054688 172.992188 126.851562 173.546875 127.132812 C 173.941406 127.328125 174.328125 127.21875 174.683594 126.527344 C 176.375 122.992188 176.773438 116.691406 171.140625 111.285156 C 171.140625 111.285156 174.285156 117.996094 173.140625 126.054688 M 172.105469 152.710938 C 172.753906 152.550781 172.609375 151.523438 172.609375 151.523438 C 170.949219 135.121094 183.398438 125.425781 188.449219 123.011719 C 179.09375 122.523438 170.769531 130.5625 169.652344 141.355469 C 169.257812 145.148438 169.8125 148.777344 171.085938 151.96875 C 171.339844 152.519531 171.675781 152.816406 172.105469 152.710938 M 160.714844 127.960938 C 161.183594 127.898438 161.183594 127.386719 161.15625 127.039062 C 160.597656 118.164062 166.210938 113.621094 166.210938 113.621094 L 165.058594 113.976562 C 159.636719 115.628906 158.972656 122.316406 160.011719 127.097656 C 160.136719 127.714844 160.398438 128.003906 160.714844 127.960938 M 161.671875 144.359375 C 161.824219 144.867188 162.125 145.425781 162.710938 145.367188 C 163.25 145.316406 163.394531 145 163.402344 144.191406 C 162.980469 130.058594 151.179688 118.988281 143.160156 121.632812 C 152.589844 125.476562 159.019531 135.324219 161.671875 144.359375 M 143.644531 139.78125 C 144.109375 140.167969 144.554688 140.332031 144.835938 140.101562 C 145.011719 139.957031 145.066406 139.640625 144.734375 139.140625 C 140.523438 132.785156 141.839844 124.851562 141.839844 124.851562 C 141.839844 124.851562 135.847656 133.296875 143.644531 139.78125 M 162.0625 157.703125 C 162.429688 157.445312 162.488281 157.0625 162.09375 156.320312 C 154.074219 143.902344 139.652344 140.589844 132.820312 140.589844 C 128.445312 140.59375 125.925781 142.566406 125.925781 142.566406 C 146.464844 143.011719 160.824219 157.425781 160.824219 157.425781 C 161.273438 157.839844 161.699219 157.964844 162.0625 157.703125 M 124.984375 162.460938 C 127.242188 162.027344 128.730469 159.847656 128.292969 157.578125 C 127.863281 155.3125 125.671875 153.839844 123.414062 154.273438 C 121.148438 154.707031 119.671875 156.886719 120.101562 159.148438 C 120.535156 161.410156 122.722656 162.898438 124.984375 162.460938 M 213.691406 153.070312 C 211.40625 152.8125 209.339844 154.457031 209.078125 156.738281 C 208.816406 159.03125 210.457031 161.097656 212.746094 161.359375 C 215.03125 161.621094 217.097656 159.980469 217.359375 157.691406 C 217.621094 155.40625 215.980469 153.335938 213.691406 153.070312 M 203.964844 136.613281 C 206.21875 137.085938 208.425781 135.636719 208.902344 133.378906 C 209.367188 131.128906 207.917969 128.917969 205.667969 128.445312 C 203.410156 127.984375 201.199219 129.425781 200.730469 131.679688 C 200.261719 133.941406 201.714844 136.144531 203.964844 136.613281 M 181.453125 120.695312 C 183.753906 120.816406 185.71875 119.046875 185.839844 116.75 C 185.957031 114.441406 184.195312 112.488281 181.894531 112.363281 C 179.59375 112.246094 177.632812 114.007812 177.511719 116.308594 C 177.390625 118.613281 179.15625 120.570312 181.453125 120.695312 M 155.015625 120.65625 C 157.292969 120.285156 158.828125 118.140625 158.457031 115.867188 C 158.082031 113.59375 155.9375 112.054688 153.667969 112.425781 C 151.394531 112.804688 149.855469 114.949219 150.226562 117.222656 C 150.605469 119.496094 152.746094 121.03125 155.015625 120.65625 M 132.320312 136.523438 C 134.597656 136.160156 136.152344 134.035156 135.792969 131.757812 C 135.429688 129.484375 133.304688 127.925781 131.027344 128.28125 C 128.753906 128.640625 127.195312 130.777344 127.546875 133.050781 C 127.914062 135.328125 130.046875 136.878906 132.320312 136.523438 \"/>\n<\/svg>";</script>
+<script>
+/* ===================== PARTE A · Formulario de Microsoft Forms v1 (simulado) ===================== */
+const COP = n => '$ ' + Number(n).toLocaleString('es-CO');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const RUTAS = ['Ruta 01','Ruta 02','Ruta 03','Ruta 04','Ruta 05','Ruta 06','Ruta 07','Ruta 08','Ruta 09','Ruta 10'];
+const TIPOS_CONSIG = ['Tipo de consignación 1 (por confirmar)','Tipo de consignación 2 (por confirmar)','Tipo de consignación 3 (por confirmar)'];
+const COMP_CRED = ['Crédito soportado','Devolución de crédito en mal estado','Devolución de crédito en buen estado','Desasignado de crédito','Faltante de crédito'];
+const BILLETES = [100000,50000,20000,10000,5000,2000,1000];
+const MONEDAS = [1000,500,200,100,50];
+
+const cod = {id:'cod', t:'texto', e:'Código de cliente', ay:'Ej.: 4120', req:1};
+const val = {id:'val', t:'num', e:'Valor ($)', ay:'Solo números, sin puntos ni comas. Debe ser mayor que 0.', req:1, restr:'mayor0'};
+const fac = {id:'fac', t:'texto', e:'Número de factura', req:1};
+const TIPOS = [
+  {k:'DEV', n:'Devoluciones', gate:'¿Tienes devoluciones?', max:8, c:[cod, {id:'est', t:'opcion', e:'Estado de la mercancía', req:1, ops:['BUENO','MAL']}, val]},
+  {k:'CON', n:'Consignaciones', gate:'¿Tienes consignaciones?', max:4, c:[cod, {id:'tcon', t:'lista', e:'Tipo de consignación', req:1, ops:TIPOS_CONSIG}, val]},
+  {k:'RET', n:'Retenciones', gate:'¿Tienes retenciones?', max:3, c:[cod, val]},
+  {k:'NC', n:'Notas crédito', gate:'¿Tienes notas crédito?', max:3, c:[cod, fac, val]},
+  {k:'DES', n:'Desasignados', gate:'¿Tienes desasignados?', max:3, c:[cod, val]},
+  {k:'FSK', n:'Faltantes SK', gate:'¿Tienes faltantes SK?', max:3, c:[cod, {id:'sk', t:'texto', e:'Número SK', req:1}, val]},
+  {k:'SDI', n:'Sobrantes de dinero', gate:'¿Tienes sobrantes de dinero?', max:2, c:[cod, fac, val]},
+  {k:'DCE', n:'Intercompañía o salidas varias', gate:'¿Tienes intercompañía o salidas varias?', max:2, c:[cod, fac, val]},
+  {k:'C10', n:'Control de recaudo en efectivo de $ 10.000.000 o más', gate:'¿Recaudaste en efectivo $ 10.000.000 o más de algún cliente?', max:2, c:[cod, {id:'nom', t:'texto', e:'Nombre del cliente', req:1}, {id:'val', t:'num', e:'Monto recaudado en efectivo ($)', ay:'Debe ser de $ 10.000.000 o más.', req:1, restr:'mayor0'}]},
+  {k:'CRE', n:'Crédito', gate:'¿Tienes filas de crédito para registrar?', max:8, c:[{id:'tcre', t:'lista', e:'Componente de crédito', req:1, ops:COMP_CRED}, cod, {id:'fac', t:'texto', e:'Número de factura de referencia', req:1}, {id:'val', t:'num', e:'Valor ($)', ay:'Solo números. Puede ser 0.', req:1, restr:'mayor-igual0'}]},
+  {k:'SME', n:'Sobrante de mercancía', gate:'¿Hay sobrante de mercancía?', max:2, c:[{id:'ref', t:'texto', e:'Referencia', req:1}, {id:'cant', t:'num', e:'Cantidad', ay:'Número entero.', req:1, restr:'mayor0'}, {id:'obs', t:'texto', e:'Observación', ay:'Opcional.', req:0}]},
+];
+const CONTADO_K = ['DEV','CON','RET','NC','DES','FSK','SDI','DCE','C10'];
+
+const FORMS = {pages:{}, orden:[]};
+function pag(p){ FORMS.pages[p.id] = p; FORMS.orden.push(p.id); return p; }
+function siguienteDe(k){ // gate siguiente tras terminar el tipo k
+  if (k === 'C10') return 'mixto';
+  if (k === 'CRE') return 'g_SME';
+  if (k === 'SME') return 'obs';
+  return 'g_' + CONTADO_K[CONTADO_K.indexOf(k) + 1];
+}
+(function construir(){
+  pag({id:'aviso', titulo:'Legalización de caja · Nutrefríos Cali', encabezado:true,
+    texto:'Este formulario es temporal. Llénalo al cerrar tu ruta, con tu manifiesto a la mano.',
+    aviso:'Aviso de tratamiento de datos personales (Ley 1581 de 2012). Usaremos tu número de cédula y los datos de tu ruta solo para registrar y validar la legalización de caja de tu manifiesto. Puedes consultar, actualizar o pedir la supresión de tus datos hablando con tu coordinador. Las respuestas de este formulario se borran después de quedar registradas.',
+    q:[{id:'acepta', t:'opcion', e:'Tratamiento de datos personales', req:1, ops:['Leí el aviso y autorizo el tratamiento de mis datos personales']}],
+    sig:()=>'datos'});
+  pag({id:'datos', titulo:'Datos generales',
+    q:[{id:'fecha', t:'fecha', e:'Fecha de operación', req:1},
+       {id:'manif', t:'texto', e:'Número de manifiesto', ay:'9 dígitos, sin espacios ni puntos.', req:1, restr:'manifiesto'},
+       {id:'ced', t:'texto', e:'Número de cédula', ay:'Solo números, sin puntos.', req:1, restr:'entero'},
+       {id:'ruta', t:'lista', e:'Ruta', req:1, ops:RUTAS},
+       {id:'tipo', t:'opcion', e:'Tipo de ruta', req:1, ops:['CONTADO','CREDITO']}],
+    sig:R=> R.tipo==='CREDITO' ? 'credValor' : 'valorCont', rama:R=>R.tipo==='CREDITO'?'Tipo de ruta = CREDITO → salta las secciones de contado':'Tipo de ruta = CONTADO → sigue el valor del manifiesto de contado'});
+  pag({id:'valorCont', titulo:'Valor del manifiesto de contado',
+    q:[{id:'vcont', t:'num', e:'Valor del manifiesto de contado ($)', ay:'Solo números, sin puntos ni comas. Debe ser mayor que 0.', req:1, restr:'mayor0'}],
+    sig:()=>'efectivo'});
+  pag({id:'efectivo', titulo:'Efectivo por denominación',
+    texto:'Escribe cuántos billetes y monedas entregas de cada denominación. Si no tienes de alguna, déjala vacía.',
+    q:[...BILLETES.map(d=>({id:'b'+d, t:'num', e:'Billetes de '+COP(d)+' · cantidad', req:0, restr:'entero0'})),
+       ...MONEDAS.map(d=>({id:'m'+d, t:'num', e:'Monedas de '+COP(d)+' · cantidad', req:0, restr:'entero0'}))],
+    sig:()=>'g_DEV'});
+  TIPOS.forEach(T=>{
+    const sigT = () => siguienteDe(T.k);
+    pag({id:'g_'+T.k, titulo:T.n, q:[{id:'g'+T.k, t:'opcion', e:T.gate, req:1, ops:['Sí','No']}],
+      sig:R=> R['g'+T.k]==='Sí' ? 'r_'+T.k+'_1' : sigT(),
+      rama:R=> R['g'+T.k]==='Sí' ? 'Respuesta Sí → fila 1 de '+T.n.toLowerCase() : 'Respuesta No → salta a la siguiente sección'});
+    for (let i=1;i<=T.max;i++){
+      const q = T.c.map(c=>({...c, id:T.k+'_'+i+'_'+c.id}));
+      if (i < T.max) q.push({id:T.k+'_'+i+'_otra', t:'opcion', e:'¿Agregar otra fila?', req:1, ops:['Sí, agregar otra fila','No, seguir']});
+      pag({id:'r_'+T.k+'_'+i, titulo:T.n+' · fila '+i+' de '+T.max, fila:true, q,
+        sig:R=> (i<T.max && (R[T.k+'_'+i+'_otra']||'').startsWith('Sí')) ? 'r_'+T.k+'_'+(i+1) : sigT(),
+        rama:R=> i<T.max ? ((R[T.k+'_'+i+'_otra']||'').startsWith('Sí') ? '«¿Agregar otra fila?» = Sí → fila '+(i+1) : '«¿Agregar otra fila?» = No → siguiente sección') : 'Última fila permitida → siguiente sección'});
+    }
+    if (T.k==='C10') pag({id:'mixto', titulo:'Crédito mixto',
+      texto:'Forms no recuerda lo que respondiste antes, por eso esta pregunta va aquí: decide si sigues con el crédito.',
+      q:[{id:'mixto', t:'opcion', e:'¿Tiene crédito mixto?', ay:'Responde SI si en esta ruta de contado también entregaste crédito.', req:1, ops:['SI','NO']}],
+      sig:R=> R.mixto==='SI' ? 'credValor' : 'g_SME', rama:R=>R.mixto==='SI'?'Crédito mixto = SI → valor y filas de crédito':'Crédito mixto = NO → salta el crédito'});
+    if (T.k==='CRE') pag({id:'credValor', titulo:'Valor del manifiesto de crédito',
+      q:[{id:'vcred', t:'num', e:'Valor del manifiesto de crédito ($)', ay:'Solo números, sin puntos ni comas. Puede ser 0.', req:1, restr:'mayor-igual0'}],
+      sig:()=>'g_CRE'});
+  });
+  pag({id:'obs', titulo:'Observaciones', q:[{id:'obs', t:'largo', e:'Observaciones', ay:'Opcional. No escribas cédulas ni valores aquí.', req:0}], sig:()=>'confirma'});
+  pag({id:'confirma', titulo:'Confirmación', texto:'Revisa que los datos sean los de tu manifiesto. Después de enviar no podrás cambiarlos desde este formulario.',
+    q:[{id:'confirma', t:'opcion', e:'Confirmación', req:1, ops:['Confirmo que los datos corresponden a mi manifiesto']}], sig:()=>'FIN', ultima:true});
+})();
+// evitar duplicados en orden (mixto y credValor se agregan una sola vez)
+FORMS.orden = [...new Set(FORMS.orden)];
+FORMS.totalPreguntas = FORMS.orden.reduce((n,id)=> n + FORMS.pages[id].q.length, 0);
+FORMS.totalSecciones = FORMS.orden.length;
+
+const F = {R:{}, hist:['aviso'], err:{}, fin:false, tel:false, simulacion:'valido'};
+
+function preguntaHTML(q, R, err){
+  const id = 'q_' + q.id, v = R[q.id] ?? '', m = err[q.id];
+  const req = q.req ? '<span class="req" aria-hidden="true">*</span><span class="sr"> (obligatoria)</span>' : '';
+  let c = '';
+  if (q.t==='texto' || q.t==='num') c = `<input type="text" id="${id}" value="${esc(v)}" ${q.t==='num'?'inputmode="numeric"':''} ${m?'aria-invalid="true"':''} aria-describedby="${id}_e ${id}_a" data-q="${q.id}">`;
+  else if (q.t==='fecha') c = `<input type="date" id="${id}" value="${esc(v)}" ${m?'aria-invalid="true"':''} aria-describedby="${id}_e" data-q="${q.id}">`;
+  else if (q.t==='largo') c = `<textarea id="${id}" rows="4" data-q="${q.id}" aria-describedby="${id}_a">${esc(v)}</textarea>`;
+  else if (q.t==='lista') c = `<select id="${id}" ${m?'aria-invalid="true"':''} aria-describedby="${id}_e" data-q="${q.id}"><option value="">Selecciona tu respuesta</option>${q.ops.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else c = `<div role="radiogroup" aria-labelledby="${id}_l">${q.ops.map((o,i)=>`<label class="op"><input type="radio" name="${id}" value="${esc(o)}" ${o===v?'checked':''} data-q="${q.id}"> ${esc(o)}</label>`).join('')}</div>`;
+  return `<div class="fq ${m?'mal':''}"><span class="et" id="${id}_l">${esc(q.e)}${req}</span>${q.ay?`<div class="ay" id="${id}_a">${esc(q.ay)}</div>`:''}${c}<div class="ee" id="${id}_e" role="alert">${esc(m||'')}</div></div>`;
+}
+
+function validarPagina(p){
+  const err = {};
+  p.q.forEach(q=>{
+    const v = String(F.R[q.id] ?? '').trim();
+    if (!v){ if (q.req) err[q.id] = 'Esta pregunta es obligatoria.'; return; }
+    const num = Number(v);
+    if (q.restr==='manifiesto' && !(/^\d+$/.test(v) && num>=100000000 && num<=999999999)) err[q.id] = 'El valor debe ser un número entero entre 100000000 y 999999999.';
+    else if (q.restr==='entero' && !/^\d+$/.test(v)) err[q.id] = 'El valor debe ser un número entero.';
+    else if (q.restr==='entero0' && !(/^\d+$/.test(v))) err[q.id] = 'El valor debe ser un número entero mayor o igual que 0.';
+    else if (q.restr==='mayor0' && !(/^\d+$/.test(v) && num>0)) err[q.id] = 'El valor debe ser un número mayor que 0.';
+    else if (q.restr==='mayor-igual0' && !(/^\d+$/.test(v))) err[q.id] = 'El valor debe ser un número mayor o igual que 0.';
+  });
+  return err;
+}
+function contarRecorrido(){
+  let n = 0; F.hist.forEach(id => { if (FORMS.pages[id]) n += FORMS.pages[id].q.length; }); return n;
+}
+
+function renderForms(){
+  const p = FORMS.pages[F.hist[F.hist.length-1]];
+  const cont = document.getElementById('formsPantalla');
+  let h = '';
+  if (F.fin){
+    h = `<div class="forms-hoja titulo"><h1>Recibimos tu envío</h1>
+      <p>Un flujo automático lo revisa en los próximos minutos y después un auditor valida tus soportes.</p>
+      <p><strong>Este mensaje no significa que tu legalización esté aprobada.</strong> Si algo no pasa la revisión automática, tu coordinador o el auxiliar de información te avisarán y podrás volver a enviar el formulario con el mismo manifiesto.</p>
+      <p><a href="#" data-act="reiniciarForms">Enviar otra respuesta</a></p></div>`;
+  } else {
+    if (p.encabezado) h += `<div class="forms-hoja titulo"><h1>${esc(p.titulo)}</h1><p>${esc(p.texto)}</p></div><div class="forms-hoja"><h2>Aviso de datos personales</h2><p>${esc(p.aviso)}</p></div>`;
+    else h += `<div class="forms-hoja titulo"><h1>Legalización de caja · Nutrefríos Cali</h1></div>`;
+    h += `<div class="forms-hoja"><h2>${esc(p.encabezado?'Aceptación del aviso':p.titulo)}</h2>${p.texto && !p.encabezado ? `<p class="ay" style="color:var(--nut-texto-secundario)">${esc(p.texto)}</p>`:''}${p.q.map(q=>preguntaHTML(q, F.R, F.err)).join('')}</div>`;
+    const atras = F.hist.length>1 ? '<button class="fbtn" data-act="atrasForms">Atrás</button>' : '<span></span>';
+    h += `<div class="forms-nav">${atras}<button class="fbtn p" data-act="sigForms">${p.ultima?'Enviar':'Siguiente'}</button></div>`;
+  }
+  cont.innerHTML = h;
+  // panel lateral
+  const rama = `<span class="rama" id="formsRama">${(!F.fin && p.rama) ? esc(p.rama(F.R)) : ''}</span>`;
+  document.getElementById('formsLateral').innerHTML = `
+    <h3>Tamaño del formulario</h3>
+    <p class="cuenta">${FORMS.totalPreguntas} <span style="font-size:16px;font-weight:400">de 200 preguntas</span></p>
+    <p class="ayuda">${FORMS.totalSecciones} secciones. Este recorrido muestra ${contarRecorrido()} ${contarRecorrido()===1?'pregunta':'preguntas'}. Holgura: ${200-FORMS.totalPreguntas} (D-15 reserva campos de la Definición v1.4 §4 y §5 por confirmar).</p>
+    <h3>Sección actual</h3><p class="ayuda">${F.fin?'Mensaje de agradecimiento':esc(p.titulo)}</p>${rama}
+    <h3>Lo que Forms permite</h3>
+    <ul><li>Secciones y ramificación por respuesta (solo preguntas de opción).</li><li>Tipos: opción, lista, texto, número, fecha.</li><li>Restricciones de número y obligatoriedad.</li></ul>
+    <h3>Lo que Forms no permite</h3>
+    <ul><li>Cálculo en vivo: no hay totales ni «CUADRADO / SOBRA / FALTA».</li><li>Borrador: si cierras la página, empiezas de nuevo.</li><li>Filas repetibles: por eso cada fila es una sección y «¿Agregar otra fila?» ramifica.</li><li>Listas dinámicas: rutas y tipos de consignación se actualizan a mano.</li><li>Cargar archivos (desactivado para respuestas anónimas).</li></ul>`;
+  document.getElementById('formsContra').hidden = !F.fin;
+  if (F.fin) renderContra();
+}
+function renderContra(){
+  const v = F.simulacion==='valido';
+  document.getElementById('formsContra').innerHTML = `<h2 style="font-size:18px;color:var(--nut-primario)">Lo que el auxiliar no ve: la validación llega después, en el flujo</h2>
+   <p>Forms solo recibe la respuesta. El flujo común la valida y decide qué pasa. El auxiliar no tiene correo corporativo, por eso el aviso llega por su coordinador o por el auxiliar de información.</p>
+   <div class="seg" role="group" aria-label="Resultado de la validación (simulación)"><button aria-pressed="${v}" data-act="simVal" data-v="valido">Si pasa la validación</button><button aria-pressed="${!v}" data-act="simVal" data-v="rechazado">Si no pasa la validación</button></div>
+   <div class="diag" role="list">${v ? `
+     <div class="caja" role="listitem"><b>1. Flujo común</b><br>Valida datos y detalles, calcula balances de contado y crédito y la tolerancia de ± $ 1.000.</div><div class="flecha" aria-hidden="true">»</div>
+     <div class="caja" role="listitem"><b>2. Registro PENDIENTE</b><br>Crea la legalización y sus filas. Si queda fuera de tolerancia, la marca «Fuera de tolerancia».</div><div class="flecha" aria-hidden="true">»</div>
+     <div class="caja" role="listitem"><b>3. Aviso a auditores</b><br>Correo «Legalización pendiente · manifiesto…». El auditor la dictamina en la app.</div>`
+   : `
+     <div class="caja" role="listitem"><b>1. Flujo común</b><br>Encuentra errores (por ejemplo «Devoluciones, fila 2: falta el código de cliente»).</div><div class="flecha" aria-hidden="true">»</div>
+     <div class="caja" role="listitem"><b>2. Sin legalización</b><br>No se crea registro. Queda en «Envíos rechazados por validación» con todos los motivos.</div><div class="flecha" aria-hidden="true">»</div>
+     <div class="caja" role="listitem"><b>3. Aviso a auditores</b><br>Correo «Envío rechazado por validación · manifiesto…». Se avisa al auxiliar para que reenvíe; el reenvío queda vinculado.</div>`}</div>`;
+}
+
+function clickForms(a, t){
+  const p = FORMS.pages[F.hist[F.hist.length-1]];
+  if (a==='sigForms'){
+    F.err = validarPagina(p);
+    if (Object.keys(F.err).length){ renderForms(); const primero = document.querySelector('.fq.mal input,.fq.mal select,.fq.mal textarea'); if (primero) primero.focus(); return; }
+    const sig = p.sig(F.R);
+    if (sig==='FIN'){ F.fin = true; F.simulacion='valido'; }
+    else F.hist.push(sig);
+    renderForms(); const c = document.getElementById('formsPantalla'); c.scrollTop = 0; document.querySelector('.telefono .pantalla')?.scrollTo(0,0);
+    const h = document.querySelector('#formsPantalla h1,#formsPantalla h2'); if (h){ h.setAttribute('tabindex','-1'); h.focus(); }
+  } else if (a==='atrasForms'){ F.hist.pop(); F.err = {}; F.fin=false; renderForms(); }
+  else if (a==='reiniciarForms'){ F.R = {}; F.hist=['aviso']; F.err={}; F.fin=false; renderForms(); }
+  else if (a==='simVal'){ F.simulacion = t.dataset.v; renderContra(); }
+  else if (a==='dispForms'){ F.tel = t.dataset.v==='tel'; montarForms(); }
+}
+function montarForms(){
+  const z = document.getElementById('formsEscena');
+  z.innerHTML = `<div class="forms-zona"><div>
+    <div class="fila" style="justify-content:space-between;align-items:center"><div class="seg" role="group" aria-label="Dispositivo">
+      <button aria-pressed="${!F.tel}" data-act="dispForms" data-v="pc">Computador</button><button aria-pressed="${F.tel}" data-act="dispForms" data-v="tel">Teléfono</button></div>
+      <button class="btn sec peq" data-act="reiniciarForms">Reiniciar formulario</button></div>
+    ${F.tel ? `<div class="telefono"><div class="estado"><span>9:41</span><span>Microsoft Forms</span></div><div class="pantalla"><div id="formsPantalla"></div></div></div>`
+            : `<div class="forms-fondo"><div id="formsPantalla"></div></div>`}
+    <div id="formsContra" class="contra" hidden></div></div>
+    <aside class="tarjeta lateral" id="formsLateral" aria-label="Notas del prototipo"></aside></div>`;
+  renderForms();
+}
+document.addEventListener('input', e=>{ const q = e.target.dataset?.q; if (q!==undefined && e.target.closest('#formsEscena')){ F.R[q] = e.target.value; }});
+document.addEventListener('change', e=>{ const q = e.target.dataset?.q; if (q!==undefined && e.target.closest('#formsEscena')){ F.R[q] = e.target.value; actualizarRama(); }});
+function actualizarRama(){ const p = FORMS.pages[F.hist[F.hist.length-1]]; const r = document.getElementById('formsRama'); if (r && p.rama && !F.fin) r.textContent = p.rama(F.R); }
+
+/* ===================== Datos SINTÉTICOS ===================== */
+const fecha = iso => { const [y,m,d] = iso.slice(0,10).split('-'); return `${d}/${m}/${y}`; };
+const hora = iso => { let [h,mi] = iso.slice(11,16).split(':').map(Number); const ap = h>=12 ? 'p. m.' : 'a. m.'; h = h%12 || 12; return `${h}:${String(mi).padStart(2,'0')} ${ap}`; };
+const fh = iso => iso ? `${fecha(iso)} ${hora(iso)}` : '—';
+const nn = n => String(n).padStart(2,'0');
+
+const AUX = [];
+for (let i=1;i<=12;i++) AUX.push({id:i, nombre:'Auxiliar de prueba '+nn(i), doc:'10000000'+nn(i), tdoc:'CC', cargo:'Auxiliar de distribución', op:'OP-PILOTO', emp:['Empleador de prueba A','Empleador de prueba B','Empleador de prueba C'][i%3], activo: i!==11, vinc: i===5 ? 'Auditor de prueba 2' : ''});
+const AUDITORES = ['Auditor de prueba 1','Auditor de prueba 2'];
+const CAUSALES = ['Fuera de tolerancia','Envío no válido o suplantación','Soportes incompletos','Devolución sin soporte físico','Datos del manifiesto no coinciden'];
+
+const AFECTA = {EFE:'SUMA',DEV:'SUMA',CON:'SUMA',RET:'SUMA',NC:'SUMA',DES:'SUMA',FSK:'SUMA',SDI:'RESTA',DCE:'SUMA',C10:'NO',CRE:'*',SME:'NO'};
+const COMP_NOMBRE = {EFE:'Efectivo',DEV:'Devoluciones',CON:'Consignaciones',RET:'Retenciones',NC:'Notas crédito',DES:'Desasignados',FSK:'Faltantes SK',SDI:'Sobrantes de dinero',DCE:'Intercompañía o salidas varias',C10:'Control de $ 10.000.000',CRE:'Crédito',SME:'Sobrante de mercancía'};
+const ORDEN_COMP = ['EFE','DEV','CON','RET','NC','DES','FSK','SDI','DCE','C10','CRE','SME'];
+const cli = i => { const c = 4100 + (i*37)%900; return {cod:'C-'+c, nom:'Cliente de prueba '+c}; };
+
+function construirLineas(c){
+  const L = []; const n = c.n || {};
+  const add = (tl, o) => { const afecta = tl==='CRE' ? (['Crédito soportado','Devolución de crédito en buen estado','Desasignado de crédito'].includes(o.comp) ? 'SUMA' : 'NO') : AFECTA[tl]; L.push({tl, afecta, ...o}); };
+  if (c.tipo==='CONTADO'){
+    const cb = [8,6,10,12,15,20,9], cm = [30,25,18,40,22];
+    BILLETES.forEach((d,i)=>{ const q = cb[(i+c.id)%7]; add('EFE',{den:d, tipo:'Billete', cant:q, valor:d*q}); });
+    MONEDAS.forEach((d,i)=>{ const q = cm[(i+c.id)%5]; add('EFE',{den:d, tipo:'Moneda', cant:q, valor:d*q}); });
+  }
+  for (let i=0;i<(n.DEV||0);i++) add('DEV',{...cli(c.id+i), est:(i+c.id)%2 ? 'MAL':'BUENO', valor:18000+i*7500+c.id*1000});
+  for (let i=0;i<(n.CON||0);i++) add('CON',{...cli(c.id+i+3), tcon:TIPOS_CONSIG[i%3].replace(' (por confirmar)',''), valor:250000+i*80000+c.id*1000});
+  for (let i=0;i<(n.RET||0);i++) add('RET',{...cli(c.id+i+5), valor:15000+i*4200});
+  for (let i=0;i<(n.NC||0);i++) add('NC',{...cli(c.id+i+7), fac:'FV-'+(70200+i+c.id), valor:42000+i*9000});
+  for (let i=0;i<(n.DES||0);i++) add('DES',{...cli(c.id+i+9), valor:33000+i*5000});
+  for (let i=0;i<(n.FSK||0);i++) add('FSK',{...cli(c.id+i+11), sk:'SK-'+(5100+i+c.id), valor:27000+i*6000});
+  for (let i=0;i<(n.SDI||0);i++) add('SDI',{...cli(c.id+i+13), fac:'FV-'+(70500+i+c.id), valor:12000+i*3000});
+  for (let i=0;i<(n.DCE||0);i++) add('DCE',{...cli(c.id+i+15), fac:'FV-'+(70800+i+c.id), valor:56000+i*8000});
+  for (let i=0;i<(n.C10||0);i++) add('C10',{...cli(c.id+i+17), valor:10500000+i*1250000});
+  for (let i=0;i<(n.CRE||0);i++) add('CRE',{...cli(c.id+i+19), comp:COMP_CRED[i%5], fac:'FV-'+(71100+i+c.id), valor: i%5===1||i%5===4 ? 30000+i*2000 : 120000+i*35000});
+  for (let i=0;i<(n.SME||0);i++) add('SME',{ref:'REF-'+(900+i+c.id), cant:4+i, obs: i===0 ? 'Caja sin etiqueta de lote' : ''});
+  return L;
+}
+const sumaComp = (L, comp) => L.filter(x=>x.afecta!=='NO' && (comp==='CRE' ? x.tl==='CRE' : x.tl!=='CRE' && x.tl!=='C10' && x.tl!=='SME')).reduce((s,x)=> s + (x.afecta==='RESTA' ? -x.valor : x.valor), 0);
+
+const CASOS_BASE = [
+  {id:1, man:'420100231', ver:1, vig:1, dup:0, fop:'2026-11-23', freg:'2026-11-23T09:12', aux:3, ruta:'Ruta 03', tipo:'CONTADO', mixto:0, dC:0, dK:0, est:'PENDIENTE', n:{DEV:3,CON:1,RET:2,NC:1,DES:1,FSK:1,SME:1}, obsAux:'Entregué la consignación del día en la entidad de siempre.'},
+  {id:2, man:'420100245', ver:1, vig:1, dup:0, fop:'2026-11-23', freg:'2026-11-23T08:40', aux:7, ruta:'Ruta 07', tipo:'CONTADO', mixto:0, dC:-12500, dK:0, est:'PENDIENTE', n:{DEV:6,CON:2,SDI:1,DCE:1,C10:2}, c10:'SI', obsAux:''},
+  {id:3, man:'420100260', ver:1, vig:1, dup:0, fop:'2026-11-23', freg:'2026-11-23T10:05', aux:2, ruta:'Ruta 02', tipo:'CONTADO', mixto:1, dC:0, dK:0, est:'PENDIENTE', n:{DEV:2,RET:1,CRE:5}, obsAux:''},
+  {id:4, man:'420100272', ver:1, vig:1, dup:0, fop:'2026-11-23', freg:'2026-11-23T10:31', aux:9, ruta:'Ruta 09', tipo:'CREDITO', mixto:0, dC:0, dK:800, est:'PENDIENTE', n:{CRE:6,SME:1}, obsAux:''},
+  {id:5, man:'420100289', ver:2, vig:0, dup:1, fop:'2026-11-22', freg:'2026-11-23T11:02', aux:4, ruta:'Ruta 04', tipo:'CONTADO', mixto:0, dC:0, dK:0, est:'PENDIENTE', n:{DEV:2,RET:1}, obsAux:''},
+  {id:6, man:'420100289', ver:1, vig:1, dup:0, fop:'2026-11-22', freg:'2026-11-22T15:20', aux:4, ruta:'Ruta 04', tipo:'CONTADO', mixto:0, dC:0, dK:0, est:'APROBADO', aud:'Auditor de prueba 1', fval:'2026-11-22T16:05', n:{DEV:2,RET:1}, obsAux:''},
+  {id:7, man:'420100301', ver:2, vig:1, dup:0, fop:'2026-11-22', freg:'2026-11-23T11:20', aux:6, ruta:'Ruta 06', tipo:'CONTADO', mixto:0, dC:0, dK:0, est:'PENDIENTE', n:{DEV:3,CON:1}, obsAux:'Reenvío: agregué las dos devoluciones que faltaban.', ant:8},
+  {id:8, man:'420100301', ver:1, vig:0, dup:0, fop:'2026-11-22', freg:'2026-11-22T14:10', aux:6, ruta:'Ruta 06', tipo:'CONTADO', mixto:0, dC:-4000, dK:0, est:'RECHAZADO', aud:'Auditor de prueba 2', fval:'2026-11-22T15:00', motivo:'Soportes incompletos', coment:'Falta el soporte físico de dos devoluciones en mal estado.', n:{DEV:2,CON:1}, obsAux:''},
+  {id:9, man:'420100318', ver:1, vig:1, dup:0, fop:'2026-11-23', freg:'2026-11-23T11:45', aux:1, ruta:'Ruta 01', tipo:'CONTADO', mixto:0, dC:2500, dK:0, est:'PENDIENTE', n:{DEV:2,CON:1,FSK:1}, obsAux:''},
+  {id:10, man:'420100150', ver:1, vig:1, dup:0, fop:'2026-11-20', freg:'2026-11-20T09:30', aux:8, ruta:'Ruta 08', tipo:'CONTADO', mixto:0, dC:0, dK:0, est:'APROBADO', aud:'Auditor de prueba 1', fval:'2026-11-20T10:25', n:{DEV:2}, obsAux:''},
+  {id:11, man:'420100162', ver:1, vig:1, dup:0, fop:'2026-11-21', freg:'2026-11-21T09:50', aux:10, ruta:'Ruta 10', tipo:'CONTADO', mixto:0, dC:-5200, dK:0, est:'RECHAZADO', aud:'Auditor de prueba 2', fval:'2026-11-21T14:40', motivo:'Fuera de tolerancia', coment:'La diferencia no se explica con los soportes.', n:{DEV:1,RET:1}, obsAux:''},
+  {id:12, man:'420100177', ver:1, vig:1, dup:0, fop:'2026-11-21', freg:'2026-11-21T10:10', aux:12, ruta:'Ruta 05', tipo:'CREDITO', mixto:0, dC:0, dK:0, est:'APROBADO', aud:'Auditor de prueba 2', fval:'2026-11-21T10:55', n:{CRE:4}, obsAux:''},
+];
+const LEGS = CASOS_BASE.map(c=>{
+  const L = construirLineas(c);
+  const totC = c.tipo==='CONTADO' ? sumaComp(L,'CONT') : 0;
+  const totK = (c.tipo==='CREDITO' || c.mixto) ? sumaComp(L,'CRE') : 0;
+  const x = {...c, lineas:L, id_leg:'LEG-2026-'+String(400+c.id).padStart(6,'0'), idOrigen:'Respuesta '+(300+c.id), ced:'10000000'+nn(c.aux), auxNombre:'Auxiliar de prueba '+nn(c.aux), canal:'FORMS_V1',
+    totC, totK, vmC: c.tipo==='CONTADO' ? totC - c.dC : null, vmK: (c.tipo==='CREDITO'||c.mixto) ? totK - c.dK : null,
+    c10: c.c10 || (c.tipo==='CONTADO' ? 'NO' : 'NO_APLICA')};
+  x.fuera = (x.vmC!==null && Math.abs(c.dC)>1000) || (x.vmK!==null && Math.abs(c.dK)>1000);
+  return x;
+});
+const resultado = d => d===0 ? 'CUADRADO' : d>0 ? 'SOBRA' : 'FALTA';
+const tieneContado = x => x.tipo==='CONTADO';
+const tieneCredito = x => x.tipo==='CREDITO' || x.mixto;
+const legPorId = id => LEGS.find(x=>x.id===Number(id));
+
+const RECHAZADOS = [
+  {f:'2026-11-23T07:58', man:'42010023', mot:['El manifiesto debe tener 9 dígitos.'], idEnvio:'Respuesta 301', at:null},
+  {f:'2026-11-23T08:20', man:'420100228', mot:['Devoluciones, fila 2: falta el código de cliente.','Notas crédito, fila 1: falta el número de factura.'], idEnvio:'Respuesta 302', at:'LEG-2026-000409'},
+  {f:'2026-11-22T16:40', man:'420100210', mot:['Cédula no corresponde a un auxiliar activo.'], idEnvio:'Respuesta 296', at:null},
+  {f:'2026-11-22T14:05', man:'420100199', mot:['Ruta no autorizada.'], idEnvio:'Respuesta 291', at:'LEG-2026-000402'},
+  {f:'2026-11-21T17:12', man:'420100181', mot:['Control de $ 10.000.000: la respuesta es SÍ y falta el detalle del cliente.'], idEnvio:'Respuesta 284', at:null},
+  {f:'2026-11-21T09:30', man:'420100140', mot:['La ruta no tiene crédito habilitado.'], idEnvio:'Respuesta 279', at:'LEG-2026-000398'},
+];
+
+const PERIODOS = {
+  hoy:{n:'Hoy', rutas:19, aux:17, cli:12, pen:7, apr:9, rec:2, dias:1},
+  ayer:{n:'Ayer', rutas:22, aux:19, cli:15, pen:0, apr:20, rec:2, dias:1},
+  '7d':{n:'Últimos 7 días', rutas:118, aux:24, cli:61, pen:7, apr:101, rec:10, dias:7},
+  '30d':{n:'Últimos 30 días', rutas:468, aux:25, cli:204, pen:7, apr:417, rec:44, dias:30},
+  mes:{n:'Mes actual', rutas:431, aux:25, cli:190, pen:7, apr:381, rec:43, dias:23},
+};
+const RANK = [
+  {a:'Auxiliar de prueba 06', n:41, r:6}, {a:'Auxiliar de prueba 02', n:39, r:2}, {a:'Auxiliar de prueba 09', n:37, r:4},
+  {a:'Auxiliar de prueba 03', n:36, r:3}, {a:'Auxiliar de prueba 07', n:34, r:5}, {a:'Auxiliar de prueba 01', n:33, r:1},
+  {a:'Auxiliar de prueba 04', n:31, r:0}, {a:'Auxiliar de prueba 10', n:29, r:7},
+];
+const MOTIVOS_TAB = [['Fuera de tolerancia',17],['Soportes incompletos',11],['Devolución sin soporte físico',8],['Envío no válido o suplantación',5],['Datos del manifiesto no coinciden',3]];
+const TIEMPOS = [{aud:'Auditor de prueba 1', m:{n:96, min:38}, t:{n:84, min:61}}, {aud:'Auditor de prueba 2', m:{n:88, min:44}, t:{n:79, min:57}}];
+
+/* ===================== PARTE B · App de lienzo interna ===================== */
+const ROLES = {
+  aud:{n:'Auditor de control', u:'Auditor de prueba 1', nav:['bandeja','rechazados','consulta'], ini:'bandeja'},
+  inf:{n:'Auxiliar de información', u:'Usuario de información de prueba', nav:['consulta','rechazados','tablero'], ini:'consulta'},
+  coo:{n:'Coordinador o jefe', u:'Coordinador de prueba', nav:['tablero'], ini:'tablero'},
+  adm:{n:'Administrador del personal', u:'Administrador de prueba', nav:['auxiliares'], ini:'auxiliares'},
+  caja:{n:'Sin rol (Caja o auxiliar de distribución)', u:'Usuario de prueba sin rol', nav:[], ini:'sinacceso'},
+};
+const NAV_N = {bandeja:'Bandeja de pendientes', rechazados:'Envíos rechazados por validación', consulta:'Consulta', tablero:'Tablero', auxiliares:'Personal de auxiliares'};
+const A = {parte:'a', rol:'aud', pant:'bandeja', sel:null, volver:'bandeja', movil:false, estado:'normal', sim:'ok', modal:null, msg:null, cargando:null,
+  f:{b:{q:'',tipo:'',marca:'todas',desde:'',hasta:''}, r:{q:'',desde:'',hasta:'',soloPend:false}, c:{modo:'manif', q:'', buscado:false, err:'', desde:'2026-10-24', hasta:'2026-11-23', ruta:'', aux:'', estado:''}, t:{per:'hoy', ruta:'', aux:'', est:'', op:'OP-PILOTO', ver:0}, x:{q:'', inact:false}},
+  tab:'resumen', dic:{conf:false, motivo:'', coment:'', err:''}, prev:null};
+
+const chipEstado = e => `<span class="chip ${e==='PENDIENTE'?'pen':e==='APROBADO'?'apr':'rec'}">${e==='PENDIENTE'?'⏳ ':e==='APROBADO'?'✔ ':'✖ '}${e}</span>`;
+const chipTol = '<span class="chip tol">⚠ Fuera de tolerancia</span>';
+const chipDup = '<span class="chip neu">⧉ Posible duplicado</span>';
+const chipVig = '<span class="chip vig">Vigente</span>';
+const difTexto = d => d===0 ? 'Cuadrado' : (d>0 ? 'Sobra ' : 'Falta ') + COP(Math.abs(d));
+const lbl = (id, t, req) => `<label for="${id}">${t}${req?' <span aria-hidden="true">*</span><span class="sr">(obligatorio)</span>':''}</label>`;
+
+/* ---------- componentes ---------- */
+function cmpEncabezado(){
+  return `<header class="enc">${window.__LOGO__}<span class="tit">Legalización de caja · Cali</span><span class="usr"><b>${esc(ROLES[A.rol].u)}</b>${esc(ROLES[A.rol].n)}</span></header>`;
+}
+function conteoPend(){ return LEGS.filter(x=>x.est==='PENDIENTE' && (x.vig||x.dup)).length; }
+function cmpNavegacion(){
+  const items = ROLES[A.rol].nav;
+  if (!items.length) return `<nav class="nav" aria-label="Navegación principal"></nav>`;
+  return `<nav class="nav" aria-label="Navegación principal">${items.map(k=>{
+    const cur = A.pant===k || (A.pant==='detalle' && A.volver===k) || (A.pant==='previa' && A.volver===k);
+    const nombre = k==='consulta' && A.rol==='inf' ? 'Consulta e impresión' : NAV_N[k];
+    return `<button data-act="nav" data-p="${k}" ${cur?'aria-current="page"':''}>${esc(nombre)}${k==='bandeja'?`<span class="cont" aria-label="${conteoPend()} pendientes">${conteoPend()}</span>`:''}</button>`;
+  }).join('')}<div class="pie-nav">Cada rol ve solo lo suyo.</div></nav>`;
+}
+function cmpMensaje(){
+  if (!A.msg) return '';
+  const m = A.msg, ico = {ok:'✔', err:'✖', adv:'⚠', inf:'ℹ'}[m.t];
+  return `<div class="msg ${m.t}" role="${m.t==='err'?'alert':'status'}"><span aria-hidden="true">${ico}</span><span>${esc(m.txt)}</span><button data-act="cerrarMsg" aria-label="Cerrar mensaje">×</button></div>`;
+}
+function cmpCargando(){ return A.cargando ? `<div class="cargando" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><span>${esc(A.cargando)}</span></div>` : ''; }
+function cmpFondoModal(){ return A.modal ? `<div class="fondo-modal"><div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="mdTit">${A.modal.html}</div></div>` : ''; }
+
+/* ---------- pantallas ---------- */
+function scrBandeja(){
+  return `<h1 tabindex="-1">Bandeja de pendientes</h1><p class="sub" id="subBandeja"></p>
+  <div class="fila" role="search" aria-label="Filtros de la bandeja">
+    <div class="campo">${lbl('fbq','Manifiesto')}<input id="fbq" data-f="b.q" inputmode="numeric" maxlength="9" placeholder="Ej.: 420100231" value="${esc(A.f.b.q)}"><span class="ayuda">Empieza por…</span></div>
+    <div class="campo">${lbl('fbt','Tipo de ruta')}<select id="fbt" data-f="b.tipo"><option value="">Todos</option><option ${A.f.b.tipo==='CONTADO'?'selected':''}>CONTADO</option><option ${A.f.b.tipo==='CREDITO'?'selected':''}>CREDITO</option></select></div>
+    <div class="campo">${lbl('fbd','Fecha de operación desde')}<input type="date" id="fbd" data-f="b.desde" value="${A.f.b.desde}"></div>
+    <div class="campo">${lbl('fbh','Fecha de operación hasta')}<input type="date" id="fbh" data-f="b.hasta" value="${A.f.b.hasta}"></div>
+    <div class="campo"><span class="lbl" id="lm">Marcas</span><div class="sw" role="group" aria-labelledby="lm">${[['todas','Todas'],['tol','Fuera de tolerancia'],['dup','Posible duplicado']].map(([v,t])=>`<button data-act="marca" data-v="${v}" aria-pressed="${A.f.b.marca===v}">${t}</button>`).join('')}</div></div>
+    <button class="btn sec" data-act="actualizar">Actualizar bandeja</button>
+  </div>
+  <div id="res">${resBandeja()}</div>`;
+}
+function datosBandeja(){
+  const f = A.f.b;
+  return LEGS.filter(x=> x.est==='PENDIENTE' && (x.vig || x.dup)
+    && (!f.q || x.man.startsWith(f.q)) && (!f.tipo || x.tipo===f.tipo)
+    && (!f.desde || x.fop>=f.desde) && (!f.hasta || x.fop<=f.hasta)
+    && (f.marca==='todas' || (f.marca==='tol' && x.fuera) || (f.marca==='dup' && x.dup)))
+    .sort((a,b)=> a.freg.localeCompare(b.freg));
+}
+function resBandeja(){
+  if (A.estado==='error') return `<div class="aviso err" role="alert">No pudimos cargar la bandeja. Revisa tu conexión e inténtalo de nuevo.<button class="btn sec peq" data-act="reintentar">Reintentar</button></div>`;
+  const d = A.estado==='vacio' ? [] : datosBandeja(); const hayFiltro = A.f.b.q||A.f.b.tipo||A.f.b.desde||A.f.b.hasta||A.f.b.marca!=='todas';
+  const sub = document.getElementById('subBandeja'); if (sub) sub.textContent = `${d.length} ${d.length===1?'pendiente':'pendientes'} de tu revisión · de la más antigua a la más reciente`;
+  if (!d.length) return hayFiltro && A.estado!=='vacio'
+    ? `<div class="vacio"><p>No hay legalizaciones que coincidan con los filtros.</p><button class="btn sec" data-act="limpiarB">Limpiar filtros</button></div>`
+    : `<div class="vacio"><p>No hay legalizaciones pendientes.</p><p>Te avisaremos por correo cuando llegue una nueva.</p></div>`;
+  return `<div class="cab-lista" aria-hidden="true"><span>Manifiesto</span><span>Versión</span><span>Operación y ruta</span><span>Auxiliar</span><span>Dif. contado</span><span>Dif. crédito</span><span></span></div>` + d.map(x=>`
+    <article class="item" aria-label="Manifiesto ${x.man}">
+      <div><div class="m">${x.man}</div><div class="marcas">${x.fuera?chipTol:''}${x.dup?chipDup:''}${x.c10==='SI'?'<span class="chip inf">Control $ 10M: SÍ</span>':''}</div><small>Registrada ${fh(x.freg)}</small></div>
+      <div>v${x.ver}</div>
+      <div>${fecha(x.fop)}<small>${x.ruta} · ${x.tipo}${x.mixto?' + crédito mixto':''}</small></div>
+      <div>${esc(x.auxNombre)}</div>
+      <div>${x.vmC!==null?`<b>${difTexto(x.dC)}</b>`:'<span class="ayuda">No aplica</span>'}</div>
+      <div>${x.vmK!==null?`<b>${difTexto(x.dK)}</b>`:'<span class="ayuda">No aplica</span>'}</div>
+      <div><button class="btn" data-act="abrir" data-id="${x.id}" data-v="bandeja" aria-label="Revisar manifiesto ${x.man}">Revisar</button></div>
+    </article>`).join('');
+}
+
+function tablaLineas(tl, L){
+  const R = L.filter(x=>x.tl===tl); if (!R.length) return '<p class="ayuda">Esta legalización no tiene filas de este componente.</p>';
+  const col = {
+    EFE:[['Tipo','tipo'],['Denominación',r=>COP(r.den)],['Cantidad','cant','n'],['Valor',r=>COP(r.valor),'n']],
+    DEV:[['Cliente',r=>`${r.cod} · ${r.nom}`],['Estado de la mercancía',r=>`<span class="chip ${r.est==='MAL'?'rec':'apr'}">${r.est==='MAL'?'✖':'✔'} ${r.est}</span>`],['Valor',r=>COP(r.valor),'n']],
+    CON:[['Cliente',r=>`${r.cod} · ${r.nom}`],['Tipo de consignación','tcon'],['Valor',r=>COP(r.valor),'n']],
+    RET:[['Cliente',r=>`${r.cod} · ${r.nom}`],['Valor',r=>COP(r.valor),'n']],
+    NC:[['Cliente',r=>`${r.cod} · ${r.nom}`],['Factura','fac'],['Valor',r=>COP(r.valor),'n']],
+    DES:[['Cliente',r=>`${r.cod} · ${r.nom}`],['Valor',r=>COP(r.valor),'n']],
+    FSK:[['Cliente',r=>`${r.cod} · ${r.nom}`],['Número SK','sk'],['Valor',r=>COP(r.valor),'n']],
+    SDI:[['Cliente',r=>`${r.cod} · ${r.nom}`],['Factura','fac'],['Valor (resta)',r=>COP(r.valor),'n']],
+    DCE:[['Cliente',r=>`${r.cod} · ${r.nom}`],['Factura','fac'],['Valor',r=>COP(r.valor),'n']],
+    C10:[['Código','cod'],['Nombre del cliente','nom'],['Monto recaudado',r=>COP(r.valor),'n']],
+    CRE:[['Componente','comp'],['Cliente',r=>`${r.cod} · ${r.nom}`],['Factura','fac'],['Valor',r=>COP(r.valor),'n'],['Afecta el balance',r=>r.afecta==='SUMA'?'Sí':'No (informativo)']],
+    SME:[['Referencia','ref'],['Cantidad','cant','n'],['Observación',r=>esc(r.obs||'—')]],
+  }[tl];
+  const tot = R.reduce((s,r)=>s+(r.valor||0),0);
+  return `<div class="scroll"><table class="tabla"><caption class="sr">${COMP_NOMBRE[tl]}: ${R.length} filas</caption><thead><tr>${col.map(c=>`<th scope="col" class="${c[2]||''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${col.map(c=>`<td class="${c[2]||''}">${typeof c[1]==='function'?c[1](r):esc(r[c[1]])}</td>`).join('')}</tr>`).join('')}</tbody>
+  ${tl!=='SME'?`<tfoot><tr><td colspan="${col.length-(tl==='CRE'?2:1)}"><b>Total (${R.length} ${R.length===1?'fila':'filas'})</b></td><td class="num"><b>${COP(tot)}</b></td>${tl==='CRE'?'<td></td>':''}</tr></tfoot>`:''}</table></div>`;
+}
+function resumenComp(x){
+  return `<div class="scroll"><table class="tabla"><caption class="sr">Resumen por componente</caption><thead><tr><th scope="col">Componente</th><th scope="col" class="num">Filas</th><th scope="col" class="num">Subtotal</th><th scope="col">Efecto en el balance</th></tr></thead><tbody>
+  ${ORDEN_COMP.map(tl=>{ const R = x.lineas.filter(l=>l.tl===tl); const s = R.reduce((a,r)=>a+(r.valor||0),0);
+    const ef = tl==='CRE' ? 'Suma (los informativos no)' : AFECTA[tl]==='SUMA'?'Suma':AFECTA[tl]==='RESTA'?'Resta':'No afecta (informativo)';
+    return `<tr><td>${COMP_NOMBRE[tl]}</td><td class="num">${R.length}</td><td class="num">${tl==='SME'?'—':R.length?COP(s):'—'}</td><td>${R.length||tl==='C10'?ef:'<span class="ayuda">Sin filas</span>'}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function tarjetaBalance(x, tipo){
+  const esC = tipo==='C'; const vm = esC?x.vmC:x.vmK, tot = esC?x.totC:x.totK, d = esC?x.dC:x.dK;
+  const r = resultado(d), fuera = Math.abs(d)>1000;
+  return `<section class="tarjeta bal" aria-labelledby="bal${tipo}"><h3 id="bal${tipo}">Balance de ${esC?'contado':'crédito'}</h3>
+   <dl class="dl"><dt>Valor del manifiesto</dt><dd>${COP(vm)}</dd><dt>Total legalizado</dt><dd>${COP(tot)}</dd><dt>Diferencia</dt><dd>${difTexto(d)}</dd>
+   <dt>Resultado</dt><dd><span class="chip ${r==='CUADRADO'?'apr':'neu'}">${r==='CUADRADO'?'✔':r==='SOBRA'?'▲':'▼'} ${r}</span> ${fuera?chipTol:'<span class="ayuda">Dentro de ± $ 1.000</span>'}</dd></dl></section>`;
+}
+function panelDictamen(x){
+  const sim = A.sim; const d = A.dic;
+  if (x.est!=='PENDIENTE') return `<aside class="dictamen" aria-labelledby="hDic"><h2 id="hDic">Dictamen</h2>
+    <p>${chipEstado(x.est)}</p><dl class="dl"><dt>Auditor</dt><dd>${esc(x.aud||'—')}</dd><dt>Fecha de validación</dt><dd>${fh(x.fval)}</dd>${x.motivo?`<dt>Motivo</dt><dd>${esc(x.motivo)}</dd>`:''}<dt>Comentario</dt><dd>${esc(x.coment||'Sin comentario')}</dd></dl>
+    <p class="ayuda" style="margin-top:12px">Esta legalización ya fue dictaminada. Solo puedes consultarla.</p></aside>`;
+  if (A.rol!=='aud') return `<aside class="dictamen" aria-labelledby="hDic"><h2 id="hDic">Dictamen</h2><p>${chipEstado('PENDIENTE')}</p><p class="ayuda">Un auditor de control dictamina esta legalización. Tú puedes consultarla${A.rol==='inf'?' e imprimir sus formatos':''}.</p>${botonesImprimir(x)}</aside>`;
+  return `<aside class="dictamen" aria-labelledby="hDic"><h2 id="hDic">Dictamen</h2>
+   ${x.fuera?'<div class="aviso adv" role="status">⚠ Esta legalización está fuera de tolerancia.</div>':''}
+   ${A.dic.err?`<div class="aviso err" role="alert">✖ <span>${esc(A.dic.err)}${A.sim==='conc'?' <button class="btn sec peq" data-act="actualizarYVolver" style="margin-top:8px">Actualizar bandeja</button>':''}</span></div>`:''}
+   <label class="chk" for="dcConf"><input type="checkbox" id="dcConf" data-d="conf" ${d.conf?'checked':''}> <span>Confirmo la identidad del auxiliar y los soportes físicos <small class="ayuda">(obligatorio para aprobar)</small></span></label>
+   <div class="campo" style="margin:8px 0">${lbl('dcMot','Motivo del rechazo')}<select id="dcMot" data-d="motivo"><option value="">Selecciona un motivo</option>${CAUSALES.map(c=>`<option ${d.motivo===c?'selected':''}>${esc(c)}</option>`).join('')}</select><span class="ayuda">Obligatorio solo al rechazar.</span></div>
+   <div class="campo" style="margin:8px 0">${lbl('dcCom','Comentario (opcional al aprobar)')}<textarea id="dcCom" data-d="coment" aria-describedby="dcErr">${esc(d.coment)}</textarea><span class="ayuda">Obligatorio al rechazar; lo verá el equipo de información.</span></div>
+   <div class="err" id="dcErr" role="alert">${esc(A.dic.msgCampo||'')}</div>
+   <div class="acc" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><button class="btn peligro" data-act="rechazar">Rechazar</button><button class="btn" data-act="aprobar">Aprobar</button></div>
+  </aside>`;
+}
+function botonesImprimir(x){
+  if (A.rol!=='inf') return '';
+  return `<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${tieneContado(x)?`<button class="btn" data-act="previa" data-f="F-0073">Imprimir contado (F-0073)</button>`:''}${tieneCredito(x)?`<button class="btn ${tieneContado(x)?'sec':''}" data-act="previa" data-f="F-0092">Imprimir crédito (F-0092)</button>`:''}
+  ${x.mixto?'<p class="ayuda">Ruta mixta: salen los dos formatos.</p>':''}</div>`;
+}
+function scrDetalle(){
+  const x = legPorId(A.sel); if (!x) return '<p>No encontramos la legalización.</p>';
+  const comps = ORDEN_COMP.filter(tl=> x.lineas.some(l=>l.tl===tl));
+  const tabs = [['resumen','Resumen'], ...comps.map(tl=>[tl, `${COMP_NOMBRE[tl].replace('Control de $ 10.000.000','Control $ 10M')} (${x.lineas.filter(l=>l.tl===tl).length})`])];
+  if (!tabs.some(t=>t[0]===A.tab)) A.tab = 'resumen';
+  const volverTxt = A.volver==='consulta' ? 'Volver a la consulta' : 'Volver a la bandeja';
+  const c10 = x.c10!=='NO_APLICA' ? `<section class="tarjeta" aria-labelledby="hC10"><h3 id="hC10">Control de recaudo en efectivo de $ 10.000.000 o más</h3><p><span class="chip ${x.c10==='SI'?'pen':'neu'}" style="font-size:16px">${x.c10==='SI'?'⚠ Respuesta: SÍ':'Respuesta: NO'}</span></p>${x.c10==='SI'?tablaLineas('C10',x.lineas):'<p class="ayuda">No se registraron clientes.</p>'}</section>`:'';
+  return `<button class="btn sec peq" data-act="volver">← ${volverTxt}</button>
+  <h1 tabindex="-1" style="margin-top:12px">Manifiesto ${x.man}</h1>
+  <p class="sub" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">Versión ${x.ver} ${x.vig?chipVig:''} ${chipEstado(x.est)} ${x.fuera?chipTol:''} ${x.dup?chipDup:''}</p>
+  ${x.dup?`<div class="aviso inf" role="status">ℹ <span>Ya existe una versión vigente de este manifiesto. Rechaza la versión que no corresponda; si es una suplantación, usa el motivo «Envío no válido o suplantación».</span></div>`:''}
+  <div class="det"><div>
+    <div class="grid g2"><section class="tarjeta" aria-labelledby="hGen"><h3 id="hGen">Datos generales</h3><dl class="dl">
+      <dt>Fecha de operación</dt><dd>${fecha(x.fop)}</dd><dt>Registrada</dt><dd>${fh(x.freg)}</dd><dt>Ruta</dt><dd>${x.ruta}</dd><dt>Tipo de ruta</dt><dd>${x.tipo}${x.mixto?' con crédito mixto':''}</dd>
+      <dt>Auxiliar</dt><dd>${esc(x.auxNombre)}</dd><dt>Cédula</dt><dd>${x.ced}</dd><dt>Canal</dt><dd>Formulario temporal</dd><dt>Id del envío</dt><dd>${x.idOrigen}</dd></dl></section>
+      <div class="grid">${x.vmC!==null?tarjetaBalance(x,'C'):''}${x.vmK!==null?tarjetaBalance(x,'K'):''}</div></div>
+    ${c10?`<div style="margin-top:16px">${c10}</div>`:''}
+    <div class="tabs" role="tablist" aria-label="Componentes">${tabs.map(t=>`<button role="tab" data-act="tab" data-t="${t[0]}" aria-selected="${A.tab===t[0]}">${esc(t[1])}</button>`).join('')}</div>
+    <div role="tabpanel">${A.tab==='resumen'?resumenComp(x):tablaLineas(A.tab,x.lineas)}</div>
+    <section class="tarjeta" style="margin-top:16px"><h3>Observaciones del auxiliar</h3><p>${esc(x.obsAux||'Sin observaciones.')}</p></section>
+  </div>${panelDictamen(x)}</div>${A.rol==='aud'&&x.est==='PENDIENTE'?'<div class="barra-fija"><button class="btn" data-act="irDictamen">Ir al dictamen</button></div>':''}`;
+}
+
+function scrRechazados(){
+  return `<h1 tabindex="-1">Envíos rechazados por validación</h1><p class="sub">Envíos que no pasaron la revisión automática y no se convirtieron en legalización. Úsalos para avisar al auxiliar que reenvíe. Solo lectura.</p>
+  <div class="fila" role="search"><div class="campo">${lbl('frq','Manifiesto')}<input id="frq" data-f="r.q" value="${esc(A.f.r.q)}" placeholder="Ej.: 420100228"></div>
+  <div class="campo">${lbl('frd','Fecha desde')}<input type="date" id="frd" data-f="r.desde" value="${A.f.r.desde}"></div><div class="campo">${lbl('frh','Fecha hasta')}<input type="date" id="frh" data-f="r.hasta" value="${A.f.r.hasta}"></div>
+  <label class="chk"><input type="checkbox" data-f="r.soloPend" ${A.f.r.soloPend?'checked':''}> Solo los que faltan por atender</label></div><div id="res">${resRechazados()}</div>`;
+}
+function resRechazados(){
+  const f = A.f.r; const d = RECHAZADOS.filter(r=>(!f.q||r.man.startsWith(f.q))&&(!f.desde||r.f.slice(0,10)>=f.desde)&&(!f.hasta||r.f.slice(0,10)<=f.hasta)&&(!f.soloPend||!r.at));
+  if (!d.length) return `<div class="vacio"><p>No hay envíos rechazados que coincidan con los filtros.</p><button class="btn sec" data-act="limpiarR">Limpiar filtros</button></div>`;
+  return `<div class="scroll"><table class="tabla"><caption class="sr">Envíos rechazados por validación</caption><thead><tr><th scope="col">Fecha</th><th scope="col">Manifiesto</th><th scope="col">Motivos</th><th scope="col">Id del envío en Forms</th><th scope="col">Atención</th></tr></thead><tbody>${d.map(r=>`<tr><td>${fh(r.f)}</td><td><b>${esc(r.man)}</b></td><td><ul style="margin:0;padding-left:18px">${r.mot.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></td><td>${r.idEnvio}</td><td>${r.at?`<span class="chip apr">✔ Atendido</span><small class="ayuda" style="display:block">${r.at}</small>`:'<span class="chip pen">⏳ Por atender</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function scrConsulta(){
+  const c = A.f.c;
+  return `<h1 tabindex="-1">${A.rol==='inf'?'Consulta e impresión':'Consulta'}</h1><p class="sub">Busca un manifiesto y revisa todas sus versiones.</p>
+  <div class="sw" role="group" aria-label="Tipo de búsqueda" style="margin-bottom:16px"><button data-act="modoC" data-v="manif" aria-pressed="${c.modo==='manif'}">Por manifiesto</button><button data-act="modoC" data-v="filtros" aria-pressed="${c.modo==='filtros'}">Con filtros</button></div>
+  ${c.modo==='manif' ? `<form class="fila" data-form="buscarManif"><div class="campo">${lbl('fcq','Manifiesto (9 dígitos)',1)}<input id="fcq" data-f="c.q" inputmode="numeric" maxlength="12" value="${esc(c.q)}" ${c.err?'aria-invalid="true"':''} aria-describedby="fcqE"><span class="err" id="fcqE" role="alert">${esc(c.err)}</span></div><button class="btn" type="submit">Buscar</button></form>`
+  : `<div class="fila"><div class="campo">${lbl('fcd','Fecha de operación desde')}<input type="date" id="fcd" data-f="c.desde" value="${c.desde}"></div><div class="campo">${lbl('fch','Hasta')}<input type="date" id="fch" data-f="c.hasta" value="${c.hasta}"></div>
+    <div class="campo">${lbl('fcr','Ruta')}<select id="fcr" data-f="c.ruta"><option value="">Todas</option>${RUTAS.map(r=>`<option ${c.ruta===r?'selected':''}>${r}</option>`).join('')}</select></div>
+    <div class="campo">${lbl('fca','Cédula del auxiliar')}<input id="fca" data-f="c.aux" inputmode="numeric" value="${esc(c.aux)}" placeholder="Ej.: 1000000003"><span class="ayuda">Empieza por…</span></div>
+    <div class="campo">${lbl('fce','Estado')}<select id="fce" data-f="c.estado"><option value="">Todos</option><option>PENDIENTE</option><option>APROBADO</option><option>RECHAZADO</option></select></div></div><p class="ayuda" style="margin-top:-8px">Cada consulta muestra como máximo 3 meses de operación.</p>`}
+  <div id="res">${resConsulta()}</div>`;
+}
+function resConsulta(){
+  const c = A.f.c; let d;
+  if (c.modo==='manif'){
+    if (!c.buscado) return '<div class="vacio"><p>Escribe el número del manifiesto y elige Buscar.</p></div>';
+    d = LEGS.filter(x=>x.man===c.q).sort((a,b)=>b.ver-a.ver);
+    if (!d.length) return '<div class="vacio"><p>No se encontró una legalización con ese manifiesto.</p></div>';
+  } else {
+    d = LEGS.filter(x=>x.fop>=c.desde && x.fop<=c.hasta && (!c.ruta||x.ruta===c.ruta) && (!c.aux||x.ced.startsWith(c.aux)) && (!c.estado||x.est===c.estado)).sort((a,b)=>b.freg.localeCompare(a.freg));
+    if (!d.length) return '<div class="vacio"><p>No hay legalizaciones que coincidan con los filtros.</p></div>';
+  }
+  return `<p class="ayuda" role="status">${d.length} ${d.length===1?'resultado':'resultados'}${c.modo==='manif'?' · '+d.length+(d.length===1?' versión':' versiones')+' del manifiesto '+c.q:''}</p>
+  <div class="scroll"><table class="tabla"><caption class="sr">Versiones encontradas</caption><thead><tr><th scope="col">Manifiesto</th><th scope="col">Versión</th><th scope="col">Estado</th><th scope="col">Registrada</th><th scope="col">Auditor</th><th scope="col">Validada</th><th scope="col">Motivo</th><th scope="col"><span class="sr">Acciones</span></th></tr></thead><tbody>
+  ${d.map(x=>`<tr><td><b>${x.man}</b><br><span class="ayuda">${x.ruta}</span></td><td>${x.ver} ${x.vig?chipVig:''}</td><td>${chipEstado(x.est)}${x.dup?'<br>'+chipDup:''}${x.fuera&&x.est==='PENDIENTE'?'<br>'+chipTol:''}</td><td>${fh(x.freg)}</td><td>${esc(x.aud||'—')}</td><td>${x.fval?fh(x.fval):'—'}</td><td>${esc(x.motivo||'—')}</td><td style="white-space:nowrap"><button class="btn sec peq" data-act="abrir" data-id="${x.id}" data-v="consulta" aria-label="Ver detalle del manifiesto ${x.man} versión ${x.ver}">Ver detalle</button>${A.rol==='inf'?` ${tieneContado(x)?`<button class="btn peq" data-act="previaDirecta" data-id="${x.id}" data-f="F-0073" aria-label="Imprimir contado F-0073, manifiesto ${x.man} versión ${x.ver}">Imprimir contado</button>`:''} ${tieneCredito(x)?`<button class="btn peq" data-act="previaDirecta" data-id="${x.id}" data-f="F-0092" aria-label="Imprimir crédito F-0092, manifiesto ${x.man} versión ${x.ver}">Imprimir crédito</button>`:''}`:''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function hojasFormato(x, fmt){
+  const esC = fmt==='F-0073'; const L = x.lineas;
+  const filas = [];
+  const sec = t => filas.push(`<tr><td class="sec" colspan="4">${t}</td></tr>`);
+  const fila = (a,b,c,d) => filas.push(`<tr><td>${a}</td><td>${b}</td><td>${c}</td><td class="n">${d}</td></tr>`);
+  if (esC){
+    sec('Efectivo — billetes y monedas'); L.filter(l=>l.tl==='EFE').forEach(l=>fila(l.tipo, COP(l.den), l.cant, COP(l.valor)));
+    ['DEV','CON','RET','NC','DES','FSK','SDI','DCE'].forEach(tl=>{ const R = L.filter(l=>l.tl===tl); if (!R.length) return; sec(COMP_NOMBRE[tl]+(tl==='SDI'?' (resta)':'')); R.forEach(l=>fila(`${l.cod}`, l.est||l.tcon||l.fac||l.sk||'', l.fac&&tl==='DCE'?'Factura '+l.fac:'', COP(l.valor))); });
+    const c10 = L.filter(l=>l.tl==='C10'); sec('Control de $ 10.000.000 o más: '+(x.c10==='SI'?'SÍ':'NO')); c10.forEach(l=>fila(l.cod, l.nom, '', COP(l.valor)));
+  } else {
+    sec('Crédito'); L.filter(l=>l.tl==='CRE').forEach(l=>fila(l.cod, l.comp, l.fac, COP(l.valor)+(l.afecta==='NO'?' (inf.)':'')));
+  }
+  const por = 20, pags = []; for (let i=0;i<filas.length;i+=por) pags.push(filas.slice(i,i+por)); if (!pags.length) pags.push([]);
+  const mar = x.est==='PENDIENTE' ? '<div class="marca-agua pen">PENDIENTE DE VALIDACIÓN</div>' : x.est==='RECHAZADO' ? '<div class="marca-agua">RECHAZADO</div>' : '';
+  const tot = esC ? x.totC : x.totK, vm = esC ? x.vmC : x.vmK, d = esC ? x.dC : x.dK;
+  return pags.map((p,i)=>`<div class="hoja" role="group" aria-label="Página ${i+1} de ${pags.length}">${mar}<h4>${fmt} · ${esC?'Legalización de caja — Contado':'Legalización de caja — Crédito'}</h4>
+    <table><tr><td>Manifiesto <b>${x.man}</b></td><td>Versión impresa <b>${x.ver}</b></td><td>Fecha de operación <b>${fecha(x.fop)}</b></td></tr><tr><td>Ruta <b>${x.ruta}</b></td><td>Auxiliar <b>${esc(x.auxNombre)}</b></td><td>Cédula <b>${x.ced}</b></td></tr></table>
+    <table><thead><tr><th>Código / tipo</th><th>Detalle</th><th>Referencia</th><th>Valor</th></tr></thead><tbody>${p.join('')}</tbody></table>
+    ${i===pags.length-1?`<table><tr><td>Valor del manifiesto <b>${COP(vm)}</b></td><td>Total legalizado <b>${COP(tot)}</b></td><td>Diferencia <b>${difTexto(d)}</b></td></tr><tr><td colspan="3">${x.est==='APROBADO'?`Validó <b>${esc(x.aud)}</b> el ${fh(x.fval)}`:'Sin validar'} · Observaciones del auxiliar: ${esc(x.obsAux||'—')}</td></tr><tr><td colspan="3" style="height:44px;vertical-align:top">Recibido por Caja (nombre, firma y fecha): </td></tr></table>`:''}
+    <div style="position:absolute;bottom:6px;right:12px;font-size:10px">Página ${i+1} de ${pags.length}</div></div>`).join('');
+}
+function scrPrevia(){
+  const x = legPorId(A.sel), fmt = A.prev||'F-0073';
+  return `<button class="btn sec peq" data-act="volver">← ${A.directa?'Volver a la consulta':'Volver al detalle'}</button><h1 tabindex="-1" style="margin-top:12px">Vista previa del ${fmt}</h1>
+  <p class="sub">Manifiesto ${x.man} · versión ${x.ver} · ${fmt==='F-0073'?'contado':'crédito'}. El formato muestra todas las filas registradas${x.est!=='APROBADO'?' y lleva la marca de '+(x.est==='PENDIENTE'?'«PENDIENTE DE VALIDACIÓN»':'«RECHAZADO»')+' en cada página':''}.</p>
+  <div class="fila"><button class="btn" data-act="descargar">Descargar PDF</button>${tieneContado(x)&&tieneCredito(x)?`<button class="btn sec" data-act="previa" data-f="${fmt==='F-0073'?'F-0092':'F-0073'}">Ver ${fmt==='F-0073'?'F-0092 (crédito)':'F-0073 (contado)'}</button>`:''}</div>
+  <p class="ayuda">El archivo no se guarda en la solución. Descárgalo y ábrelo en tu equipo para imprimirlo en A5.</p>
+  <div class="hoja-wrap" aria-label="Visor de PDF"><div class="visor-barra"><span>${fmt}_${x.man}_v${x.ver}.pdf</span><span style="margin-left:auto">Vista previa</span></div>${hojasFormato(x,fmt)}</div>`;
+}
+
+function scrTablero(){
+  const t = A.f.t;
+  return `<h1 tabindex="-1">Tablero</h1><p class="sub">Indicadores del proceso. Solo lectura y sin metas. Cifras de ejemplo.</p>
+  <div class="fila" role="search" aria-label="Filtros del tablero">
+   <div class="campo">${lbl('ftp','Período')}<select id="ftp" data-f="t.per">${Object.entries(PERIODOS).map(([k,v])=>`<option value="${k}" ${t.per===k?'selected':''}>${v.n}</option>`).join('')}</select></div>
+   <div class="campo">${lbl('ftr','Ruta')}<select id="ftr" data-f="t.ruta"><option value="">Todas</option>${RUTAS.map(r=>`<option ${t.ruta===r?'selected':''}>${r}</option>`).join('')}</select></div>
+   <div class="campo">${lbl('fta','Auxiliar')}<select id="fta" data-f="t.aux"><option value="">Todos</option>${AUX.filter(a=>a.activo).map(a=>`<option ${t.aux===a.nombre?'selected':''}>${a.nombre}</option>`).join('')}</select></div>
+   <div class="campo">${lbl('fte','Estado')}<select id="fte" data-f="t.est"><option value="">Todos</option><option>PENDIENTE</option><option>APROBADO</option><option>RECHAZADO</option></select></div>
+   <div class="campo">${lbl('fto','Operación')}<select id="fto" data-f="t.op"><option>OP-PILOTO</option></select></div>
+   <button class="btn sec" data-act="actTablero">Actualizar</button></div>
+  <div id="res">${resTablero()}</div>`;
+}
+function resTablero(){
+  const t = A.f.t, p = PERIODOS[t.per]; const k = (t.ruta||t.aux||t.est) ? 0.3 : 1; const r = n => Math.max(0, Math.round(n*k));
+  const pen=r(p.pen), apr=r(p.apr), rec=r(p.rec); const dict = apr+rec; const pr = dict? (rec*100/dict).toFixed(1).replace('.',',') : '0,0';
+    const pesos = MOTIVOS_TAB.map(m=>m[1]), sp = pesos.reduce((s,x)=>s+x,0);
+  let base = pesos.map(w=>Math.floor(rec*w/sp)); let falta = rec - base.reduce((s,x)=>s+x,0);
+  pesos.map((w,i)=>[i, (rec*w/sp)-Math.floor(rec*w/sp)]).sort((x,y)=>y[1]-x[1]).slice(0,falta).forEach(([i])=>base[i]++);
+  const motivos = MOTIVOS_TAB.map((m,i)=>[m[0], base[i]]);
+  return `<div class="grid g3" style="margin-bottom:16px">
+    <div class="tarjeta kpi"><div class="n">${r(p.rutas)}</div><div class="l">Rutas legalizadas</div></div>
+    <div class="tarjeta kpi"><div class="n">${r(p.aux)}</div><div class="l">Auxiliares con legalizaciones</div></div>
+    <div class="tarjeta kpi"><div class="n">${r(p.cli)}</div><div class="l">Clientes con novedades</div></div></div>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="tarjeta kpi"><div class="n">${pen}</div><div class="l">${chipEstado('PENDIENTE')}</div></div>
+    <div class="tarjeta kpi"><div class="n">${apr}</div><div class="l">${chipEstado('APROBADO')}</div></div>
+    <div class="tarjeta kpi"><div class="n">${rec}</div><div class="l">${chipEstado('RECHAZADO')}</div></div></div>
+  <div class="grid g2">
+   <section class="tarjeta" aria-labelledby="hTv"><h3 id="hTv">Tiempo de validación (minutos)</h3><p class="ayuda">Desde que se registra hasta que se dictamina. Promedio por auditor y corte: mañana antes de las 12:00 p. m. y tarde desde esa hora (hora de corte por confirmar).</p>
+    <table class="tabla"><caption class="sr">Tiempo de validación por auditor y corte</caption><thead><tr><th scope="col">Auditor</th><th scope="col" class="num">Mañana</th><th scope="col" class="num">Tarde</th></tr></thead><tbody>
+    ${TIEMPOS.map(a=>`<tr><td>${a.aud}</td><td class="num"><b>${a.m.min} min</b><br><span class="ayuda">${r(a.m.n)} legalizaciones</span></td><td class="num"><b>${a.t.min} min</b><br><span class="ayuda">${r(a.t.n)} legalizaciones</span></td></tr>`).join('')}
+    <tr><td><b>Todos</b></td><td class="num"><b>41 min</b></td><td class="num"><b>59 min</b></td></tr></tbody></table></section>
+   <section class="tarjeta" aria-labelledby="hRe"><h3 id="hRe">Rechazo</h3><p class="kpi"><span class="n">${pr} %</span> <span class="l">de las legalizaciones dictaminadas fueron rechazadas (${rec} de ${dict})</span></p>
+    <p class="ayuda">Rechazadas por motivo, como % de las dictaminadas.</p>
+    ${motivos.map(([m,nn_])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(m)}</span><b>${nn_} · ${dict?(nn_*100/dict).toFixed(1).replace('.',','):'0,0'} %</b></div><div class="pista" role="img" aria-label="${esc(m)}: ${nn_} rechazadas, ${dict?(nn_*100/dict).toFixed(1).replace('.',','):'0,0'} % de las dictaminadas"><span class="barra-h" style="display:block;width:${dict?Math.max(nn_?2:0,Math.round(nn_*100/dict)):0}%"></span></div></div>`).join('')}</section></div>
+  <section class="tarjeta" style="margin-top:16px" aria-labelledby="hRk"><h3 id="hRk">Ranking por auxiliar <span class="chip neu">Solo informativo</span></h3><p class="ayuda">Ordenado por número de legalizaciones. No es una meta ni una evaluación.</p>
+   <table class="tabla"><caption class="sr">Ranking informativo por auxiliar</caption><thead><tr><th scope="col">#</th><th scope="col">Auxiliar</th><th scope="col" class="num">Legalizaciones</th><th scope="col" class="num">Rechazadas</th><th scope="col" class="num">% de rechazo</th></tr></thead><tbody>
+   ${RANK.map((a,i)=>`<tr><td>${i+1}</td><td>${a.a}</td><td class="num">${r(a.n)}</td><td class="num">${r(a.r)}</td><td class="num">${a.n?(a.r*100/a.n).toFixed(1).replace('.',','):'0,0'} %</td></tr>`).join('')}</tbody></table></section>
+  <p class="ayuda" style="margin-top:12px">Actualizado hoy a las 3:42 p. m. Las cifras salen del mismo conteo que la lista de legalizaciones.</p>`;
+}
+
+function scrAuxiliares(){
+  const f = A.f.x; const act = AUX.filter(a=>a.activo).length;
+  return `<h1 tabindex="-1">Personal de auxiliares</h1><p class="sub">${act} activos y ${AUX.length-act} inactivo. Solo quienes están activos pueden enviar el formulario de legalización.</p>
+  <div class="fila" role="search"><div class="campo">${lbl('fxq','Buscar por nombre o documento')}<input id="fxq" data-f="x.q" value="${esc(f.q)}" placeholder="Ej.: Auxiliar de prueba 04"></div>
+  <label class="chk"><input type="checkbox" data-f="x.inact" ${f.inact?'checked':''}> Mostrar inactivos</label><button class="btn" data-act="nuevoAux" style="margin-left:auto">Nuevo auxiliar</button></div><div id="res">${resAux()}</div>`;
+}
+function resAux(){
+  const f = A.f.x; const q = f.q.toLowerCase(); const d = AUX.filter(a=>(f.inact||a.activo)&&(!q||a.nombre.toLowerCase().startsWith(q)||a.doc.startsWith(q)));
+  if (!d.length) return `<div class="vacio"><p>No hay auxiliares que coincidan con la búsqueda.</p><button class="btn sec" data-act="limpiarX">Limpiar búsqueda</button></div>`;
+  return `<div class="scroll"><table class="tabla"><caption class="sr">Personal de auxiliares</caption><thead><tr><th scope="col">Nombre</th><th scope="col">Documento</th><th scope="col">Empleador</th><th scope="col">Operación</th><th scope="col">Usuario auditor vinculado</th><th scope="col">Estado</th><th scope="col"><span class="sr">Acciones</span></th></tr></thead><tbody>
+  ${d.map(a=>`<tr><td><b>${a.nombre}</b></td><td>${a.doc}</td><td>${a.emp}</td><td>${a.op}</td><td>${a.vinc||'<span class="ayuda">Sin vínculo</span>'}</td><td><span class="chip ${a.activo?'apr':'neu'}">${a.activo?'✔ Activo':'Inactivo'}</span></td>
+  <td style="white-space:nowrap"><button class="btn sec peq" data-act="editarAux" data-id="${a.id}" aria-label="Editar a ${a.nombre}">Editar</button> <button class="btn sec peq" data-act="${a.activo?'inactivarAux':'reactivarAux'}" data-id="${a.id}" aria-label="${a.activo?'Inactivar':'Reactivar'} a ${a.nombre}">${a.activo?'Inactivar':'Reactivar'}</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function modalAux(id){
+  const a = id ? AUX.find(x=>x.id==id) : {nombre:'',doc:'',tdoc:'CC',cargo:'Auxiliar de distribución',op:'OP-PILOTO',emp:'',vinc:'',activo:true};
+  const m = A.modal.v || {...a}; const e = A.modal.err || {};
+  const campo = (k,l,req=0,ay='')=>`<div class="campo" style="margin-bottom:10px">${lbl('ma_'+k,l,req)}<input id="ma_${k}" data-m="${k}" value="${esc(m[k])}" ${e[k]?'aria-invalid="true"':''} aria-describedby="ma_${k}_e" ${k==='doc'?'inputmode="numeric"':''}>${ay?`<span class="ayuda">${ay}</span>`:''}<span class="err" id="ma_${k}_e" role="alert">${esc(e[k]||'')}</span></div>`;
+  return `<h2 id="mdTit">${id?'Editar auxiliar':'Nuevo auxiliar'}</h2><p class="ayuda">* Campo obligatorio</p>
+  ${campo('nombre','Nombre',1)}${campo('doc','Documento',1,'Solo números, sin puntos ni letras.')}
+  <div class="campo" style="margin-bottom:10px">${lbl('ma_tdoc','Tipo de documento')}<select id="ma_tdoc" data-m="tdoc">${['CC','CE','PPT','PAS'].map(t=>`<option ${m.tdoc===t?'selected':''}>${t}</option>`).join('')}</select></div>
+  ${campo('cargo','Cargo')}${campo('op','Operación',1)}${campo('emp','Empleador',1,'Ej.: Empleador de prueba A')}
+  <div class="campo" style="margin-bottom:10px">${lbl('ma_vinc','Usuario auditor vinculado (opcional)')}<select id="ma_vinc" data-m="vinc"><option value="">Sin vínculo</option>${AUDITORES.map(u=>`<option ${m.vinc===u?'selected':''}>${u}</option>`).join('')}</select><span class="ayuda">Si esta persona también es auditor, no podrá dictaminar sus propias legalizaciones.</span></div>
+  <label class="chk"><input type="checkbox" data-m="activo" ${m.activo?'checked':''}> Activo</label>
+  <div class="acc"><button class="btn sec" data-act="cerrarModal">Cancelar</button><button class="btn" data-act="guardarAux" data-id="${id||''}">Guardar cambios</button></div>`;
+}
+
+function scrSinAcceso(){
+  return `<div class="vacio" style="margin-top:48px"><h1 tabindex="-1" style="font-size:22px">No tienes acceso a esta aplicación</h1><p>Esta aplicación es para el equipo de control, información, coordinación y administración del personal.</p><p>Si crees que es un error, escribe a la mesa de ayuda.</p></div>`;
+}
+
+/* ---------- render ---------- */
+const PANT = {bandeja:scrBandeja, detalle:scrDetalle, rechazados:scrRechazados, consulta:scrConsulta, previa:scrPrevia, tablero:scrTablero, auxiliares:scrAuxiliares, sinacceso:scrSinAcceso};
+function permitida(p){ const r = ROLES[A.rol]; return r.nav.includes(p) || (['detalle','previa'].includes(p) && r.nav.length) || p==='sinacceso'; }
+function renderApp(foco){
+  if (!permitida(A.pant)) A.pant = ROLES[A.rol].ini;
+  const app = document.getElementById('app');
+  app.className = 'app' + (A.movil?' movil':'');
+  app.innerHTML = `${cmpEncabezado()}<div class="cuerpo">${cmpNavegacion()}<main id="contenido">${PANT[A.pant]()}</main></div>${cmpMensaje()}${cmpFondoModal()}${cmpCargando()}`;
+  if (A.pant==='bandeja') resBandeja();
+  if (foco!==false){ const h = app.querySelector('main h1'); if (h) h.focus({preventScroll:true}); }
+  if (A.modal){ const f = app.querySelector('.dialogo input,.dialogo select,.dialogo button'); if (f) f.focus(); }
+}
+function ir(p, extra){ A.pant = p; Object.assign(A, extra||{}); A.msg = null; renderApp(); }
+function msg(t, txt, ms){ A.msg = {t, txt}; renderApp(false); clearTimeout(msg.h); if (ms!==0) msg.h = setTimeout(()=>{ A.msg=null; const m = document.querySelector('.msg'); if (m) m.remove(); }, ms||8000); }
+function cargando(txt, ms, luego){ A.cargando = txt; renderApp(false); setTimeout(()=>{ A.cargando = null; luego && luego(); renderApp(false); }, ms); }
+function refrescar(){ const r = document.getElementById('res'); if (!r) return; const fn = {bandeja:resBandeja, rechazados:resRechazados, consulta:resConsulta, tablero:resTablero, auxiliares:resAux}[A.pant]; if (fn) r.innerHTML = fn(); }
+function setPath(o, path, v){ const k = path.split('.'); let t = o; for (let i=0;i<k.length-1;i++) t = t[k[i]]; t[k[k.length-1]] = v; }
+
+/* dictamen */
+function pedirDictamen(tipo){
+  const x = legPorId(A.sel), d = A.dic; A.dic.err = ''; A.dic.msgCampo = '';
+  if (tipo==='aprobar' && !d.conf){ A.dic.msgCampo = 'Confirma la identidad del auxiliar y los soportes físicos para aprobar.'; renderApp(false); document.getElementById('dcConf')?.focus(); return; }
+  if (tipo==='rechazar' && (!d.motivo || !d.coment.trim())){ A.dic.msgCampo = 'Para rechazar, selecciona un motivo y escribe un comentario.'; renderApp(false); (d.motivo?document.getElementById('dcCom'):document.getElementById('dcMot'))?.focus(); return; }
+  const ap = tipo==='aprobar';
+  A.modal = {html:`<h2 id="mdTit">¿${ap?'Aprobar':'Rechazar'} la legalización del manifiesto ${x.man}?</h2>
+   <p>${ap?'Quedará <b>APROBADA</b> con tu usuario y la fecha de hoy. No podrás cambiar esta decisión.':`Quedará <b>RECHAZADA</b> por «${esc(d.motivo)}». Se avisará a los auditores y a información, y el auxiliar podrá reenviar una versión corregida. No podrás cambiar esta decisión.`}</p>
+   ${d.coment.trim()?`<p class="ayuda">Comentario: «${esc(d.coment.trim())}»</p>`:''}
+   <div class="acc"><button class="btn sec" data-act="cerrarModal">Cancelar</button><button class="btn ${ap?'':'peligro lleno'}" data-act="confirmarDictamen" data-t="${tipo}">${ap?'Aprobar legalización':'Rechazar legalización'}</button></div>`};
+  renderApp(false);
+}
+function confirmarDictamen(tipo){
+  A.modal = null; const x = legPorId(A.sel);
+  cargando('Registrando el dictamen…', 900, ()=>{
+    const s = A.sim;
+    if (s==='ok'){
+      x.est = tipo==='aprobar' ? 'APROBADO' : 'RECHAZADO'; x.aud = ROLES.aud.u; x.fval = '2026-11-23T15:50'; x.motivo = tipo==='rechazar' ? A.dic.motivo : ''; x.coment = A.dic.coment.trim();
+      if (tipo==='rechazar' && x.dup===1){} // la marca de duplicado se conserva
+      A.dic = {conf:false, motivo:'', coment:'', err:''}; A.pant = A.volver==='consulta' ? 'consulta' : 'bandeja'; A.estado='normal';
+      A.msg = {t:'ok', txt:`Legalización ${x.man} ${tipo==='aprobar'?'aprobada':'rechazada'}. ${tipo==='aprobar'?'Ya no aparece en la bandeja.':'Se avisó a los auditores y a información.'}`};
+      setTimeout(()=>{ A.msg=null; const m=document.querySelector('.msg'); if(m) m.remove(); }, 8000);
+    } else A.dic.err = {conc:'Esta legalización ya fue dictaminada o fue reemplazada por otra versión. Actualiza la bandeja.', seg:'No puedes dictaminar legalizaciones de tu propia cédula.', perm:'No tienes permiso para dictaminar. Si crees que es un error, escribe a la mesa de ayuda.', fallo:'No pudimos registrar el dictamen. Revisa tu conexión e inténtalo de nuevo; la legalización sigue pendiente.'}[s];
+  });
+}
+
+/* eventos */
+function guardarAux(id){
+  const m = A.modal.v, e = {};
+  if (!m.nombre.trim()) e.nombre = 'Escribe el nombre del auxiliar.';
+  if (!m.doc.trim()) e.doc = 'Escribe el número de documento.'; else if (!/^\d+$/.test(m.doc.trim())) e.doc = 'El documento debe tener solo números, sin puntos ni letras.';
+  else if (AUX.some(a=>a.doc===m.doc.trim() && String(a.id)!==String(id))) e.doc = 'Ya existe un auxiliar con ese documento.';
+  if (!m.op.trim()) e.op = 'Escribe el código de la operación.';
+  if (!m.emp.trim()) e.emp = 'Escribe el empleador.';
+  if (Object.keys(e).length){ A.modal.err = e; renderApp(false); const k = Object.keys(e)[0]; document.getElementById('ma_'+k)?.focus(); return; }
+  if (id){ Object.assign(AUX.find(a=>a.id==id), {...m, nombre:m.nombre.trim(), doc:m.doc.trim()}); }
+  else AUX.push({...m, id:AUX.length+1, nombre:m.nombre.trim(), doc:m.doc.trim()});
+  A.modal = null; msg('ok', `Auxiliar ${m.nombre.trim()} guardado. Puede registrar legalizaciones desde el próximo envío.`);
+  renderApp(false);
+}
+
+function clickApp(t){
+  const a = t.dataset.act;
+  switch(a){
+    case 'nav': ir(t.dataset.p, {estado:'normal'}); break;
+    case 'abrir': A.dic = {conf:false, motivo:'', coment:'', err:''}; ir('detalle', {sel:t.dataset.id, volver:t.dataset.v, tab:'resumen'}); break;
+    case 'irDictamen': { const d = document.getElementById('hDic'); if (d){ d.scrollIntoView({block:'start'}); document.getElementById('dcConf')?.focus(); } break; }
+    case 'volver': ir(A.pant==='previa' ? (A.directa ? 'consulta' : 'detalle') : A.volver); break;
+    case 'previaDirecta': A.sel = t.dataset.id; A.prev = t.dataset.f; A.directa = true; A.volver = 'consulta'; ir('previa'); break;
+    case 'tab': A.tab = t.dataset.t; renderApp(false); document.querySelector('[role=tab][aria-selected=true]')?.focus(); break;
+    case 'marca': A.f.b.marca = t.dataset.v; renderApp(false); document.querySelector('.sw [aria-pressed=true]')?.focus(); break;
+    case 'actualizar': case 'reintentar': A.estado='normal'; cargando('Cargando legalizaciones…', 700); break;
+    case 'actualizarYVolver': A.dic.err=''; A.pant='bandeja'; A.estado='normal'; cargando('Cargando legalizaciones…', 700); break;
+    case 'limpiarB': A.f.b = {q:'',tipo:'',marca:'todas',desde:'',hasta:''}; renderApp(); break;
+    case 'limpiarR': A.f.r = {q:'',desde:'',hasta:'',soloPend:false}; renderApp(); break;
+    case 'limpiarX': A.f.x = {q:'',inact:false}; renderApp(); break;
+    case 'modoC': A.f.c.modo = t.dataset.v; A.f.c.err=''; renderApp(false); break;
+    case 'aprobar': pedirDictamen('aprobar'); break;
+    case 'rechazar': pedirDictamen('rechazar'); break;
+    case 'confirmarDictamen': confirmarDictamen(t.dataset.t); break;
+    case 'cerrarModal': A.modal = null; renderApp(false); break;
+    case 'cerrarMsg': A.msg = null; renderApp(false); break;
+    case 'previa': A.prev = t.dataset.f; A.directa = false; ir('previa'); break;
+    case 'descargar': msg('ok', `Descargamos ${A.prev}_${legPorId(A.sel).man}_v${legPorId(A.sel).ver}.pdf. Ábrelo para imprimirlo.`); break;
+    case 'actTablero': cargando('Calculando indicadores…', 800); break;
+    case 'nuevoAux': A.modal = {tipo:'aux', v:null, err:null}; A.modal.html = ''; A.modal.id=null; A.modal.v = {nombre:'',doc:'',tdoc:'CC',cargo:'Auxiliar de distribución',op:'OP-PILOTO',emp:'',vinc:'',activo:true}; renderModalAux(null); break;
+    case 'editarAux': A.modal = {tipo:'aux', v:{...AUX.find(x=>x.id==t.dataset.id)}, err:null, id:t.dataset.id}; renderModalAux(t.dataset.id); break;
+    case 'guardarAux': guardarAux(t.dataset.id); break;
+    case 'inactivarAux': { const x = AUX.find(q=>q.id==t.dataset.id);
+      A.modal = {html:`<h2 id="mdTit">¿Inactivar a ${x.nombre}?</h2><p>No podrá enviar nuevas legalizaciones. Sus legalizaciones anteriores se conservan. Puedes reactivarlo cuando lo necesites.</p><div class="acc"><button class="btn sec" data-act="cerrarModal">Cancelar</button><button class="btn" data-act="confirmarInact" data-id="${x.id}">Inactivar auxiliar</button></div>`}; renderApp(false); break; }
+    case 'confirmarInact': { const x = AUX.find(q=>q.id==t.dataset.id); x.activo = false; A.modal = null; renderApp(false); msg('ok', `${x.nombre} quedó inactivo. Sus legalizaciones anteriores se conservan.`); break; }
+    case 'reactivarAux': { const x = AUX.find(q=>q.id==t.dataset.id); x.activo = true; renderApp(false); msg('ok', `${x.nombre} quedó activo. Puede enviar legalizaciones desde el próximo envío.`); break; }
+  }
+}
+function renderModalAux(id){ A.modal.html = modalAux(id); renderApp(false); }
+
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const a = t.dataset.act;
+  if (['sigForms','atrasForms','reiniciarForms','simVal','dispForms'].includes(a)){ e.preventDefault(); clickForms(a, t); return; }
+  e.preventDefault(); if (t.closest('#app')) clickApp(t);
+});
+document.addEventListener('input', e=>{
+  const t = e.target; if (!t.closest('#app')) return;
+  if (t.dataset.f){ setPath(A.f, t.dataset.f, t.type==='checkbox' ? t.checked : t.value); if (t.dataset.f!=='c.q') refrescar(); }
+  else if (t.dataset.d){ A.dic[t.dataset.d] = t.type==='checkbox' ? t.checked : t.value; }
+  else if (t.dataset.m){ A.modal.v[t.dataset.m] = t.type==='checkbox' ? t.checked : t.value; }
+});
+document.addEventListener('change', e=>{
+  const t = e.target; if (!t.closest('#app')) return;
+  if (t.dataset.f && A.pant==='consulta' && t.dataset.f.startsWith('c.')) { setPath(A.f, t.dataset.f, t.value); refrescar(); }
+  if (t.dataset.d==='conf' || t.dataset.d==='motivo'){ A.dic.msgCampo=''; const el = document.getElementById('dcErr'); if (el) el.textContent=''; }
+});
+document.addEventListener('submit', e=>{
+  e.preventDefault(); const c = A.f.c;
+  if (e.target.dataset.form==='buscarManif'){ const q = c.q.trim(); c.q = q; if (!/^\d{9}$/.test(q)){ c.err = 'El manifiesto debe tener 9 dígitos.'; c.buscado=false; } else { c.err=''; c.buscado=true; } renderApp(false); document.getElementById('fcq')?.focus(); }
+});
+document.addEventListener('keydown', e=>{ if (e.key==='Escape' && A.modal){ A.modal = null; renderApp(false); } });
+
+/* ===================== Arranque, barra del prototipo y enlaces profundos ===================== */
+function mostrarParte(p){
+  A.parte = p;
+  document.getElementById('parteA').hidden = p!=='a'; document.getElementById('parteB').hidden = p!=='b'; document.getElementById('simB').hidden = p!=='b';
+  document.getElementById('pA').setAttribute('aria-pressed', p==='a'); document.getElementById('pB').setAttribute('aria-pressed', p==='b');
+  if (p==='b') renderApp(false);
+}
+function iniciar(){
+  document.getElementById('pA').onclick = ()=>mostrarParte('a'); document.getElementById('pB').onclick = ()=>mostrarParte('b');
+  const q = new URLSearchParams(location.search);
+  document.getElementById('selRol').onchange = e=>{ A.rol = e.target.value; A.pant = ROLES[A.rol].ini; A.msg=null; A.modal=null; cargando('Cargando tu información…', 700, ()=>{}); };
+  document.getElementById('selEstado').onchange = e=>{ const v = e.target.value; A.cargando = v==='cargando' ? 'Cargando legalizaciones…' : null; A.estado = v==='cargando' ? 'normal' : v; if (A.pant==='detalle') A.pant = A.volver; renderApp(false); };
+  document.getElementById('selSim').onchange = e=>{ A.sim = e.target.value; A.dic.err=''; renderApp(false); };
+  document.querySelectorAll('[data-disp]').forEach(b=> b.onclick = ()=>{ A.movil = b.dataset.disp==='movil'; document.querySelectorAll('[data-disp]').forEach(x=>x.setAttribute('aria-pressed', x===b)); renderApp(false); });
+  montarForms();
+  if (q.get('tel')==='1'){ F.tel = true; montarForms(); }
+  if (q.get('pag')){ F.hist = ['aviso', q.get('pag')]; montarForms(); }
+  if (q.get('fin')==='1'){ F.fin = true; montarForms(); }
+  if (q.get('rol')) { A.rol = q.get('rol'); document.getElementById('selRol').value = A.rol; A.pant = ROLES[A.rol].ini; }
+  if (q.get('dev')==='movil'){ A.movil = true; document.querySelectorAll('[data-disp]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.disp==='movil')); }
+  if (q.get('sim')){ A.sim = q.get('sim'); document.getElementById('selSim').value = A.sim; }
+  if (q.get('est')){ A.estado = q.get('est'); document.getElementById('selEstado').value = A.estado; }
+  if (q.get('pant')){ A.pant = q.get('pant'); if (q.get('id')) A.sel = q.get('id'); if (A.pant==='detalle'||A.pant==='previa'){ A.volver = q.get('volver') || (A.rol==='aud'?'bandeja':'consulta'); } if (q.get('f')) A.prev = q.get('f'); if (q.get('tab')) A.tab = q.get('tab'); }
+  if (q.get('q')){ A.f.c.q = q.get('q'); A.f.c.buscado = true; }
+  if (q.get('modo')) A.f.c.modo = q.get('modo');
+  if (q.get('conf')) { A.dic.conf = true; }
+  if (q.get('modal')==='aux'){ A.modal = {tipo:'aux', v:{nombre:'',doc:'12.345',tdoc:'CC',cargo:'Auxiliar de distribución',op:'OP-PILOTO',emp:'',vinc:'',activo:true}, err:{doc:'El documento debe tener solo números, sin puntos ni letras.', emp:'Escribe el empleador.'}}; A.modal.html = modalAux(null); }
+  if (q.get('parte')==='b') mostrarParte('b'); else mostrarParte('a');
+}
+document.addEventListener('DOMContentLoaded', iniciar);
+
+</script>
+</body></html>

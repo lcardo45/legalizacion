@@ -1,0 +1,46 @@
+{
+ "fecha": "2026-12-15",
+ "sesion": "Hija 14 · HU-06 y verificar HU-05",
+ "entorno": "PowerPagesDeveloper-113026-155638 (personal, datos sintéticos)",
+ "importacion": {
+  "paquete": "3-Desarrollo/solucion/empaquetado/SolSRVLiquidadorLegalizacionCaja.zip",
+  "comando": "importación de la solución con --environment https://orgc18482b9.crm.dynamics.com --publish-changes",
+  "diferencias_con_lo_importado": "Solo Workflows de RegistrarLegalizacion y PruebaContratoLegalizacion",
+  "nota": "Registrar quedó en Borrador tras la 1.ª importación (InvalidConcurrencyConfiguration: Power Automate no admite simultaneidad en el desencadenador con respuesta síncrona); se quitó, se reimportó y la persona lo activó."
+ },
+ "corrida": {
+  "flujo": "Flow - Servicios - Prueba Contrato Legalizacion -> Flow - Servicios - Registrar Legalizacion",
+  "casos": "3-Desarrollo/contrato/casos-prueba-flujo.json (56 casos)",
+  "resumen": {
+   "total": 56,
+   "fallidos": 0,
+   "detalleFallidos": [],
+   "eventosErrorProceso": []
+  },
+  "reportado_por": "responsable de la iniciativa (salida de la acción Resumen)"
+ },
+ "hu": "HU-06",
+ "cambio": {
+  "Registrar": "Versión = mayor del manifiesto + 1; con versión PENDIENTE/APROBADA vigente -> Posible duplicado y Vigente No (evento MARCA_DUPLICADO); reemplazo de una rechazada -> NUEVA_VERSION y de la anterior solo cambia Vigente; RegistroOrigen = Title de la v1 (la v1 se apunta a sí misma); RegistroAnterior = Title; comprobación posterior de simultaneidad (Releer_versiones, Competidoras, Ajustar_version; D-08 opción 1 sin grado 1).",
+  "Prueba Contrato": "rechazarVigenteAntes (simula el dictamen de HU-08) y simultaneo (segundo envío en paralelo); compara totales; cuenta ERROR_PROCESO."
+ },
+ "verificacion": "3-Desarrollo/evidence/HU-06/verificacion-versiones-2026-12-15.json (exportar_versiones.ps1 + verificar_hu06.py: 8/8)",
+ "resultado": {
+  "CA-06.1": "PASA",
+  "CA-06.2": "PASA",
+  "CA-06.3": "PASA (estado y comentario del auditor; Auditor y FechaValidacion no se simulan)",
+  "CA-06.4": "PASA",
+  "CA-06.5": "PASA (PENDIENTE; APROBADO usa la misma rama)",
+  "CA-06.6": "PASA (v4 vigente, v5 duplicado, sin número repetido)",
+  "CA-06.7": "PENDIENTE: requiere el flujo de dictamen de HU-08",
+  "CA-06.8": "PASA"
+ },
+ "hallazgo_H_13_01": {
+  "estado": "corregido",
+  "causa": "Evento_error con runAfter Skipped de Compensar: se escribía ERROR_PROCESO tras cada registro exitoso",
+  "cambio": "Evento_error y Responder_error solo tras Succeeded/Failed",
+  "regresion": "Prueba Contrato cuenta los ERROR_PROCESO creados en la corrida (eventosErrorProceso = 0) y los suma a fallidos"
+ },
+ "lint": "3-Desarrollo/evidence/HU-06/lint-flujos.json (igual que antes: L-NOMBRE-REF conocido; aviso nuevo L-BUCLE-ANIDADO en Prueba Contrato)",
+ "politicas": "3-Desarrollo/evidence/validacion-politicas-2026-12-15-hija14.json (0 críticos, 0 altos, 2 medios)"
+}

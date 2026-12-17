@@ -1,0 +1,2805 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_sharepointonline": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "nut_srv_sharepoint"
+    },
+    "api": {
+     "name": "shared_sharepointonline"
+    }
+   },
+   "shared_office365": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "nut_srv_outlook"
+    },
+    "api": {
+     "name": "shared_office365"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "nut_SRV_SitioUrl (nut_SRV_SitioUrl)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_SitioUrl"
+     }
+    },
+    "nut_SRV_VersionContrato (nut_SRV_VersionContrato)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_VersionContrato"
+     }
+    },
+    "nut_SRV_CiudadesHabilitadas (nut_SRV_CiudadesHabilitadas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CiudadesHabilitadas"
+     }
+    },
+    "nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ZonaHoraria"
+     }
+    },
+    "nut_SRV_ToleranciaCOP (nut_SRV_ToleranciaCOP)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_ToleranciaCOP"
+     }
+    },
+    "nut_SRV_UmbralControlEfectivoCOP (nut_SRV_UmbralControlEfectivoCOP)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_UmbralControlEfectivoCOP"
+     }
+    },
+    "nut_SRV_MaxComprobantes (nut_SRV_MaxComprobantes)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxComprobantes"
+     }
+    },
+    "nut_SRV_MaxTamanoComprobanteMB (nut_SRV_MaxTamanoComprobanteMB)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxTamanoComprobanteMB"
+     }
+    },
+    "nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)": {
+     "defaultValue": {},
+     "type": "Object",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxFilasDetalle"
+     }
+    },
+    "nut_SRV_ExigirPrecargaCeluweb (nut_SRV_ExigirPrecargaCeluweb)": {
+     "defaultValue": false,
+     "type": "Bool",
+     "metadata": {
+      "schemaName": "nut_SRV_ExigirPrecargaCeluweb"
+     }
+    },
+    "nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaLegalizaciones"
+     }
+    },
+    "nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaLegalizacionLineas"
+     }
+    },
+    "nut_SRV_ListaAuxiliares (nut_SRV_ListaAuxiliares)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaAuxiliares"
+     }
+    },
+    "nut_SRV_ListaRutas (nut_SRV_ListaRutas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaRutas"
+     }
+    },
+    "nut_SRV_ListaManifiestos (nut_SRV_ListaManifiestos)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaManifiestos"
+     }
+    },
+    "nut_SRV_GruposPorCiudad (nut_SRV_GruposPorCiudad)": {
+     "defaultValue": {},
+     "type": "Object",
+     "metadata": {
+      "schemaName": "nut_SRV_GruposPorCiudad"
+     }
+    },
+    "nut_SRV_CorreoAuditores (nut_SRV_CorreoAuditores)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CorreoAuditores"
+     }
+    },
+    "nut_SRV_CorreoSoporte (nut_SRV_CorreoSoporte)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CorreoSoporte"
+     }
+    },
+    "nut_SRV_MaxEnviosDiaCedula (nut_SRV_MaxEnviosDiaCedula)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxEnviosDiaCedula"
+     }
+    }
+   },
+   "triggers": {
+    "manual": {
+     "type": "Request",
+     "kind": "Button",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "required": [
+        "text"
+       ],
+       "properties": {
+        "text": {
+         "title": "contrato",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "JSON del contrato v1.3",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_1": {
+         "title": "correoCuenta",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "Cuenta que registra",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_2": {
+         "title": "ciudad",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "Ciudad del vehículo (vacía = se deriva, D-27)",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_3": {
+         "title": "canal",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "APP_CAPTURA, PRUEBA_CONTRATO…",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_4": {
+         "title": "ciudadesCuenta",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "Ciudades de la cuenta separadas por ';' (permisos en Auxiliares; hija 12)",
+         "x-ms-content-hint": "TEXT"
+        }
+       }
+      }
+     }
+    }
+   },
+   "actions": {
+    "Contrato": {
+     "type": "Compose",
+     "inputs": "@json(triggerBody()?['text'])",
+     "runAfter": {}
+    },
+    "Leer": {
+     "type": "Scope",
+     "runAfter": {
+      "Contrato": [
+       "Succeeded"
+      ]
+     },
+     "actions": {
+      "Leer_auxiliar": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaAuxiliares (nut_SRV_ListaAuxiliares)'), ''')/items?$select=Id,Title,Documento,Ciudad,Operacion,Activo&$filter=', encodeUriComponent(concat('Documento eq ''', replace(string(coalesce(outputs('Contrato')?['cabecera']?['cedulaAuxiliar'], '')), '''', ''''''), ''' and Activo eq 1')), '&$top=1')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Leer_ruta": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaRutas (nut_SRV_ListaRutas)'), ''')/items?$select=Id,Title,Ciudad,Activa&$filter=', encodeUriComponent(concat('Title eq ''', replace(string(coalesce(outputs('Contrato')?['cabecera']?['ruta'], '')), '''', ''''''), '''')), '&$top=1')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Leer_manifiesto": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaManifiestos (nut_SRV_ListaManifiestos)'), ''')/items?$select=Id,Title,Placa,Ciudad,ValorContado,ValorCredito&$filter=', encodeUriComponent(concat('Title eq ''', replace(string(coalesce(outputs('Contrato')?['cabecera']?['manifiesto'], '')), '''', ''''''), '''')), '&$top=1')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Leer_tipos_consignacion": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/fields/getbyinternalnameortitle(''TipoConsignacion'')?$select=Choices')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Leer_versiones": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items?$select=Id,Title,Version,Estado,RegistroOrigen,Vigente&$filter=', encodeUriComponent(concat('Manifiesto eq ''', replace(string(coalesce(outputs('Contrato')?['cabecera']?['manifiesto'], '')), '''', ''''''), '''')), '&$top=500')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Leer_por_IdOrigen": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items?$select=Id,Title,Version,Estado&$filter=', encodeUriComponent(concat('IdOrigen eq ''', replace(string(coalesce(outputs('Contrato')?['idOrigen'], '')), '''', ''''''), '''')), '&$top=1')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Leer_configuracion_regional": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "_api/web/RegionalSettings?$select=DateFormat",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Leer_carpeta_legalizaciones": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/RootFolder?$select=ServerRelativeUrl')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Leer_carpeta_lineas": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/RootFolder?$select=ServerRelativeUrl')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      }
+     }
+    },
+    "Ya_registrada": {
+     "type": "If",
+     "runAfter": {
+      "Leer": [
+       "Succeeded"
+      ]
+     },
+     "expression": {
+      "greater": [
+       "@length(coalesce(body('Leer_por_IdOrigen')?['value'], createArray()))",
+       0
+      ]
+     },
+     "actions": {
+      "Responder_existente": {
+       "type": "Response",
+       "kind": "PowerApp",
+       "runAfter": {},
+       "inputs": {
+        "statusCode": 200,
+        "body": {
+         "estado": "REGISTRADA",
+         "legalizacionId": "@{first(body('Leer_por_IdOrigen')?['value'])?['Id']}",
+         "version": "@{first(body('Leer_por_IdOrigen')?['value'])?['Version']}",
+         "motivos": "",
+         "avisos": "Envío ya registrado (reproceso)",
+         "comprobantes": "0",
+         "calculo": ""
+        },
+        "schema": {
+         "type": "object",
+         "properties": {
+          "estado": {
+           "title": "estado",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "legalizacionId": {
+           "title": "legalizacionId",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "version": {
+           "title": "version",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "motivos": {
+           "title": "motivos",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "avisos": {
+           "title": "avisos",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "comprobantes": {
+           "title": "comprobantes",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "calculo": {
+           "title": "calculo",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      "Terminar_reproceso": {
+       "type": "Terminate",
+       "runAfter": {
+        "Responder_existente": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "runStatus": "Succeeded"
+       }
+      }
+     },
+     "else": {
+      "actions": {}
+     }
+    },
+    "Base": {
+     "type": "Compose",
+     "inputs": {
+      "manifiesto": "@{string(coalesce(outputs('Contrato')?['cabecera']?['manifiesto'], ''))}",
+      "manifiesto9": "@and(equals(length(string(coalesce(outputs('Contrato')?['cabecera']?['manifiesto'], ''))), 9), isInt(string(coalesce(outputs('Contrato')?['cabecera']?['manifiesto'], 'x'))), not(startsWith(string(coalesce(outputs('Contrato')?['cabecera']?['manifiesto'], '')), '-')), not(startsWith(string(coalesce(outputs('Contrato')?['cabecera']?['manifiesto'], '')), '+')))",
+      "cedula": "@{string(coalesce(outputs('Contrato')?['cabecera']?['cedulaAuxiliar'], ''))}",
+      "aux": "@first(body('Leer_auxiliar')?['value'])",
+      "precarga": "@first(body('Leer_manifiesto')?['value'])",
+      "ruta": "@first(body('Leer_ruta')?['value'])",
+      "tipoRuta": "@{coalesce(outputs('Contrato')?['cabecera']?['tipoRuta'], '')}",
+      "mixto": "@equals(outputs('Contrato')?['cabecera']?['tieneCreditoMixto'], true)",
+      "placaDeclarada": "@{toUpper(trim(string(coalesce(outputs('Contrato')?['cabecera']?['placa'], ''))))}",
+      "ciudadVehiculo": "@{coalesce(triggerBody()?['text_2'], '')}",
+      "ciudadesCuenta": "@{replace(trim(coalesce(triggerBody()?['text_4'], '')), '; ', ';')}",
+      "canal": "@{coalesce(triggerBody()?['text_3'], outputs('Contrato')?['canal'], 'APP_CAPTURA')}",
+      "control": "@{coalesce(outputs('Contrato')?['cabecera']?['control10M'], '')}"
+     },
+     "runAfter": {
+      "Ya_registrada": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Derivados": {
+     "type": "Compose",
+     "inputs": {
+      "ciudad": "@{coalesce(if(empty(outputs('Base')?['ciudadVehiculo']), null, outputs('Base')?['ciudadVehiculo']), outputs('Base')?['precarga']?['Ciudad'], outputs('Base')?['aux']?['Ciudad'], '')}",
+      "placa": "@{if(equals(outputs('Base')?['precarga'], null), outputs('Base')?['placaDeclarada'], toUpper(string(coalesce(outputs('Base')?['precarga']?['Placa'], ''))))}",
+      "aplicaContado": "@equals(outputs('Base')?['tipoRuta'], 'CONTADO')",
+      "aplicaCredito": "@or(equals(outputs('Base')?['tipoRuta'], 'CREDITO'), and(equals(outputs('Base')?['tipoRuta'], 'CONTADO'), outputs('Base')?['mixto']))",
+      "control10m": "@{if(equals(outputs('Base')?['tipoRuta'], 'CONTADO'), outputs('Base')?['control'], 'NO_APLICA')}",
+      "habilitadas": "@split(replace(parameters('nut_SRV_CiudadesHabilitadas (nut_SRV_CiudadesHabilitadas)'), '; ', ';'), ';')",
+      "tiposConsignacion": "@coalesce(body('Leer_tipos_consignacion')?['Choices'], createArray())",
+      "formatoFecha": "@{if(equals(body('Leer_configuracion_regional')?['DateFormat'], 1), 'd/M/yyyy', if(equals(body('Leer_configuracion_regional')?['DateFormat'], 2), 'yyyy/M/d', 'M/d/yyyy'))}"
+     },
+     "runAfter": {
+      "Base": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Tipos": {
+     "type": "Select",
+     "runAfter": {
+      "Derivados": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(outputs('Contrato')?['detalles'], createArray())",
+      "select": "@coalesce(item()?['tipoLinea'], '')"
+     }
+    },
+    "Con_comprobante": {
+     "type": "Query",
+     "runAfter": {
+      "Tipos": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(outputs('Contrato')?['detalles'], createArray())",
+      "where": "@not(empty(item()?['comprobante']))"
+     }
+    },
+    "Errores_generales": {
+     "type": "Compose",
+     "inputs": "@concat(if(not(equals(string(coalesce(outputs('Contrato')?['versionContrato'], '')), parameters('nut_SRV_VersionContrato (nut_SRV_VersionContrato)'))), concat(concat('Versión de contrato no soportada (se espera ', parameters('nut_SRV_VersionContrato (nut_SRV_VersionContrato)'), ')'), '|'), ''), if(empty(trim(string(coalesce(outputs('Contrato')?['cabecera']?['fechaOperacion'], '')))), concat('Fecha de operación obligatoria', '|'), ''), if(not(outputs('Base')?['manifiesto9']), concat('El manifiesto debe tener 9 dígitos', '|'), ''), if(and(not(empty(outputs('Derivados')?['ciudad'])), not(contains(outputs('Derivados')?['habilitadas'], outputs('Derivados')?['ciudad']))), concat('La ciudad aún no está habilitada', '|'), ''), if(and(not(empty(outputs('Derivados')?['ciudad'])), or(not(empty(outputs('Base')?['ciudadesCuenta'])), equals(outputs('Base')?['canal'], 'APP_CAPTURA')), not(contains(split(outputs('Base')?['ciudadesCuenta'], ';'), outputs('Derivados')?['ciudad']))), concat(concat('La ciudad ', outputs('Derivados')?['ciudad'], ' no corresponde a la cuenta que envía'), '|'), ''), if(equals(outputs('Base')?['aux'], null), concat('Cédula no corresponde a un auxiliar activo', '|'), ''), if(and(not(equals(outputs('Base')?['aux'], null)), not(equals(outputs('Base')?['aux']?['Ciudad'], outputs('Derivados')?['ciudad']))), concat('El conductor no pertenece a la ciudad del vehículo', '|'), ''), if(and(not(equals(outputs('Base')?['precarga'], null)), not(empty(outputs('Base')?['placaDeclarada'])), not(empty(outputs('Derivados')?['placa'])), not(equals(outputs('Base')?['placaDeclarada'], outputs('Derivados')?['placa']))), concat('La placa no coincide con el manifiesto en Celuweb', '|'), ''), if(and(equals(outputs('Base')?['precarga'], null), equals(parameters('nut_SRV_ExigirPrecargaCeluweb (nut_SRV_ExigirPrecargaCeluweb)'), true), outputs('Base')?['manifiesto9']), concat('El manifiesto no está cargado desde Celuweb', '|'), ''), if(empty(outputs('Derivados')?['placa']), concat('Placa obligatoria', '|'), ''), if(or(equals(outputs('Base')?['ruta'], null), equals(outputs('Base')?['ruta']?['Activa'], false)), concat('Ruta no autorizada', '|'), ''), if(and(not(equals(outputs('Base')?['ruta'], null)), not(equals(outputs('Base')?['ruta']?['Activa'], false)), not(equals(outputs('Base')?['ruta']?['Ciudad'], outputs('Derivados')?['ciudad']))), concat('Ruta no autorizada para la ciudad', '|'), ''), if(or(not(contains(createArray('CONTADO', 'CREDITO'), outputs('Base')?['tipoRuta'])), and(equals(outputs('Base')?['tipoRuta'], 'CREDITO'), outputs('Base')?['mixto'])), concat('Tipo de ruta no válido', '|'), ''), if(and(outputs('Derivados')?['aplicaContado'], lessOrEquals(float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], 0)), 0)), concat('El valor de manifiesto de contado debe ser mayor que 0', '|'), ''), if(and(outputs('Derivados')?['aplicaCredito'], less(float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], -1)), 0)), concat('El valor de manifiesto de crédito es obligatorio y no puede ser negativo', '|'), ''), if(and(outputs('Derivados')?['aplicaContado'], not(contains(createArray('SI', 'NO'), outputs('Base')?['control']))), concat('La respuesta del control de recaudo en efectivo es obligatoria', '|'), ''), if(and(outputs('Derivados')?['aplicaContado'], equals(outputs('Base')?['control'], 'SI'), not(contains(body('Tipos'), 'CONTROL_10M'))), concat('El control de recaudo en efectivo es SI y no tiene detalle', '|'), ''), if(and(not(equals(outputs('Base')?['precarga'], null)), outputs('Derivados')?['aplicaContado'], not(equals(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], null)), not(equals(float(coalesce(outputs('Base')?['precarga']?['ValorContado'], -1)), float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], -2))))), concat('El valor de manifiesto de contado no coincide con Celuweb', '|'), ''), if(and(not(equals(outputs('Base')?['precarga'], null)), outputs('Derivados')?['aplicaCredito'], not(equals(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], null)), not(equals(float(coalesce(outputs('Base')?['precarga']?['ValorCredito'], -1)), float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], -2))))), concat('El valor de manifiesto de crédito no coincide con Celuweb', '|'), ''))",
+     "runAfter": {
+      "Con_comprobante": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Errores_fila_1": {
+     "type": "Select",
+     "runAfter": {
+      "Errores_generales": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(outputs('Contrato')?['detalles'], createArray())",
+      "select": "@if(and(equals(coalesce(item()?['tipoLinea'], ''), 'CREDITO'), not(outputs('Derivados')?['aplicaCredito'])), concat('CREDITO fila ', string(coalesce(item()?['numeroFila'], '')), ': La ruta no tiene crédito habilitado|'), if(and(contains(createArray('EFECTIVO', 'DEVOLUCION', 'CONSIGNACION', 'RETENCION', 'NOTA_CREDITO', 'DESASIGNADO', 'FALTANTE_SK', 'DOC_CONTADO_ESPECIAL', 'SOBRANTE_DINERO', 'CONTROL_10M'), coalesce(item()?['tipoLinea'], '')), not(outputs('Derivados')?['aplicaContado'])), concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': detalle de contado no permitido en una ruta de crédito|'), ''))"
+     }
+    },
+    "Errores_fila_2": {
+     "type": "Select",
+     "runAfter": {
+      "Errores_fila_1": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(outputs('Contrato')?['detalles'], createArray())",
+      "select": "@if(or(and(equals(coalesce(item()?['tipoLinea'], ''), 'CREDITO'), not(outputs('Derivados')?['aplicaCredito'])), and(contains(createArray('EFECTIVO', 'DEVOLUCION', 'CONSIGNACION', 'RETENCION', 'NOTA_CREDITO', 'DESASIGNADO', 'FALTANTE_SK', 'DOC_CONTADO_ESPECIAL', 'SOBRANTE_DINERO', 'CONTROL_10M'), coalesce(item()?['tipoLinea'], '')), not(outputs('Derivados')?['aplicaContado']))), '', concat(if(and(contains(createArray('EFECTIVO'), coalesce(item()?['tipoLinea'], '')), not(or(and(equals(item()?['tipoDenominacion'], 'BILLETE'), contains(createArray(100000, 50000, 20000, 10000, 5000, 2000, 1000), coalesce(item()?['denominacion'], -1))), and(equals(item()?['tipoDenominacion'], 'MONEDA'), contains(createArray(1000, 500, 200, 100, 50), coalesce(item()?['denominacion'], -1)))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'denominación no válida|'), ''), if(and(contains(createArray('EFECTIVO'), coalesce(item()?['tipoLinea'], '')), or(less(float(coalesce(item()?['cantidad'], -1)), 0), not(equals(mod(float(coalesce(item()?['cantidad'], -1)), 1), 0)))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'la cantidad debe ser un entero mayor o igual a 0|'), ''), if(and(contains(createArray('DEVOLUCION'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['codigoCliente'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el código de cliente|'), ''), if(and(contains(createArray('DEVOLUCION'), coalesce(item()?['tipoLinea'], '')), not(contains(createArray('BUENO', 'MAL'), coalesce(item()?['estadoMercancia'], '')))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el estado de mercancía debe ser BUENO o MAL|'), ''), if(and(contains(createArray('DEVOLUCION'), coalesce(item()?['tipoLinea'], '')), lessOrEquals(float(coalesce(item()?['valor'], 0)), 0)), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el valor debe ser mayor que 0|'), ''), if(and(contains(createArray('CONSIGNACION'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['codigoCliente'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el código de cliente|'), ''), if(and(contains(createArray('CONSIGNACION'), coalesce(item()?['tipoLinea'], '')), not(contains(outputs('Derivados')?['tiposConsignacion'], coalesce(item()?['tipoConsignacion'], '')))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'tipo de consignación no válido|'), ''), if(and(contains(createArray('CONSIGNACION'), coalesce(item()?['tipoLinea'], '')), lessOrEquals(float(coalesce(item()?['valor'], 0)), 0)), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el valor debe ser mayor que 0|'), ''), if(and(contains(createArray('RETENCION', 'DESASIGNADO'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['codigoCliente'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el código de cliente|'), ''), if(and(contains(createArray('RETENCION', 'DESASIGNADO'), coalesce(item()?['tipoLinea'], '')), lessOrEquals(float(coalesce(item()?['valor'], 0)), 0)), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el valor debe ser mayor que 0|'), ''), if(and(contains(createArray('NOTA_CREDITO'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['codigoCliente'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el código de cliente|'), ''), if(and(contains(createArray('NOTA_CREDITO'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['factura'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta la factura|'), ''), if(and(contains(createArray('NOTA_CREDITO'), coalesce(item()?['tipoLinea'], '')), lessOrEquals(float(coalesce(item()?['valor'], 0)), 0)), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el valor debe ser mayor que 0|'), ''), if(and(contains(createArray('FALTANTE_SK'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['codigoCliente'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el código de cliente|'), ''), if(and(contains(createArray('FALTANTE_SK'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['numeroSK'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el número SK|'), ''), if(and(contains(createArray('FALTANTE_SK'), coalesce(item()?['tipoLinea'], '')), lessOrEquals(float(coalesce(item()?['valor'], 0)), 0)), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el valor debe ser mayor que 0|'), ''), if(and(contains(createArray('SOBRANTE_DINERO', 'DOC_CONTADO_ESPECIAL'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['codigoCliente'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el código de cliente|'), ''), if(and(contains(createArray('SOBRANTE_DINERO', 'DOC_CONTADO_ESPECIAL'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['factura'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta la factura|'), ''), if(and(contains(createArray('SOBRANTE_DINERO', 'DOC_CONTADO_ESPECIAL'), coalesce(item()?['tipoLinea'], '')), lessOrEquals(float(coalesce(item()?['valor'], 0)), 0)), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el valor debe ser mayor que 0|'), ''), ''))"
+     }
+    },
+    "Errores_fila_3": {
+     "type": "Select",
+     "runAfter": {
+      "Errores_fila_2": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(outputs('Contrato')?['detalles'], createArray())",
+      "select": "@if(or(and(equals(coalesce(item()?['tipoLinea'], ''), 'CREDITO'), not(outputs('Derivados')?['aplicaCredito'])), and(contains(createArray('EFECTIVO', 'DEVOLUCION', 'CONSIGNACION', 'RETENCION', 'NOTA_CREDITO', 'DESASIGNADO', 'FALTANTE_SK', 'DOC_CONTADO_ESPECIAL', 'SOBRANTE_DINERO', 'CONTROL_10M'), coalesce(item()?['tipoLinea'], '')), not(outputs('Derivados')?['aplicaContado']))), '', concat(if(and(contains(createArray('CONTROL_10M'), coalesce(item()?['tipoLinea'], '')), and(equals(outputs('Derivados')?['control10m'], 'SI'), empty(trim(string(coalesce(item()?['codigoCliente'], '')))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el código de cliente|'), ''), if(and(contains(createArray('CONTROL_10M'), coalesce(item()?['tipoLinea'], '')), and(equals(outputs('Derivados')?['control10m'], 'SI'), empty(trim(string(coalesce(item()?['nombreCliente'], '')))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el nombre del cliente|'), ''), if(and(contains(createArray('CONTROL_10M'), coalesce(item()?['tipoLinea'], '')), and(equals(outputs('Derivados')?['control10m'], 'SI'), less(float(coalesce(item()?['valor'], -1)), float(parameters('nut_SRV_UmbralControlEfectivoCOP (nut_SRV_UmbralControlEfectivoCOP)'))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el monto es menor que el umbral del control de efectivo|'), ''), if(and(contains(createArray('SOBRANTE_MERCANCIA'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['referencia'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta la referencia|'), ''), if(and(contains(createArray('SOBRANTE_MERCANCIA'), coalesce(item()?['tipoLinea'], '')), or(less(float(coalesce(item()?['cantidad'], -1)), 0), not(equals(mod(float(coalesce(item()?['cantidad'], -1)), 1), 0)))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'la cantidad debe ser un entero|'), ''), if(and(contains(createArray('CREDITO'), coalesce(item()?['tipoLinea'], '')), not(contains(createArray('CREDITO_SOPORTADO', 'DEVOLUCION_CREDITO_BUENA', 'DESASIGNADO_CREDITO', 'DEVOLUCION_CREDITO_MALA', 'FALTANTE_CREDITO'), coalesce(item()?['tipoComponenteCredito'], '')))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'tipo de componente de crédito no válido|'), ''), if(and(contains(createArray('CREDITO'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['codigoCliente'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta el código de cliente|'), ''), if(and(contains(createArray('CREDITO'), coalesce(item()?['tipoLinea'], '')), empty(trim(string(coalesce(item()?['factura'], ''))))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'falta la factura de referencia|'), ''), if(and(contains(createArray('CREDITO'), coalesce(item()?['tipoLinea'], '')), less(float(coalesce(item()?['valor'], -1)), 0)), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'el valor no puede ser negativo|'), ''), if(not(contains(createArray('EFECTIVO', 'DEVOLUCION', 'CONSIGNACION', 'RETENCION', 'NOTA_CREDITO', 'DESASIGNADO', 'FALTANTE_SK', 'DOC_CONTADO_ESPECIAL', 'SOBRANTE_DINERO', 'CONTROL_10M', 'SOBRANTE_MERCANCIA', 'CREDITO'), coalesce(item()?['tipoLinea'], ''))), concat(concat(coalesce(item()?['tipoLinea'], ''), ' fila ', string(coalesce(item()?['numeroFila'], '')), ': '), 'tipo de detalle no válido|'), ''), if(and(not(empty(item()?['comprobante'])), or(not(contains(createArray('CONSIGNACION', 'CREDITO'), coalesce(item()?['tipoLinea'], ''))), not(or(endsWith(toLower(string(coalesce(item()?['comprobante']?['nombreArchivo'], ''))), '.jpg'), endsWith(toLower(string(coalesce(item()?['comprobante']?['nombreArchivo'], ''))), '.jpeg'), endsWith(toLower(string(coalesce(item()?['comprobante']?['nombreArchivo'], ''))), '.png'), endsWith(toLower(string(coalesce(item()?['comprobante']?['nombreArchivo'], ''))), '.pdf'))), lessOrEquals(float(coalesce(item()?['comprobante']?['tamanoBytes'], 0)), 0), greater(float(coalesce(item()?['comprobante']?['tamanoBytes'], 0)), mul(float(parameters('nut_SRV_MaxTamanoComprobanteMB (nut_SRV_MaxTamanoComprobanteMB)')), 1048576)))), concat('Comprobante de pago no válido en la fila ', string(coalesce(item()?['numeroFila'], '')), '|'), ''), ''))"
+     }
+    },
+    "Errores_topes": {
+     "type": "Compose",
+     "inputs": "@concat(if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['EFECTIVO'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',EFECTIVO,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['EFECTIVO'], 0)))), concat('EFECTIVO: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['EFECTIVO']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DEVOLUCION'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',DEVOLUCION,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DEVOLUCION'], 0)))), concat('DEVOLUCION: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DEVOLUCION']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CONSIGNACION'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',CONSIGNACION,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CONSIGNACION'], 0)))), concat('CONSIGNACION: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CONSIGNACION']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['RETENCION'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',RETENCION,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['RETENCION'], 0)))), concat('RETENCION: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['RETENCION']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['NOTA_CREDITO'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',NOTA_CREDITO,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['NOTA_CREDITO'], 0)))), concat('NOTA_CREDITO: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['NOTA_CREDITO']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DESASIGNADO'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',DESASIGNADO,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DESASIGNADO'], 0)))), concat('DESASIGNADO: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DESASIGNADO']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['FALTANTE_SK'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',FALTANTE_SK,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['FALTANTE_SK'], 0)))), concat('FALTANTE_SK: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['FALTANTE_SK']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DOC_CONTADO_ESPECIAL'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',DOC_CONTADO_ESPECIAL,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DOC_CONTADO_ESPECIAL'], 0)))), concat('DOC_CONTADO_ESPECIAL: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['DOC_CONTADO_ESPECIAL']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['SOBRANTE_DINERO'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',SOBRANTE_DINERO,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['SOBRANTE_DINERO'], 0)))), concat('SOBRANTE_DINERO: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['SOBRANTE_DINERO']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CONTROL_10M'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',CONTROL_10M,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CONTROL_10M'], 0)))), concat('CONTROL_10M: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CONTROL_10M']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['SOBRANTE_MERCANCIA'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',SOBRANTE_MERCANCIA,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['SOBRANTE_MERCANCIA'], 0)))), concat('SOBRANTE_MERCANCIA: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['SOBRANTE_MERCANCIA']), ' filas|'), ''), if(and(not(equals(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CREDITO'], null)), greater(sub(length(split(concat(',', join(body('Tipos'), ',,'), ','), ',CREDITO,')), 1), int(coalesce(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CREDITO'], 0)))), concat('CREDITO: supera el máximo de ', string(json(string(parameters('nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)')))?['CREDITO']), ' filas|'), ''), if(greater(length(body('Con_comprobante')), int(parameters('nut_SRV_MaxComprobantes (nut_SRV_MaxComprobantes)'))), 'Llegó al máximo de comprobantes por legalización|', ''))",
+     "runAfter": {
+      "Errores_fila_3": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Errores": {
+     "type": "Query",
+     "runAfter": {
+      "Errores_topes": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@split(concat(outputs('Errores_generales'), join(body('Errores_fila_1'), ''), join(body('Errores_fila_2'), ''), join(body('Errores_fila_3'), ''), outputs('Errores_topes')), '|')",
+      "where": "@not(empty(item()))"
+     }
+    },
+    "Es_valido": {
+     "type": "If",
+     "runAfter": {
+      "Errores": [
+       "Succeeded"
+      ]
+     },
+     "expression": {
+      "equals": [
+       "@length(body('Errores'))",
+       0
+      ]
+     },
+     "actions": {
+      "Lineas": {
+       "type": "Select",
+       "runAfter": {},
+       "inputs": {
+        "from": "@coalesce(outputs('Contrato')?['detalles'], createArray())",
+        "select": {
+         "TipoLinea": "@item()?['tipoLinea']",
+         "NumeroFila": "@item()?['numeroFila']",
+         "Valor": "@if(equals(item()?['tipoLinea'], 'EFECTIVO'), mul(float(coalesce(item()?['denominacion'], 0)), float(coalesce(item()?['cantidad'], 0))), float(coalesce(item()?['valor'], 0)))",
+         "Componente": "@if(contains(createArray('EFECTIVO', 'DEVOLUCION', 'CONSIGNACION', 'RETENCION', 'NOTA_CREDITO', 'DESASIGNADO', 'FALTANTE_SK', 'DOC_CONTADO_ESPECIAL', 'SOBRANTE_DINERO', 'CONTROL_10M'), item()?['tipoLinea']), 'CONTADO', if(equals(item()?['tipoLinea'], 'CREDITO'), 'CREDITO', 'TRANSVERSAL'))",
+         "AfectaBalance": "@if(contains(createArray('EFECTIVO', 'DEVOLUCION', 'CONSIGNACION', 'RETENCION', 'NOTA_CREDITO', 'DESASIGNADO', 'FALTANTE_SK', 'DOC_CONTADO_ESPECIAL'), item()?['tipoLinea']), 'SUMA', if(equals(item()?['tipoLinea'], 'SOBRANTE_DINERO'), 'RESTA', if(and(equals(item()?['tipoLinea'], 'CREDITO'), contains(createArray('CREDITO_SOPORTADO', 'DEVOLUCION_CREDITO_BUENA', 'DESASIGNADO_CREDITO'), coalesce(item()?['tipoComponenteCredito'], ''))), 'SUMA', 'NO')))",
+         "NombreComprobante": "@{if(empty(item()?['comprobante']), '', concat(outputs('Base')?['manifiesto'], '_', outputs('Derivados')?['placa'], '_', outputs('Base')?['cedula'], '_', item()?['tipoLinea'], '_', string(item()?['numeroFila']), '.', last(split(toLower(string(coalesce(item()?['comprobante']?['nombreArchivo'], 'x.jpg'))), '.'))))}",
+         "Contenido": "@{coalesce(item()?['comprobante']?['contenidoBase64'], '')}",
+         "Detalle": "@item()"
+        }
+       }
+      },
+      "Aporte_contado": {
+       "type": "Select",
+       "runAfter": {
+        "Lineas": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "from": "@body('Lineas')",
+        "select": "@if(and(equals(item()?['Componente'], 'CONTADO'), equals(item()?['AfectaBalance'], 'SUMA')), item()?['Valor'], if(equals(item()?['AfectaBalance'], 'RESTA'), mul(item()?['Valor'], -1), 0))"
+       }
+      },
+      "Aporte_credito": {
+       "type": "Select",
+       "runAfter": {
+        "Aporte_contado": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "from": "@body('Lineas')",
+        "select": "@if(and(equals(item()?['Componente'], 'CREDITO'), equals(item()?['AfectaBalance'], 'SUMA')), item()?['Valor'], 0)"
+       }
+      },
+      "Totales": {
+       "type": "Compose",
+       "inputs": {
+        "contado": "@float(xpath(xml(json(concat('{\"r\":{\"v\":', string(body('Aporte_contado')), '}}'))), 'sum(/r/v)'))",
+        "credito": "@float(xpath(xml(json(concat('{\"r\":{\"v\":', string(body('Aporte_credito')), '}}'))), 'sum(/r/v)'))"
+       },
+       "runAfter": {
+        "Aporte_credito": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Calculo": {
+       "type": "Compose",
+       "inputs": {
+        "Ciudad": "@outputs('Derivados')?['ciudad']",
+        "Manifiesto": "@outputs('Base')?['manifiesto']",
+        "Placa": "@outputs('Derivados')?['placa']",
+        "TipoRuta": "@outputs('Base')?['tipoRuta']",
+        "TieneCreditoMixto": "@outputs('Base')?['mixto']",
+        "Control10M": "@outputs('Derivados')?['control10m']",
+        "OrigenManifiesto": "@if(equals(outputs('Base')?['precarga'], null), 'MANUAL', 'CELUWEB')",
+        "CedulaAuxiliar": "@outputs('Base')?['cedula']",
+        "NombreConductor": "@outputs('Base')?['aux']?['Title']",
+        "TotalLegalizadoContado": "@if(outputs('Derivados')?['aplicaContado'], outputs('Totales')?['contado'], null)",
+        "DiferenciaContado": "@if(outputs('Derivados')?['aplicaContado'], sub(outputs('Totales')?['contado'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], 0))), null)",
+        "ResultadoContado": "@if(outputs('Derivados')?['aplicaContado'], if(equals(sub(outputs('Totales')?['contado'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], 0))), 0), 'CUADRADO', if(greater(sub(outputs('Totales')?['contado'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], 0))), 0), 'SOBRA', 'FALTA')), 'NO_APLICA')",
+        "TotalLegalizadoCredito": "@if(outputs('Derivados')?['aplicaCredito'], outputs('Totales')?['credito'], null)",
+        "DiferenciaCredito": "@if(outputs('Derivados')?['aplicaCredito'], sub(outputs('Totales')?['credito'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], 0))), null)",
+        "ResultadoCredito": "@if(outputs('Derivados')?['aplicaCredito'], if(equals(sub(outputs('Totales')?['credito'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], 0))), 0), 'CUADRADO', if(greater(sub(outputs('Totales')?['credito'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], 0))), 0), 'SOBRA', 'FALTA')), 'NO_APLICA')",
+        "FueraTolerancia": "@or(and(outputs('Derivados')?['aplicaContado'], greater(max(sub(outputs('Totales')?['contado'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], 0))), mul(sub(outputs('Totales')?['contado'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], 0))), -1)), float(parameters('nut_SRV_ToleranciaCOP (nut_SRV_ToleranciaCOP)')))), and(outputs('Derivados')?['aplicaCredito'], greater(max(sub(outputs('Totales')?['credito'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], 0))), mul(sub(outputs('Totales')?['credito'], float(coalesce(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], 0))), -1)), float(parameters('nut_SRV_ToleranciaCOP (nut_SRV_ToleranciaCOP)')))))"
+       },
+       "runAfter": {
+        "Totales": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Registrar": {
+       "type": "Scope",
+       "runAfter": {
+        "Calculo": [
+         "Succeeded"
+        ]
+       },
+       "actions": {
+        "Vigente_rechazada": {
+         "type": "Query",
+         "runAfter": {},
+         "inputs": {
+          "from": "@coalesce(body('Leer_versiones')?['value'], createArray())",
+          "where": "@and(equals(item()?['Vigente'], true), equals(item()?['Estado'], 'RECHAZADO'))"
+         }
+        },
+        "Vigente_activa": {
+         "type": "Query",
+         "runAfter": {
+          "Vigente_rechazada": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "from": "@coalesce(body('Leer_versiones')?['value'], createArray())",
+          "where": "@and(equals(item()?['Vigente'], true), contains(createArray('PENDIENTE', 'APROBADO'), item()?['Estado']))"
+         }
+        },
+        "Numeros_version": {
+         "type": "Select",
+         "runAfter": {
+          "Vigente_activa": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "from": "@coalesce(body('Leer_versiones')?['value'], createArray())",
+          "select": "@int(coalesce(item()?['Version'], 0))"
+         }
+        },
+        "Con_origen": {
+         "type": "Query",
+         "runAfter": {
+          "Numeros_version": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "from": "@coalesce(body('Leer_versiones')?['value'], createArray())",
+          "where": "@not(empty(coalesce(item()?['RegistroOrigen'], '')))"
+         }
+        },
+        "Version_uno": {
+         "type": "Query",
+         "runAfter": {
+          "Con_origen": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "from": "@coalesce(body('Leer_versiones')?['value'], createArray())",
+          "where": "@equals(int(coalesce(item()?['Version'], 0)), 1)"
+         }
+        },
+        "Version": {
+         "type": "Compose",
+         "inputs": {
+          "version": "@add(max(union(createArray(0), body('Numeros_version'))), 1)",
+          "registroOrigen": "@{coalesce(first(body('Con_origen'))?['RegistroOrigen'], first(body('Version_uno'))?['Title'], concat(outputs('Base')?['manifiesto'], '-', outputs('Derivados')?['placa'], '-v1'))}",
+          "registroAnterior": "@{if(greater(length(body('Vigente_activa')), 0), first(body('Vigente_activa'))?['Title'], if(greater(length(body('Vigente_rechazada')), 0), first(body('Vigente_rechazada'))?['Title'], ''))}",
+          "posibleDuplicado": "@greater(length(body('Vigente_activa')), 0)",
+          "reemplazaRechazada": "@and(greater(length(body('Vigente_rechazada')), 0), equals(length(body('Vigente_activa')), 0))"
+         },
+         "runAfter": {
+          "Version_uno": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Crear_cabecera": {
+         "type": "OpenApiConnection",
+         "runAfter": {
+          "Version": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+           "parameters/method": "POST",
+           "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/AddValidateUpdateItemUsingPath')}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata",
+            "Content-Type": "application/json;odata=verbose"
+           },
+           "parameters/body": {
+            "listItemCreateInfo": {
+             "__metadata": {
+              "type": "SP.ListItemCreationInformationUsingPath"
+             },
+             "FolderPath": {
+              "__metadata": {
+               "type": "SP.ResourcePath"
+              },
+              "DecodedUrl": "@{concat(body('Leer_carpeta_legalizaciones')?['ServerRelativeUrl'], if(empty(outputs('Derivados')?['ciudad']), '', concat('/', outputs('Derivados')?['ciudad'])))}"
+             },
+             "UnderlyingObjectType": 0
+            },
+            "formValues": [
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Title",
+              "FieldValue": "@{concat(outputs('Base')?['manifiesto'], '-', outputs('Derivados')?['placa'], '-v', string(outputs('Version')?['version']))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "IdOrigen",
+              "FieldValue": "@{string(outputs('Contrato')?['idOrigen'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Manifiesto",
+              "FieldValue": "@{outputs('Base')?['manifiesto']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Placa",
+              "FieldValue": "@{outputs('Derivados')?['placa']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Version",
+              "FieldValue": "@{string(outputs('Version')?['version'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "RegistroOrigen",
+              "FieldValue": "@{outputs('Version')?['registroOrigen']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "RegistroAnterior",
+              "FieldValue": "@{outputs('Version')?['registroAnterior']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Vigente",
+              "FieldValue": "@{if(equals(outputs('Version')?['posibleDuplicado'], true), '0', '1')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "PosibleDuplicado",
+              "FieldValue": "@{if(equals(outputs('Version')?['posibleDuplicado'], true), '1', '0')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Ciudad",
+              "FieldValue": "@{outputs('Derivados')?['ciudad']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Operacion",
+              "FieldValue": "@{coalesce(outputs('Base')?['aux']?['Operacion'], '')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "FechaOperacion",
+              "FieldValue": "@{formatDateTime(outputs('Contrato')?['cabecera']?['fechaOperacion'], outputs('Derivados')?['formatoFecha'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "FechaRegistro",
+              "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Derivados')?['formatoFecha'], ' HH:mm'))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "CedulaAuxiliar",
+              "FieldValue": "@{outputs('Base')?['cedula']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Auxiliar",
+              "FieldValue": "@{string(outputs('Base')?['aux']?['Id'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "NombreConductor",
+              "FieldValue": "@{coalesce(outputs('Base')?['aux']?['Title'], '')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "CuentaVehiculo",
+              "FieldValue": "@{if(empty(coalesce(triggerBody()?['text_1'], '')), '', concat('[{''Key'':''i:0#.f|membership|', coalesce(triggerBody()?['text_1'], ''), '''}]'))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Ruta",
+              "FieldValue": "@{string(outputs('Base')?['ruta']?['Id'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "RutaCapturada",
+              "FieldValue": "@{coalesce(outputs('Contrato')?['cabecera']?['ruta'], '')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "TipoRuta",
+              "FieldValue": "@{outputs('Base')?['tipoRuta']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "TieneCreditoMixto",
+              "FieldValue": "@{if(equals(outputs('Base')?['mixto'], true), '1', '0')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "ValorManifiestoContado",
+              "FieldValue": "@{if(equals(outputs('Contrato')?['cabecera']?['valorManifiestoContado'], null), '', string(outputs('Contrato')?['cabecera']?['valorManifiestoContado']))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "ValorManifiestoCredito",
+              "FieldValue": "@{if(equals(outputs('Contrato')?['cabecera']?['valorManifiestoCredito'], null), '', string(outputs('Contrato')?['cabecera']?['valorManifiestoCredito']))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "OrigenManifiesto",
+              "FieldValue": "@{outputs('Calculo')?['OrigenManifiesto']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Control10M",
+              "FieldValue": "@{outputs('Derivados')?['control10m']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "ObservacionesLegalizacion",
+              "FieldValue": "@{coalesce(outputs('Contrato')?['cabecera']?['observaciones'], '')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "TotalLegalizadoContado",
+              "FieldValue": "@{if(equals(outputs('Calculo')?['TotalLegalizadoContado'], null), '', string(outputs('Calculo')?['TotalLegalizadoContado']))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "DiferenciaContado",
+              "FieldValue": "@{if(equals(outputs('Calculo')?['DiferenciaContado'], null), '', string(outputs('Calculo')?['DiferenciaContado']))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "ResultadoContado",
+              "FieldValue": "@{outputs('Calculo')?['ResultadoContado']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "TotalLegalizadoCredito",
+              "FieldValue": "@{if(equals(outputs('Calculo')?['TotalLegalizadoCredito'], null), '', string(outputs('Calculo')?['TotalLegalizadoCredito']))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "DiferenciaCredito",
+              "FieldValue": "@{if(equals(outputs('Calculo')?['DiferenciaCredito'], null), '', string(outputs('Calculo')?['DiferenciaCredito']))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "ResultadoCredito",
+              "FieldValue": "@{outputs('Calculo')?['ResultadoCredito']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "FueraTolerancia",
+              "FieldValue": "@{if(equals(outputs('Calculo')?['FueraTolerancia'], true), '1', '0')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Estado",
+              "FieldValue": "@{'PENDIENTE'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Canal",
+              "FieldValue": "@{coalesce(triggerBody()?['text_3'], outputs('Contrato')?['canal'], 'APP_CAPTURA')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "VersionContrato",
+              "FieldValue": "@{string(outputs('Contrato')?['versionContrato'])}"
+             }
+            ],
+            "bNewDocumentUpdate": false
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Validar_cabecera": {
+         "type": "Compose",
+         "inputs": "@if(contains(string(body('Crear_cabecera')), '\"HasException\":true'), int(concat('SharePoint rechazó campos: ', string(body('Crear_cabecera')))), 'ok')",
+         "runAfter": {
+          "Crear_cabecera": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Id_cabecera": {
+         "type": "Compose",
+         "inputs": "@{first(xpath(xml(json(concat('{\"r\":{\"v\":', string(body('Crear_cabecera')?['value']), '}}'))), '/r/v[FieldName=\"Id\"]/FieldValue/text()'))}",
+         "runAfter": {
+          "Validar_cabecera": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Releer_versiones": {
+         "type": "OpenApiConnection",
+         "runAfter": {
+          "Id_cabecera": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+           "parameters/method": "GET",
+           "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items?$select=Id,Title,Version&$filter=', encodeUriComponent(concat('Manifiesto eq ''', replace(string(coalesce(outputs('Base')?['manifiesto'], '')), '''', ''''''), '''')), '&$top=500')}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata"
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Competidoras": {
+         "type": "Query",
+         "runAfter": {
+          "Releer_versiones": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "from": "@coalesce(body('Releer_versiones')?['value'], createArray())",
+          "where": "@and(equals(int(coalesce(item()?['Version'], 0)), int(outputs('Version')?['version'])), less(int(item()?['Id']), int(outputs('Id_cabecera'))))"
+         }
+        },
+        "Numeros_releidos": {
+         "type": "Select",
+         "runAfter": {
+          "Competidoras": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "from": "@coalesce(body('Releer_versiones')?['value'], createArray())",
+          "select": "@int(coalesce(item()?['Version'], 0))"
+         }
+        },
+        "Version_final": {
+         "type": "Compose",
+         "inputs": {
+          "perdio": "@greater(length(body('Competidoras')), 0)",
+          "version": "@if(greater(length(body('Competidoras')), 0), add(max(union(createArray(0), body('Numeros_releidos'))), 1), outputs('Version')?['version'])",
+          "posibleDuplicado": "@or(equals(outputs('Version')?['posibleDuplicado'], true), greater(length(body('Competidoras')), 0))",
+          "reemplazaRechazada": "@and(equals(outputs('Version')?['reemplazaRechazada'], true), not(greater(length(body('Competidoras')), 0)))",
+          "registroAnterior": "@{if(greater(length(body('Competidoras')), 0), first(body('Competidoras'))?['Title'], outputs('Version')?['registroAnterior'])}"
+         },
+         "runAfter": {
+          "Numeros_releidos": [
+           "Succeeded"
+          ]
+         }
+        },
+        "Ajustar_version": {
+         "type": "If",
+         "runAfter": {
+          "Version_final": [
+           "Succeeded"
+          ]
+         },
+         "expression": {
+          "equals": [
+           "@outputs('Version_final')?['perdio']",
+           true
+          ]
+         },
+         "actions": {
+          "Renumerar_cabecera": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "HttpRequest",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+             "parameters/method": "POST",
+             "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items(', string(outputs('Id_cabecera')), ')/ValidateUpdateListItem')}",
+             "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=verbose"
+             },
+             "parameters/body": {
+              "formValues": [
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Title",
+                "FieldValue": "@{concat(outputs('Base')?['manifiesto'], '-', outputs('Derivados')?['placa'], '-v', string(outputs('Version_final')?['version']))}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Version",
+                "FieldValue": "@{string(outputs('Version_final')?['version'])}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Vigente",
+                "FieldValue": "@{'0'}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "PosibleDuplicado",
+                "FieldValue": "@{'1'}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "RegistroAnterior",
+                "FieldValue": "@{outputs('Version_final')?['registroAnterior']}"
+               }
+              ],
+              "bNewDocumentUpdate": false
+             }
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          }
+         },
+         "else": {
+          "actions": {}
+         }
+        },
+        "Cada_linea": {
+         "type": "Foreach",
+         "foreach": "@body('Lineas')",
+         "runAfter": {
+          "Ajustar_version": [
+           "Succeeded"
+          ]
+         },
+         "runtimeConfiguration": {
+          "concurrency": {
+           "repetitions": 5
+          }
+         },
+         "actions": {
+          "Crear_linea": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "HttpRequest",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+             "parameters/method": "POST",
+             "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+             "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=verbose"
+             },
+             "parameters/body": {
+              "listItemCreateInfo": {
+               "__metadata": {
+                "type": "SP.ListItemCreationInformationUsingPath"
+               },
+               "FolderPath": {
+                "__metadata": {
+                 "type": "SP.ResourcePath"
+                },
+                "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(outputs('Derivados')?['ciudad']), '', concat('/', outputs('Derivados')?['ciudad'])))}"
+               },
+               "UnderlyingObjectType": 0
+              },
+              "formValues": [
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Title",
+                "FieldValue": "@{concat(items('Cada_linea')?['TipoLinea'], ' fila ', string(items('Cada_linea')?['NumeroFila']))}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "IdOrigen",
+                "FieldValue": "@{concat(string(outputs('Contrato')?['idOrigen']), '-', items('Cada_linea')?['TipoLinea'], '-', string(items('Cada_linea')?['NumeroFila']))}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Legalizacion",
+                "FieldValue": "@{outputs('Id_cabecera')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Manifiesto",
+                "FieldValue": "@{outputs('Base')?['manifiesto']}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Ciudad",
+                "FieldValue": "@{outputs('Derivados')?['ciudad']}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "TipoLinea",
+                "FieldValue": "@{items('Cada_linea')?['TipoLinea']}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Componente",
+                "FieldValue": "@{items('Cada_linea')?['Componente']}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "AfectaBalance",
+                "FieldValue": "@{items('Cada_linea')?['AfectaBalance']}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "NumeroFila",
+                "FieldValue": "@{string(items('Cada_linea')?['NumeroFila'])}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "TipoComponenteCredito",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['tipoComponenteCredito'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "TipoDenominacion",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['tipoDenominacion'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Denominacion",
+                "FieldValue": "@{if(equals(items('Cada_linea')?['Detalle']?['denominacion'], null), '', string(items('Cada_linea')?['Detalle']?['denominacion']))}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Cantidad",
+                "FieldValue": "@{if(equals(items('Cada_linea')?['Detalle']?['cantidad'], null), '', string(items('Cada_linea')?['Detalle']?['cantidad']))}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "CodigoCliente",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['codigoCliente'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "NombreCliente",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['nombreCliente'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "EstadoMercancia",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['estadoMercancia'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "TipoConsignacion",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['tipoConsignacion'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Factura",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['factura'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "NumeroSK",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['numeroSK'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Referencia",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['referencia'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Valor",
+                "FieldValue": "@{string(items('Cada_linea')?['Valor'])}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Observacion",
+                "FieldValue": "@{coalesce(items('Cada_linea')?['Detalle']?['observacion'], '')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "ComprobanteAdjunto",
+                "FieldValue": "@{if(empty(items('Cada_linea')?['NombreComprobante']), '0', '1')}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "EstadoComprobante",
+                "FieldValue": "@{if(empty(items('Cada_linea')?['NombreComprobante']), '', 'PENDIENTE')}"
+               }
+              ],
+              "bNewDocumentUpdate": false
+             }
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "Validar_linea": {
+           "type": "Compose",
+           "inputs": "@if(contains(string(body('Crear_linea')), '\"HasException\":true'), int(concat('SharePoint rechazó campos: ', string(body('Crear_linea')))), 'ok')",
+           "runAfter": {
+            "Crear_linea": [
+             "Succeeded"
+            ]
+           }
+          },
+          "Tiene_comprobante": {
+           "type": "If",
+           "runAfter": {
+            "Validar_linea": [
+             "Succeeded"
+            ]
+           },
+           "expression": {
+            "not": {
+             "equals": [
+              "@items('Cada_linea')?['NombreComprobante']",
+              ""
+             ]
+            }
+           },
+           "actions": {
+            "Adjuntar_comprobante": {
+             "type": "OpenApiConnection",
+             "runAfter": {},
+             "inputs": {
+              "host": {
+               "connectionName": "shared_sharepointonline",
+               "operationId": "CreateAttachment",
+               "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+              },
+              "parameters": {
+               "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+               "table": "@parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)')",
+               "itemId": "@first(xpath(xml(json(concat('{\"r\":{\"v\":', string(body('Crear_linea')?['value']), '}}'))), '/r/v[FieldName=\"Id\"]/FieldValue/text()'))",
+               "displayName": "@items('Cada_linea')?['NombreComprobante']",
+               "body": "@base64ToBinary(items('Cada_linea')?['Contenido'])"
+              },
+              "authentication": "@parameters('$authentication')"
+             }
+            }
+           },
+           "else": {
+            "actions": {}
+           }
+          }
+         }
+        },
+        "Evento_envio_recibido": {
+         "type": "OpenApiConnection",
+         "runAfter": {
+          "Cada_linea": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+           "parameters/method": "POST",
+           "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata",
+            "Content-Type": "application/json;odata=verbose"
+           },
+           "parameters/body": {
+            "listItemCreateInfo": {
+             "__metadata": {
+              "type": "SP.ListItemCreationInformationUsingPath"
+             },
+             "FolderPath": {
+              "__metadata": {
+               "type": "SP.ResourcePath"
+              },
+              "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(outputs('Derivados')?['ciudad']), '', concat('/', outputs('Derivados')?['ciudad'])))}"
+             },
+             "UnderlyingObjectType": 0
+            },
+            "formValues": [
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Title",
+              "FieldValue": "@{'ENVIO_RECIBIDO'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "IdOrigen",
+              "FieldValue": "@{concat(string(outputs('Contrato')?['idOrigen']), '-EVT-ENVIO')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Legalizacion",
+              "FieldValue": "@{outputs('Id_cabecera')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Manifiesto",
+              "FieldValue": "@{outputs('Base')?['manifiesto']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Ciudad",
+              "FieldValue": "@{outputs('Derivados')?['ciudad']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "TipoLinea",
+              "FieldValue": "@{'EVENTO'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Componente",
+              "FieldValue": "@{'AUDITORIA'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "AfectaBalance",
+              "FieldValue": "@{'NO'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Accion",
+              "FieldValue": "@{'ENVIO_RECIBIDO'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "FechaEvento",
+              "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Derivados')?['formatoFecha'], ' HH:mm'))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Actor",
+              "FieldValue": "@{coalesce(triggerBody()?['text_1'], '')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "VersionEvento",
+              "FieldValue": "@{string(outputs('Version_final')?['version'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "IdOrigenEnvio",
+              "FieldValue": "@{string(outputs('Contrato')?['idOrigen'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "CedulaEnvio",
+              "FieldValue": "@{outputs('Base')?['cedula']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "EstadoNuevo",
+              "FieldValue": "@{'PENDIENTE'}"
+             }
+            ],
+            "bNewDocumentUpdate": false
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Evento_registro": {
+         "type": "OpenApiConnection",
+         "runAfter": {
+          "Evento_envio_recibido": [
+           "Succeeded"
+          ]
+         },
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+           "parameters/method": "POST",
+           "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata",
+            "Content-Type": "application/json;odata=verbose"
+           },
+           "parameters/body": {
+            "listItemCreateInfo": {
+             "__metadata": {
+              "type": "SP.ListItemCreationInformationUsingPath"
+             },
+             "FolderPath": {
+              "__metadata": {
+               "type": "SP.ResourcePath"
+              },
+              "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(outputs('Derivados')?['ciudad']), '', concat('/', outputs('Derivados')?['ciudad'])))}"
+             },
+             "UnderlyingObjectType": 0
+            },
+            "formValues": [
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Title",
+              "FieldValue": "@{if(equals(outputs('Version_final')?['posibleDuplicado'], true), 'MARCA_DUPLICADO', if(equals(outputs('Version_final')?['reemplazaRechazada'], true), 'NUEVA_VERSION', 'REGISTRO'))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "IdOrigen",
+              "FieldValue": "@{concat(string(outputs('Contrato')?['idOrigen']), '-EVT-REGISTRO')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Legalizacion",
+              "FieldValue": "@{outputs('Id_cabecera')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Manifiesto",
+              "FieldValue": "@{outputs('Base')?['manifiesto']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Ciudad",
+              "FieldValue": "@{outputs('Derivados')?['ciudad']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "TipoLinea",
+              "FieldValue": "@{'EVENTO'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Componente",
+              "FieldValue": "@{'AUDITORIA'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "AfectaBalance",
+              "FieldValue": "@{'NO'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Accion",
+              "FieldValue": "@{if(equals(outputs('Version_final')?['posibleDuplicado'], true), 'MARCA_DUPLICADO', if(equals(outputs('Version_final')?['reemplazaRechazada'], true), 'NUEVA_VERSION', 'REGISTRO'))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "FechaEvento",
+              "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Derivados')?['formatoFecha'], ' HH:mm'))}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Actor",
+              "FieldValue": "@{coalesce(triggerBody()?['text_1'], '')}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "VersionEvento",
+              "FieldValue": "@{string(outputs('Version_final')?['version'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "IdOrigenEnvio",
+              "FieldValue": "@{string(outputs('Contrato')?['idOrigen'])}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "CedulaEnvio",
+              "FieldValue": "@{outputs('Base')?['cedula']}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "EstadoNuevo",
+              "FieldValue": "@{'PENDIENTE'}"
+             }
+            ],
+            "bNewDocumentUpdate": false
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Hay_version_anterior": {
+         "type": "If",
+         "runAfter": {
+          "Evento_registro": [
+           "Succeeded"
+          ]
+         },
+         "expression": {
+          "equals": [
+           "@outputs('Version_final')?['reemplazaRechazada']",
+           true
+          ]
+         },
+         "actions": {
+          "Cerrar_version_anterior": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "HttpRequest",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+             "parameters/method": "POST",
+             "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items(', string(first(body('Vigente_rechazada'))?['Id']), ')/ValidateUpdateListItem')}",
+             "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=verbose"
+             },
+             "parameters/body": {
+              "formValues": [
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Vigente",
+                "FieldValue": "@{'0'}"
+               }
+              ],
+              "bNewDocumentUpdate": false
+             }
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          }
+         },
+         "else": {
+          "actions": {}
+         }
+        },
+        "Hay_precarga": {
+         "type": "If",
+         "runAfter": {
+          "Hay_version_anterior": [
+           "Succeeded"
+          ]
+         },
+         "expression": {
+          "not": {
+           "equals": [
+            "@outputs('Base')?['precarga']",
+            null
+           ]
+          }
+         },
+         "actions": {
+          "Marcar_manifiesto": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "HttpRequest",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+             "parameters/method": "POST",
+             "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaManifiestos (nut_SRV_ListaManifiestos)'), ''')/items(', string(outputs('Base')?['precarga']?['Id']), ')/ValidateUpdateListItem')}",
+             "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=verbose"
+             },
+             "parameters/body": {
+              "formValues": [
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Legalizado",
+                "FieldValue": "@{'1'}"
+               }
+              ],
+              "bNewDocumentUpdate": false
+             }
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          }
+         },
+         "else": {
+          "actions": {}
+         }
+        }
+       }
+      },
+      "Responder_registro": {
+       "type": "Response",
+       "kind": "PowerApp",
+       "runAfter": {
+        "Registrar": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "statusCode": 200,
+        "body": {
+         "estado": "REGISTRADA",
+         "legalizacionId": "@{outputs('Id_cabecera')}",
+         "version": "@{string(outputs('Version_final')?['version'])}",
+         "motivos": "",
+         "avisos": "@{if(equals(outputs('Base')?['precarga'], null), 'Manifiesto sin precarga de Celuweb: valores digitados por el conductor', '')}",
+         "comprobantes": "@{string(length(body('Con_comprobante')))}",
+         "calculo": "@{string(outputs('Calculo'))}"
+        },
+        "schema": {
+         "type": "object",
+         "properties": {
+          "estado": {
+           "title": "estado",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "legalizacionId": {
+           "title": "legalizacionId",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "version": {
+           "title": "version",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "motivos": {
+           "title": "motivos",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "avisos": {
+           "title": "avisos",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "comprobantes": {
+           "title": "comprobantes",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "calculo": {
+           "title": "calculo",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      "Rechazos_previos": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Responder_registro": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/items?$select=Id&$filter=', encodeUriComponent(concat('Accion eq ''ENVIO_RECHAZADO_VALIDACION'' and Atendido eq 0 and Manifiesto eq ''', replace(string(coalesce(outputs('Base')?['manifiesto'], '')), '''', ''''''), '''')))}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Marcar_atendidos": {
+       "type": "Foreach",
+       "foreach": "@coalesce(body('Rechazos_previos')?['value'], createArray())",
+       "runAfter": {
+        "Rechazos_previos": [
+         "Succeeded"
+        ]
+       },
+       "actions": {
+        "Marcar_atendido": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+           "parameters/method": "POST",
+           "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/items(', string(items('Marcar_atendidos')?['Id']), ')/ValidateUpdateListItem')}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata",
+            "Content-Type": "application/json;odata=verbose"
+           },
+           "parameters/body": {
+            "formValues": [
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "Atendido",
+              "FieldValue": "@{'1'}"
+             },
+             {
+              "__metadata": {
+               "type": "SP.ListItemFormUpdateValue"
+              },
+              "FieldName": "LegalizacionResultante",
+              "FieldValue": "@{string(outputs('Id_cabecera'))}"
+             }
+            ],
+            "bNewDocumentUpdate": false
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        }
+       }
+      },
+      "Compensar": {
+       "type": "Scope",
+       "runAfter": {
+        "Registrar": [
+         "Failed",
+         "TimedOut"
+        ]
+       },
+       "actions": {
+        "Creadas_cabecera": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+           "parameters/method": "GET",
+           "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items?$select=Id&$filter=', encodeUriComponent(concat('IdOrigen eq ''', replace(string(coalesce(string(outputs('Contrato')?['idOrigen']), '')), '''', ''''''), '''')))}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata"
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Creadas_lineas": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+           "parameters/method": "GET",
+           "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/items?$select=Id&$filter=', encodeUriComponent(concat('startswith(IdOrigen,''', replace(string(coalesce(string(outputs('Contrato')?['idOrigen']), '')), '''', ''''''), ''')')))}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata"
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Borrar_lineas": {
+         "type": "Foreach",
+         "foreach": "@coalesce(body('Creadas_lineas')?['value'], createArray())",
+         "runAfter": {
+          "Creadas_lineas": [
+           "Succeeded"
+          ]
+         },
+         "actions": {
+          "Borrar_linea": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "HttpRequest",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+             "parameters/method": "POST",
+             "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/items(', string(items('Borrar_lineas')?['Id']), ')')}",
+             "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "X-HTTP-Method": "DELETE",
+              "IF-MATCH": "*"
+             }
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          }
+         }
+        },
+        "Borrar_cabeceras": {
+         "type": "Foreach",
+         "foreach": "@coalesce(body('Creadas_cabecera')?['value'], createArray())",
+         "runAfter": {
+          "Creadas_cabecera": [
+           "Succeeded"
+          ]
+         },
+         "actions": {
+          "Borrar_cabecera": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "HttpRequest",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+             "parameters/method": "POST",
+             "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items(', string(items('Borrar_cabeceras')?['Id']), ')')}",
+             "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "X-HTTP-Method": "DELETE",
+              "IF-MATCH": "*"
+             }
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          }
+         }
+        }
+       }
+      },
+      "Evento_error": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Compensar": [
+         "Succeeded",
+         "Failed"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "POST",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata",
+          "Content-Type": "application/json;odata=verbose"
+         },
+         "parameters/body": {
+          "listItemCreateInfo": {
+           "__metadata": {
+            "type": "SP.ListItemCreationInformationUsingPath"
+           },
+           "FolderPath": {
+            "__metadata": {
+             "type": "SP.ResourcePath"
+            },
+            "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(outputs('Derivados')?['ciudad']), '', concat('/', outputs('Derivados')?['ciudad'])))}"
+           },
+           "UnderlyingObjectType": 0
+          },
+          "formValues": [
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Title",
+            "FieldValue": "@{'ERROR_PROCESO'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "IdOrigen",
+            "FieldValue": "@{concat('ERROR-', workflow()?['run']?['name'])}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Manifiesto",
+            "FieldValue": "@{outputs('Base')?['manifiesto']}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Ciudad",
+            "FieldValue": "@{outputs('Derivados')?['ciudad']}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "TipoLinea",
+            "FieldValue": "@{'EVENTO'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Componente",
+            "FieldValue": "@{'AUDITORIA'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "AfectaBalance",
+            "FieldValue": "@{'NO'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Accion",
+            "FieldValue": "@{'ERROR_PROCESO'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "FechaEvento",
+            "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Derivados')?['formatoFecha'], ' HH:mm'))}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "IdOrigenEnvio",
+            "FieldValue": "@{string(outputs('Contrato')?['idOrigen'])}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "CedulaEnvio",
+            "FieldValue": "@{outputs('Base')?['cedula']}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "MotivosValidacion",
+            "FieldValue": "@{concat('Registro compensado. Ejecución ', workflow()?['run']?['name'])}"
+           }
+          ],
+          "bNewDocumentUpdate": false
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Responder_error": {
+       "type": "Response",
+       "kind": "PowerApp",
+       "runAfter": {
+        "Evento_error": [
+         "Succeeded",
+         "Failed"
+        ]
+       },
+       "inputs": {
+        "statusCode": 200,
+        "body": {
+         "estado": "ERROR",
+         "legalizacionId": "",
+         "version": "",
+         "motivos": "@{concat('No se pudo registrar. Soporte: ejecución ', workflow()?['run']?['name'])}",
+         "avisos": "",
+         "comprobantes": "0",
+         "calculo": ""
+        },
+        "schema": {
+         "type": "object",
+         "properties": {
+          "estado": {
+           "title": "estado",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "legalizacionId": {
+           "title": "legalizacionId",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "version": {
+           "title": "version",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "motivos": {
+           "title": "motivos",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "avisos": {
+           "title": "avisos",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "comprobantes": {
+           "title": "comprobantes",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "calculo": {
+           "title": "calculo",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      "Aviso_soporte": {
+       "type": "OpenApiConnection",
+       "runAfter": {
+        "Responder_error": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "connectionName": "shared_office365",
+         "operationId": "SendEmailV2",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+        },
+        "parameters": {
+         "emailMessage/To": "@{parameters('nut_SRV_CorreoSoporte (nut_SRV_CorreoSoporte)')}",
+         "emailMessage/Subject": "@{concat('Error al registrar legalización · manifiesto ', string(coalesce(outputs('Base')?['manifiesto'], '')))}",
+         "emailMessage/Body": "@{concat('<p>«Flow - Servicios - Registrar Legalizacion» no pudo registrar un envío y compensó lo creado.</p><ul><li>Ejecución: ', workflow()?['run']?['name'], '</li>', '<li>Ciudad: ', coalesce(outputs('Derivados')?['ciudad'], 'sin ciudad'), '</li><li>Fecha: ', convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Derivados')?['formatoFecha'], ' HH:mm')), '</li></ul><p>Revise el historial de ejecuciones del flujo.</p>')}",
+         "emailMessage/Importance": "Normal"
+        },
+        "authentication": "@parameters('$authentication')",
+        "retryPolicy": {
+         "type": "exponential",
+         "count": 4,
+         "interval": "PT10S"
+        }
+       }
+      },
+      "Terminar_con_error": {
+       "type": "Terminate",
+       "runAfter": {
+        "Aviso_soporte": [
+         "Succeeded",
+         "Failed"
+        ]
+       },
+       "inputs": {
+        "runStatus": "Failed",
+        "runError": {
+         "code": "RegistroFallido",
+         "message": "Se compensó el registro"
+        }
+       }
+      }
+     },
+     "else": {
+      "actions": {
+       "Evento_rechazo": {
+        "type": "OpenApiConnection",
+        "runAfter": {},
+        "inputs": {
+         "host": {
+          "connectionName": "shared_sharepointonline",
+          "operationId": "HttpRequest",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+         },
+         "parameters": {
+          "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+          "parameters/method": "POST",
+          "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+          "parameters/headers": {
+           "Accept": "application/json;odata=nometadata",
+           "Content-Type": "application/json;odata=verbose"
+          },
+          "parameters/body": {
+           "listItemCreateInfo": {
+            "__metadata": {
+             "type": "SP.ListItemCreationInformationUsingPath"
+            },
+            "FolderPath": {
+             "__metadata": {
+              "type": "SP.ResourcePath"
+             },
+             "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(outputs('Derivados')?['ciudad']), '', concat('/', outputs('Derivados')?['ciudad'])))}"
+            },
+            "UnderlyingObjectType": 0
+           },
+           "formValues": [
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "Title",
+             "FieldValue": "@{'ENVIO_RECHAZADO_VALIDACION'}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "IdOrigen",
+             "FieldValue": "@{concat(string(outputs('Contrato')?['idOrigen']), '-RECHAZO-', workflow()?['run']?['name'])}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "Manifiesto",
+             "FieldValue": "@{outputs('Base')?['manifiesto']}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "Ciudad",
+             "FieldValue": "@{outputs('Derivados')?['ciudad']}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "TipoLinea",
+             "FieldValue": "@{'EVENTO'}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "Componente",
+             "FieldValue": "@{'AUDITORIA'}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "AfectaBalance",
+             "FieldValue": "@{'NO'}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "Accion",
+             "FieldValue": "@{'ENVIO_RECHAZADO_VALIDACION'}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "FechaEvento",
+             "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Derivados')?['formatoFecha'], ' HH:mm'))}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "Actor",
+             "FieldValue": "@{coalesce(triggerBody()?['text_1'], '')}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "IdOrigenEnvio",
+             "FieldValue": "@{string(outputs('Contrato')?['idOrigen'])}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "CedulaEnvio",
+             "FieldValue": "@{outputs('Base')?['cedula']}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "MotivosValidacion",
+             "FieldValue": "@{join(body('Errores'), decodeUriComponent('%0A'))}"
+            },
+            {
+             "__metadata": {
+              "type": "SP.ListItemFormUpdateValue"
+             },
+             "FieldName": "Atendido",
+             "FieldValue": "@{'0'}"
+            }
+           ],
+           "bNewDocumentUpdate": false
+          }
+         },
+         "authentication": "@parameters('$authentication')"
+        }
+       },
+       "Responder_rechazo": {
+        "type": "Response",
+        "kind": "PowerApp",
+        "runAfter": {
+         "Evento_rechazo": [
+          "Succeeded",
+          "Failed"
+         ]
+        },
+        "inputs": {
+         "statusCode": 200,
+         "body": {
+          "estado": "RECHAZADA",
+          "legalizacionId": "",
+          "version": "",
+          "motivos": "@{join(body('Errores'), decodeUriComponent('%0A'))}",
+          "avisos": "",
+          "comprobantes": "0",
+          "calculo": ""
+         },
+         "schema": {
+          "type": "object",
+          "properties": {
+           "estado": {
+            "title": "estado",
+            "x-ms-dynamically-added": true,
+            "type": "string"
+           },
+           "legalizacionId": {
+            "title": "legalizacionId",
+            "x-ms-dynamically-added": true,
+            "type": "string"
+           },
+           "version": {
+            "title": "version",
+            "x-ms-dynamically-added": true,
+            "type": "string"
+           },
+           "motivos": {
+            "title": "motivos",
+            "x-ms-dynamically-added": true,
+            "type": "string"
+           },
+           "avisos": {
+            "title": "avisos",
+            "x-ms-dynamically-added": true,
+            "type": "string"
+           },
+           "comprobantes": {
+            "title": "comprobantes",
+            "x-ms-dynamically-added": true,
+            "type": "string"
+           },
+           "calculo": {
+            "title": "calculo",
+            "x-ms-dynamically-added": true,
+            "type": "string"
+           }
+          }
+         }
+        }
+       },
+       "Aviso_rechazo": {
+        "type": "OpenApiConnection",
+        "runAfter": {
+         "Responder_rechazo": [
+          "Succeeded"
+         ]
+        },
+        "inputs": {
+         "host": {
+          "connectionName": "shared_office365",
+          "operationId": "SendEmailV2",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+         },
+         "parameters": {
+          "emailMessage/To": "@{coalesce(json(string(parameters('nut_SRV_GruposPorCiudad (nut_SRV_GruposPorCiudad)')))?[coalesce(outputs('Derivados')?['ciudad'], '')]?['correoAuditores'], parameters('nut_SRV_CorreoAuditores (nut_SRV_CorreoAuditores)'))}",
+          "emailMessage/Subject": "@{concat('Envío rechazado por validación · manifiesto ', string(coalesce(outputs('Base')?['manifiesto'], '')))}",
+          "emailMessage/Body": "@{concat('<p>La validación rechazó un envío de la app de captura. No se creó la legalización; el conductor ya vio los motivos en la app.</p><ul>', '<li>Ciudad: ', coalesce(outputs('Derivados')?['ciudad'], 'sin ciudad'), '</li>', '<li>Manifiesto: ', string(coalesce(outputs('Base')?['manifiesto'], '')), '</li>', '<li>Cuenta del vehículo: ', coalesce(triggerBody()?['text_1'], ''), '</li>', '<li>Fecha: ', convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Derivados')?['formatoFecha'], ' HH:mm')), '</li>', '<li>IdOrigen: ', string(outputs('Contrato')?['idOrigen']), '</li></ul><p>Motivos (tipo de detalle y fila):</p><ul><li>', join(body('Errores'), '</li><li>'), '</li></ul><p>Consulte la vista «Envíos rechazados por validación» de la lista de líneas.</p>')}",
+          "emailMessage/Importance": "Normal"
+         },
+         "authentication": "@parameters('$authentication')",
+         "retryPolicy": {
+          "type": "exponential",
+          "count": 4,
+          "interval": "PT10S"
+         }
+        }
+       }
+      }
+     }
+    },
+    "Control_cedula": {
+     "type": "If",
+     "runAfter": {
+      "Es_valido": [
+       "Succeeded",
+       "Failed"
+      ]
+     },
+     "expression": {
+      "not": {
+       "equals": [
+        "@string(coalesce(outputs('Base')?['cedula'], ''))",
+        ""
+       ]
+      }
+     },
+     "actions": {
+      "Envios_cedula": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "GET",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/items?$select=Accion&$filter=', encodeUriComponent(concat('CedulaEnvio eq ''', replace(string(coalesce(string(coalesce(outputs('Base')?['cedula'], '')), '')), '''', ''''''), ''' and FechaEvento ge datetime''', formatDateTime(convertToUtc(startOfDay(convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'))), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)')), 'yyyy-MM-ddTHH:mm:ssZ'), '''')), '&$top=500')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata"
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Envios_dia": {
+       "type": "Query",
+       "runAfter": {
+        "Envios_cedula": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "from": "@coalesce(body('Envios_cedula')?['value'], createArray())",
+        "where": "@contains(createArray('ENVIO_RECIBIDO', 'ENVIO_RECHAZADO_VALIDACION'), string(item()?['Accion']))"
+       }
+      },
+      "Supera_maximo": {
+       "type": "If",
+       "runAfter": {
+        "Envios_dia": [
+         "Succeeded"
+        ]
+       },
+       "expression": {
+        "greater": [
+         "@length(body('Envios_dia'))",
+         "@int(parameters('nut_SRV_MaxEnviosDiaCedula (nut_SRV_MaxEnviosDiaCedula)'))"
+        ]
+       },
+       "actions": {
+        "Aviso_cedula": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_office365",
+           "operationId": "SendEmailV2",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+          },
+          "parameters": {
+           "emailMessage/To": "@{coalesce(json(string(parameters('nut_SRV_GruposPorCiudad (nut_SRV_GruposPorCiudad)')))?[coalesce(outputs('Derivados')?['ciudad'], '')]?['correoAuditores'], parameters('nut_SRV_CorreoAuditores (nut_SRV_CorreoAuditores)'))}",
+           "emailMessage/Subject": "@{concat('Alerta: envíos repetidos de una cédula · ', coalesce(outputs('Derivados')?['ciudad'], 'sin ciudad'))}",
+           "emailMessage/Body": "@{concat('<p>Una misma cédula superó hoy el máximo de envíos por día (', string(parameters('nut_SRV_MaxEnviosDiaCedula (nut_SRV_MaxEnviosDiaCedula)')), '). El envío no se bloqueó.</p><ul>', '<li>Cédula: ', concat('******', substring(string(coalesce(outputs('Base')?['cedula'], '')), max(sub(length(string(coalesce(outputs('Base')?['cedula'], ''))), 3), 0), min(length(string(coalesce(outputs('Base')?['cedula'], ''))), 3))), '</li>', '<li>Envíos hoy: ', string(length(body('Envios_dia'))), '</li>', '<li>Cuenta del vehículo: ', coalesce(triggerBody()?['text_1'], ''), '</li>', '<li>Último manifiesto: ', string(coalesce(outputs('Base')?['manifiesto'], '')), '</li></ul>')}",
+           "emailMessage/Importance": "Normal"
+          },
+          "authentication": "@parameters('$authentication')",
+          "retryPolicy": {
+           "type": "exponential",
+           "count": 4,
+           "interval": "PT10S"
+          }
+         }
+        }
+       },
+       "else": {
+        "actions": {}
+       }
+      }
+     },
+     "else": {
+      "actions": {}
+     }
+    },
+    "Fallo_de_aviso": {
+     "type": "If",
+     "runAfter": {
+      "Control_cedula": [
+       "Succeeded",
+       "Failed",
+       "Skipped"
+      ]
+     },
+     "expression": {
+      "or": [
+       {
+        "equals": [
+         "@actions('Evento_rechazo')?['status']",
+         "Failed"
+        ]
+       },
+       {
+        "equals": [
+         "@actions('Aviso_rechazo')?['status']",
+         "Failed"
+        ]
+       },
+       {
+        "equals": [
+         "@actions('Marcar_atendidos')?['status']",
+         "Failed"
+        ]
+       },
+       {
+        "equals": [
+         "@actions('Control_cedula')?['status']",
+         "Failed"
+        ]
+       }
+      ]
+     },
+     "actions": {
+      "Terminar_aviso_fallido": {
+       "type": "Terminate",
+       "runAfter": {},
+       "inputs": {
+        "runStatus": "Failed",
+        "runError": {
+         "code": "AvisoFallido",
+         "message": "Falló la bitácora o un correo de aviso (HU-17)"
+        }
+       }
+      }
+     },
+     "else": {
+      "actions": {}
+     }
+    }
+   }
+  },
+  "templateName": null
+ },
+ "schemaVersion": "1.0.0.0"
+}

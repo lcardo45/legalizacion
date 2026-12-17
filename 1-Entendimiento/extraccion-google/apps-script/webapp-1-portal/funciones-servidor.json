@@ -1,0 +1,15 @@
+[
+ "doGet",
+ "include",
+ "cleanVal",
+ "normalizarTexto",
+ "obtenerConfiguracion",
+ "buscarLegalizacionPorManifiesto",
+ "procesarFilaHistorial",
+ "guardarLegalizacion",
+ "poblarPlantillaImpresion",
+ "obtenerTodosManifiestos",
+ "onOpen",
+ "mostrarAyudaConsulta",
+ "onEdit"
+]

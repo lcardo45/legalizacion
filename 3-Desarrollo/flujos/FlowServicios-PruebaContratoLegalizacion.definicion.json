@@ -1,0 +1,523 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_sharepointonline": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "nut_srv_sharepoint"
+    },
+    "api": {
+     "name": "shared_sharepointonline"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "nut_SRV_SitioUrl (nut_SRV_SitioUrl)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_SitioUrl"
+     }
+    },
+    "nut_SRV_VersionContrato (nut_SRV_VersionContrato)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_VersionContrato"
+     }
+    },
+    "nut_SRV_CiudadesHabilitadas (nut_SRV_CiudadesHabilitadas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CiudadesHabilitadas"
+     }
+    },
+    "nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ZonaHoraria"
+     }
+    },
+    "nut_SRV_ToleranciaCOP (nut_SRV_ToleranciaCOP)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_ToleranciaCOP"
+     }
+    },
+    "nut_SRV_UmbralControlEfectivoCOP (nut_SRV_UmbralControlEfectivoCOP)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_UmbralControlEfectivoCOP"
+     }
+    },
+    "nut_SRV_MaxComprobantes (nut_SRV_MaxComprobantes)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxComprobantes"
+     }
+    },
+    "nut_SRV_MaxTamanoComprobanteMB (nut_SRV_MaxTamanoComprobanteMB)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxTamanoComprobanteMB"
+     }
+    },
+    "nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)": {
+     "defaultValue": {},
+     "type": "Object",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxFilasDetalle"
+     }
+    },
+    "nut_SRV_ExigirPrecargaCeluweb (nut_SRV_ExigirPrecargaCeluweb)": {
+     "defaultValue": false,
+     "type": "Bool",
+     "metadata": {
+      "schemaName": "nut_SRV_ExigirPrecargaCeluweb"
+     }
+    },
+    "nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaLegalizaciones"
+     }
+    },
+    "nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaLegalizacionLineas"
+     }
+    },
+    "nut_SRV_ListaAuxiliares (nut_SRV_ListaAuxiliares)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaAuxiliares"
+     }
+    },
+    "nut_SRV_ListaRutas (nut_SRV_ListaRutas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaRutas"
+     }
+    },
+    "nut_SRV_ListaManifiestos (nut_SRV_ListaManifiestos)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaManifiestos"
+     }
+    },
+    "nut_SRV_GruposPorCiudad (nut_SRV_GruposPorCiudad)": {
+     "defaultValue": {},
+     "type": "Object",
+     "metadata": {
+      "schemaName": "nut_SRV_GruposPorCiudad"
+     }
+    },
+    "nut_SRV_CorreoAuditores (nut_SRV_CorreoAuditores)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CorreoAuditores"
+     }
+    },
+    "nut_SRV_CorreoSoporte (nut_SRV_CorreoSoporte)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CorreoSoporte"
+     }
+    },
+    "nut_SRV_MaxEnviosDiaCedula (nut_SRV_MaxEnviosDiaCedula)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxEnviosDiaCedula"
+     }
+    }
+   },
+   "triggers": {
+    "manual": {
+     "type": "Request",
+     "kind": "Button",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "required": [
+        "file"
+       ],
+       "properties": {
+        "file": {
+         "title": "Archivo de casos",
+         "type": "object",
+         "x-ms-dynamically-added": true,
+         "description": "3-Desarrollo/contrato/casos-prueba-flujo.json",
+         "x-ms-content-hint": "FILE",
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "contentBytes": {
+           "type": "string",
+           "format": "byte"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "actions": {
+    "Resultados": {
+     "type": "InitializeVariable",
+     "runAfter": {},
+     "inputs": {
+      "variables": [
+       {
+        "name": "arr_Resultados",
+        "type": "array",
+        "value": []
+       }
+      ]
+     }
+    },
+    "Casos": {
+     "type": "Compose",
+     "inputs": "@json(base64ToString(triggerBody()?['file']?['contentBytes']))",
+     "runAfter": {
+      "Resultados": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Cada_caso": {
+     "type": "Foreach",
+     "foreach": "@outputs('Casos')?['casos']",
+     "runAfter": {
+      "Casos": [
+       "Succeeded"
+      ]
+     },
+     "runtimeConfiguration": {
+      "concurrency": {
+       "repetitions": 1
+      }
+     },
+     "actions": {
+      "Contrato_del_caso": {
+       "type": "Compose",
+       "inputs": "@setProperty(items('Cada_caso')?['contrato'], 'idOrigen', guid())",
+       "runAfter": {}
+      },
+      "Preparar_rechazo": {
+       "type": "If",
+       "runAfter": {
+        "Contrato_del_caso": [
+         "Succeeded"
+        ]
+       },
+       "expression": {
+        "not": {
+         "equals": [
+          "@coalesce(items('Cada_caso')?['rechazarVigenteAntes'], '')",
+          ""
+         ]
+        }
+       },
+       "actions": {
+        "Vigente_a_rechazar": {
+         "type": "OpenApiConnection",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "connectionName": "shared_sharepointonline",
+           "operationId": "HttpRequest",
+           "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+          },
+          "parameters": {
+           "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+           "parameters/method": "GET",
+           "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items?$select=Id&$filter=', encodeUriComponent(concat('Manifiesto eq ''', items('Cada_caso')?['contrato']?['cabecera']?['manifiesto'], ''' and Vigente eq 1')))}",
+           "parameters/headers": {
+            "Accept": "application/json;odata=nometadata"
+           }
+          },
+          "authentication": "@parameters('$authentication')"
+         }
+        },
+        "Rechazar_vigente": {
+         "type": "Foreach",
+         "runAfter": {
+          "Vigente_a_rechazar": [
+           "Succeeded"
+          ]
+         },
+         "foreach": "@coalesce(body('Vigente_a_rechazar')?['value'], createArray())",
+         "actions": {
+          "Rechazar": {
+           "type": "OpenApiConnection",
+           "runAfter": {},
+           "inputs": {
+            "host": {
+             "connectionName": "shared_sharepointonline",
+             "operationId": "HttpRequest",
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+             "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+             "parameters/method": "POST",
+             "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items(', string(items('Rechazar_vigente')?['Id']), ')/ValidateUpdateListItem')}",
+             "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=verbose"
+             },
+             "parameters/body": {
+              "formValues": [
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "Estado",
+                "FieldValue": "@{'RECHAZADO'}"
+               },
+               {
+                "__metadata": {
+                 "type": "SP.ListItemFormUpdateValue"
+                },
+                "FieldName": "ComentarioAuditor",
+                "FieldValue": "@{items('Cada_caso')?['rechazarVigenteAntes']}"
+               }
+              ],
+              "bNewDocumentUpdate": false
+             }
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          }
+         }
+        }
+       },
+       "else": {
+        "actions": {}
+       }
+      },
+      "Envio_simultaneo": {
+       "type": "If",
+       "runAfter": {
+        "Preparar_rechazo": [
+         "Succeeded"
+        ]
+       },
+       "expression": {
+        "equals": [
+         "@coalesce(items('Cada_caso')?['simultaneo'], false)",
+         true
+        ]
+       },
+       "actions": {
+        "Ejecutar_Registrar_2": {
+         "type": "Workflow",
+         "runAfter": {},
+         "inputs": {
+          "host": {
+           "workflowReferenceName": "617b8a0f-36eb-54d8-b82f-29df6bb1832d"
+          },
+          "body": {
+           "text": "@{string(setProperty(outputs('Contrato_del_caso'), 'idOrigen', guid()))}",
+           "text_1": "",
+           "text_2": "@{coalesce(items('Cada_caso')?['ciudad'], '')}",
+           "text_3": "PRUEBA_CONTRATO",
+           "text_4": "@{coalesce(items('Cada_caso')?['ciudadesCuenta'], '')}"
+          }
+         }
+        }
+       },
+       "else": {
+        "actions": {}
+       }
+      },
+      "Ejecutar_Registrar": {
+       "type": "Workflow",
+       "runAfter": {
+        "Preparar_rechazo": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "host": {
+         "workflowReferenceName": "617b8a0f-36eb-54d8-b82f-29df6bb1832d"
+        },
+        "body": {
+         "text": "@{string(outputs('Contrato_del_caso'))}",
+         "text_1": "",
+         "text_2": "@{coalesce(items('Cada_caso')?['ciudad'], '')}",
+         "text_3": "PRUEBA_CONTRATO",
+         "text_4": "@{coalesce(items('Cada_caso')?['ciudadesCuenta'], '')}"
+        }
+       }
+      },
+      "Motivos_obtenidos": {
+       "type": "Query",
+       "runAfter": {
+        "Ejecutar_Registrar": [
+         "Succeeded",
+         "Failed"
+        ],
+        "Envio_simultaneo": [
+         "Succeeded",
+         "Failed",
+         "Skipped"
+        ]
+       },
+       "inputs": {
+        "from": "@split(coalesce(body('Ejecutar_Registrar')?['motivos'], ''), decodeUriComponent('%0A'))",
+        "where": "@not(empty(item()))"
+       }
+      },
+      "Comparar": {
+       "type": "Compose",
+       "inputs": {
+        "estadoOk": "@equals(equals(body('Ejecutar_Registrar')?['estado'], 'REGISTRADA'), items('Cada_caso')?['esperado']?['valido'])",
+        "motivosOk": "@and(equals(length(body('Motivos_obtenidos')), length(coalesce(items('Cada_caso')?['esperado']?['errores'], createArray()))), equals(length(intersection(body('Motivos_obtenidos'), coalesce(items('Cada_caso')?['esperado']?['errores'], createArray()))), length(coalesce(items('Cada_caso')?['esperado']?['errores'], createArray()))))",
+        "calculoOk": "@if(equals(items('Cada_caso')?['esperado']?['valido'], false), true, and(equals(json(coalesce(body('Ejecutar_Registrar')?['calculo'], '{}'))?['ResultadoContado'], items('Cada_caso')?['esperado']?['calculo']?['ResultadoContado']), equals(json(coalesce(body('Ejecutar_Registrar')?['calculo'], '{}'))?['ResultadoCredito'], items('Cada_caso')?['esperado']?['calculo']?['ResultadoCredito']), equals(json(coalesce(body('Ejecutar_Registrar')?['calculo'], '{}'))?['FueraTolerancia'], items('Cada_caso')?['esperado']?['calculo']?['FueraTolerancia']), equals(string(float(coalesce(json(coalesce(body('Ejecutar_Registrar')?['calculo'], '{}'))?['DiferenciaContado'], 0))), string(float(coalesce(items('Cada_caso')?['esperado']?['calculo']?['DiferenciaContado'], 0)))), equals(string(float(coalesce(json(coalesce(body('Ejecutar_Registrar')?['calculo'], '{}'))?['DiferenciaCredito'], 0))), string(float(coalesce(items('Cada_caso')?['esperado']?['calculo']?['DiferenciaCredito'], 0)))), equals(string(float(coalesce(json(coalesce(body('Ejecutar_Registrar')?['calculo'], '{}'))?['TotalLegalizadoContado'], 0))), string(float(coalesce(items('Cada_caso')?['esperado']?['calculo']?['TotalLegalizadoContado'], 0)))), equals(string(float(coalesce(json(coalesce(body('Ejecutar_Registrar')?['calculo'], '{}'))?['TotalLegalizadoCredito'], 0))), string(float(coalesce(items('Cada_caso')?['esperado']?['calculo']?['TotalLegalizadoCredito'], 0))))))"
+       },
+       "runAfter": {
+        "Motivos_obtenidos": [
+         "Succeeded"
+        ]
+       }
+      },
+      "Anotar": {
+       "type": "AppendToArrayVariable",
+       "runAfter": {
+        "Comparar": [
+         "Succeeded"
+        ]
+       },
+       "inputs": {
+        "name": "arr_Resultados",
+        "value": {
+         "caso": "@items('Cada_caso')?['nombre']",
+         "ok": "@and(outputs('Comparar')?['estadoOk'], outputs('Comparar')?['motivosOk'], outputs('Comparar')?['calculoOk'])",
+         "estado": "@body('Ejecutar_Registrar')?['estado']",
+         "version": "@body('Ejecutar_Registrar')?['version']",
+         "versionSimultaneo": "@body('Ejecutar_Registrar_2')?['version']",
+         "motivosObtenidos": "@body('Motivos_obtenidos')",
+         "motivosEsperados": "@coalesce(items('Cada_caso')?['esperado']?['errores'], createArray())",
+         "calculo": "@body('Ejecutar_Registrar')?['calculo']"
+        }
+       }
+      },
+      "Anotar_fallo": {
+       "type": "AppendToArrayVariable",
+       "runAfter": {
+        "Ejecutar_Registrar": [
+         "Failed",
+         "TimedOut"
+        ]
+       },
+       "inputs": {
+        "name": "arr_Resultados",
+        "value": {
+         "caso": "@items('Cada_caso')?['nombre']",
+         "ok": false,
+         "estado": "FALLO_FLUJO",
+         "detalle": "@{take(string(body('Ejecutar_Registrar')), 600)}"
+        }
+       }
+      }
+     }
+    },
+    "Fallidos": {
+     "type": "Query",
+     "runAfter": {
+      "Cada_caso": [
+       "Succeeded",
+       "Failed"
+      ]
+     },
+     "inputs": {
+      "from": "@variables('arr_Resultados')",
+      "where": "@equals(item()?['ok'], false)"
+     }
+    },
+    "Esperar_cierre": {
+     "type": "Wait",
+     "runAfter": {
+      "Fallidos": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "interval": {
+       "count": 1,
+       "unit": "Minute"
+      }
+     }
+    },
+    "Errores_proceso": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Esperar_cierre": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/items?$select=Id,IdOrigenEnvio&$filter=', encodeUriComponent(concat('Accion eq ''ERROR_PROCESO'' and Created ge datetime''', formatDateTime(trigger()?['startTime'], 'yyyy-MM-ddTHH:mm:ssZ'), '''')), '&$top=500')}",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Resumen": {
+     "type": "Compose",
+     "inputs": {
+      "total": "@length(variables('arr_Resultados'))",
+      "fallidos": "@add(length(body('Fallidos')), length(coalesce(body('Errores_proceso')?['value'], createArray())))",
+      "detalleFallidos": "@body('Fallidos')",
+      "eventosErrorProceso": "@coalesce(body('Errores_proceso')?['value'], createArray())"
+     },
+     "runAfter": {
+      "Errores_proceso": [
+       "Succeeded"
+      ]
+     }
+    }
+   }
+  },
+  "templateName": null
+ },
+ "schemaVersion": "1.0.0.0"
+}

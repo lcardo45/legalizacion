@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-12-10",
+  "flujo": "Flow - Servicios - Prueba Contrato Legalizacion -> Flow - Servicios - Registrar Legalizacion",
+  "sitio": "sites/opperar_legalizacion (DEV, datos sintéticos)",
+  "casos": "3-Desarrollo/contrato/casos-prueba-flujo.json (19 casos; esperado calculado con reglas_legalizacion.py)",
+  "cubre": ["HU-02", "HU-03", "HU-04", "HU-05", "HU-18", "D-25", "D-27"],
+  "resultado": {"total": 19, "fallidos": 0, "detalleFallidos": []},
+  "reportado_por": "responsable de la iniciativa (salida de la acción Resumen)"
+}

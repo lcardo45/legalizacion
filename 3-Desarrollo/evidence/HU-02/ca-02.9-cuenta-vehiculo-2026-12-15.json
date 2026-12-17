@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-12-15",
+ "criterios": [
+  "CA-02.9",
+  "CA-02.8",
+  "CA-15.8"
+ ],
+ "entorno": "PowerPagesDeveloper-113026-155638 · sitio de nut_SRV_SitioUrl · datos sintéticos",
+ "positivo": {
+  "canal": "Power Apps Mobile, app «App - Servicios - Captura Legalización», cuenta genérica Sur/Suroccidente (grupo Vehículos - Cali)",
+  "entrada": {
+   "conductor": "900000002 (Conductor Sintético Dos)",
+   "placa": "SIN002",
+   "manifiesto": "730205172",
+   "efectivo": 3200000
+  },
+  "respuesta_app": "registrada · versión 1",
+  "adaptador": {
+   "flujo": "Flow - Servicios - Recepcion Captura Legalizacion",
+   "ejecucion": "08584042607817602138308871628CU12 (15/12/2026 09:48, Succeeded)",
+   "accion_Ciudad": "Cali (derivada de los permisos efectivos de la cuenta sobre Auxiliares/<Ciudad>, una sola ciudad)"
+  },
+  "registro_sharepoint": {
+   "Id": 60,
+   "Title": "730205172-SIN002-v1",
+   "Version": 1,
+   "Vigente": true,
+   "Ciudad": "Cali",
+   "Canal": "APP_CAPTURA",
+   "CuentaVehiculo": "cuenta Sur/Suroccidente (identidad de quien invocó, no dato de la app)",
+   "CedulaAuxiliar": "900000002",
+   "AuxiliarId": 8,
+   "NombreConductor": "Conductor Sintético Dos",
+   "ResultadoContado": "CUADRADO",
+   "Estado": "PENDIENTE"
+  },
+  "lineas": [
+   "EFECTIVO fila 1 (3.200.000, Cali)",
+   "EVENTO ENVIO_RECIBIDO (Cali)",
+   "EVENTO REGISTRO (Cali)"
+  ],
+  "CA-02.8": "cabecera con sus líneas; un solo registro con el IdOrigen del envío (sin duplicado). La rama de error y el reproceso sin duplicar están cubiertos por la regresión de contrato del incremento 2 (40/40).",
+  "resultado": "PASA"
+ },
+ "negativo": {
+  "cuenta": "Oriente/Altillanos (sin grupo: Bogotá no habilitada; sin lectura en ninguna carpeta de Auxiliares)",
+  "canal": "Power Apps Mobile, al abrir la app",
+  "flujo": "Flow - Servicios - Configuracion Captura → autorizada = 0",
+  "respuesta_app": "pantalla scrSinAcceso: «Esta cuenta no está habilitada para registrar legalizaciones.»",
+  "resultado": "PASA (la cuenta sin permisos no puede registrar)",
+  "observacion": "El texto de la app difiere del motivo de CA-02.9 («Cuenta no autorizada para registrar legalizaciones»), que es el que responde «Recepcion Captura Legalizacion» si se envía. Ajuste de texto pendiente (hija nueva)."
+ }
+}

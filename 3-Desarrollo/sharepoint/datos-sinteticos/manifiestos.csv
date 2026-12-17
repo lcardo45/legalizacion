@@ -1,0 +1,4 @@
+Title,Placa,Entregador,Ciudad,FechaCarga,ValorContado,ValorCredito,ValorRecogidas,ValorCobros,ValorCobrosNoProgramados,Figura,Legalizado
+730205171,SIN001,SIN001 - Vehículo - SIN001,Cali,2026-12-01T06:00:00,1520000,950000,0,0,0,deliverers,0
+730205172,SIN002,SIN002 - Vehículo - SIN002,Cali,2026-12-01T06:00:00,3200000,0,0,0,0,deliverers,0
+730205173,SIN003,SIN003 - Vehículo - SIN003,Cali,2026-12-01T06:00:00,0,4100000,0,0,0,deliverers,0

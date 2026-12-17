@@ -1,0 +1,52 @@
+{
+  "fecha": "2026-12-14",
+  "hu": "HU-04",
+  "flujo": "Flow - Servicios - Prueba Contrato Legalizacion -> Flow - Servicios - Registrar Legalizacion",
+  "entorno": "PowerPagesDeveloper-113026-155638 (personal, datos sintéticos)",
+  "casos": "3-Desarrollo/contrato/casos-prueba-flujo.json (40 casos; esperado calculado con reglas_legalizacion.py)",
+  "cubre": {
+    "CA-04.1": [
+      "38",
+      "39"
+    ],
+    "CA-04.2": [
+      "38",
+      "39"
+    ],
+    "CA-04.3": [
+      "37",
+      "38",
+      "39"
+    ],
+    "CA-04.4": [
+      "01",
+      "37"
+    ],
+    "CA-04.5": [
+      "01",
+      "18",
+      "37",
+      "38",
+      "39"
+    ],
+    "CA-04.6": [
+      "40"
+    ]
+  },
+  "nota": "Sin cambios en flujos: el flujo común ya implementaba VAL-CRE-001..006. El caso 37 (ruta de crédito con los cinco componentes y una fila en 0) cuadra en 0 frente a 4.100.000 solo si DEVOLUCION_CREDITO_MALA y FALTANTE_CREDITO no afectan el balance (CA-04.4) y el valor 0 se acepta (CA-04.3). Los casos 38 y 39 aplican las mismas filas inválidas en ruta de crédito y en ruta mixta (CA-04.5). El caso 40 rechaza cada fila de crédito con «La ruta no tiene crédito habilitado» (CA-04.6).",
+  "resultado": {
+    "total": 40,
+    "fallidos": 0,
+    "detalleFallidos": [],
+    "corrida": "08584043285846574085353143541CU23",
+    "inicio": "2026-12-14 14:58",
+    "duracion": "00:04:06",
+    "estado": "Succeeded"
+  },
+  "validadores": {
+    "validar_politicas": "validacion-politicas-2026-12-14.json: 0 críticos, 0 altos, 2 medios conocidos",
+    "lint_flujos": "sin cambios en flujos en esta HU (11 hallazgos de nomenclatura heredados, para /cerrar-incremento 2)",
+    "referencia": "test_reglas_legalizacion.py: 37 pruebas OK"
+  },
+  "reportado_por": "Claude, ejecutado en el portal (Claude in Chrome) con la sesión de la persona; salida de la acción Resumen"
+}

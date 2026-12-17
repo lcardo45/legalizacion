@@ -1,0 +1,23 @@
+{
+  "nombre": "One Nutresa",
+  "base": "#375738",
+  "rampa_marca": {
+    "10": "#0E160E",
+    "20": "#141F14",
+    "30": "#1A281A",
+    "40": "#1F3220",
+    "50": "#253B26",
+    "60": "#2B442C",
+    "70": "#314E32",
+    "80": "#375738",
+    "90": "#49714A",
+    "100": "#5C8A5D",
+    "110": "#73A074",
+    "120": "#8EB08F",
+    "130": "#A9C2AA",
+    "140": "#C3D3C4",
+    "150": "#DDE6DD",
+    "160": "#F6F8F6"
+  },
+  "nota": "[VERIFICAR] formato vigente del panel de temas modernos de Power Apps antes de importar."
+}

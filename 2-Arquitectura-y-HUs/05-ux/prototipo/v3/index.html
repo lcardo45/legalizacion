@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo v3 · Legalización de Caja Cali</title>
+<style>
+:root{--p:#375738;--p2:#2C462D;--p3:#223623;--sup:#F3F6EE;--acen:#E9F1D3;--borde:#C9D1C2;--tx:#000;--tx2:#5B5E60;--err:#B3261E;--errf:#FBE9E7;--amar:#F5D940;--lima:#94BB20;--f:'Segoe UI',Poppins,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);color:var(--tx);background:#E6E8E3;font-size:14px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 5px var(--amar)}
+.top{background:var(--p3);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:16px;margin:0}.top label{font-size:13px}.top select{padding:6px 8px;border-radius:6px;border:0;min-height:36px}
+.aviso{background:var(--amar);padding:8px 16px;font-size:13px}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+.hide{display:none!important}
+.btn{border:1px solid var(--p);background:var(--p);color:#fff;border-radius:8px;padding:9px 14px;font-weight:600;min-height:40px}
+.btn:hover{background:var(--p2)}.btn.sec{background:#fff;color:var(--p)}.btn.sec:hover{background:var(--acen)}
+.btn.peligro{background:var(--err);border-color:var(--err)}.btn.peq{padding:5px 10px;min-height:32px;font-size:13px}
+.campo{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.campo label{font-size:13px;font-weight:600}
+.campo input,.campo select,.campo textarea{border:1px solid var(--tx2);border-radius:8px;padding:9px 10px;min-height:42px;background:#fff;width:100%}
+.err-msg{color:var(--err);font-size:13px;font-weight:600}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;border:1px solid}
+.chip.ok{background:var(--acen);border-color:var(--p);color:var(--p3)}.chip.pend{background:#FFF6CC;border-color:#8a6d00;color:#5a4700}.chip.rech{background:var(--errf);border-color:var(--err);color:var(--err)}.chip.inf{background:#fff;border-color:var(--tx2);color:var(--tx2)}
+table.t{width:100%;border-collapse:collapse;background:#fff;font-size:13px}table.t th{background:var(--sup);text-align:left;padding:8px;font-size:12px;text-transform:uppercase;border-bottom:1px solid var(--borde)}table.t td{padding:8px;border-bottom:1px solid var(--borde)}table.t tr.sel td{background:var(--acen)}table.t tbody tr{cursor:pointer}table.t tbody tr:hover td{background:#F7FAF2}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+/* ===== Teléfono (app de captura) ===== */
+.escena{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.tel{width:390px;max-width:100%;height:800px;background:#fff;border:10px solid #1d1d1d;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px #0003}
+.tel-bar{background:var(--p);color:#fff;padding:12px 14px}.tel-bar b{display:block;font-size:15px}.tel-bar small{font-size:12px;opacity:.95}
+.tel-body{flex:1;overflow:auto;padding:14px}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--borde);background:#fff}
+.tabs button{flex:0 0 auto;border:0;background:#fff;padding:10px 10px;font-size:13px;font-weight:600;color:var(--tx2);border-bottom:3px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--p3);border-bottom-color:var(--p)}
+.tabs button.conerror{color:var(--err)}
+.bloque{border:1px solid var(--borde);border-radius:10px;padding:10px;margin-bottom:12px}
+.bloque h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.fila{display:grid;gap:6px;margin-bottom:6px;align-items:end}.fila input,.fila select{border:1px solid var(--tx2);border-radius:6px;padding:7px;min-height:40px;width:100%;background:#fff}
+.fila.error input{border:2px solid var(--err)}
+.fila .x{border:0;background:#fff;color:var(--err);font-weight:700;min-height:40px;min-width:36px}
+.efe{display:grid;grid-template-columns:1fr 1fr;gap:8px}.efe .campo input{min-height:40px}
+.balance{border-top:1px solid var(--borde);padding:10px 14px;background:var(--sup);font-size:13px}
+.balance .estado{font-weight:800;text-align:center;border-radius:6px;padding:6px;margin-top:6px;border:2px solid}
+.estado.cuadra{background:var(--acen);border-color:var(--p);color:var(--p3)}.estado.sobra{background:#E3EEFF;border-color:#1d4ed8;color:#1e3a8a}.estado.falta{background:var(--errf);border-color:var(--err);color:var(--err)}
+.tel-acc{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--borde);flex-wrap:wrap}
+.tel-acc .btn{flex:1;font-size:13px;padding:8px}
+.nota{background:var(--sup);border-left:4px solid var(--p);padding:10px;font-size:13px;border-radius:6px}
+.sel-lista{max-height:230px;overflow:auto;border:1px solid var(--borde);border-radius:8px}
+.sel-lista button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--borde);background:#fff;padding:10px;min-height:44px}
+.sel-lista button[aria-pressed=true]{background:var(--acen);font-weight:700}
+.explica{flex:1;min-width:280px;background:#fff;border-radius:12px;padding:16px;font-size:13px;line-height:1.5}
+.explica h2{font-size:16px;margin-top:0}
+/* ===== App de validación ===== */
+.app{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px #0002}
+.app-head{background:var(--p);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px}
+.app-head h2{margin:0;font-size:18px}.app-head small{display:block;font-size:12px;opacity:.95}
+.app-head .fecha{background:var(--p2);border-radius:10px;padding:4px 12px;text-align:center;font-size:12px}
+.app-nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--sup);padding:8px 12px;border-bottom:1px solid var(--borde)}
+.app-nav button{border:1px solid var(--borde);background:#fff;border-radius:8px;padding:8px 12px;font-weight:600;min-height:40px}
+.app-nav button[aria-current=page]{background:var(--p);color:#fff;border-color:var(--p)}
+.app-body{padding:16px}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;background:var(--sup);padding:12px;border-radius:10px;margin-bottom:12px}
+.filtros .campo{margin:0}
+.det-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cat{border:1px solid var(--borde);border-radius:10px;padding:10px;background:#fff}
+.cat h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;display:flex;justify-content:space-between}
+.cat table{width:100%;font-size:12px;border-collapse:collapse}.cat td{padding:3px 2px;border-bottom:1px solid #eee}
+.cab{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;background:var(--sup);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px}
+.cab b{display:block;font-size:11px;color:var(--tx2);text-transform:uppercase}
+.decision{border:2px solid var(--p);border-radius:12px;padding:14px;margin-top:14px;background:#FBFDF7}
+.banner{padding:10px 12px;border-radius:8px;margin:10px 0;font-weight:600}.banner.ok{background:var(--acen);border:1px solid var(--p)}.banner.mal{background:var(--errf);border:1px solid var(--err);color:var(--err)}.banner.adv{background:#FFF6CC;border:1px solid #8a6d00}
+.dos{display:grid;grid-template-columns:5fr 7fr;gap:16px}@media(max-width:900px){.dos{grid-template-columns:1fr}}
+.lista-imp{max-height:260px;overflow:auto;border:1px solid var(--borde);border-radius:10px;margin-bottom:12px}
+.lista-imp h4{margin:0;padding:8px 10px;background:var(--sup);font-size:13px;position:sticky;top:0}
+.ptabs{display:flex;gap:8px;margin-bottom:10px}.ptabs button{flex:1;border:1px solid var(--borde);background:#fff;border-radius:8px;padding:8px;font-weight:700;font-size:12px;text-transform:uppercase;min-height:40px}.ptabs button[aria-selected=true]{background:var(--p);color:#fff;border-color:var(--p)}
+/* ===== Formato impreso (réplica del formato aprobado actual; estilos en línea en la plantilla final) ===== */
+.fmt{background:#fff;border:1px solid #000;padding:20px;max-width:900px;margin:0 auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:11px;line-height:1.25;color:#000;position:relative;overflow:hidden}
+.fmt .marco{border:1px solid #000;padding:10px}.fmt .marco>*+*{margin-top:14px}
+.fmt .g{display:grid;gap:14px}.fmt .bb{border-bottom:1px solid #000;padding-bottom:10px}
+.fmt .enc{display:grid;grid-template-columns:3fr 6fr 3fr;align-items:center}
+.fmt .enc .mid{text-align:center;border-left:1px solid #000;border-right:1px solid #000;padding:0 6px;font-weight:700;font-size:10px}
+.fmt .enc .der{text-align:right;font-weight:700;font-size:10px}.fmt .enc p{margin:2px 0}
+.fmt .logo{display:inline-flex;align-items:center;justify-content:center;width:112px;height:32px;border:1px dashed #666;font-size:9px;color:#444;text-align:center;font-family:var(--f)}
+.fmt .ln{border-bottom:1px solid #000;padding:0 4px}
+.fmt .cab4{display:grid;grid-template-columns:1fr 2fr 1fr;gap:14px}.fmt .cab4 div div{margin-bottom:6px}
+.fmt .caja{border:1px solid #000;border-radius:3px;padding:6px;background:#FAFAFA;display:flex;flex-direction:column;justify-content:space-between}
+.fmt h5{margin:0 0 4px;border-bottom:1px solid #000;text-align:center;background:#F3F4F6;padding:2px;font-size:9px;font-weight:700;text-transform:uppercase}
+.fmt table{width:100%;border-collapse:collapse;font-size:9px}.fmt th{text-align:left;border-bottom:1px solid #000}.fmt td{border-bottom:1px solid #D1D5DB;padding:1px 2px}.fmt .r{text-align:right}
+.fmt .tot{border-top:1px solid #000;padding:2px;font-weight:700;display:flex;justify-content:space-between;background:#F3F4F6;font-size:9px;margin-top:6px}
+.fmt .res{display:grid;grid-template-columns:7fr 5fr;gap:14px;border:1px solid #000;border-radius:3px;padding:6px}
+.fmt .res .izq{border-right:1px solid #000;padding-right:8px;display:flex;flex-direction:column}
+.fmt .kv{display:flex;justify-content:space-between;font-size:10px;margin:2px 0}
+.fmt .obs{border:1px solid #D1D5DB;border-radius:3px;padding:6px;min-height:95px;white-space:pre-wrap;font-size:10px;background:repeating-linear-gradient(#FAFAFA 0 13px,#E5E7EB 13px 14px)}
+.fmt .diff{display:flex;justify-content:space-between;align-items:center;border:1px solid #000;border-radius:3px;padding:3px;margin-top:6px}
+.fmt .diff b{font-size:15px}
+.fmt .rot{text-align:center;font-weight:900;font-size:11px;border:1px solid;border-radius:3px;padding:3px;margin-top:4px;text-transform:uppercase}
+.rot.c{background:#D1FAE5;color:#065F46;border-color:#059669}.rot.s{background:#DBEAFE;color:#1E40AF;border-color:#2563EB}.rot.f{background:#FFE4E6;color:#9F1239;border-color:#E11D48}
+.fmt .p10{border:2px solid #000;background:#FEFCE8;border-radius:3px;padding:6px}
+.fmt .firmas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid #000;padding-top:14px;margin-top:22px;font-size:10px;font-weight:700}
+.fmt .firmas .l{border-bottom:1px solid #000;padding-top:16px;text-align:center;font-weight:800;min-height:30px}
+.fmt .wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-size:22px;font-weight:900;text-align:center;width:85%;text-transform:uppercase;z-index:10;pointer-events:none;line-height:1.4;border:6px double currentColor;padding:20px;border-radius:14px;font-family:system-ui,sans-serif;letter-spacing:1.5px}
+.fmt .add{outline:2px dashed #1d4ed8;outline-offset:2px}
+@media print{body *{visibility:hidden}.fmt.activo,.fmt.activo *{visibility:visible}.fmt.activo{position:absolute;left:0;top:0;width:100%;border:0;zoom:82%}.fmt .add{outline:0}.fmt .caja,.fmt .res,.fmt .p10{break-inside:avoid}}
+.leyenda-add{font-size:12px;color:#1d4ed8;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Prototipo v3 · Liquidador y Legalización de Caja - Cali</h1>
+  <div>
+    <label for="selRol">Ver como:</label>
+    <select id="selRol">
+      <option value="cond">Conductor · app de captura (teléfono del vehículo)</option>
+      <option value="aud">Auditor de control · app de validación</option>
+      <option value="inf">Auxiliar de información · impresión</option>
+      <option value="otra">Cuenta sin grupo de vehículos</option>
+      <option value="sin">Usuario sin rol (Caja)</option>
+    </select>
+  </div>
+</header>
+<div class="aviso" role="note">Datos sintéticos. Prototipo para C1-PROTO (versión 3, 2026-11-24): captura en app de lienzo con la cuenta del vehículo, app de validación como el módulo actual y formatos iguales al formato aprobado. Lo que no cambió frente a la v2 (tablero, envíos rechazados, auxiliares) se abre en la <a href="../v2/index.html">versión 2</a>.</div>
+
+<!-- ================= PARTE A · APP DE CAPTURA ================= -->
+<main class="wrap" id="parteA">
+<div class="escena">
+  <section class="tel" aria-label="App - Servicios - Captura Legalización Cali en el teléfono del vehículo">
+    <div class="tel-bar"><b>Legalización &amp; Liquidación de Caja</b><small id="telCuenta">Sede: CALI · vehiculo.cal051@ (cuenta del vehículo)</small></div>
+    <!-- Sin acceso -->
+    <div class="tel-body hide" id="capSinGrupo"><div class="banner mal" role="alert">Esta cuenta no está habilitada para registrar legalizaciones.</div><p>Pide al coordinador que revise que el teléfono tenga la cuenta del vehículo asignada.</p></div>
+    <!-- Paso 1: conductor y datos -->
+    <div class="tel-body" id="capDatos">
+      <h2 style="font-size:16px;margin:0 0 6px">Datos del manifiesto</h2>
+      <p class="nota" id="notaBorrador" hidden></p>
+      <div class="campo"><label for="buscaCond">Conductor (elige tu nombre)</label><input id="buscaCond" placeholder="Busca por nombre o cédula" autocomplete="off"></div>
+      <div class="sel-lista" id="listaCond" role="group" aria-label="Conductores activos"></div>
+      <p class="err-msg" id="errCond" hidden>Elige el conductor de la lista.</p>
+      <div class="campo" style="margin-top:10px"><label for="fFecha">Fecha operación</label><input id="fFecha" type="date"></div>
+      <div class="campo"><label for="fMan">Nº manifiesto</label><input id="fMan" inputmode="numeric" placeholder="Ej: 750037398" maxlength="9"><span class="err-msg" id="errMan" hidden>El manifiesto debe tener 9 dígitos.</span></div>
+      <div class="campo"><label for="fRuta">Ruta</label><select id="fRuta"></select></div>
+      <div class="campo"><label for="fTipo">Tipo de ruta</label><select id="fTipo"><option value="CONTADO">CONTADO / MIXTA</option><option value="CREDITO">CRÉDITO EXCLUSIVA</option></select></div>
+      <div class="campo" id="wMixto"><label for="fMixto">¿Se entregaron pedidos a crédito en esta ruta?</label><select id="fMixto"><option>NO</option><option>SÍ</option></select></div>
+      <div class="campo" id="wValC"><label for="fValC">Valor manifiesto de contado ($)</label><input id="fValC" inputmode="numeric" placeholder="Ej: 8691848"></div>
+      <div class="campo hide" id="wValR"><label for="fValR">Valor manifiesto de crédito ($)</label><input id="fValR" inputmode="numeric" placeholder="Ej: 500000"></div>
+      <button class="btn" style="width:100%" id="btnIrDetalle">Continuar al detalle</button>
+    </div>
+    <!-- Paso 2: pestañas -->
+    <div class="hide" id="capDetalle" style="flex:1;display:flex;flex-direction:column;min-height:0">
+      <div class="tabs" role="tablist" id="capTabs" aria-label="Secciones de la legalización"></div>
+      <div class="tel-body" id="capPanel" role="tabpanel"></div>
+    </div>
+    <!-- Paso 3: resumen / resultado -->
+    <div class="tel-body hide" id="capResumen"></div>
+    <div class="balance" id="capBalance" aria-live="polite"></div>
+    <div class="tel-acc" id="capAcc">
+      <button class="btn sec" id="btnGuardarB">Guardar borrador</button>
+      <button class="btn sec" id="btnAbrirB">Abrir borrador</button>
+      <button class="btn sec" id="btnReiniciar">Borrar todo y reiniciar</button>
+      <button class="btn" id="btnRevisar" style="flex-basis:100%">Revisar y enviar</button>
+    </div>
+  </section>
+  <aside class="explica">
+    <h2>App de captura (HU-01)</h2>
+    <p>Se abre en el teléfono del vehículo con <b>su cuenta corporativa</b>. El conductor <b>se elige de la lista</b> de auxiliares activos (nombre y cédula); no se escribe a mano. La legalización guarda la cuenta del vehículo y el conductor elegido.</p>
+    <p>Las pestañas, los botones «Agregar», el balance «CUADRADO / SOBRA DINERO / FALTA DINERO» y los borradores son <b>los del portal actual</b>. El balance es una vista previa: el oficial lo calcula el flujo común.</p>
+    <p><b>Para probar:</b> elige un conductor, manifiesto <code>420100777</code>, ruta, valor $1.000.000; agrega efectivo y una consignación; mira el balance; guarda borrador; envía. Con manifiesto <code>420100245</code> verás un rechazo del flujo (manifiesto con versión pendiente). Cambia a «CRÉDITO EXCLUSIVA» para ver las pestañas de crédito.</p>
+    <p><b>Qué ya no aplica de la v2:</b> el formulario de Forms de 59 secciones, la falta de cálculo en vivo y la falta de borrador (S-05 retirado).</p>
+    <p><b>Por confirmar:</b> controles de la cuenta compartida por vehículo (D-20) con Seguridad o el Arquitecto del CoE.</p>
+  </aside>
+</div>
+</main>
+
+<!-- ================= PARTE B · APP DE VALIDACIÓN ================= -->
+<main class="wrap hide" id="parteB">
+<section class="app" aria-label="App - Servicios - Validación Legalización Cali">
+  <div class="app-head">
+    <div><h2>Legalización &amp; Liquidación de Caja</h2><small>Sede: CALI · Módulo de Validación Física de Soportes</small></div>
+    <div class="fecha"><small>Fecha</small><b id="hoy"></b></div>
+  </div>
+  <nav class="app-nav" aria-label="Módulos">
+    <button data-mod="pend" class="rol-aud">Pendientes por validar</button>
+    <button data-mod="hist" class="rol-aud">Historial auditado</button>
+    <button data-mod="imp" class="rol-aud rol-inf">Imprimir legalización</button>
+    <button data-mod="v2" class="rol-aud rol-inf">Envíos rechazados · Tablero · Auxiliares (sin cambios, v2)</button>
+  </nav>
+  <div class="app-body">
+    <!-- Pendientes -->
+    <div id="modPend">
+      <div class="filtros">
+        <div class="campo"><label for="qMan">Manifiesto</label><input id="qMan" inputmode="numeric" placeholder="Buscar manifiesto"></div>
+        <div class="campo"><label for="qFecha">Fecha de operación</label><input id="qFecha" type="date"></div>
+        <div class="campo"><label for="qTipo">Tipo de ruta</label><select id="qTipo"><option value="">Todas</option><option value="CONTADO">Contado / Mixta</option><option value="CREDITO">Crédito exclusiva</option></select></div>
+        <div class="campo"><label><input type="checkbox" id="qFuera"> Solo fuera de tolerancia</label></div>
+      </div>
+      <div style="overflow-x:auto"><table class="t" id="tPend"><thead><tr><th>Manifiesto</th><th>Ver.</th><th>Fecha op.</th><th>Ruta</th><th>Conductor</th><th>Tipo</th><th class="num">Dev.</th><th class="num">Faltantes SK</th><th class="num">Sobrantes merc.</th><th class="num">Desasignados</th><th class="num">Dif. contado</th><th>Marcas</th></tr></thead><tbody></tbody></table></div>
+      <p id="pendVacio" class="banner ok hide">No hay legalizaciones pendientes.</p>
+      <div id="detalle" class="hide" style="margin-top:16px"></div>
+    </div>
+    <!-- Historial -->
+    <div id="modHist" class="hide">
+      <div class="filtros"><div class="campo"><label for="hMan">Manifiesto</label><input id="hMan" inputmode="numeric"></div><div class="campo"><label for="hEst">Estado</label><select id="hEst"><option value="">Todos</option><option>APROBADO</option><option>RECHAZADO</option></select></div></div>
+      <div style="overflow-x:auto"><table class="t" id="tHist"><thead><tr><th>Manifiesto</th><th>Ver.</th><th>Fecha Op.</th><th>Estado</th><th>Aprobador</th><th>Fecha Validación</th><th>Comentario</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <!-- Impresión -->
+    <div id="modImp" class="hide">
+      <div class="filtros" style="grid-template-columns:2fr auto auto">
+        <div class="campo"><label for="iMan">Consultar y generar impresión de legalizaciones</label><input id="iMan" inputmode="numeric" placeholder="Ej: 420100260"></div>
+        <button class="btn" id="btnBuscarImp">Buscar</button><button class="btn sec" id="btnActImp" title="Actualizar listado">Actualizar</button>
+      </div>
+      <p class="err-msg" id="errImp" hidden></p>
+      <div class="dos">
+        <div>
+          <div class="lista-imp"><h4>Manifiestos aprobados</h4><table class="t" id="tAprob"><thead><tr><th>Manifiesto</th><th class="num">Diferencia</th><th>Balance</th><th>Comentario</th><th>Usuario</th></tr></thead><tbody></tbody></table></div>
+          <div class="lista-imp"><h4>Pendientes y rechazados</h4><table class="t" id="tOtros"><thead><tr><th>Manifiesto</th><th class="num">Diferencia</th><th>Balance</th><th>Comentario</th><th>Usuario</th></tr></thead><tbody></tbody></table></div>
+          <p class="nota">Cambio del módulo de impresión frente al portal: muestra las <b>versiones</b> del manifiesto y la vigente, y el PDF lo genera un flujo con la misma plantilla (D-09). El formato no cambia.</p>
+        </div>
+        <div>
+          <div id="impVacio" class="banner adv">Ningún manifiesto cargado. Selecciona un manifiesto de las listas para ver el formato imprimible.</div>
+          <div id="impZona" class="hide">
+            <div id="impVersiones" style="margin-bottom:8px"></div>
+            <div class="ptabs" role="tablist"><button id="ptC" role="tab">Formato de Caja (Contado)</button><button id="ptR" role="tab">Formato de Cartera (Crédito)</button></div>
+            <div style="text-align:right;margin-bottom:8px"><button class="btn" id="btnPrint">Imprimir o guardar en PDF</button></div>
+            <p class="leyenda-add">Recuadro punteado azul (no se imprime): elemento que se agrega al formato aprobado solo para cumplir una HU; lo aprueba el director de operaciones.</p>
+            <div id="fmtC" class="fmt"></div><div id="fmtR" class="fmt hide"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="modV2" class="hide"><p>Estos módulos no cambian en la v3. <a href="../v2/index.html">Abrir el prototipo v2</a> (pantallas «Envíos rechazados», «Tablero» y «Personal de auxiliares»). En la app de validación se muestran como pestañas según el rol.</p></div>
+    <div id="modSin" class="hide banner mal" role="alert">No tienes acceso a esta app. Si lo necesitas, pide al dueño del proceso que te agregue al grupo que corresponde.</div>
+  </div>
+</section>
+</main>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fm=n=>'$ '+Math.round(+n||0).toLocaleString('es-CO');
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- Datos sintéticos ---------- */
+const CONDUCTORES=[["1000000001","AUXILIAR SINTETICO 01"],["1000000002","AUXILIAR SINTETICO 02"],["1000000003","AUXILIAR SINTETICO 03"],["1000000004","AUXILIAR SINTETICO 04"],["1000000005","AUXILIAR SINTETICO 05"],["1000000006","AUXILIAR SINTETICO 06"],["1000000007","AUXILIAR SINTETICO 07"],["1000000008","AUXILIAR SINTETICO 08"]];
+const RUTAS=["CAL051","CAL052","CAF008 - PALMIRA","CAF009 - JAMUNDI","CAF012 - YUMBO"];
+const TIPOS_CONS=["Consignación","Transferencia","PSE","QR Bancolombia"];
+const DEN_B=[100000,50000,20000,10000,5000,2000,1000], DEN_M=[1000,500,200,100,50];
+const TABLAS={
+ devoluciones:{t:"Devoluciones",c:[["codigo","Cod. cliente"],["valor","Valor","n"],["estado","Estado","s",["MAL","BUENO"]]]},
+ retenciones:{t:"Retenciones",c:[["codigo","Cod. cliente"],["valor","Valor","n"]]},
+ consignaciones:{t:"Consignaciones",c:[["codigo","Código"],["tipo","Tipo","s",TIPOS_CONS],["valor","Valor","n"]]},
+ notas:{t:"Notas crédito",c:[["codigo","Código"],["valor","Valor","n"]]},
+ desasignados:{t:"Desasignados",c:[["codigo","Código"],["valor","Valor","n"]]},
+ interco:{t:"Intercompañía / salida varia",c:[["codigo","Código"],["factura","Factura"],["valor","Valor","n"]]},
+ sk:{t:"Faltantes SK",c:[["codigo","Código"],["sk","Nº SK"],["valor","Valor","n"]]},
+ clientes10m:{t:"Registro de recaudos > $10M",c:[["nombre","Nombre del cliente"],["codigo","Cod. cliente"],["monto","Monto","n"]]},
+ sobDinero:{t:"Sobrantes de dinero",c:[["codigo","Cod. cliente"],["valor","Valor","n"]]},
+ sobMerc:{t:"Sobrantes de mercancía",c:[["codigo","Cod. cliente"],["referencia","Referencia"],["cantidad","Cantidad","n"]]},
+ facturas:{t:"Créditos entregados (facturas)",c:[["codigo","Cód. cliente"],["factura","Nº factura / doc"],["valor","Valor","n"]]},
+ devCredMal:{t:"Dev. crédito mal estado (informativa)",c:[["codigo","Cód. cliente"],["factura","Fact. ref."],["valor","Valor","n"]]},
+ devCredBuen:{t:"Dev. crédito buen estado",c:[["codigo","Cód. cliente"],["factura","Fact. ref."],["valor","Valor","n"]]},
+ desasCred:{t:"Desasignados crédito",c:[["codigo","Cód. cliente / detalle"],["valor","Valor","n"]]},
+ faltCred:{t:"Faltantes crédito (informativo)",c:[["codigo","Cód. cliente"],["factura","Fact. ref."],["valor","Valor","n"]]}
+};
+const TABS_CONTADO=[["1. Efectivo",["@efectivo"]],["2. Devoluciones/Ret.",["devoluciones","retenciones"]],["3. Transacciones",["consignaciones","notas","desasignados","interco"]],["4. Faltantes & Obs.",["sk","@c10m","@obs"]],["5. Sobrantes",["sobDinero","sobMerc"]]];
+const TAB_CARTERA=["6. Cartera",["facturas","devCredBuen","devCredMal","desasCred","faltCred"]];
+const TABS_CREDITO=[["1. Control Créditos",["facturas"]],["2. Dev. Crédito",["devCredMal","devCredBuen"]],["3. Desasignados",["desasCred"]],["4. Faltantes Crédito",["faltCred","@obs"]],["5. Sobrantes Mercancía",["sobMerc"]]];
+function vacia(){const o={efectivo:{},control10m:"NO",obs:""};Object.keys(TABLAS).forEach(k=>o[k]=[]);DEN_B.forEach(d=>o.efectivo['b'+d]=0);DEN_M.forEach(d=>o.efectivo['m'+d]=0);return o}
+/* ---------- Cálculos (reglas del portal actual) ---------- */
+const S=(a,k='valor')=>(a||[]).reduce((s,r)=>s+num(r[k]),0);
+function totEfe(e){let b=0,m=0;DEN_B.forEach(d=>b+=d*num(e['b'+d]));DEN_M.forEach(d=>m+=d*num(e['m'+d]));return{b,m,t:b+m}}
+function calc(L){
+ const e=totEfe(L.efectivo);const devMal=L.devoluciones.filter(r=>r.estado==='MAL'),devBuen=L.devoluciones.filter(r=>r.estado!=='MAL');
+ const c={efe:L.tipoRuta==='CREDITO'?0:e.t,b:e.b,m:e.m,dev:S(L.devoluciones),devMal:S(devMal),devBuen:S(devBuen),cons:S(L.consignaciones),desas:S(L.desasignados),notas:S(L.notas),ret:S(L.retenciones),sk:S(L.sk),interco:S(L.interco),sob:S(L.sobDinero)};
+ c.total=c.efe+c.dev+c.cons+c.desas+c.notas+c.ret+c.sk+c.interco-c.sob; c.diff=c.total-num(L.valorContado);
+ c.fact=S(L.facturas);c.devCB=S(L.devCredBuen);c.devCM=S(L.devCredMal);c.desasC=S(L.desasCred);c.faltC=S(L.faltCred);
+ c.totalR=c.fact+c.devCB+c.desasC;c.diffR=c.totalR-num(L.valorCredito);
+ c.tieneC=L.tipoRuta==='CONTADO';c.tieneR=L.tipoRuta==='CREDITO'||L.mixto==='SÍ';return c}
+const etq=d=>d===0?['CUADRADO','cuadra']:d>0?['SOBRA DINERO','sobra']:['FALTA DINERO','falta'];
+/* ---------- Registros sintéticos para la app de validación ---------- */
+function gen(i,o){const L=Object.assign(vacia(),{id:'LEG-'+(1000+i),version:1,vigente:true,fecha:'2026-11-2'+(i%4),ruta:RUTAS[i%5],cedula:CONDUCTORES[i%8][0],conductor:CONDUCTORES[i%8][1],cuenta:'vehiculo.'+RUTAS[i%5].slice(0,6).toLowerCase()+'@',tipoRuta:'CONTADO',mixto:'NO',estado:'PENDIENTE',auditor:'',fechaVal:'',comentario:'',motivo:'',registro:'2026-11-2'+(i%4)+' 1'+(i%10)+':2'+(i%6)},o);
+ L.efectivo=Object.assign(L.efectivo,{b100000:24,b50000:48,b20000:20,b10000:20,b5000:10,b2000:34},o.efectivo||{});return L}
+const LEGS=[
+ gen(1,{manifiesto:'420100245',devoluciones:[{codigo:'C0001',valor:36322,estado:'MAL'},{codigo:'C0011',valor:58758,estado:'BUENO'}],consignaciones:[{codigo:'C0002',tipo:'Transferencia',valor:314819}],retenciones:[{codigo:'C0003',valor:177752}],sk:[{codigo:'C0004',sk:'SK-1182',valor:25018}],control10m:'SI',clientes10m:[{nombre:'CLIENTE SINTETICO 07',codigo:'C0007',monto:10450000}],valorContado:0}),
+ gen(2,{manifiesto:'420100260',mixto:'SÍ',devoluciones:[{codigo:'C0021',valor:41000,estado:'BUENO'}],notas:[{codigo:'C0022',valor:12000}],desasignados:[{codigo:'C0023',valor:80500}],facturas:[{codigo:'C0005',factura:'MP1-0000001',valor:617770},{codigo:'C0006',factura:'MP1-0000002',valor:57161}],devCredMal:[{codigo:'C0008',factura:'MP1-0000003',valor:9800}],valorCredito:674931}),
+ gen(3,{manifiesto:'420100288',tipoRuta:'CREDITO',efectivo:{b100000:0,b50000:0,b20000:0,b10000:0,b5000:0,b2000:0},facturas:[{codigo:'C0031',factura:'MP1-0000010',valor:820000}],devCredBuen:[{codigo:'C0032',factura:'MP1-0000011',valor:100000}],desasCred:[{codigo:'C0033',valor:50000}],faltCred:[{codigo:'C0034',factura:'MP1-0000012',valor:20000}],sobMerc:[{codigo:'C0035',referencia:'REF-552',cantidad:2}],valorCredito:975000}),
+ gen(4,{manifiesto:'420100301',version:2,devoluciones:[{codigo:'C0041',valor:20000,estado:'MAL'}],consignaciones:[{codigo:'C0042',tipo:'PSE',valor:250000}],interco:[{codigo:'C0043',factura:'IC-000981',valor:45000}],sobDinero:[{codigo:'C0044',valor:3000}]}),
+ gen(5,{manifiesto:'420100301',version:1,vigente:false,estado:'RECHAZADO',auditor:'AUDITOR SINTETICO 01',fechaVal:'2026-11-21 16:40',comentario:'Consignación sin soporte físico',motivo:'Soporte faltante',consignaciones:[{codigo:'C0042',tipo:'PSE',valor:250000}]}),
+ gen(6,{manifiesto:'420100198',estado:'APROBADO',auditor:'AUDITOR SINTETICO 02',fechaVal:'2026-11-20 11:05',comentario:'',devoluciones:[{codigo:'C0061',valor:15000,estado:'BUENO'}]}),
+ gen(7,{manifiesto:'420100205',estado:'APROBADO',auditor:'AUDITOR SINTETICO 01',fechaVal:'2026-11-20 15:12',comentario:'Verificado',sk:[{codigo:'C0071',sk:'SK-1201',valor:8000}]})
+];
+LEGS.forEach(L=>{const c=calc(L);if(!L.valorContado&&L.tipoRuta==='CONTADO')L.valorContado=c.total+(L.manifiesto==='420100245'?-2500:0);if(L.manifiesto==='420100301'&&L.version===1)L.valorContado=c.total-15000;L.fuera=Math.abs(calc(L).diff)>1000||(calc(L).tieneR&&Math.abs(calc(L).diffR)>1000)});
+/* ================== APP DE CAPTURA ================== */
+let cap=Object.assign(vacia(),{cedula:'',conductor:''}),tabAct=0,borrador=null;
+function pintarConductores(){const q=$('#buscaCond').value.trim().toUpperCase();$('#listaCond').innerHTML=CONDUCTORES.filter(([c,n])=>!q||n.includes(q)||c.includes(q)).map(([c,n])=>`<button type="button" aria-pressed="${cap.cedula===c}" data-c="${c}" data-n="${n}">${n} · CC ${c}</button>`).join('')||'<p style="padding:10px">Sin coincidencias en el personal activo.</p>'}
+$('#buscaCond').oninput=pintarConductores;
+$('#listaCond').onclick=e=>{const b=e.target.closest('button');if(!b)return;cap.cedula=b.dataset.c;cap.conductor=b.dataset.n;$('#errCond').hidden=true;pintarConductores();balance()};
+$('#fRuta').innerHTML=RUTAS.map(r=>`<option>${r}</option>`).join('');
+$('#fFecha').value=new Date().toISOString().slice(0,10);
+function tipoUI(){const cr=$('#fTipo').value==='CREDITO';$('#wMixto').classList.toggle('hide',cr);$('#wValC').classList.toggle('hide',cr);$('#wValR').classList.toggle('hide',!(cr||$('#fMixto').value==='SÍ'));balance()}
+$('#fTipo').onchange=tipoUI;$('#fMixto').onchange=tipoUI;['#fValC','#fValR','#fMan'].forEach(s=>$(s).oninput=balance);
+function leerCab(){cap.fecha=$('#fFecha').value;cap.manifiesto=$('#fMan').value.trim();cap.ruta=$('#fRuta').value;cap.tipoRuta=$('#fTipo').value;cap.mixto=cap.tipoRuta==='CREDITO'?'NO':$('#fMixto').value;cap.valorContado=num($('#fValC').value);cap.valorCredito=num($('#fValR').value)}
+function tabsCap(){const t=cap.tipoRuta==='CREDITO'?TABS_CREDITO:TABS_CONTADO.concat(cap.mixto==='SÍ'?[TAB_CARTERA]:[]);return t}
+$('#btnIrDetalle').onclick=()=>{leerCab();let ok=true;if(!cap.cedula){$('#errCond').hidden=false;ok=false}if(!/^\d{9}$/.test(cap.manifiesto)){$('#errMan').hidden=false;ok=false}else $('#errMan').hidden=true;if(!ok)return;tabAct=0;ver('detalle')};
+function ver(p){$('#capDatos').classList.toggle('hide',p!=='datos');$('#capDetalle').classList.toggle('hide',p!=='detalle');$('#capResumen').classList.toggle('hide',p!=='resumen');$('#capAcc').classList.toggle('hide',p==='resumen');if(p==='detalle')pintarTabs();balance()}
+function pintarTabs(errs){const t=tabsCap();$('#capTabs').innerHTML=t.map(([n],i)=>`<button role="tab" aria-selected="${i===tabAct}" data-i="${i}" class="${errs&&errs.some(e=>e.tab===i)?'conerror':''}">${n}</button>`).join('');pintarPanel(errs)}
+$('#capTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tabAct=+b.dataset.i;pintarTabs()};
+function pintarPanel(errs){const [,items]=tabsCap()[tabAct];let h='<button class="btn sec peq" id="volverDatos">← Datos del manifiesto</button><div style="height:10px"></div>';
+ items.forEach(k=>{if(k==='@efectivo'){h+='<div class="bloque"><h3>Billetes</h3><div class="efe">'+DEN_B.map(d=>`<div class="campo"><label for="e_b${d}">$ ${d.toLocaleString('es-CO')}</label><input id="e_b${d}" data-ef="b${d}" inputmode="numeric" value="${cap.efectivo['b'+d]||''}" placeholder="Cantidad"></div>`).join('')+'</div></div><div class="bloque"><h3>Monedas</h3><div class="efe">'+DEN_M.map(d=>`<div class="campo"><label for="e_m${d}">$ ${d.toLocaleString('es-CO')}</label><input id="e_m${d}" data-ef="m${d}" inputmode="numeric" value="${cap.efectivo['m'+d]||''}" placeholder="Cantidad"></div>`).join('')+'</div></div>';return}
+  if(k==='@obs'){h+=`<div class="bloque"><h3>Observaciones de novedades</h3><textarea id="obsCap" rows="3" style="width:100%;border:1px solid var(--tx2);border-radius:6px;padding:8px" placeholder="Indicar si hubo excedentes u otra observación del día...">${esc(cap.obs)}</textarea></div>`;return}
+  if(k==='@c10m'){h+=`<div class="bloque"><h3>Pregunta de control de recaudos</h3><div class="campo"><label for="c10">¿Se tienen recaudos en efectivo de clientes igual o superior a $10 millones?</label><select id="c10"><option ${cap.control10m==='NO'?'selected':''}>NO</option><option ${cap.control10m==='SI'?'selected':''}>SI</option></select></div></div>`;if(cap.control10m!=='SI')return;k='clientes10m'}
+  const T=TABLAS[k],cols=T.c.length;h+=`<div class="bloque"><h3>${T.t}<button class="btn sec peq" data-add="${k}">+ Agregar</button></h3>`;
+  if(!cap[k].length)h+='<p style="margin:0;color:var(--tx2);font-size:13px">Sin filas.</p>';
+  cap[k].forEach((r,i)=>{const malo=errs&&errs.some(e=>e.k===k&&e.i===i);h+=`<div class="fila ${malo?'error':''}" style="grid-template-columns:repeat(${cols},1fr) 36px">`+T.c.map(([f,lab,tp,op])=>op?`<label class="campo" style="margin:0"><span style="font-size:11px">${lab}</span><select data-k="${k}" data-i="${i}" data-f="${f}">${op.map(o=>`<option ${r[f]===o?'selected':''}>${o}</option>`).join('')}</select></label>`:`<label class="campo" style="margin:0"><span style="font-size:11px">${lab}</span><input data-k="${k}" data-i="${i}" data-f="${f}" value="${esc(r[f]??'')}" ${tp==='n'?'inputmode="numeric"':''}></label>`).join('')+`<button class="x" data-del="${k}" data-i="${i}" aria-label="Quitar fila ${i+1} de ${T.t}">✕</button></div>`;if(malo)h+=`<p class="err-msg">Fila ${i+1}: completa código y valor.</p>`});
+  h+='</div>'});
+ $('#capPanel').innerHTML=h;$('#volverDatos').onclick=()=>ver('datos')}
+$('#capPanel').addEventListener('input',e=>{const t=e.target;if(t.dataset.ef){cap.efectivo[t.dataset.ef]=num(t.value)}else if(t.dataset.k){cap[t.dataset.k][+t.dataset.i][t.dataset.f]=t.value}else if(t.id==='obsCap')cap.obs=t.value;balance()});
+$('#capPanel').addEventListener('change',e=>{const t=e.target;if(t.id==='c10'){cap.control10m=t.value;pintarPanel()}else if(t.dataset.k){cap[t.dataset.k][+t.dataset.i][t.dataset.f]=t.value;balance()}});
+$('#capPanel').addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');if(a){const k=a.dataset.add,r={};TABLAS[k].c.forEach(([f,,,op])=>r[f]=op?op[0]:'');cap[k].push(r);pintarPanel();balance()}if(d){cap[d.dataset.del].splice(+d.dataset.i,1);pintarPanel();balance()}});
+function balance(){leerCab();const c=calc(cap);let h='';
+ if(c.tieneC){const [t,cl]=etq(c.diff);h+=`<div style="display:flex;justify-content:space-between"><span>Total declarado contado</span><b>${fm(c.total)}</b></div><div style="display:flex;justify-content:space-between"><span>Diferencia</span><b>${fm(c.diff)}</b></div><div class="estado ${cl}">${cap.valorContado?t:'ESPERANDO DATOS'}</div>`}
+ if(c.tieneR){const [t,cl]=etq(c.diffR);h+=`<div style="display:flex;justify-content:space-between;margin-top:6px"><span>Total cartera</span><b>${fm(c.totalR)}</b></div><div style="display:flex;justify-content:space-between"><span>Diferencia cartera</span><b>${fm(c.diffR)}</b></div><div class="estado ${cl}">${cap.valorCredito?t.replace('DINERO','SOPORTES'):'ESPERANDO DATOS'}</div>`}
+ h+=`<div style="font-size:11px;color:var(--tx2);margin-top:4px">Vista previa · el resultado oficial lo calcula el flujo al registrar.</div>`;$('#capBalance').innerHTML=h}
+function errores(){const out=[];tabsCap().forEach(([,items],ti)=>items.forEach(k=>{if(k[0]==='@')return;(cap[k]||[]).forEach((r,i)=>{const cod=String(r.codigo||r.nombre||'').trim(),val=num(r.valor??r.monto??r.cantidad);if(!!cod!==!!val||(!cod&&!val))out.push({tab:ti,k,i})})}));if(cap.control10m==='SI'&&!cap.clientes10m.length)out.push({tab:3,k:'clientes10m',i:-1});return out}
+$('#btnGuardarB').onclick=()=>{leerCab();if(!/^\d{9}$/.test(cap.manifiesto)){alert('Para guardar el borrador escribe un manifiesto de 9 dígitos.');return}borrador=JSON.parse(JSON.stringify(cap));try{localStorage.setItem('protoV3Borrador',JSON.stringify(borrador))}catch(e){}aviso(`Borrador guardado en este teléfono · manifiesto ${cap.manifiesto} · ${cap.conductor||'sin conductor'}. No se envió nada.`)};
+$('#btnAbrirB').onclick=()=>{let b=borrador;try{b=b||JSON.parse(localStorage.getItem('protoV3Borrador'))}catch(e){}if(!b){aviso('No hay borrador guardado en este teléfono.');return}cap=JSON.parse(JSON.stringify(b));$('#fFecha').value=cap.fecha;$('#fMan').value=cap.manifiesto;$('#fRuta').value=cap.ruta;$('#fTipo').value=cap.tipoRuta;$('#fMixto').value=cap.mixto;$('#fValC').value=cap.valorContado||'';$('#fValR').value=cap.valorCredito||'';tipoUI();pintarConductores();ver('datos');aviso(`Borrador de ${cap.conductor||'—'} · manifiesto ${cap.manifiesto} restaurado.`)};
+$('#btnReiniciar').onclick=()=>{if(!confirm('¿Borrar todo lo diligenciado en este teléfono? No afecta lo ya registrado.'))return;cap=Object.assign(vacia(),{cedula:'',conductor:''});['#fMan','#fValC','#fValR','#buscaCond'].forEach(s=>$(s).value='');pintarConductores();ver('datos')};
+function aviso(t){const n=$('#notaBorrador');n.textContent=t;n.hidden=false;ver('datos')}
+$('#btnRevisar').onclick=()=>{leerCab();if(!cap.cedula||!/^\d{9}$/.test(cap.manifiesto)){ver('datos');$('#btnIrDetalle').click();return}const er=errores();if(er.length){tabAct=Math.max(0,er[0].tab);ver('detalle');pintarTabs(er);return}resumen()};
+function resumen(){const c=calc(cap);$('#capResumen').innerHTML=`<h2 style="font-size:16px;margin-top:0">Revisar y enviar</h2><div class="cab" style="grid-template-columns:1fr 1fr"><div><b>Conductor</b>${esc(cap.conductor)}<br>CC ${cap.cedula}</div><div><b>Cuenta</b>Vehículo (la toma el flujo)</div><div><b>Manifiesto</b>${cap.manifiesto}</div><div><b>Ruta</b>${esc(cap.ruta)} · ${cap.tipoRuta==='CREDITO'?'Crédito exclusiva':cap.mixto==='SÍ'?'Mixta':'Contado'}</div></div>
+ <div class="nota"><b>Aviso de tratamiento de datos personales.</b> Tus datos (nombre y cédula) y los de esta legalización se tratan conforme a la Ley 1581 de 2012 y la política de Grupo Nutresa, solo para la legalización de caja.</div>
+ <label style="display:flex;gap:8px;margin:12px 0;align-items:flex-start"><input type="checkbox" id="chkLey" style="width:22px;height:22px"> Leí el aviso de tratamiento de datos personales.</label><p class="err-msg" id="errLey" hidden>Marca que leíste el aviso para enviar.</p>
+ <label style="display:flex;gap:8px;margin:0 0 12px"><input type="checkbox" id="chkSinRed"> (Prototipo) simular sin conexión</label>
+ <div style="display:flex;gap:8px"><button class="btn sec" id="btnVolverDet">Volver</button><button class="btn" id="btnEnviar" style="flex:1">Enviar legalización</button></div><div id="resEnvio" aria-live="assertive"></div>`;ver('resumen');
+ $('#btnVolverDet').onclick=()=>ver('detalle');
+ $('#btnEnviar').onclick=()=>{if(!$('#chkLey').checked){$('#errLey').hidden=false;return}const r=$('#resEnvio');
+  if($('#chkSinRed').checked){r.innerHTML='<div class="banner adv">Sin conexión. Tu legalización no se envió. Guarda el borrador y envíala cuando tengas señal.</div>';return}
+  if(cap.manifiesto==='420100245'){r.innerHTML='<div class="banner mal" role="alert">No se registró. Motivos del flujo:<br>• El manifiesto 420100245 tiene una versión PENDIENTE de validación; espera el dictamen del auditor o comunícate con él.<br>Tus datos siguen en la app para corregir.</div>';return}
+  const v=LEGS.filter(L=>L.manifiesto===cap.manifiesto).length+1;borrador=null;try{localStorage.removeItem('protoV3Borrador')}catch(e){}
+  r.innerHTML=`<div class="banner ok" role="status">Legalización registrada · manifiesto ${cap.manifiesto} · versión ${v}.<br>Queda PENDIENTE de validación física. ${Math.abs(c.diff)>1000&&c.tieneC?'Quedó marcada «Fuera de tolerancia».':''}</div><button class="btn" id="btnNueva" style="width:100%">Nueva legalización</button>`;
+  $('#btnNueva').onclick=()=>{cap=Object.assign(vacia(),{cedula:'',conductor:''});['#fMan','#fValC','#fValR','#buscaCond'].forEach(s=>$(s).value='');pintarConductores();ver('datos')}}}
+pintarConductores();tipoUI();ver('datos');
+/* ================== APP DE VALIDACIÓN ================== */
+$('#hoy').textContent=new Date().toLocaleDateString('es-CO');
+let selId=null;
+function chip(e){return `<span class="chip ${e==='APROBADO'?'ok':e==='RECHAZADO'?'rech':'pend'}">${e}</span>`}
+function pintarPend(){const m=$('#qMan').value.trim(),f=$('#qFecha').value,t=$('#qTipo').value,fu=$('#qFuera').checked;
+ const rows=LEGS.filter(L=>L.estado==='PENDIENTE'&&L.vigente&&(!m||L.manifiesto.includes(m))&&(!f||L.fecha===f)&&(!t||L.tipoRuta===t)&&(!fu||L.fuera)).sort((a,b)=>a.registro.localeCompare(b.registro));
+ $('#tPend tbody').innerHTML=rows.map(L=>{const c=calc(L);return `<tr data-id="${L.id}" class="${L.id===selId?'sel':''}" tabindex="0"><td><b>${L.manifiesto}</b></td><td>${L.version}</td><td>${L.fecha}</td><td>${esc(L.ruta)}</td><td>${esc(L.conductor)}</td><td>${L.tipoRuta==='CREDITO'?'Crédito excl.':L.mixto==='SÍ'?'Mixta':'Contado'}</td><td class="num">${fm(c.dev+c.devCB)}</td><td class="num">${fm(c.sk)}</td><td class="num">${S(L.sobMerc,'cantidad')}</td><td class="num">${fm(c.desas+c.desasC)}</td><td class="num">${c.tieneC?fm(c.diff):'—'}</td><td>${L.fuera?'<span class="chip rech">Fuera de tolerancia</span> ':''}${L.control10m==='SI'?'<span class="chip pend">$10M: SI</span>':''}</td></tr>`}).join('');
+ $('#pendVacio').classList.toggle('hide',rows.length>0)}
+['#qMan','#qFecha','#qTipo','#qFuera'].forEach(s=>$(s).addEventListener('input',pintarPend));
+$('#tPend tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr){selId=tr.dataset.id;pintarPend();detalle()}});
+$('#tPend tbody').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');if(tr){selId=tr.dataset.id;pintarPend();detalle()}}});
+function catTabla(tit,arr,cols,total){return `<div class="cat"><h4><span>${tit}</span><span>${total}</span></h4>${arr.length?`<table>${arr.map(r=>'<tr>'+cols.map(([k,n])=>`<td class="${n?'num':''}">${n?fm(r[k]):esc(r[k])}</td>`).join('')+'</tr>').join('')}</table>`:'<small style="color:var(--tx2)">Sin registros</small>'}</div>`}
+function detalle(){const L=LEGS.find(x=>x.id===selId),c=calc(L),soloLect=L.estado!=='PENDIENTE';const d=$('#detalle');d.classList.remove('hide');
+ d.innerHTML=`<h3 style="margin:0 0 8px">Detalle del manifiesto ${L.manifiesto} · versión ${L.version} ${chip(L.estado)}</h3>
+ <div class="cab"><div><b>Fecha de operación</b>${L.fecha}</div><div><b>Ruta</b>${esc(L.ruta)}</div><div><b>Conductor</b>${esc(L.conductor)} · CC ${L.cedula}</div><div><b>Cuenta del vehículo</b>${esc(L.cuenta)}</div><div><b>Tipo</b>${L.tipoRuta==='CREDITO'?'Crédito exclusiva':L.mixto==='SÍ'?'Contado con crédito (mixta)':'Contado'}</div><div><b>Registrada</b>${L.registro}</div>
+ ${c.tieneC?`<div><b>Valor ruta</b>${fm(L.valorContado)}</div><div><b>Balance contado</b>${fm(c.diff)} · ${etq(c.diff)[0]}</div>`:''}${c.tieneR?`<div><b>Valor crédito</b>${fm(L.valorCredito)}</div><div><b>Balance cartera</b>${fm(c.diffR)}</div>`:''}<div><b>Recaudos ≥ $10M</b><span class="chip ${L.control10m==='SI'?'pend':'inf'}">${L.control10m}</span></div></div>
+ ${L.fuera?'<div class="banner adv">Esta legalización está fuera de tolerancia.</div>':''}
+ <div class="det-grid">
+ ${catTabla('Devoluciones contado',L.devoluciones,[['codigo'],['estado'],['valor',1]],fm(c.dev))}
+ ${catTabla('Dev. crédito mal estado (inf.)',L.devCredMal,[['codigo'],['factura'],['valor',1]],fm(c.devCM))}
+ ${catTabla('Dev. crédito buen estado',L.devCredBuen,[['codigo'],['factura'],['valor',1]],fm(c.devCB))}
+ ${catTabla('Créditos entregados',L.facturas,[['codigo'],['factura'],['valor',1]],fm(c.fact))}
+ ${catTabla('Desasignados contado',L.desasignados,[['codigo'],['valor',1]],fm(c.desas))}
+ ${catTabla('Desasignados crédito',L.desasCred,[['codigo'],['valor',1]],fm(c.desasC))}
+ ${catTabla('Faltantes SK',L.sk,[['codigo'],['sk'],['valor',1]],fm(c.sk))}
+ ${catTabla('Faltantes crédito (inf.)',L.faltCred,[['codigo'],['factura'],['valor',1]],fm(c.faltC))}
+ ${catTabla('Sobrantes de mercancía (cant.)',L.sobMerc,[['codigo'],['referencia'],['cantidad']],S(L.sobMerc,'cantidad'))}
+ ${catTabla('Consignaciones',L.consignaciones,[['codigo'],['tipo'],['valor',1]],fm(c.cons))}
+ ${catTabla('Retenciones · notas · intercompañía',[...L.retenciones.map(r=>({...r,t:'Ret.'})),...L.notas.map(r=>({...r,t:'NC'})),...L.interco.map(r=>({...r,t:'IC '+r.factura}))],[['t'],['codigo'],['valor',1]],fm(c.ret+c.notas+c.interco))}
+ ${L.control10m==='SI'?catTabla('Clientes con recaudo ≥ $10M',L.clientes10m,[['nombre'],['codigo'],['monto',1]],''):''}
+ </div>
+ <div class="decision"><h3 style="margin-top:0">Observaciones y hallazgos de la verificación</h3><textarea id="obsAud" rows="3" style="width:100%;border:1px solid var(--tx2);border-radius:8px;padding:8px" ${soloLect?'disabled':''} placeholder="Escribe lo que encontraste en la revisión física">${esc(L.comentario)}</textarea>
+ <h3>Decisión del auxiliar de control</h3>
+ ${soloLect?`<p>Dictaminada por ${esc(L.auditor)} el ${L.fechaVal}. Solo lectura.</p>`:`
+ <label style="display:flex;gap:8px;margin-bottom:10px"><input type="checkbox" id="chkId" style="width:22px;height:22px"> Confirmo la identidad del conductor y los soportes físicos</label>
+ <div class="campo" style="max-width:420px"><label for="selMot">Motivo de rechazo (solo para rechazar)</label><select id="selMot"><option value="">Selecciona…</option><option>Soporte faltante</option><option>Diferencia no justificada</option><option>Fuera de tolerancia</option><option>Envío no válido o suplantación</option><option>Datos del manifiesto errados</option></select></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnAut">Autorizar</button><button class="btn peligro" id="btnRech">Rechazar</button></div>
+ <details style="margin-top:10px"><summary>(Prototipo) simular respuesta del flujo</summary><select id="simDic"><option value="ok">Se registra</option><option value="ya">Ya dictaminada por otro auditor</option><option value="propia">Su propia cédula</option><option value="perm">Sin permiso</option><option value="falla">Falla técnica</option></select></details>`}
+ <div id="resDic" aria-live="assertive"></div></div>`;
+ if(!soloLect){$('#btnAut').onclick=()=>dictamen(L,'APROBADO');$('#btnRech').onclick=()=>dictamen(L,'RECHAZADO')}
+ d.scrollIntoView({behavior:'smooth',block:'start'})}
+function dictamen(L,est){const r=$('#resDic'),obs=$('#obsAud').value.trim(),mot=$('#selMot').value;
+ if(est==='APROBADO'&&!$('#chkId').checked){r.innerHTML='<div class="banner mal">Confirme la identidad del conductor y los soportes físicos para autorizar.</div>';return}
+ if(est==='RECHAZADO'&&(!mot||!obs)){r.innerHTML='<div class="banner mal">Para rechazar seleccione un motivo e indique un comentario.</div>';return}
+ if(!confirm(est==='APROBADO'?'¿Autorizar esta legalización? El dictamen no se puede cambiar.':'¿Rechazar esta legalización? El conductor deberá registrar una nueva versión.'))return;
+ const s=$('#simDic').value,M={ya:'Esta legalización ya fue dictaminada o fue reemplazada por otra versión. Actualice la bandeja.',propia:'No puede dictaminar legalizaciones de su propia cédula.',perm:'Acceso denegado: no pertenece al grupo de auditores.',falla:'No se pudo registrar el dictamen. Intente de nuevo; si persiste, avise a soporte.'};
+ if(s!=='ok'){r.innerHTML=`<div class="banner mal">${M[s]}</div>`;return}
+ Object.assign(L,{estado:est,auditor:'AUDITOR SINTETICO 03 (tú)',fechaVal:new Date().toLocaleString('es-CO'),comentario:obs,motivo:mot});
+ r.innerHTML=`<div class="banner ok">Dictamen registrado: ${est==='APROBADO'?'autorizada':'rechazada'}.</div>`;selId=null;setTimeout(()=>{$('#detalle').classList.add('hide');pintarPend();pintarHist();pintarImp()},900)}
+function pintarHist(){const m=$('#hMan').value.trim(),e=$('#hEst').value;$('#tHist tbody').innerHTML=LEGS.filter(L=>L.estado!=='PENDIENTE'&&(!m||L.manifiesto.includes(m))&&(!e||L.estado===e)).map(L=>`<tr><td>${L.manifiesto}</td><td>${L.version}</td><td>${L.fecha}</td><td>${chip(L.estado)}</td><td>${esc(L.auditor)}</td><td>${L.fechaVal}</td><td>${esc(L.motivo?L.motivo+': ':'')}${esc(L.comentario)}</td></tr>`).join('')}
+['#hMan','#hEst'].forEach(s=>$(s).addEventListener('input',pintarHist));
+/* ---------- Módulo de impresión ---------- */
+let impId=null,impTab='C';
+function filaImp(L){const c=calc(L),d=c.tieneC?c.diff:c.diffR;return `<tr data-id="${L.id}"><td><b>${L.manifiesto}</b> v${L.version}${L.vigente?'':' <span class="chip inf">no vigente</span>'}</td><td class="num">${fm(d)}</td><td>${etq(d)[0]}</td><td>${esc(L.comentario)}</td><td>${esc(L.auditor||L.conductor)}</td></tr>`}
+function pintarImp(){$('#tAprob tbody').innerHTML=LEGS.filter(L=>L.estado==='APROBADO').map(filaImp).join('');$('#tOtros tbody').innerHTML=LEGS.filter(L=>L.estado!=='APROBADO').map(filaImp).join('')}
+['#tAprob','#tOtros'].forEach(s=>$(s+' tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)abrirImp(tr.dataset.id)}));
+$('#btnActImp').onclick=pintarImp;
+$('#btnBuscarImp').onclick=()=>{const m=$('#iMan').value.trim(),er=$('#errImp');if(!/^\d{9}$/.test(m)){er.textContent='El manifiesto debe tener 9 dígitos.';er.hidden=false;return}const vs=LEGS.filter(L=>L.manifiesto===m);if(!vs.length){er.textContent='No se encontró una legalización con ese manifiesto.';er.hidden=false;return}er.hidden=true;abrirImp((vs.find(v=>v.vigente)||vs[0]).id)};
+function abrirImp(id){impId=id;const L=LEGS.find(x=>x.id===id),c=calc(L);$('#impVacio').classList.add('hide');$('#impZona').classList.remove('hide');
+ const vs=LEGS.filter(x=>x.manifiesto===L.manifiesto).sort((a,b)=>a.version-b.version);
+ $('#impVersiones').innerHTML='Versiones: '+vs.map(v=>`<button class="btn ${v.id===id?'':'sec'} peq" data-v="${v.id}">v${v.version} · ${v.estado}${v.vigente?' · Vigente':''}</button>`).join(' ');
+ $('#ptC').disabled=!c.tieneC;$('#ptR').disabled=!c.tieneR;impTab=c.tieneC?(impTab==='R'&&c.tieneR?'R':'C'):'R';
+ $('#fmtC').innerHTML=c.tieneC?F0073(L,c):'';$('#fmtR').innerHTML=c.tieneR?F0092(L,c):'';tabImp()}
+$('#impVersiones').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)abrirImp(b.dataset.v)});
+function tabImp(){$('#ptC').setAttribute('aria-selected',impTab==='C');$('#ptR').setAttribute('aria-selected',impTab==='R');$('#fmtC').classList.toggle('hide',impTab!=='C');$('#fmtR').classList.toggle('hide',impTab!=='R');$('#fmtC').classList.toggle('activo',impTab==='C');$('#fmtR').classList.toggle('activo',impTab==='R')}
+$('#ptC').onclick=()=>{impTab='C';tabImp()};$('#ptR').onclick=()=>{impTab='R';tabImp()};$('#btnPrint').onclick=()=>window.print();
+function marca(L){if(L.estado==='APROBADO')return'';const r=L.estado==='RECHAZADO';return `<div class="wm" style="color:${r?'rgba(220,38,38,.22)':'rgba(217,119,6,.22)'}">${r?'Legalización rechazada, no válida para legalización en caja':'Pendiente de aprobación, no válido para legalización en caja'}</div>`}
+function enc(cod,fecha,ver){return `<div class="enc bb"><div><span class="logo">Logo Opperar<br>(nut_SRV_LogoFormatoUrl)</span></div><div class="mid"><p>Elaborado por: Analista de mejora continua</p><p>Aprobado por: Director(a) de operaciones</p></div><div class="der"><p>Código: ${cod}</p><p>Fecha de revisión: ${fecha}</p><p>Versión: ${ver}</p></div></div>`}
+function cab(L,etV,val){return `<div class="cab4 bb"><div><div><b>Fecha:</b> <span class="ln">${L.fecha}</span></div><div><b>Manifiesto:</b> <span class="ln"><b>${L.manifiesto}</b></span> <span class="add" title="Agregado por CA-10.8">v${L.version}</span></div></div><div><div><b>Cédula:</b> <span class="ln">${L.cedula}</span></div><div><b>Aux. Distri.:</b> <span class="ln"><b>${esc(L.conductor)}</b></span></div></div><div><div><b>Ruta:</b> <span class="ln">${esc(L.ruta)}</span></div><div><b>${etV}:</b> <span class="ln"><b>${fm(val)}</b></span></div></div></div>`}
+const tb=(arr,cols)=>`<table><thead><tr>${cols.map(([,h,r])=>`<th class="${r?'r':''}">${h}</th>`).join('')}</tr></thead><tbody>${arr.map(x=>'<tr>'+cols.map(([k,,r])=>`<td class="${r?'r':''}">${r?fm(x[k]):esc(x[k])}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+const caja=(t,arr,cols,tot,lab='TOTAL:',extra='')=>`<div class="caja ${extra}"><div><h5>${t}</h5>${tb(arr,cols)}</div><div class="tot"><span>${lab}</span><span>${fm(tot)}</span></div></div>`;
+function aprob(L){return L.estado==='APROBADO'?`${esc(L.auditor)}<br><span style="font-weight:400">${L.fechaVal}</span>`:''}
+function obsTxt(L){let o=L.obs||'SIN NOVEDAD';if(L.sobMerc.length)o+='\n\n[SOBRANTES MERCANCÍA]:\n'+L.sobMerc.map(i=>`Cl: ${i.codigo||'S/C'} | Ref: ${i.referencia||'S/R'} | Cant: ${i.cantidad||1}`).join('\n');return esc(o)}
+function rot(d,v,cred){if(cred){if(d===0&&v>0)return'<div class="rot c">¡CARTERA VERIFICADA Y CUADRADA!</div>';return d>0?'<div class="rot s">¡SOBRA DOCUMENTACIÓN DE CARTERA!</div>':'<div class="rot f">¡OJO! HACE FALTA SOPORTES DE CARTERA</div>'}if(d===0&&v>0)return'<div class="rot c">¡CUADRADO!</div>';return d>0?'<div class="rot s">¡SOBRA DINERO!</div>':'<div class="rot f">¡OJO! FALTA DINERO</div>'}
+function F0073(L,c){const e=L.efectivo,dm=L.devoluciones.filter(r=>r.estado==='MAL'),db=L.devoluciones.filter(r=>r.estado!=='MAL');
+ return marca(L)+`<div class="marco">${enc('F 0073','27/07/2026','4')}${cab(L,'Valor Ruta',L.valorContado)}
+ <div class="res"><div class="izq"><div class="g" style="grid-template-columns:1fr 1fr;font-size:9.5px"><div><h5>Billetes</h5>${DEN_B.map(d=>`<div class="kv"><span>$ ${d.toLocaleString('es-CO')}:</span><b>${num(e['b'+d])}</b></div>`).join('')}<div class="kv" style="border-top:1px solid #000;font-weight:700"><span>Total:</span><span>${fm(c.b)}</span></div></div><div style="border-left:1px solid #E5E7EB;padding-left:8px"><h5>Monedas</h5>${DEN_M.map(d=>`<div class="kv"><span>$ ${d.toLocaleString('es-CO')}:</span><b>${num(e['m'+d])}</b></div>`).join('')}<div class="kv" style="border-top:1px solid #000;font-weight:700;margin-top:8px"><span>Total:</span><span>${fm(c.m)}</span></div></div></div>
+ <div style="border-top:1px dashed #9CA3AF;margin-top:8px;padding-top:8px;flex:1;display:flex;flex-direction:column"><b style="font-size:10px;text-transform:uppercase">Observaciones de novedades y ajustes:</b><div class="obs" style="flex:1">${obsTxt(L)}</div></div></div>
+ <div><b style="font-size:10px;color:#6B7280;text-transform:uppercase;display:block;border-bottom:1px solid #000;margin-bottom:6px">Resumen de balance general</b>
+ <div class="kv"><span>(+) Total Efectivo Declarado:</span><span>${fm(c.efe)}</span></div><div class="kv"><span>(+) Total Devoluciones:</span><span>${fm(c.dev)}</span></div><div class="kv"><span>(+) Total Consignaciones:</span><span>${fm(c.cons)}</span></div><div class="kv"><span>(+) Total Desasignados:</span><span>${fm(c.desas)}</span></div><div class="kv"><span>(+) Total Notas de Crédito:</span><span>${fm(c.notas)}</span></div><div class="kv"><span>(+) Total Retenciones:</span><span>${fm(c.ret)}</span></div><div class="kv"><span>(+) Total Faltantes SK:</span><span>${fm(c.sk)}</span></div>${c.interco?`<div class="kv add"><span>(+) Total Intercompañía:</span><span>${fm(c.interco)}</span></div>`:''}<div class="kv"><b>(-) Total Sobrantes Dinero:</b><b>${fm(c.sob)}</b></div>
+ <div style="border-top:1px solid #000;margin-top:8px;padding-top:6px"><div class="kv" style="font-size:11px;font-weight:800"><span>Suma Total Justificado (A):</span><span>${fm(c.total)}</span></div><div class="diff"><span style="font-size:10px;font-weight:900;color:#6B7280;text-transform:uppercase">Diferencia final:</span><b>${fm(c.diff)}</b></div>${rot(c.diff,L.valorContado)}</div></div></div>
+ <div class="g" style="grid-template-columns:repeat(4,1fr);border-top:1px solid #000;padding-top:10px">${caja('Dev. mal estado',dm,[['codigo','Cod. Cliente'],['valor','Valor',1]],S(dm))}${caja('Dev. buen estado',db,[['codigo','Cod. Cliente'],['valor','Valor',1]],S(db))}${caja('Retenciones',L.retenciones,[['codigo','Cod. Cliente'],['valor','Valor',1]],c.ret)}${caja('Sobrantes dinero',L.sobDinero,[['codigo','Cod. Cliente'],['valor','Valor',1]],c.sob)}</div>
+ <div class="g" style="grid-template-columns:repeat(4,1fr);border-top:1px solid #000;padding-top:10px;gap:8px">${caja('Consignaciones',L.consignaciones,[['codigo','Código'],['tipo','Tipo'],['valor','Valor',1]],c.cons)}${caja('Notas crédito',L.notas,[['codigo','Código'],['valor','Valor',1]],c.notas)}${caja('Desasignados',L.desasignados,[['codigo','Código'],['valor','Valor',1]],c.desas)}${caja('Faltantes SK',L.sk,[['codigo','Código'],['sk','Nº SK'],['valor','Valor',1]],c.sk)}</div>
+ ${L.interco.length?`<div class="g" style="grid-template-columns:1fr 3fr">${caja('Intercompañía / salida varia',L.interco,[['codigo','Código'],['factura','Factura'],['valor','Valor',1]],c.interco,'TOTAL:','add')}<div></div></div>`:''}
+ <div class="p10"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FDE047;padding-bottom:3px"><b style="font-size:9px;text-transform:uppercase;color:#854D0E">¿Se tienen recaudos en efectivo de clientes igual o superior a $10 Millones?</b><b style="background:#FEF08A;border:1px solid #FACC15;padding:1px 8px;border-radius:3px;font-size:9px">${L.control10m}</b></div>${L.control10m==='SI'?`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;font-weight:700;font-size:9px;border-bottom:1px solid #000"><span>Nombre del cliente</span><span>Cod. cliente</span><span class="r">Monto</span></div>${L.clientes10m.map(r=>`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;font-size:9px"><span>${esc(r.nombre)}</span><span>${esc(r.codigo)}</span><span class="r">${fm(r.monto)}</span></div>`).join('')}`:''}</div>
+ <div class="firmas"><div>Entregado por:<div class="l">${esc(L.conductor)}</div></div><div>Aprobado por:<div class="l">${aprob(L)}</div></div><div>Recibido por:<div class="l"></div></div></div></div>`}
+function F0092(L,c){return marca(L)+`<div class="marco">${enc('F 0092','15/09/2023','3 - CONTROL CARTERA')}${cab(L,'Val. Crédito',L.valorCredito)}
+ <div class="res"><div class="izq"><div style="border-bottom:1px dashed #9CA3AF;padding-bottom:6px;margin-bottom:6px"><b style="font-size:10px;text-transform:uppercase">Planilla de control y entrega de documentos de cartera</b><p style="font-size:9px;color:#64748B;margin:2px 0 0">Este soporte certifica la entrega del legajo de facturas físicas autorizadas bajo la modalidad de crédito firmadas por los clientes.</p></div><b style="font-size:10px;text-transform:uppercase">Novedades de cartera &amp; observaciones:</b><div class="obs" style="flex:1">${obsTxt(L)}</div></div>
+ <div><b style="font-size:10px;color:#1E40AF;text-transform:uppercase;display:block;border-bottom:1px solid #000;margin-bottom:6px">Resumen de balance cartera</b><div class="kv"><span>(+) Facturas Crédito Soportadas:</span><b>${fm(c.fact)}</b></div><div class="kv"><span>(+) Devoluciones Crédito Buenas:</span><b>${fm(c.devCB)}</b></div><div class="kv"><span>(+) Desasignados Crédito:</span><b>${fm(c.desasC)}</b></div><div class="kv" style="color:#64748B;font-style:italic;border-top:1px solid #E5E7EB;padding-top:3px"><span>(Inf.) Devoluciones Crédito (Informativo):</span><span>${fm(c.devCM)}</span></div><div class="kv" style="color:#92400E;font-style:italic"><span>(Inf.) Faltantes Crédito (Informativo):</span><span>${fm(c.faltC)}</span></div>
+ <div style="border-top:1px solid #000;margin-top:8px;padding-top:6px"><div class="kv" style="font-size:11px;font-weight:800"><span>Manifiesto Crédito Teórico:</span><span>${fm(L.valorCredito)}</span></div><div class="diff"><span style="font-size:10px;font-weight:900;color:#64748B;text-transform:uppercase">Diferencia cartera:</span><b>${fm(c.diffR)}</b></div>${rot(c.diffR,L.valorCredito,1)}</div></div></div>
+ <div class="g" style="grid-template-columns:1fr 1fr;border-top:1px solid #000;padding-top:10px">${caja('Facturas soportadas de crédito',L.facturas,[['codigo','Cód. Cliente'],['factura','Nº Factura / Doc'],['valor','Valor',1]],c.fact,'TOTAL FACTURAS:')}${caja('Desasignados crédito',L.desasCred,[['codigo','Cód. Cliente / Detalle'],['valor','Valor Desasignado',1]],c.desasC,'TOTAL DESAS. CRÉDITO:')}</div>
+ <div class="g" style="grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid #000;padding-top:10px">${caja('Devoluciones crédito (informativas)',L.devCredMal,[['codigo','Cód. Cliente'],['factura','Fact. Ref.'],['valor','Valor',1]],c.devCM,'TOTAL DEV. INF:')}${caja('Devoluciones crédito buenas',L.devCredBuen,[['codigo','Cód. Cliente'],['factura','Fact. Ref.'],['valor','Valor',1]],c.devCB,'TOTAL DEV. BUENAS:')}${caja('Faltantes crédito (informativos)',L.faltCred,[['codigo','Cód. Cliente'],['factura','Fact. Ref.'],['valor','Valor',1]],c.faltC,'TOTAL FALTANTES:')}</div>
+ <div class="firmas"><div>Entregado por (Aux. Dist.):<div class="l">${esc(L.conductor)}</div></div><div>Aprobado por:<div class="l">${aprob(L)}</div></div><div>Recibido por (Auditor Cartera):<div class="l"></div></div></div></div>`}
+/* ---------- Navegación por rol ---------- */
+function modulo(m){$$('.app-nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.mod===m?'page':'false'));['pend','hist','imp','v2'].forEach(x=>$('#mod'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hide',x!==m));if(m==='pend')pintarPend();if(m==='hist')pintarHist();if(m==='imp')pintarImp()}
+$('.app-nav').onclick=e=>{const b=e.target.closest('button');if(b&&!b.hidden)modulo(b.dataset.mod)};
+function rol(){const r=$('#selRol').value;$('#parteA').classList.toggle('hide',!(r==='cond'||r==='otra'));$('#parteB').classList.toggle('hide',!(r==='aud'||r==='inf'||r==='sin'));
+ $('#capSinGrupo').classList.toggle('hide',r!=='otra');if(r==='otra'){['#capDatos','#capDetalle','#capResumen','#capBalance','#capAcc'].forEach(s=>$(s).classList.add('hide'))}else if(r==='cond'){$('#capBalance').classList.remove('hide');ver('datos')}
+ $('#modSin').classList.toggle('hide',r!=='sin');$('.app-nav').classList.toggle('hide',r==='sin');
+ $$('.app-nav button').forEach(b=>b.hidden=!(b.classList.contains('rol-'+r)));
+ if(r==='aud')modulo('pend');else if(r==='inf')modulo('imp');else if(r==='sin')['pend','hist','imp','v2'].forEach(x=>$('#mod'+x[0].toUpperCase()+x.slice(1)).classList.add('hide'))}
+$('#selRol').onchange=rol;rol();
+/* Vistas directas para capturas: #vista=captura-datos|captura-detalle|captura-error|captura-envio|sin-grupo|pendientes|detalle|historial|f0073|f0092|f0073-aprobado */
+(function(){const v=(location.hash.match(/vista=([\w-]+)/)||[])[1];if(!v)return;const set=r=>{$('#selRol').value=r;rol()};
+ const llenar=()=>{$('#listaCond button').click();$('#fMan').value='420100777';$('#fValC').value='1000000';$('#btnIrDetalle').click();cap.efectivo.b100000=9;cap.consignaciones=[{codigo:'C0002',tipo:'Transferencia',valor:'100000'}];pintarTabs()};
+ if(v==='captura-datos'){$('#listaCond button:nth-child(2)').click();$('#fMan').value='420100777';$('#fValC').value='1000000';balance()}
+ if(v==='captura-detalle'){llenar();tabAct=2;pintarTabs();balance()}
+ if(v==='captura-error'){llenar();cap.notas=[{codigo:'C0009',valor:''}];$('#btnRevisar').click()}
+ if(v==='captura-envio'){llenar();resumen();$('#chkLey').checked=true;$('#btnEnviar').click()}
+ if(v==='sin-grupo')set('otra');
+ if(['pendientes','detalle','historial'].includes(v)){set('aud');if(v==='historial')modulo('hist');if(v==='detalle'){selId='LEG-1001';pintarPend();detalle()}}
+ if(v.startsWith('f00')){set('inf');$('#iMan').value=v==='f0073-aprobado'?'420100198':v==='f0092'?'420100288':'420100245';$('#btnBuscarImp').click()}})();
+</script>
+</body>
+</html>

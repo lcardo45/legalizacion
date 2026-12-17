@@ -1,0 +1,463 @@
+# Cabecera de la legalización (HU-01: CA-01.2 a CA-01.5, CA-01.7, CA-01.10).
+# Los controles toman su valor inicial de gblBorrador; «Abrir borrador» y «Borrar todo y reiniciar» viven aquí
+# porque Reset solo actúa sobre controles de la misma pantalla. gblReiniciar limpia la pantalla al volver de un envío.
+Screens:
+  scrDatos:
+    Properties:
+      Fill: =nfTema.Superficie
+      OnVisible: |-
+        =If(
+            gblReiniciar,
+            Reset(txtBuscarConductorDatos);
+            Reset(dtpFechaDatos);
+            Reset(txtManifiestoDatos);
+            Reset(txtPlacaDatos);
+            Reset(drpRutaDatos);
+            Reset(drpTipoRutaDatos);
+            Reset(chkMixtoDatos);
+            Reset(txtValorContadoDatos);
+            Reset(txtValorCreditoDatos);
+            Set(gblReiniciar, false);
+            UpdateContext({locMensaje: ""})
+        )
+    Children:
+      - cntRaizDatos:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Superficie
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+            - cmpEncabezadoDatos:
+                Control: CanvasComponent
+                ComponentName: cmpEncabezado
+                Properties:
+                  Height: =90
+                  Subtitulo: |-
+                    =If(IsBlank(ciudadCuenta), "Cuenta del vehículo", "Ciudad: " & ciudadCuenta)
+                  Titulo: ="Nueva legalización"
+                  Width: =Parent.Width
+            - cntCuerpoDatos:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =1
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =nfTema.Espacio2
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =nfTema.Espacio4
+                  PaddingLeft: =nfTema.Espacio4
+                  PaddingRight: =nfTema.Espacio4
+                  PaddingTop: =nfTema.Espacio2
+                Children:
+                  - lblAvisoDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =If(locTipoMensaje = "exito", nfTema.Primario, nfTema.Error)
+                        Fill: =If(locTipoMensaje = "exito", nfTema.ExitoFondo, nfTema.ErrorFondo)
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        PaddingBottom: =nfTema.Espacio2
+                        PaddingLeft: =nfTema.Espacio3
+                        PaddingRight: =nfTema.Espacio3
+                        PaddingTop: =nfTema.Espacio2
+                        Text: =locMensaje
+                        Visible: =!IsBlank(locMensaje)
+                  - cntBorradorDatos:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        DropShadow: =DropShadow.None
+                        Height: =48
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =nfTema.Espacio2
+                      Children:
+                        - btnAbrirBorradorDatos:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Abrir el borrador guardado en este teléfono"
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =nfTema.Primario
+                              FillPortions: =1
+                              Font: =nfTema.Fuente
+                              Height: =40
+                              OnSelect: |-
+                                =Clear(colBorradorCab);
+                                IfError(
+                                    LoadData(colBorradorCab, "borradorCab", true),
+                                    UpdateContext({locMensaje: "No se pudo abrir el borrador en este dispositivo. (" & FirstError.Message & ")", locTipoMensaje: "error"})
+                                );
+                                If(
+                                    CountRows(colBorradorCab) = 0,
+                                    UpdateContext({locMensaje: "No hay borrador guardado en este teléfono.", locTipoMensaje: "error"}),
+                                    Clear(colLineas);
+                                    IfError(LoadData(colLineas, "borradorLineas", true), false);
+                                    IfError(LoadData(colEfectivo, "borradorEfectivo", true), false);
+                                    Set(gblBorrador, First(colBorradorCab));
+                                    Set(gblConductor, {Title: gblBorrador.conductorNombre, Documento: gblBorrador.conductorDoc});
+                                    Reset(txtBuscarConductorDatos);
+                                    Reset(dtpFechaDatos);
+                                    Reset(txtManifiestoDatos);
+                                    Reset(txtPlacaDatos);
+                                    Reset(drpRutaDatos);
+                                    Reset(drpTipoRutaDatos);
+                                    Reset(chkMixtoDatos);
+                                    Reset(txtValorContadoDatos);
+                                    Reset(txtValorCreditoDatos);
+                                    Set(gblResetDetalle, true);
+                                    UpdateContext({locMensaje: "Borrador abierto · manifiesto " & gblBorrador.manifiesto, locTipoMensaje: "exito"})
+                                )
+                              Text: ="Abrir borrador"
+                        - btnReiniciarDatos:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Borrar todo y reiniciar la legalización"
+                              Appearance: =ButtonAppearance.Subtle
+                              BasePaletteColor: =nfTema.Primario
+                              FillPortions: =1
+                              Font: =nfTema.Fuente
+                              Height: =40
+                              OnSelect: |-
+                                =UpdateContext({locConfirmarReinicio: true})
+                              Text: ="Borrar todo y reiniciar"
+                  - lblConductorDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Conductor"
+                  - lblConductorElegidoDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =If(IsBlank(gblConductor.Documento), nfTema.TextoSecundario, nfTema.Primario)
+                        Fill: =nfTema.Fondo
+                        Font: =nfTema.Fuente
+                        PaddingLeft: =nfTema.Espacio3
+                        Text: |-
+                          =If(IsBlank(gblConductor.Documento), "Sin elegir: búscalo por nombre o cédula.", gblConductor.Title & " · " & gblConductor.Documento)
+                  - txtBuscarConductorDatos:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Buscar conductor por nombre o cédula"
+                        TriggerOutput: =TriggerOutput.Delayed
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Placeholder: ="Escribe al menos 2 letras o números"
+                  - galConductoresDatos:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        FillPortions: =0
+                        AccessibleLabel: ="Conductores encontrados"
+                        Height: =If(Len(Trim(txtBuscarConductorDatos.Text)) < 2, 0, 5 * 48)
+                        Items: |-
+                          =If(
+                              IsBlank(ciudadCuenta),
+                              Filter('LST - Servicios - Auxiliares', Activo && (StartsWith(Title, txtBuscarConductorDatos.Text) || StartsWith(Documento, txtBuscarConductorDatos.Text))),
+                              Filter('LST - Servicios - Auxiliares', Activo && Ciudad.Value = ciudadCuenta && (StartsWith(Title, txtBuscarConductorDatos.Text) || StartsWith(Documento, txtBuscarConductorDatos.Text)))
+                          )
+                        OnSelect: |-
+                          =Set(gblConductor, {Title: ThisItem.Title, Documento: Text(ThisItem.Documento)});
+                          Reset(txtBuscarConductorDatos)
+                        TemplateSize: =48
+                        Visible: =Len(Trim(txtBuscarConductorDatos.Text)) >= 2
+                      Children:
+                        - lblNombreConductorDatos:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =nfTema.Texto
+                              Fill: =nfTema.Fondo
+                              Font: =nfTema.Fuente
+                              Height: =Parent.TemplateHeight - 4
+                              OnSelect: =Select(Parent)
+                              PaddingLeft: =nfTema.Espacio3
+                              Text: =ThisItem.Title & " · " & ThisItem.Documento
+                              Width: =Parent.TemplateWidth
+                              X: =0
+                              Y: =0
+                  - lblFechaDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Fecha de operación"
+                  - dtpFechaDatos:
+                      Control: ModernDatePicker@1.0.2
+                      Properties:
+                        AccessibleLabel: ="Fecha de operación"
+                        DefaultDate: =If(IsBlank(gblBorrador.fecha), Today(), DateValue(gblBorrador.fecha))
+                        Font: =nfTema.Fuente
+                        Height: =40
+                  - lblManifiestoDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Manifiesto"
+                  - txtManifiestoDatos:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Número de manifiesto de 9 dígitos"
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Placeholder: ="9 dígitos"
+                        Default: =gblBorrador.manifiesto
+                  - lblPrecargaDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =nfTema.TextoSecundario
+                        Font: =nfTema.Fuente
+                        Text: |-
+                          =If(IsBlank(precarga), "Manifiesto sin precarga: escribe la placa.", "Placa " & precarga.Placa & " (precarga del manifiesto)")
+                        Visible: =manifiestoValido
+                  - txtPlacaDatos:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Placa del vehículo"
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Placeholder: ="Placa del vehículo"
+                        Default: =gblBorrador.placa
+                        Visible: =manifiestoValido && IsBlank(precarga)
+                  - lblRutaDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Ruta"
+                  - drpRutaDatos:
+                      Control: ModernCombobox
+                      Properties:
+                        AccessibleLabel: ="Ruta"
+                        DefaultSelectedItems: =Filter('LST - Servicios - Rutas', Title = gblBorrador.ruta)
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        InputTextPlaceholder: ="Elige la ruta"
+                        ItemDisplayText: =ThisItem.Title
+                        Items: =If(IsBlank(ciudadCuenta), Filter('LST - Servicios - Rutas', Activa), Filter('LST - Servicios - Rutas', Activa && Ciudad.Value = ciudadCuenta))
+                        SelectMultiple: =false
+                  - lblTipoRutaDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Tipo de ruta"
+                  - drpTipoRutaDatos:
+                      Control: ModernCombobox
+                      Properties:
+                        AccessibleLabel: ="Tipo de ruta"
+                        DefaultSelectedItems: |-
+                          =Filter(
+                              ["Contado / mixta", "Crédito exclusiva"],
+                              Value = Switch(gblBorrador.tipoRuta, "CONTADO", "Contado / mixta", "CREDITO", "Crédito exclusiva", "")
+                          )
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        InputTextPlaceholder: ="Elige el tipo de ruta"
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =["Contado / mixta", "Crédito exclusiva"]
+                        SelectMultiple: =false
+                  - chkMixtoDatos:
+                      Control: ModernCheckbox@1.0.2
+                      Properties:
+                        BasePaletteColor: =nfTema.Primario
+                        Default: =gblBorrador.mixto
+                        Height: =40
+                        Label: ="¿Se entregaron pedidos a crédito en esta ruta?"
+                        Visible: =esContado
+                  - lblValorContadoDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Valor del manifiesto de contado"
+                        Visible: =esContado
+                  - txtValorContadoDatos:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Valor del manifiesto de contado en pesos"
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Placeholder: ="En pesos, sin puntos"
+                        Default: =gblBorrador.valorContado
+                        Visible: =esContado
+                  - lblValorCreditoDatos:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Valor del manifiesto de crédito"
+                        Visible: =aplicaCredito
+                  - txtValorCreditoDatos:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Valor del manifiesto de crédito en pesos"
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Placeholder: ="En pesos, sin puntos"
+                        Default: =gblBorrador.valorCredito
+                        Visible: =aplicaCredito
+            - cntAccionesDatos:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  DropShadow: =DropShadow.Regular
+                  Fill: =nfTema.Fondo
+                  Height: =72
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.End
+                  PaddingLeft: =nfTema.Espacio4
+                  PaddingRight: =nfTema.Espacio4
+                Children:
+                  - btnContinuarDatos:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Continuar al detalle de la legalización"
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =44
+                        Icon: ="ArrowRight"
+                        Layout: =ButtonLayout.IconAfter
+                        OnSelect: |-
+                          =If(
+                              CountRows(erroresCabecera) > 0,
+                              UpdateContext({locMensaje: Concat(erroresCabecera, m, " "), locTipoMensaje: "error"}),
+                              UpdateContext({locMensaje: ""});
+                              //Guarda el borrador en silencio (en el navegador SaveData puede no estar disponible)
+                              IfError(
+                                  SaveData(Table(borradorCab), "borradorCab");
+                                  SaveData(colLineas, "borradorLineas");
+                                  SaveData(colEfectivo, "borradorEfectivo"),
+                                  false
+                              );
+                              Navigate(scrDetalle, ScreenTransition.Cover)
+                          )
+                        RadiusBottomLeft: =nfTema.RadioPastilla
+                        RadiusBottomRight: =nfTema.RadioPastilla
+                        RadiusTopLeft: =nfTema.RadioPastilla
+                        RadiusTopRight: =nfTema.RadioPastilla
+                        Text: ="Continuar"
+                        Width: =180
+      - cmpFondoModalDatos:
+          Control: CanvasComponent
+          ComponentName: cmpFondoModal
+          Properties:
+            Visible: =locConfirmarReinicio
+      - cntConfirmarReinicioDatos:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.Regular
+            Fill: =nfTema.Fondo
+            Height: =240
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio4
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =nfTema.Espacio4
+            PaddingLeft: =nfTema.Espacio4
+            PaddingRight: =nfTema.Espacio4
+            PaddingTop: =nfTema.Espacio4
+            RadiusBottomLeft: =nfTema.RadioLg
+            RadiusBottomRight: =nfTema.RadioLg
+            RadiusTopLeft: =nfTema.RadioLg
+            RadiusTopRight: =nfTema.RadioLg
+            Visible: =locConfirmarReinicio
+            Width: =Min(Parent.Width - 32, 420)
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - lblConfirmarReinicioDatos:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  Color: =nfTema.Texto
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  Size: =nfTema.TamMD
+                  Text: ="Se borran la cabecera, las tablas, los comprobantes y el borrador guardado en este teléfono. ¿Continuar?"
+            - cntBotonesReinicioDatos:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  DropShadow: =DropShadow.None
+                  Height: =48
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio3
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                Children:
+                  - btnCancelarReinicioDatos:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Cancelar y conservar los datos"
+                        Appearance: =ButtonAppearance.Outline
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        OnSelect: |-
+                          =UpdateContext({locConfirmarReinicio: false})
+                        Text: ="Cancelar"
+                        Width: =140
+                  - btnAceptarReinicioDatos:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Borrar todo y reiniciar"
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        OnSelect: |-
+                          =IfError(
+                              ClearData("borradorCab");
+                              ClearData("borradorLineas");
+                              ClearData("borradorEfectivo"),
+                              false
+                          );
+                          Clear(colLineas);
+                          UpdateIf(colEfectivo, true, {cantidad: ""});
+                          Set(gblBorrador, borradorVacio);
+                          Set(gblConductor, {Title: "", Documento: ""});
+                          Set(gblPestana, 0);
+                          Set(gblTabla, "");
+                          Reset(txtBuscarConductorDatos);
+                          Reset(dtpFechaDatos);
+                          Reset(txtManifiestoDatos);
+                          Reset(txtPlacaDatos);
+                          Reset(drpRutaDatos);
+                          Reset(drpTipoRutaDatos);
+                          Reset(chkMixtoDatos);
+                          Reset(txtValorContadoDatos);
+                          Reset(txtValorCreditoDatos);
+                          Set(gblResetDetalle, true);
+                          UpdateContext({locConfirmarReinicio: false, locMensaje: "Se borró todo. Puedes empezar de nuevo.", locTipoMensaje: "exito"})
+                        Text: ="Borrar todo"
+                        Width: =140

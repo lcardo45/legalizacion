@@ -1,0 +1,72 @@
+{
+  "modelo_entornos": "personal",
+  "nota_modelo": "0.10.0: las Fases 1 a 3 se construyen en tu entorno personal de desarrollador (entorno_construccion). NUT-PP-SRV-DEV (entorno_negocio) se pide y se usa solo en el paso final. Lo escribe estado.py; no lo edites a mano.",
+  "entorno_construccion": {
+    "tipo": "personal-desarrollador",
+    "nombre": "PowerPagesDeveloper-113026-155638",
+    "url": "https://orgc18482b9.crm.dynamics.com",
+    "entorno_id": "07dd36e7-4cc2-eaa1-9b99-52d1a25af203",
+    "verificado": true,
+    "verificacion": {
+      "nombre": "PowerPagesDeveloper-113026-155638",
+      "dominio": "orgc18482b9",
+      "entorno_id": "07dd36e7-4cc2-eaa1-9b99-52d1a25af203",
+      "url": "https://orgc18482b9.crm.dynamics.com/",
+      "tipo": "Developer",
+      "nivel_proteccion": "Basic",
+      "administrado": false,
+      "estado": "Enabled",
+      "tenant_id": "820fb4b7-4c99-4234-8e77-5038c7b08160",
+      "usuario": "lfcardona@opperar.com",
+      "dueno_confirmado": true,
+      "dataverse_id": "707bdc69-f7ec-f111-8be4-000d3a333d16",
+      "fecha": "2026-12-10 09:43:12-0500",
+      "problemas": [],
+      "avisos": [
+        "Entorno de desarrollador NO administrado (Basic): Microsoft lo suspende desde el 2026-12-15 y lo elimina desde el 2027-01-15. Pide al CoE convertirlo en administrado o pasa la solución al entorno del negocio antes; además se deshabilita tras 30 días sin actividad."
+      ]
+    }
+  },
+  "entorno_negocio": {
+    "nombre": "NUT-PP-SRV-DEV",
+    "url": "https://nut-pp-srv-dev.crm2.dynamics.com",
+    "url_verificada": false,
+    "entorno_id": "",
+    "nota": "Se pide al final, al pasar la solución terminada (estado.py entorno negocio --url <URL>). Contacto: estado.py entorno acelerador."
+  },
+  "nombre_entorno": "PowerPagesDeveloper-113026-155638",
+  "url_entorno": "https://orgc18482b9.crm.dynamics.com",
+  "url_entorno_verificada": true,
+  "nota_url": "url_entorno = entorno donde se trabaja ahora (compatibilidad con scripts anteriores): el personal en las Fases 1 a 3 y NUT-PP-SRV-DEV después del paso final.",
+  "sitio_sharepoint_dev": "https://serviciosnutresa.sharepoint.com/sites/opperar_legalizacion",
+  "perfil_pac": "",
+  "pnp_client_id": "",
+  "pnp_tenant": "",
+  "nota_pnp": "Vacíos = registro de aplicación de la organización (gobierno-nutresa/policy/registro-app-sharepoint.json). Llénelos solo si el CoE indica otro para esta iniciativa.",
+  "dlp_destino": "NUT-PP-DLP-BASE",
+  "nota_dlp": "La construcción se valida contra la DLP del entorno del negocio (destino), no contra la del entorno personal.",
+  "publicador": {
+    "nombre": "Nutresa",
+    "prefijo": "nut"
+  },
+  "solucion": "Sol - SRV - Liquidador y Legalización de Caja - Cali",
+  "solucion_nombre_unico": "",
+  "advertencia": "Sin secretos ni contraseñas en este archivo.",
+  "config_anterior": {
+    "nombre_entorno": "NUT-PP-SRV-DEV",
+    "url_entorno": "https://nut-pp-srv-dev.crm2.dynamics.com",
+    "url_entorno_verificada": false,
+    "nota_url": "Confirmar con 'pac org who' o en el centro de administración: algunas URL reales usan el formato orgXXXX.crm2.dynamics.com.",
+    "sitio_sharepoint_dev": "https://serviciosnutresa.sharepoint.com/sites/opperar_srv-tablero-informes-diarios-regional-sur-dev",
+    "perfil_pac": "",
+    "pnp_client_id": "",
+    "pnp_tenant": "",
+    "nota_pnp": "Vacíos = registro de aplicación de la organización (gobierno-nutresa/policy/registro-app-sharepoint.json). Llénelos solo si el CoE indica otro para esta iniciativa.",
+    "publicador": {
+      "nombre": "Nutresa",
+      "prefijo": "nut"
+    },
+    "solucion": "Sol - SRV - Liquidador y Legalización de Caja - Cali",
+    "advertencia": "Sin secretos ni contraseñas en este archivo. Solo datos de DEV."
+  }
+}

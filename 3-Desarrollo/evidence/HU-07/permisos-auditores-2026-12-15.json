@@ -1,0 +1,126 @@
+[
+  {
+    "paso": "Crear grupo SRV Legalización Auditores DEV (Id 20)",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizaciones (nacional) para SRV Legalización Auditores DEV",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizacion Lineas (nacional) para SRV Legalización Auditores DEV",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Crear grupo Auditores - Cali (Id 21)",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizaciones/Cali para Auditores - Cali",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizacion Lineas/Cali para Auditores - Cali",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Agregar miembro a Auditores - Cali",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Crear grupo Auditores - Medellín (Id 22)",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizaciones/Medellín para Auditores - Medellín",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizacion Lineas/Medellín para Auditores - Medellín",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Crear grupo Auditores - Bogotá (Id 23)",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizaciones/Bogotá para Auditores - Bogotá",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizacion Lineas/Bogotá para Auditores - Bogotá",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Crear grupo Auditores - Barranquilla (Id 24)",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizaciones/Barranquilla para Auditores - Barranquilla",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizacion Lineas/Barranquilla para Auditores - Barranquilla",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Crear grupo Auditores - Cartagena (Id 25)",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizaciones/Cartagena para Auditores - Cartagena",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Legalizacion Lineas/Cartagena para Auditores - Cartagena",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Causales para Auditores - Cali",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Causales para Auditores - Medellín",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Causales para Auditores - Bogotá",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Causales para Auditores - Barranquilla",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Causales para Auditores - Cartagena",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Causales para SRV Legalización Auditores DEV",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Clientes para Auditores - Cali",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Clientes para Auditores - Medellín",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Clientes para Auditores - Bogotá",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Clientes para Auditores - Barranquilla",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Clientes para Auditores - Cartagena",
+    "estado": "hecho"
+  },
+  {
+    "paso": "Lectura en LST - Servicios - Clientes para SRV Legalización Auditores DEV",
+    "estado": "hecho"
+  }
+]

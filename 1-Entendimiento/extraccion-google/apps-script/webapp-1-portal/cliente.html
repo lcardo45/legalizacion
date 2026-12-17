@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Liquidador Opperar - Cali</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link class="no-print" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      background-color: #f3f4f6;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    
+    .lined-paper {
+      background-image: linear-gradient(#e5e7eb 1px, transparent 1px);
+      background-size: 100% 14px;
+      line-height: 14px;
+    }
+
+     
+    .val-preview {
+      text-align: right !important;
+    }
+
+    #tab-devoluciones table input, 
+    #tab-devoluciones table select,
+    #tab-novedades table input, 
+    #tab-novedades table select,
+    #tab-sobrantes table input, 
+    #tab-sobrantes table select,
+    #tab-soportes table input, 
+    #tab-soportes table select,
+    #seccion-cartera table input,
+    #seccion-cartera table select {
+      height: 35px !important;
+      font-size: 0.85rem !important;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .print-active-area, .print-active-area * {
+        visibility: visible !important;
+      }
+      .print-active-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100% !important;
+        background: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        zoom: 82%;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-break-avoid { page-break-inside: avoid; }
+    }
+
+    .watermark-style {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+      width: 85%;
+      text-transform: uppercase;
+      z-index: 10;
+      pointer-events: none;
+      display: none;
+      line-height: 1.4;
+      border: 6px double currentColor;
+      padding: 20px;
+      border-radius: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      letter-spacing: 1.5px;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800">
+
+  <header class="bg-[#00965e] text-white shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row justify-between items-center">
+      <div class="flex items-center space-x-3.5 cursor-pointer" onclick="mostrarPantallaInicio()">
+        <div class="bg-white px-3.5 py-2.5 rounded-xl flex items-center justify-center shadow-md">
+          <img 
+            src="https://lh3.googleusercontent.com/u/0/d/1_VpQXHMfPIj50OhzIv3HxusuR8vIRcFt" 
+            class="w-28 h-8 object-contain bg-transparent mx-auto" 
+            alt="Logo Opperar" 
+          />
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Legalización & Liquidación de Caja</h1>
+          <p class="text-xs text-emerald-100 font-medium">Sede: CALI | Formulario Interactivo Eficiente</p>
+        </div>
+      </div>
+      <div class="mt-3 md:mt-0 flex items-center space-x-4">
+        <button onclick="mostrarPantallaInicio()" class="bg-[#007046] hover:bg-[#005534] px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shadow-sm border border-emerald-500/30">
+          <i class="fa-solid fa-house"></i> Inicio
+        </button>
+        <div class="bg-[#007046] px-4 py-1.5 rounded-xl border border-emerald-500/30 text-center min-w-[110px]">
+          <span class="text-[10px] block text-emerald-200 uppercase font-bold">Fecha Servidor</span>
+          <span id="txt-fecha-actual" class="font-extrabold text-sm tracking-wide">--/--/----</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="custom-toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-24 opacity-0 transition duration-300 pointer-events-none max-w-md">
+    <div id="toast-icon-box" class="p-1 rounded-full text-lg">
+      <i id="toast-icon" class="fa-solid fa-circle-info"></i>
+    </div>
+    <div>
+      <h5 id="toast-title" class="font-bold text-sm">Notificación</h5>
+      <p id="toast-msg" class="text-xs text-slate-300 mt-0.5">Detalles del mensaje.</p>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 pb-28">
+
+    <div id="pantalla-inicio" class="max-w-4xl mx-auto py-12 space-y-8 no-print">
+      <div class="text-center space-y-2">
+        <h2 class="text-3xl font-extrabold text-slate-800">Bienvenido al Portal de Operaciones</h2>
+        <p class="text-slate-500 text-sm max-w-xl mx-auto">Seleccione la acción que desea realizar en la plataforma de legalización de Cali.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+        <div onclick="abrirSeccionImpresion()" class="bg-white rounded-2xl p-8 border border-slate-100 shadow-lg hover:shadow-2xl hover:border-emerald-500 cursor-pointer transition transform hover:-translate-y-1.5 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl font-bold">
+              <i class="fa-solid fa-print"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-800">Imprimir Legalización</h3>
+              <p class="text-slate-500 text-xs mt-1.5 leading-relaxed">Consulte y genere versiones imprimibles de manifiestos ya guardados de manera independiente sin interactuar directamente con Google Sheets.</p>
+            </div>
+          </div>
+          <div class="flex items-center text-sm font-bold text-emerald-600 space-x-1.5">
+            <span>Consultar Plantilla para Impresión</span>
+            <i class="fa-solid fa-arrow-right-long text-xs"></i>
+          </div>
+        </div>
+
+        <div onclick="abrirSeccionIngreso()" class="bg-white rounded-2xl p-8 border border-slate-100 shadow-lg hover:shadow-2xl hover:border-emerald-500 cursor-pointer transition transform hover:-translate-y-1.5 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl font-bold">
+              <i class="fa-solid fa-file-pen"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-800">Ingresar Legalización</h3>
+              <p class="text-slate-500 text-xs mt-1.5 leading-relaxed">Inicie el registro interactivo de una nueva ruta. Ingrese valores, novedades y diferencie eficientemente entre Contado y Crédito.</p>
+            </div>
+          </div>
+          <div class="flex items-center text-sm font-bold text-indigo-600 space-x-1.5">
+            <span>Diligenciar Formulario</span>
+            <i class="fa-solid fa-arrow-right-long text-xs"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="pantalla-impresion" class="space-y-6 hidden">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center bg-white p-5 rounded-2xl border shadow-sm gap-4 no-print">
+        <div>
+          <button onclick="mostrarPantallaInicio()" class="text-emerald-600 hover:text-emerald-700 font-bold text-xs flex items-center gap-1.5 mb-1 transition">
+            <i class="fa-solid fa-chevron-left"></i> Volver al Inicio
+          </button>
+          <h2 class="text-lg font-bold text-slate-800">Consultar y Generar Impresión de Legalizaciones</h2>
+          <p class="text-slate-500 text-xs">Seleccione un manifiesto del listado asimétrico o ingrese su número manualmente.</p>
+        </div>
+        <div class="flex w-full md:w-auto items-center gap-2">
+          <input type="number" inputmode="numeric" id="buscar-manifiesto-input" placeholder="Ej: 750037398" class="border rounded-lg px-3 py-2 text-sm bg-slate-50 focus:ring-2 focus:ring-emerald-400 focus:outline-none w-full md:w-48">
+          <button onclick="buscarManifiestoParaImprimir()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2 rounded-lg transition shrink-0">
+            <i class="fa-solid fa-magnifying-glass mr-1"></i> Buscar
+          </button>
+          <button onclick="cargarTablasHistorial()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-3 py-2 rounded-lg transition shrink-0" title="Actualizar Listado">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="print-tabs-container" class="hidden bg-white p-2 rounded-xl border shadow-sm flex gap-2 no-print">
+        <button id="btn-print-tab-contado" onclick="switchPrintMirror('CONTADO')" class="flex-1 py-2 px-4 rounded-lg font-bold text-xs text-center border transition duration-150 uppercase">
+          <i class="fa-solid fa-money-bill-1-wave mr-1.5 text-emerald-600"></i> Formato de Caja (Contado)
+        </button>
+        <button id="btn-print-tab-credito" onclick="switchPrintMirror('CREDITO')" class="flex-1 py-2 px-4 rounded-lg font-bold text-xs text-center border transition duration-150 uppercase">
+          <i class="fa-solid fa-file-invoice-dollar mr-1.5 text-blue-600"></i> Formato de Cartera (Crédito)
+        </button>
+      </div>
+
+      <div id="impresion-acciones-box" class="hidden flex justify-end gap-3 no-print">
+        <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 text-sm">
+          <i class="fa-solid fa-print"></i> Imprimir o Guardar en PDF
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-6 no-print">
+          <div class="bg-white rounded-2xl border p-4 shadow-sm">
+            <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2 border-b pb-2 text-emerald-700">
+              <i class="fa-solid fa-circle-check"></i> Manifiestos Aprobados
+            </h3>
+            <div class="overflow-x-auto max-h-64 overflow-y-auto">
+              <table class="w-full text-left text-xs" id="tabla-manifiestos-aprobados">
+                <thead class="bg-slate-100 uppercase text-[9px] font-bold sticky top-0">
+                  <tr>
+                    <th class="p-2">Manifiesto</th>
+                    <th class="p-2">Diferencia</th>
+                    <th class="p-2">Balance</th>
+                    <th class="p-2">Comentario</th>
+                    <th class="p-2">Usuario</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y">
+                  <tr>
+                    <td colspan="5" class="p-4 text-center text-slate-400">Cargando manifiestos...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border p-4 shadow-sm">
+            <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2 border-b pb-2 text-amber-700">
+              <i class="fa-solid fa-circle-pause"></i> Pendientes y Rechazados
+            </h3>
+            <div class="overflow-x-auto max-h-64 overflow-y-auto">
+              <table class="w-full text-left text-xs" id="tabla-manifiestos-otros">
+                <thead class="bg-slate-100 uppercase text-[9px] font-bold sticky top-0">
+                  <tr>
+                    <th class="p-2">Manifiesto</th>
+                    <th class="p-2">Diferencia</th>
+                    <th class="p-2">Balance</th>
+                    <th class="p-2">Comentario</th>
+                    <th class="p-2">Usuario</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y">
+                  <tr>
+                    <td colspan="5" class="p-4 text-center text-slate-400">Cargando manifiestos...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 w-full">
+          <div id="impresion-vacia-msg" class="bg-white border p-12 text-center rounded-2xl space-y-3 custom-shadow no-print">
+            <div class="text-slate-300 text-5xl">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <h4 class="font-bold text-slate-700">Ningún Manifiesto Cargado</h4>
+            <p class="text-slate-500 text-xs max-w-sm mx-auto">Seleccione un manifiesto de las listas a la izquierda para visualizar el formato físico imprimible.</p>
+          </div>
+
+          
+          <div id="print-area" class="hidden bg-white p-6 rounded-2xl border shadow-xl max-w-4xl mx-auto text-[11px] leading-tight text-black border-black font-mono relative overflow-hidden">
+            <div id="watermark-contado" class="watermark-style"></div>
+            <div class="border border-black p-3 space-y-4">
+              <div class="grid grid-cols-12 border-b border-black pb-3 items-center page-break-avoid">
+                <div class="col-span-3">
+                  <img src="https://lh3.googleusercontent.com/u/0/d/1_VpQXHMfPIj50OhzIv3HxusuR8vIRcFt" class="w-28 h-8 object-contain bg-transparent" alt="Logo Opperar" />
+                </div>
+                <div class="col-span-6 text-center border-l border-r border-black px-2">
+                  <p class="font-bold text-[10px]">Elaborado por: Analista de mejora continua</p>
+                  <p class="font-bold text-[10px] mt-1">Aprobado por: Director(a) de operaciones</p>
+                </div>
+                <div class="col-span-3 text-right text-[10px] font-bold">
+                  <p>Código: F 0073</p>
+                  <p>Fecha de revisión: 27/07/2026</p>
+                  <p>Versión: 4</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-4 gap-4 text-[11px] pb-3 border-b border-black page-break-avoid">
+                <div class="space-y-2">
+                  <div><strong>Fecha:</strong> <span id="p-fecha" class="border-b border-black px-1"></span></div>
+                  <div><strong>Manifiesto:</strong> <span id="p-manifiesto" class="border-b border-black px-1 font-bold"></span></div>
+                </div>
+                <div class="col-span-2 space-y-2">
+                  <div><strong>Cédula:</strong> <span id="p-cedula" class="border-b border-black px-1"></span></div>
+                  <div><strong>Aux. Distri.:</strong> <span id="p-auxiliar" class="border-b border-black px-1 font-bold"></span></div>
+                </div>
+                <div class="space-y-2">
+                  <div><strong>Ruta:</strong> <span id="p-ruta" class="border-b border-black px-1"></span></div>
+                  <div><strong>Valor Ruta:</strong> <span id="p-valor-ruta" class="border-b border-black px-1 font-bold"></span></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 gap-4 border border-black rounded p-2 page-break-avoid">
+                <div class="col-span-7 flex flex-col justify-between pr-2 border-r border-black">
+                  <div class="grid grid-cols-2 gap-2 text-[10px]">
+                    <div id="p-billetes-panel">
+                      <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[10px]">BILLETES</h4>
+                      <div class="space-y-0.5 text-[9.5px]" id="p-billetes-box">
+                        <div class="flex justify-between"><span>$ 100.000:</span> <span id="p-b100k" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 50.000:</span> <span id="p-b50k" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 20.000:</span> <span id="p-b20k" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 10.000:</span> <span id="p-b10k" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 5.000:</span> <span id="p-b5k" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 2.000:</span> <span id="p-b2k" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 1.000:</span> <span id="p-b1k" class="font-bold">0</span></div>
+                        <div class="flex justify-between font-bold border-t border-black pt-0.5 mt-0.5"><span>Total:</span> <span id="p-total-billetes">$ 0</span></div>
+                      </div>
+                    </div>
+                    <div id="p-monedas-panel" class="border-l border-gray-200 pl-2">
+                      <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[10px]">MONEDAS</h4>
+                      <div class="space-y-0.5 text-[9.5px]" id="p-monedas-box">
+                        <div class="flex justify-between"><span>$ 1.000:</span> <span id="p-m1000" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 500:</span> <span id="p-m500" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 200:</span> <span id="p-m200" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 100:</span> <span id="p-m100" class="font-bold">0</span></div>
+                        <div class="flex justify-between"><span>$ 50:</span> <span id="p-m50" class="font-bold">0</span></div>
+                        <div class="flex justify-between font-bold border-t border-black pt-0.5 mt-2"><span>Total:</span> <span id="p-total-monedas">$ 0</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="border-t border-dashed border-gray-400 pt-2 mt-2 flex-grow flex flex-col justify-start">
+                    <strong class="text-[10px] uppercase tracking-wider block mb-1">Observaciones de Novedades y Ajustes:</strong>
+                    <div class="border border-gray-300 p-2 rounded bg-gray-50/50 text-[10px] text-justify lined-paper min-h-[95px] flex-grow leading-[14px]">
+                      <span id="p-observaciones-txt" class="block font-medium whitespace-pre-wrap"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-span-5 flex flex-col justify-between pl-2 bg-gray-50/50">
+                  <div>
+                    <span class="font-extrabold text-[10px] text-gray-500 uppercase tracking-wider block border-b border-black pb-1 mb-1.5">Resumen de Balance General</span>
+                    <div class="space-y-1 text-[10px]">
+                      <div class="flex justify-between" id="p-row-liq-efectivo">
+                        <span>(+) Total Efectivo Declarado:</span> <span id="p-sum-efe" class="font-semibold">$ 0</span>
+                      </div>
+                      <div class="flex justify-between" id="p-row-liq-devoluciones">
+                        <span>(+) Total Devoluciones:</span> <span id="p-sum-dev" class="font-semibold">$ 0</span>
+                      </div>
+                      <div class="flex justify-between" id="p-row-liq-consignaciones-summary">
+                        <span>(+) Total Consignaciones:</span> <span id="p-sum-cons" class="font-semibold">$ 0</span>
+                      </div>
+                      <div class="flex justify-between" id="p-row-liq-desasignados-summary">
+                        <span>(+) Total Desasignados:</span> <span id="p-sum-desas" class="font-semibold">$ 0</span>
+                      </div>
+                      <div class="flex justify-between" id="p-row-liq-notas-summary">
+                        <span>(+) Total Notas de Crédito:</span> <span id="p-sum-notas" class="font-semibold">$ 0</span>
+                      </div>
+                      <div class="flex justify-between" id="p-row-liq-retenciones">
+                        <span>(+) Total Retenciones:</span> <span id="p-sum-ret" class="font-semibold">$ 0</span>
+                      </div>
+                      <div class="flex justify-between text-black font-medium" id="p-row-liq-sk-summary">
+                        <span>(+) Total Faltantes SK:</span> <span id="p-sum-sk" class="font-semibold">$ 0</span>
+                      </div>
+                      <div class="flex justify-between text-black font-semibold" id="p-sum-sobrantes-dinero-container">
+                        <span>(-) Total Sobrantes Dinero:</span> <span id="p-sum-sob-dinero">$ 0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="border-t border-black pt-2 mt-2 space-y-1">
+                    <div class="flex justify-between font-extrabold text-[11px]">
+                      <span>Suma Total Justificado (A):</span>
+                      <span id="p-sum-total" class="text-slate-900">$ 0</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-white p-1 rounded border border-black mt-2">
+                      <span class="font-black text-[10px] uppercase tracking-wider text-gray-500">Diferencia Final:</span>
+                      <span id="p-diff-val" class="text-base font-black tracking-tight text-blue-600">$ 0</span>
+                    </div>
+                    <div id="p-diff-status" class="text-center py-1 rounded font-black text-xs border border-blue-600 bg-blue-50 text-blue-800 uppercase tracking-wider mt-1">
+                      ESPERANDO DATOS
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 gap-4 border-t border-black pt-3 page-break-avoid">
+                <div class="col-span-3 border border-black p-1.5 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[9px]">DEV. MAL ESTADO</h4>
+                    <table class="w-full text-[9px] border-collapse leading-none">
+                      <thead><tr class="border-b border-black font-bold text-left"><th>Cod. Cliente</th><th class="text-right">Valor</th></tr></thead>
+                      <tbody id="p-devoluciones-mal-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2">
+                    <span>TOTAL:</span> <span id="p-total-dev-mal-val">$ 0</span>
+                  </div>
+                </div>
+
+                <div class="col-span-3 border border-black p-1.5 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[9px]">DEV. BUEN ESTADO</h4>
+                    <table class="w-full text-[9px] border-collapse leading-none">
+                      <thead><tr class="border-b border-black font-bold text-left"><th>Cod. Cliente</th><th class="text-right">Valor</th></tr></thead>
+                      <tbody id="p-devoluciones-buen-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2">
+                    <span>TOTAL:</span> <span id="p-total-dev-buen-val">$ 0</span>
+                  </div>
+                </div>
+
+                <div id="p-retenciones-panel" class="col-span-3 border border-black p-1.5 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[9px]">RETENCIONES</h4>
+                    <table class="w-full text-[9px] border-collapse leading-none">
+                      <thead><tr class="border-b border-black font-bold text-left"><th>Cod. Cliente</th><th class="text-right">Valor</th></tr></thead>
+                      <tbody id="p-retenciones-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2">
+                    <span>TOTAL:</span> <span id="p-total-ret-val">$ 0</span>
+                  </div>
+                </div>
+
+                <div id="p-sobrantes-dinero-panel" class="col-span-3 border border-black p-1.5 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[9px] uppercase">Sobrantes Dinero</h4>
+                    <table class="w-full text-[9px] border-collapse leading-none">
+                      <thead><tr class="border-b border-black font-bold text-left"><th>Cod. Cliente</th><th class="text-right">Valor</th></tr></thead>
+                      <tbody id="p-sobrantes-dinero-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2">
+                    <span>TOTAL:</span> <span id="p-total-sob-dinero-val">$ 0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="p-soportes-grid" class="grid grid-cols-4 gap-2 text-[11px] border-t border-black pt-3 page-break-avoid">
+                <div id="p-consignaciones-panel" class="border border-black p-1.5 bg-gray-50/50 rounded flex flex-col justify-between min-h-[110px]">
+                  <div><h5 class="font-bold border-b border-black text-center bg-gray-100 text-[9px] p-0.5">CONSIGNACIONES</h5><table class="w-full text-[8.5px] border-collapse leading-none mt-1"><thead><tr class="border-b border-black font-bold text-left"><th>Código</th><th>Tipo</th><th class="text-right">Valor</th></tr></thead><tbody id="p-consignaciones-tbody"></tbody></table></div><div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2"><span>TOTAL:</span> <span id="p-total-consignaciones-val">$ 0</span></div>
+                </div>
+
+                <div id="p-notas-panel" class="border border-black p-1.5 bg-gray-50/50 rounded flex flex-col justify-between min-h-[110px]">
+                  <div><h5 class="font-bold border-b border-black text-center bg-gray-100 text-[9px] p-0.5">NOTAS CRÉDITO</h5><table class="w-full text-[8.5px] border-collapse leading-none mt-1"><thead><tr class="border-b border-black font-bold text-left"><th>Código</th><th class="text-right">Valor</th></tr></thead><tbody id="p-notas-tbody"></tbody></table></div><div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2"><span>TOTAL:</span> <span id="p-total-notas-val">$ 0</span></div>
+                </div>
+
+                <div id="p-desasignados-panel" class="border border-black p-1.5 bg-gray-50/50 rounded flex flex-col justify-between min-h-[110px]">
+                  <div><h5 class="font-bold border-b border-black text-center bg-gray-100 text-[9px] p-0.5">DESASIGNADOS</h5><table class="w-full text-[8.5px] border-collapse leading-none mt-1"><thead><tr class="border-b border-black font-bold text-left"><th>Código</th><th class="text-right">Valor</th></tr></thead><tbody id="p-desasignados-tbody"></tbody></table></div><div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2"><span>TOTAL:</span> <span id="p-total-desasignados-val">$ 0</span></div>
+                </div>
+
+                <div id="p-sk-panel" class="border border-black p-1.5 bg-gray-50/50 rounded flex flex-col justify-between min-h-[110px]">
+                  <div><h5 class="font-bold border-b border-black text-center bg-gray-100 text-[9px] p-0.5">FALTANTES SK</h5><table class="w-full text-[8.5px] border-collapse leading-none mt-1"><thead><tr class="border-b border-black font-bold text-left"><th>Código</th><th>Nº SK</th><th class="text-right">Valor</th></tr></thead><tbody id="p-sk-tbody"></tbody></table></div><div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2"><span>TOTAL:</span> <span id="p-total-sk-val">$ 0</span></div>
+                </div>
+              </div>
+
+              <div class="border-2 border-black p-2 bg-yellow-50/80 rounded page-break-avoid mt-3" id="p-recaudos-10m-panel">
+                <div class="flex justify-between items-center border-b border-yellow-300 pb-1 mb-1"><span class="font-extrabold text-[9px] uppercase tracking-wider text-yellow-800">¿Se tienen recaudos en efectivo de clientes igual o superior a $10 Millones?</span><span id="p-control-10m-rpta" class="bg-yellow-200 border border-yellow-400 text-yellow-950 px-2 py-0.5 rounded font-black text-[9px]">NO</span></div>
+                <div id="p-recaudos-10m-container" class="hidden"><div class="grid grid-cols-3 font-bold border-b border-black pb-0.5 text-[9px] text-yellow-900"><span>Nombre del cliente</span><span>Cod. cliente</span><span class="text-right">Monto</span></div><div id="p-recaudos-10m-rows" class="space-y-0.5 text-[9px]"></div></div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-4 border-t border-black pt-4 page-break-avoid mt-6">
+                <div class="flex flex-col justify-end text-[10px] font-bold"><div>Entregado por:</div><div id="p-entregado-por" class="border-b border-black pt-4 text-center text-[10px] font-extrabold"></div></div>
+                <div class="flex flex-col justify-end text-[10px] font-bold"><div>Aprobado por:</div><div id="p-aprobado-por" class="border-b border-black pt-4 text-center text-[10px] font-extrabold"></div></div>
+                <div class="flex flex-col justify-end text-[10px] font-bold"><div>Recibido por:</div><div class="border-b border-black pt-4 text-[10px]"></div></div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div id="print-area-credito" class="hidden bg-white p-6 rounded-2xl border shadow-xl max-w-4xl mx-auto text-[11px] leading-tight text-black border-black font-mono relative overflow-hidden">
+            <div id="watermark-credito" class="watermark-style"></div>
+            <div class="border border-black p-3 space-y-4">
+              <div class="grid grid-cols-12 border-b border-black pb-3 items-center page-break-avoid">
+                <div class="col-span-3">
+                  <img src="https://lh3.googleusercontent.com/u/0/d/1_VpQXHMfPIj50OhzIv3HxusuR8vIRcFt" class="w-28 h-8 object-contain bg-transparent" alt="Logo Opperar" />
+                </div>
+                <div class="col-span-6 text-center border-l border-r border-black px-2">
+                  <p class="font-bold text-[10px]">Elaborado por: Analista de mejora continua</p>
+                  <p class="font-bold text-[10px] mt-1">Aprobado por: Director(a) de operaciones</p>
+                </div>
+                <div class="col-span-3 text-right text-[10px] font-bold">
+                  <p>Código: F 0092</p>
+                  <p>Fecha de revisión: 15/09/2023</p>
+                  <p>Versión: 3 - CONTROL CARTERA</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-4 gap-4 text-[11px] pb-3 border-b border-black page-break-avoid">
+                <div class="space-y-2">
+                  <div><strong>Fecha:</strong> <span id="p-cred-fecha" class="border-b border-black px-1"></span></div>
+                  <div><strong>Manifiesto:</strong> <span id="p-cred-manifiesto" class="border-b border-black px-1 font-bold"></span></div>
+                </div>
+                <div class="col-span-2 space-y-2">
+                  <div><strong>Cédula:</strong> <span id="p-cred-cedula" class="border-b border-black px-1"></span></div>
+                  <div><strong>Aux. Distri.:</strong> <span id="p-cred-auxiliar" class="border-b border-black px-1 font-bold"></span></div>
+                </div>
+                <div class="space-y-2">
+                  <div><strong>Ruta:</strong> <span id="p-cred-ruta" class="border-b border-black px-1"></span></div>
+                  <div><strong>Val. Crédito:</strong> <span id="p-cred-valor-ruta" class="border-b border-black px-1 font-bold"></span></div>
+                </div>
+              </div>
+
+              
+              <div class="grid grid-cols-12 gap-4 border border-black rounded p-2 page-break-avoid">
+                <div class="col-span-7 pr-2 border-r border-black flex flex-col justify-between">
+                  <div class="border-b border-dashed pb-2 mb-2">
+                    <strong class="text-[10px] uppercase tracking-wider block mb-1">Planilla de Control y Entrega de Documentos de Cartera</strong>
+                    <p class="text-[9px] text-slate-500">Este soporte certifica la entrega del legajo de facturas físicas autorizadas bajo la modalidad de crédito firmadas por los clientes.</p>
+                  </div>
+                  <div class="flex-grow flex flex-col justify-start">
+                    <strong class="text-[10px] uppercase tracking-wider block mb-1">Novedades de Cartera & Observaciones:</strong>
+                    <div class="border border-gray-300 p-2 rounded bg-gray-50/50 text-[10px] text-justify lined-paper min-h-[95px] flex-grow leading-[14px]">
+                      <span id="p-cred-observaciones-txt" class="block font-medium whitespace-pre-wrap"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-span-5 flex flex-col justify-between pl-2 bg-slate-50/50">
+                  <div>
+                    <span class="font-extrabold text-[10px] text-blue-800 uppercase tracking-wider block border-b border-black pb-1 mb-1.5">Resumen de Balance Cartera</span>
+                    <div class="space-y-1 text-[10px]">
+                      <div class="flex justify-between">
+                        <span>(+) Facturas Crédito Soportadas:</span> <span id="p-cred-sum-soportado" class="font-bold">$ 0</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span>(+) Devoluciones Crédito Buenas:</span> <span id="p-cred-sum-dev-buenas" class="font-bold text-emerald-700">$ 0</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span>(+) Desasignados Crédito:</span> <span id="p-cred-sum-desas" class="font-bold text-slate-700">$ 0</span>
+                      </div>
+                      <div class="flex justify-between text-slate-500 italic pt-1 border-t border-gray-200">
+                        <span>(Inf.) Devoluciones Crédito (Informativo):</span> <span id="p-cred-sum-dev" class="font-medium">$ 0</span>
+                      </div>
+                      <div class="flex justify-between text-amber-800 italic">
+                        <span>(Inf.) Faltantes Crédito (Informativo):</span> <span id="p-cred-sum-faltantes" class="font-medium">$ 0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="border-t border-black pt-2 mt-2 space-y-1">
+                    <div class="flex justify-between font-extrabold text-[11px]">
+                      <span>Manifiesto Crédito Teórico:</span>
+                      <span id="p-cred-sum-teorico" class="text-slate-900">$ 0</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-white p-1 rounded border border-black mt-2">
+                      <span class="font-black text-[10px] uppercase tracking-wider text-slate-500">Diferencia Cartera:</span>
+                      <span id="p-cred-diff-val" class="text-base font-black tracking-tight text-blue-600">$ 0</span>
+                    </div>
+                    <div id="p-cred-diff-status" class="text-center py-1 rounded font-black text-xs border border-blue-600 bg-blue-50 text-blue-800 uppercase tracking-wider mt-1">
+                      CARTERA SIN VERIFICAR
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="grid grid-cols-12 gap-4 border-t border-black pt-3 page-break-avoid">
+                <div class="col-span-6 border border-black p-2 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1.5 text-[9px] uppercase">Facturas Soportadas de Crédito</h4>
+                    <table class="w-full text-[9px] border-collapse leading-none">
+                      <thead>
+                        <tr class="border-b border-black font-bold text-left">
+                          <th>Cód. Cliente</th>
+                          <th>Nº Factura / Doc</th>
+                          <th class="text-right">Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody id="p-cred-facturas-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2">
+                    <span>TOTAL FACTURAS:</span> <span id="p-cred-total-facturas-val">$ 0</span>
+                  </div>
+                </div>
+
+                <div class="col-span-6 border border-black p-2 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1.5 text-[9px] uppercase">Desasignados Crédito</h4>
+                    <table class="w-full text-[9px] border-collapse leading-none">
+                      <thead>
+                        <tr class="border-b border-black font-bold text-left">
+                          <th>Cód. Cliente / Detalle</th>
+                          <th class="text-right">Valor Desasignado</th>
+                        </tr>
+                      </thead>
+                      <tbody id="p-cred-desasignados-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[9px] mt-2">
+                    <span>TOTAL DESAS. CRÉDITO:</span> <span id="p-cred-total-desasignados-val">$ 0</span>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="grid grid-cols-12 gap-3 border-t border-black pt-3 page-break-avoid">
+                <div class="col-span-4 border border-black p-1.5 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[8.5px] uppercase">Devoluciones Crédito (Informativas)</h4>
+                    <table class="w-full text-[8.5px] border-collapse leading-none">
+                      <thead>
+                        <tr class="border-b border-black font-bold text-left">
+                          <th>Cód. Cliente</th>
+                          <th>Fact. Ref.</th>
+                          <th class="text-right">Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody id="p-cred-devoluciones-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[8.5px] mt-2">
+                    <span>TOTAL DEV. INF:</span> <span id="p-cred-total-devoluciones-val">$ 0</span>
+                  </div>
+                </div>
+
+                <div class="col-span-4 border border-black p-1.5 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[8.5px] uppercase">Devoluciones Crédito Buenas</h4>
+                    <table class="w-full text-[8.5px] border-collapse leading-none">
+                      <thead>
+                        <tr class="border-b border-black font-bold text-left">
+                          <th>Cód. Cliente</th>
+                          <th>Fact. Ref.</th>
+                          <th class="text-right">Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody id="p-cred-devoluciones-buenas-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[8.5px] mt-2">
+                    <span>TOTAL DEV. BUENAS:</span> <span id="p-cred-total-devoluciones-buenas-val">$ 0</span>
+                  </div>
+                </div>
+
+                <div class="col-span-4 border border-black p-1.5 rounded bg-gray-50/50 flex flex-col justify-between">
+                  <div>
+                    <h4 class="font-bold border-b border-black text-center bg-gray-100 p-0.5 mb-1 text-[8.5px] uppercase">Faltantes Crédito (Informativos)</h4>
+                    <table class="w-full text-[8.5px] border-collapse leading-none">
+                      <thead>
+                        <tr class="border-b border-black font-bold text-left">
+                          <th>Cód. Cliente</th>
+                          <th>Fact. Ref.</th>
+                          <th class="text-right">Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody id="p-cred-faltantes-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="border-t border-black pt-1 font-bold flex justify-between bg-gray-100 px-0.5 text-[8.5px] mt-2">
+                    <span>TOTAL FALTANTES:</span> <span id="p-cred-total-faltantes-val">$ 0</span>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="grid grid-cols-3 gap-4 border-t border-black pt-4 page-break-avoid mt-6">
+                <div class="flex flex-col justify-end text-[10px] font-bold">
+                  <div>Entregado por (Aux. Dist.):</div>
+                  <div id="p-cred-entregado-por" class="border-b border-black pt-4 text-center text-[10px] font-extrabold"></div>
+                </div>
+                <div class="flex flex-col justify-end text-[10px] font-bold">
+                  <div>Aprobado por:</div>
+                  <div id="p-cred-aprobado-por" class="border-b border-black pt-4 text-center text-[10px] font-extrabold"></div>
+                </div>
+                <div class="flex flex-col justify-end text-[10px] font-bold">
+                  <div>Recibido por (Auditor Cartera):</div>
+                  <div class="border-b border-black pt-4 text-[10px]"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="pantalla-ingreso" class="space-y-6 hidden no-print">
+      <section class="bg-white rounded-xl p-6 custom-shadow border-t-4 border-emerald-500">
+        <div class="flex justify-between items-center border-b pb-2 mb-4">
+          <h2 class="text-lg font-bold text-slate-700 flex items-center">
+            <i class="fa-solid fa-file-invoice text-emerald-500 mr-2"></i> Datos del Manifiesto
+          </h2>
+          <button onclick="mostrarPantallaInicio()" class="text-slate-400 hover:text-slate-600 font-bold text-xs flex items-center gap-1">
+            <i class="fa-solid fa-house"></i> Ir a Inicio
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Fecha Operación</label><input type="date" id="input-fecha" class="w-full border rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-emerald-400 focus:outline-none" required></div>
+          <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Nº Manifiesto</label><input type="number" inputmode="numeric" id="input-manifiesto" placeholder="Ej: 750037398" class="w-full border rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-emerald-400 focus:outline-none" required></div>
+          <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Ruta</label><input type="text" id="input-ruta" list="list-rutas" placeholder="Ej: CAF009" class="w-full border rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-emerald-400 focus:outline-none" required></div>
+          <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Cédula Auxiliar</label><input type="number" inputmode="numeric" id="input-cedula" list="list-cedulas" placeholder="Ej: 123456789" class="w-full border rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-emerald-400 focus:outline-none" required></div>
+          <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Auxiliar de Distribución</label><input type="text" id="input-auxiliar" placeholder="Ej: Nombres y Apellidos" class="w-full border rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-emerald-400 focus:outline-none" required></div>
+          <div id="container-valor-contado"><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Valor manifiesto de contado ($)</label><input type="number" inputmode="numeric" id="input-valor-ruta" placeholder="Ej: 8691848" class="w-full border rounded-lg px-3 py-2 font-bold text-emerald-700 bg-emerald-50 border-emerald-200 focus:ring-2 focus:ring-emerald-400 focus:outline-none" oninput="calcularTodo()" required></div>
+          <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Tipo de Ruta</label><select id="input-tipo-ruta" class="w-full border rounded-lg px-3 py-2 bg-slate-50 font-bold text-slate-700 focus:ring-2 focus:ring-emerald-400 focus:outline-none border-2 border-emerald-500" onchange="actualizarTipoRuta()"><option value="CONTADO" selected>CONTADO / MIXTA</option><option value="CREDITO">CRÉDITO EXCLUSIVA</option></select></div>
+          <div id="container-pregunta-credito-mixta"><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">¿Se entregaron pedidos a crédito en esta ruta?</label><select id="input-tiene-credito-mixto" class="w-full border rounded-lg px-3 py-2 bg-slate-50 font-bold text-slate-700 focus:ring-2 focus:ring-emerald-400 focus:outline-none border-2 border-emerald-500" onchange="actualizarTieneCreditoMixto()"><option value="NO" selected>NO</option><option value="SI">SÍ</option></select></div>
+          <div id="container-val-teorico-credito-mixta" class="hidden"><label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Valor manifiesto de Crédito ($)</label><input type="number" inputmode="numeric" id="input-val-teorico-credito-mixto" placeholder="Ej: 500000" class="w-full border rounded-lg px-3 py-2 font-bold text-blue-700 bg-blue-50 border-blue-200 focus:ring-2 focus:ring-blue-400 focus:outline-none" oninput="calcularTodo()"></div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="bg-white rounded-xl custom-shadow overflow-hidden border">
+            <nav id="tabs-contado" class="flex flex-wrap border-b bg-slate-100">
+              <button onclick="switchTab('tab-efectivo')" id="btn-tab-efectivo" class="tab-btn flex-1 py-3 px-4 text-center font-bold text-sm text-emerald-600 border-b-2 border-emerald-500 bg-white transition focus:outline-none"><span id="tab-efectivo-titulo"><i class="fa-solid fa-money-bill-wave mr-1"></i> 1. Efectivo</span></button>
+              <button onclick="switchTab('tab-devoluciones')" id="btn-tab-devoluciones" class="tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm text-slate-600 hover:text-emerald-600 transition focus:outline-none"><span id="tab-devoluciones-titulo"><i class="fa-solid fa-rotate-left mr-1"></i> 2. Devoluciones/Ret.</span></button>
+              <button onclick="switchTab('tab-soportes')" id="btn-tab-soportes" class="tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm text-slate-600 hover:text-emerald-600 transition focus:outline-none"><span id="tab-soportes-titulo"><i class="fa-solid fa-receipt mr-1"></i> 3. Transacciones</span></button>
+              <button onclick="switchTab('tab-novedades')" id="btn-tab-novedades" class="tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm text-slate-600 hover:text-emerald-600 transition focus:outline-none"><span id="tab-novedades-titulo"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 4. Faltantes & Obs.</span></button>
+              <button onclick="switchTab('tab-sobrantes')" id="btn-tab-sobrantes" class="tab-btn flex-1 py-3 px-4 text-center font-semibold text-sm text-slate-600 hover:text-emerald-600 transition focus:outline-none"><span id="tab-sobrantes-titulo"><i class="fa-solid fa-circle-plus mr-1"></i> 5. Sobrantes</span></button>
+            </nav>
+
+            
+            <div id="tab-efectivo" class="tab-content active p-6 space-y-6">
+              <div id="seccion-efectivo-contado" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-100">
+                  <h3 class="font-bold text-emerald-800 border-b border-emerald-200 pb-2 mb-4 flex items-center"><i class="fa-solid fa-money-bill mr-2"></i> Billetes</h3>
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$100.000</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('b100k', -1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="b100k" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-emerald-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('b100k', 1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-b100k">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$50.000</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('b50k', -1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="b50k" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-emerald-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('b50k', 1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-b50k">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$20.000</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('b20k', -1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="b20k" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-emerald-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('b20k', 1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-b20k">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$10.000</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('b10k', -1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="b10k" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-emerald-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('b10k', 1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-b10k">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$5.000</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('b5k', -1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="b5k" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-emerald-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('b5k', 1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-b5k">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$2.000</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('b2k', -1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="b2k" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-emerald-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('b2k', 1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-b2k">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$1.000</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('b1k', -1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="b1k" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-emerald-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('b1k', 1)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-b1k">$ 0</span></div></div>
+                  </div>
+                  <div class="border-t border-emerald-200 mt-4 pt-3 flex justify-between font-bold text-emerald-800"><span>Total Billetes:</span><span id="tot-billetes">$ 0</span></div>
+                </div>
+                <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-100">
+                  <h3 class="font-bold text-amber-800 border-b border-amber-200 pb-2 mb-4 flex items-center"><i class="fa-solid fa-coins mr-2"></i> Monedas</h3>
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$1.000</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('m1000', -1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="m1000" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-amber-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('m1000', 1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-m1000">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$500</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('m500', -1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="m500" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-amber-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('m500', 1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-m500">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$200</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('m200', -1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="m200" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-amber-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('m200', 1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-m200">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$100</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('m100', -1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="m100" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-amber-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('m100', 1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-m100">$ 0</span></div></div>
+                    <div class="flex items-center justify-between"><span class="text-sm font-medium w-20">$50</span><div class="flex items-center space-x-2"><div class="flex items-center space-x-1"><button type="button" onclick="modificarCant('m50', -1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">-</button><input type="number" inputmode="numeric" id="m50" value="0" min="0" class="cant-efectivo w-12 border rounded h-7 text-center text-xs font-semibold focus:outline-amber-400" oninput="calcularTodo()"><button type="button" onclick="modificarCant('m50', 1)" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold w-6 h-7 rounded flex items-center justify-center transition select-none text-xs">+</button></div><span class="text-xs text-slate-400 w-24 text-right font-medium" id="sub-m50">$ 0</span></div></div>
+                  </div>
+                  <div class="border-t border-amber-200 mt-16 pt-3 flex justify-between font-bold text-amber-800"><span>Total Monedas:</span><span id="tot-monedas">$ 0</span></div>
+                </div>
+                <div class="col-span-1 md:col-span-2 bg-slate-100 p-4 rounded-xl flex justify-between items-center font-extrabold text-lg text-slate-700"><span>TOTAL EFECTIVO DECLARADO:</span><span id="tot-efectivo" class="text-emerald-700">$ 0</span></div>
+              </div>
+
+              
+              <div id="seccion-cartera" class="hidden space-y-4">
+                <div class="flex flex-wrap justify-between items-center border-b pb-2 mb-2 gap-2">
+                  <h3 class="font-bold text-slate-700 flex items-center text-sm md:text-base"><i class="fa-solid fa-file-invoice-dollar text-blue-500 mr-2 text-lg"></i> Control de facturas Créditos - Afecta el balance</h3>
+                  <button type="button" onclick="agregarFilaCredito()" class="bg-blue-500 hover:bg-blue-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 shrink-0"><i class="fa-solid fa-plus"></i> Agregar Registro</button>
+                </div>
+                <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-creditos"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-3 bg-slate-100 rounded-lg"><span>Total Control de facturas Créditos:</span><span id="tot-creditos-val" class="text-blue-600">$ 0</span></div>
+              </div>
+            </div>
+
+            
+            <div id="tab-devoluciones" class="tab-content p-6 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="grid-devoluciones-contado">
+                <div id="col-devoluciones-contado" class="bg-white rounded-xl">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-slate-700"><i class="fa-solid fa-box-open text-emerald-500 mr-1"></i> Devoluciones contado</h3><button type="button" onclick="agregarFilaDevoluciones('tabla-devoluciones')" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-devoluciones"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-2 bg-slate-100 rounded"><span>Total Devoluciones:</span><span id="tot-devoluciones-val">$ 0</span></div>
+                </div>
+                <div id="col-retenciones" class="bg-white rounded-xl">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-slate-700"><i class="fa-solid fa-percent text-indigo-500 mr-1"></i> Retenciones</h3><button type="button" onclick="agregarFila('tabla-retenciones')" class="bg-indigo-500 hover:bg-indigo-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-retenciones"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-2 bg-slate-100 rounded"><span>Total Retenciones:</span><span id="tot-retenciones-val">$ 0</span></div>
+                </div>
+              </div>
+
+              
+              <div id="seccion-devoluciones-credito-full" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div id="seccion-sub-devoluciones-credito" class="bg-white rounded-xl space-y-3">
+                  <div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold text-slate-700 flex items-center text-sm"><i class="fa-solid fa-rotate-left text-blue-500 mr-2 text-lg"></i> Devoluciones Crédito Mal estado - No afecta el balance</h3><button type="button" onclick="agregarFilaDevolucionesCredito()" class="bg-blue-500 hover:bg-blue-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 shrink-0"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-devoluciones-credito"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-3 bg-slate-100 rounded-lg"><span>Total Dev. Crédito Mal estado:</span><span id="tot-devoluciones-credito-val" class="text-blue-600">$ 0</span></div>
+                </div>
+                
+                <div id="seccion-sub-devoluciones-credito-buenas" class="bg-white rounded-xl space-y-3">
+                  <div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold text-emerald-800 flex items-center text-sm"><i class="fa-solid fa-circle-check text-emerald-600 mr-2 text-lg"></i> Devoluciones Crédito Buen estado - Afecta el balance</h3><button type="button" onclick="agregarFilaDevolucionesCreditoBuenas()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 shrink-0"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-emerald-50/30"><table class="w-full text-left text-xs" id="tabla-devoluciones-credito-buenas"><thead class="bg-emerald-100 uppercase font-bold sticky top-0 text-emerald-900"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-emerald-900 mt-2 p-3 bg-emerald-100/60 rounded-lg"><span>Total Dev. Crédito Buen estado:</span><span id="tot-devoluciones-credito-buenas-val" class="text-emerald-700">$ 0</span></div>
+                </div>
+              </div>
+            </div>
+
+            
+            <div id="tab-soportes" class="tab-content p-6 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300" id="grid-soportes">
+                <div id="panel-consignaciones" class="bg-white rounded-xl">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-slate-700"><i class="fa-solid fa-building-columns text-emerald-500 mr-1"></i> Consignaciones</h3><button type="button" onclick="agregarFilaSoportes('tabla-consignaciones', true)" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-consignaciones"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-2 bg-slate-100 rounded"><span>Total Consignaciones:</span><span id="tot-consignaciones-val">$ 0</span></div>
+                </div>
+                <div id="panel-notas-credito" class="bg-white rounded-xl">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-slate-700"><i class="fa-solid fa-tag text-indigo-500 mr-1"></i> Notas Crédito</h3><button type="button" onclick="agregarFilaSoportes('tabla-notas', false)" class="bg-indigo-500 hover:bg-indigo-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-notas"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-2 bg-slate-100 rounded"><span>Total Notas:</span><span id="tot-notas-val">$ 0</span></div>
+                </div>
+                <div id="panel-desasignados-contado" class="bg-white rounded-xl col-span-1 md:col-span-2">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-slate-700"><i class="fa-solid fa-circle-xmark text-rose-500 mr-1"></i> Desasignados</h3><button type="button" onclick="agregarFilaSoportes('tabla-desasignados', false)" class="bg-rose-500 hover:bg-rose-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-desasignados"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-2 bg-slate-100 rounded"><span>Total Desasignados:</span><span id="tot-desasignados-val">$ 0</span></div>
+                </div>
+                <div id="panel-desasignados-credito" class="hidden col-span-1 md:col-span-2 bg-white rounded-xl">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-blue-800"><i class="fa-solid fa-circle-xmark text-blue-500 mr-1"></i> Desasignados Crédito - Afecta el balance</h3><button type="button" onclick="agregarFilaSoportes('tabla-desasignados-credito', false)" class="bg-blue-500 hover:bg-blue-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-desasignados-credito"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-blue-800 mt-2 p-2 bg-slate-100 rounded"><span>Total Desasignados Crédito:</span><span id="tot-desasignados-credito-val">$ 0</span></div>
+                </div>
+              </div>
+            </div>
+
+            
+            <div id="tab-novedades" class="tab-content p-6 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div id="seccion-faltantes-sk-contado" class="bg-white rounded-xl">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-slate-700"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i> Faltantes SK</h3><button type="button" onclick="agregarFilaSK('tabla-sk')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-sk"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-2 bg-slate-100 rounded"><span>Total Faltantes SK:</span><span id="tot-sk-val">$ 0</span></div>
+                </div>
+                
+                
+                <div id="seccion-faltantes-credito" class="hidden bg-white rounded-xl space-y-3">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-amber-800 text-sm"><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i> Faltantes Crédito - No afecta el balance</h3><button type="button" onclick="agregarFilaFaltantesCredito()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 shrink-0"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-amber-50/30"><table class="w-full text-left text-xs" id="tabla-faltantes-credito"><thead class="bg-amber-100 uppercase font-bold sticky top-0 text-amber-900"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div>
+                  <div class="flex justify-between font-bold text-sm text-amber-900 mt-2 p-3 bg-amber-100/60 rounded-lg"><span>Total Faltantes Crédito:</span><span id="tot-faltantes-credito-val" class="text-amber-800">$ 0</span></div>
+                </div>
+
+                <div class="space-y-4" id="container-novedades-derecha">
+                  <div id="container-control-10m" class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                    <h4 class="font-bold text-blue-800 text-sm mb-2">Pregunta de Control de Recaudos</h4>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                      <span class="text-xs text-blue-700">¿Se tienen recaudos en efectivo de clientes igual o superior a $10 Millones?</span>
+                      <select id="control-10m" onchange="actualizarControl10M()" class="border rounded px-2 py-1 text-xs bg-white font-bold text-blue-800 focus:ring-2 focus:ring-blue-400 focus:outline-none shrink-0">
+                        <option value="NO" selected>NO</option>
+                        <option value="SI">SI</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  
+                  <div id="seccion-clientes-10m" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="flex justify-between items-center border-b pb-1">
+                      <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider">Registro de Recaudos > $10M</h4>
+                      <button type="button" onclick="agregarFilaRecaudo10M()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] px-2.5 py-1 rounded font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-plus"></i> Agregar
+                      </button>
+                    </div>
+                    <div class="space-y-2" id="contenedor-filas-10m"></div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Observaciones de Novedades</label>
+                    <textarea id="observaciones" rows="3" placeholder="Indicar si hubo excedentes u otra observación del día..." class="w-full border rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-emerald-400 focus:outline-none text-xs"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            
+            <div id="tab-sobrantes" class="tab-content p-6 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="grid-sobrantes-container">
+                <div id="seccion-sobrantes-mercancia" class="bg-white rounded-xl">
+                  <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                    <h3 class="font-bold text-slate-700"><i class="fa-solid fa-boxes-stacked text-emerald-500 mr-1"></i> Sobrantes de Mercancía - No afecta el balance</h3>
+                    <button type="button" onclick="agregarFilaSobrantesMercancia()" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button>
+                  </div>
+                  <div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50">
+                    <table class="w-full text-left text-xs" id="tabla-sobrantes-mercancia">
+                      <thead class="bg-slate-200 uppercase font-bold sticky top-0">
+                        <tr>
+                          <th class="p-2">DETALLE / MERCANCÍA</th>
+                          <th class="p-2 w-10"></th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-2 bg-slate-100 rounded"><span>Total Sobrantes Mercancía:</span><span id="tot-sobrantes-mercancia-val">$ 0</span></div>
+                </div>
+                <div id="seccion-sobrantes-dinero" class="bg-white rounded-xl"><div class="flex flex-wrap justify-between items-center mb-3 gap-2"><h3 class="font-bold text-slate-700"><i class="fa-solid fa-hand-holding-dollar text-indigo-500 mr-1"></i> Sobrantes de Dinero</h3><button type="button" onclick="agregarFilaSobrantesDinero()" class="bg-indigo-500 hover:bg-indigo-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-plus"></i> Agregar</button></div><div class="max-h-80 overflow-y-auto border rounded-lg bg-slate-50"><table class="w-full text-left text-xs" id="tabla-sobrantes-dinero"><thead class="bg-slate-200 uppercase font-bold sticky top-0"><tr><th class="p-2">DETALLE / VALOR</th><th class="p-2 w-10"></th></tr></thead><tbody></tbody></table></div><div class="flex justify-between font-bold text-sm text-slate-700 mt-2 p-2 bg-slate-100 rounded"><span>Total Sobrantes Dinero:</span><span id="tot-sobrantes-dinero-val">$ 0</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white rounded-xl shadow-lg border-2 border-emerald-500 overflow-hidden sticky top-6">
+            <div id="liquidador-header" class="bg-emerald-600 text-white p-4 text-center"><span class="text-xs font-bold uppercase tracking-widest opacity-80">Estado Balance de Caja</span><h3 id="txt-status-balance" class="text-2xl font-black mt-1">CUADRADO</h3></div>
+            <div class="p-5 space-y-4">
+              <div class="space-y-2 border-b pb-4 text-sm text-slate-600">
+                <div class="flex justify-between" id="row-liq-efectivo-container"><span id="lbl-liq-efectivo">(+) Total Efectivo</span><span id="liq-efectivo" class="font-semibold">$ 0</span></div>
+                <div class="flex justify-between text-slate-700 font-medium animate-none" id="row-liq-devoluciones-container"><span id="lbl-liq-devoluciones">(+) Total Devoluciones</span><span id="liq-devoluciones" class="font-semibold">$ 0</span></div>
+                <div class="flex justify-between" id="row-liq-consignaciones-container"><span id="lbl-liq-consignaciones">(+) Total Consignaciones</span><span id="liq-consignaciones" class="font-semibold">$ 0</span></div>
+                <div class="flex justify-between" id="row-liq-desasignados-container"><span id="lbl-liq-desasignados">(+) Total Desasignados</span><span id="liq-desasignados" class="font-semibold">$ 0</span></div>
+                <div class="flex justify-between" id="row-liq-notas-container"><span id="lbl-liq-notas">(+) Total Notas de Crédito</span><span id="liq-notas" class="font-semibold">$ 0</span></div>
+                <div class="flex justify-between text-indigo-600 font-medium" id="row-liq-retenciones-container"><span id="lbl-liq-retenciones">(+) Total Retenciones</span><span id="liq-retenciones" class="font-semibold">$ 0</span></div>
+                <div class="flex justify-between" id="row-liq-sk-container"><span id="lbl-liq-sk">(+) Total Faltantes SK</span><span id="liq-sk" class="font-semibold">$ 0</span></div>
+                <div class="flex justify-between text-rose-600 font-semibold" id="row-liq-sobrantes-dinero-container"><span id="lbl-liq-sobrantes-dinero">(-) Total Sobrantes Dinero</span><span id="liq-sobrantes-dinero" class="font-semibold">$ 0</span></div>
+                
+                
+                <div class="flex justify-between text-slate-500 italic text-xs hidden pt-1 border-t border-slate-100" id="row-liq-credito-dev-inf-container"><span id="lbl-liq-credito-dev-inf">(Inf.) Dev. Crédito Mal estado:</span><span id="liq-credito-dev-inf" class="font-medium">$ 0</span></div>
+                <div class="flex justify-between text-amber-700 italic text-xs hidden" id="row-liq-credito-faltantes-container"><span id="lbl-liq-credito-faltantes">(Inf.) Faltantes Crédito:</span><span id="liq-credito-faltantes" class="font-medium">$ 0</span></div>
+              </div>
+              <div class="space-y-2 pt-2 text-slate-800"><div class="flex justify-between text-sm"><span>Suma del Total Legalizado</span><span id="liq-total-declarado" class="font-extrabold text-base text-slate-900">$ 0</span></div><div class="flex justify-between text-sm"><span>Valor manifiesto:</span><span id="liq-total-ruta" class="font-extrabold text-base text-slate-900">$ 0</span></div></div>
+              <div class="bg-slate-100 p-4 rounded-xl border flex flex-col items-center justify-center mb-4"><span class="text-xs uppercase font-extrabold text-slate-400">Diferencia en Manifiesto</span><span id="liq-diferencia" class="text-3xl font-black mt-1 text-slate-900">$ 0</span></div>
+              <div id="balance-credito-mixto-container" class="hidden border-t-2 border-dashed border-slate-200 pt-4 space-y-3">
+                <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 flex flex-col items-center justify-center">
+                  <span class="text-[10px] uppercase font-extrabold text-blue-500 tracking-wider">Balance facturas credito</span>
+                  <span id="txt-status-balance-credito-mixto" class="text-sm font-black text-slate-600 mt-0.5">ESPERANDO CARTERA</span>
+                  <div class="w-full border-t border-blue-100 mt-2 pt-2 text-xs space-y-1 text-slate-600">
+                    <div class="flex justify-between"><span>(+) Créditos Soportados:</span><span id="lbl-total-creditos-mixtos-soportados" class="font-bold text-slate-700">$ 0</span></div>
+                    <div class="flex justify-between"><span>(+) Desasignados Crédito:</span><span id="lbl-desasignados-credito-mixto" class="font-bold text-slate-700">$ 0</span></div>
+                    <div class="flex justify-between font-semibold text-emerald-800"><span>(+) Dev. Crédito Buenas:</span><span id="lbl-devoluciones-credito-buenas-mixto" class="font-bold text-emerald-700">$ 0</span></div>
+                    <div class="flex justify-between"><span>Valor manifiesto de Crédito:</span><span id="lbl-val-teorico-credito-mixto" class="font-bold text-slate-700">$ 0</span></div>
+                    <div class="flex justify-between text-[11px] text-slate-700 italic border-t border-blue-100/80 pt-1"><span>(Inf.) Devoluciones Crédito:</span><span id="lbl-devoluciones-credito-mixto-inf">$ 0</span></div>
+                    <div class="flex justify-between text-[11px] text-amber-800 italic"><span>(Inf.) Faltantes Crédito:</span><span id="lbl-faltantes-credito-mixto-inf">$ 0</span></div>
+                  </div>
+                  <div class="w-full border-t border-dashed border-blue-300 mt-2 pt-1.5 flex justify-between text-xs font-bold text-slate-800"><span>Diferencia Crédito:</span><span id="lbl-diferencia-credito-mixto">$ 0</span></div>
+                </div>
+              </div>
+              <div class="pt-2 space-y-2"><button type="button" onclick="enviarFormulario()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl flex items-center justify-center space-x-2 shadow-md transition transform active:scale-95"><i class="fa-solid fa-cloud-arrow-up"></i><span>Validar y Registrar Legalización</span></button><div class="grid grid-cols-2 gap-2"><button type="button" onclick="guardarBorradorLocal()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1"><i class="fa-solid fa-floppy-disk"></i> Guardar Borrador</button><button type="button" onclick="abrirModalBorradores()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1"><i class="fa-solid fa-folder-open"></i> Abrir Borrador</button></div><button type="button" onclick="limpiarFormulario()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-2 rounded-lg text-xs transition"><i class="fa-solid fa-trash-can mr-1"></i> Borrar Todo y Reiniciar</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-borradores" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden no-print">
+      <div class="bg-white p-6 rounded-2xl shadow-2xl max-w-lg w-full mx-4 border-t-4 border-indigo-500">
+        <div class="flex justify-between items-center border-b pb-3 mb-4"><h4 class="font-bold text-slate-800 text-lg flex items-center gap-2"><i class="fa-solid fa-folder-open text-indigo-500"></i> Borradores Guardados</h4><button onclick="cerrarModalBorradores()" class="text-slate-400 hover:text-slate-600 text-sm font-bold"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+        <div id="lista-borradores-container" class="max-h-64 overflow-y-auto space-y-2 pr-1"></div>
+        <div class="mt-5 text-right"><button onclick="cerrarModalBorradores()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-4 py-2 rounded-xl text-xs transition">Cerrar</button></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden no-print">
+    <div class="bg-white p-6 rounded-2xl shadow-2xl max-w-md w-full mx-4 border-t-4 border-emerald-500 transform transition-all scale-100">
+      <div class="text-emerald-600 text-4xl mb-3 text-center"><i class="fa-solid fa-circle-question"></i></div>
+      <h4 class="font-bold text-slate-800 text-lg text-center">Confirmar Registro</h4>
+      <p class="text-sm text-slate-500 mt-2 text-center">¿Está seguro de que desea guardar y registrar esta legalización de caja?</p>
+      <div class="bg-slate-50 p-4 rounded-xl my-4 text-xs space-y-2 border border-slate-100"><div class="flex justify-between"><span class="text-slate-400 font-medium">Nº de Manifiesto:</span><span id="confirm-manifiesto" class="font-bold text-slate-700">--</span></div><div class="flex justify-between"><span class="text-slate-400 font-medium">Ruta / Tipo:</span><span id="confirm-ruta" class="font-bold text-slate-700">--</span></div><div class="flex justify-between"><span class="text-slate-400 font-medium">Auxiliar Dist.:</span><span id="confirm-auxiliar" class="font-bold text-slate-700">--</span></div><div class="flex justify-between border-t pt-2 mt-2"><span class="text-slate-500 font-semibold">Diferencia Final:</span><span id="confirm-diferencia" class="font-black text-slate-800">--</span></div></div>
+      <div class="flex gap-3 mt-5"><button onclick="cerrarConfirmacion()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-2.5 rounded-xl text-sm transition">Cancelar</button><button onclick="ejecutarEnvioFormulario()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-1.5 shadow-md"><i class="fa-solid fa-check"></i> Sí, Registrar</button></div>
+    </div>
+  </div>
+
+  <div id="loader-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden no-print">
+    <div class="bg-white p-8 rounded-2xl shadow-2xl flex flex-col items-center max-w-sm text-center"><div class="animate-spin text-emerald-600 text-5xl mb-4"><i class="fa-solid fa-circle-notch"></i></div><h4 class="font-bold text-slate-800 text-lg">Procesando Información</h4><p class="text-sm text-slate-500 mt-2">Guardando registros en la base de datos.</p></div>
+  </div>
+
+  <datalist id="list-rutas"></datalist>
+  <datalist id="list-cedulas"></datalist>
+  <datalist id="list-tipos"></datalist>
+
+  <script>
+    let globalesAuxiliares = [];
+    let globalesTipos = ['Transferencia', 'Consignación', 'PSE', 'QR Bancolombia'];
+    let payloadGuardarTemporal = null; 
+    let currentActivePrintMirror = 'CONTADO'; 
+
+    
+    function actualizarControl10M() {
+      const ctrl = document.getElementById('control-10m');
+      const seccion = document.getElementById('seccion-clientes-10m');
+      const tipoRuta = document.getElementById('input-tipo-ruta')?.value;
+
+      if (ctrl && seccion) {
+        if (ctrl.value === 'SI' && tipoRuta !== 'CREDITO') {
+          seccion.classList.remove('hidden');
+        } else {
+          seccion.classList.add('hidden');
+        }
+      }
+      calcularTodo();
+    }
+
+    function setTxt(id, val) { const el = document.getElementById(id); if (el) el.innerText = (val !== undefined && val !== null ? val : ''); }
+
+    function modificarCant(id, delta) {
+      const input = document.getElementById(id);
+      if (input && !input.disabled) {
+        let val = parseInt(input.value) || 0;
+        val += delta;
+        if (val < 0) val = 0;
+        input.value = val;
+        calcularTodo();
+      }
+    }
+
+    function showEl(id, show) {
+      const el = document.getElementById(id);
+      if (el) {
+        if (show) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      }
+    }
+
+    function switchPrintMirror(mirrorType) {
+      currentActivePrintMirror = mirrorType;
+      const printContado = document.getElementById('print-area');
+      const printCredito = document.getElementById('print-area-credito');
+      const btnContado = document.getElementById('btn-print-tab-contado');
+      const btnCredito = document.getElementById('btn-print-tab-credito');
+
+      if (mirrorType === 'CONTADO') {
+        printContado.classList.remove('hidden'); printContado.classList.add('print-active-area');
+        printCredito.classList.add('hidden'); printCredito.classList.remove('print-active-area');
+        btnContado.className = "flex-1 py-2 px-4 rounded-lg font-bold text-xs text-center border bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm transition duration-150 uppercase";
+        btnCredito.className = "flex-1 py-2 px-4 rounded-lg font-bold text-xs text-center border bg-slate-50 border-slate-200 text-slate-500 transition duration-150 uppercase";
+      } else {
+        printContado.classList.add('hidden'); printContado.classList.remove('print-active-area');
+        printCredito.classList.remove('hidden'); printCredito.classList.add('print-active-area');
+        btnContado.className = "flex-1 py-2 px-4 rounded-lg font-bold text-xs text-center border bg-slate-50 border-slate-200 text-slate-500 transition duration-150 uppercase";
+        btnCredito.className = "flex-1 py-2 px-4 rounded-lg font-bold text-xs text-center border bg-blue-50 border-blue-500 text-blue-800 shadow-sm transition duration-150 uppercase";
+      }
+    }
+
+    function autocompletarAuxiliar() {
+      const ced = document.getElementById('input-cedula').value.trim();
+      const auxEncontrado = globalesAuxiliares.find(a => String(a.cedula) === String(ced));
+      if (auxEncontrado) {
+        document.getElementById('input-auxiliar').value = auxEncontrado.nombre;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const hoy = new Date();
+      document.getElementById('input-fecha').value = hoy.toISOString().split('T')[0];
+      document.getElementById('txt-fecha-actual').innerText = hoy.toLocaleDateString('es-CO');
+      
+      const inputCedula = document.getElementById('input-cedula');
+      if (inputCedula) {
+        inputCedula.addEventListener('input', autocompletarAuxiliar);
+        inputCedula.addEventListener('change', autocompletarAuxiliar);
+      }
+
+      agregarFilaDevoluciones('tabla-devoluciones');
+      agregarFila('tabla-retenciones');
+      agregarFilaSoportes('tabla-consignaciones', true);
+      agregarFilaSoportes('tabla-notas', false);
+      agregarFilaSoportes('tabla-desasignados', false);
+      agregarFilaSoportes('tabla-desasignados-credito', false); 
+      agregarFilaSK('tabla-sk');
+      agregarFilaCredito();
+      agregarFilaDevolucionesCredito();
+      agregarFilaDevolucionesCreditoBuenas();
+      agregarFilaFaltantesCredito();
+      agregarFilaSobrantesMercancia();
+      agregarFilaSobrantesDinero();
+      agregarFilaRecaudo10M();
+
+      actualizarTipoRuta();
+      calcularTodo();
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(cargarParametros).obtenerConfiguracion();
+      }
+
+      document.getElementById('control-10m').addEventListener('change', function() {
+        const seccion = document.getElementById('seccion-clientes-10m');
+        if (this.value === 'SI') seccion.classList.remove('hidden');
+        else seccion.classList.add('hidden');
+        calcularTodo();
+      });
+    });
+
+    function mostrarPantallaInicio() {
+      document.getElementById('pantalla-inicio').classList.remove('hidden');
+      document.getElementById('pantalla-impresion').classList.add('hidden');
+      document.getElementById('pantalla-ingreso').classList.add('hidden');
+    }
+
+    function abrirSeccionImpresion() {
+      document.getElementById('pantalla-inicio').classList.add('hidden');
+      document.getElementById('pantalla-impresion').classList.remove('hidden');
+      document.getElementById('pantalla-ingreso').classList.add('hidden');
+      cargarTablasHistorial(); 
+    }
+
+    function abrirSeccionIngreso() {
+      document.getElementById('pantalla-inicio').classList.add('hidden');
+      document.getElementById('pantalla-impresion').classList.add('hidden');
+      document.getElementById('pantalla-ingreso').classList.remove('hidden');
+    }
+
+    
+    function cargarTablasHistorial() {
+      const tbodyAprob = document.querySelector('#tabla-manifiestos-aprobados tbody');
+      const tbodyOtros = document.querySelector('#tabla-manifiestos-otros tbody');
+      if (tbodyAprob) tbodyAprob.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400"><i class="fa-solid fa-spinner animate-spin mr-2"></i>Cargando manifiestos...</td></tr>';
+      if (tbodyOtros) tbodyOtros.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400"><i class="fa-solid fa-spinner animate-spin mr-2"></i>Cargando manifiestos...</td></tr>';
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(response) {
+            if (response && response.success) {
+              poblarTablasHistorial(response.list || []);
+            } else {
+              mostrarErrorTablas(response ? response.message : "Error al consultar servidor.");
+            }
+          })
+          .withFailureHandler(function(err) {
+            mostrarErrorTablas(err.toString());
+          })
+          .obtenerTodosManifiestos();
+      } else {
+        setTimeout(() => {
+          const simulatedList = [
+            { manifiesto: "750037398", diferencia: 0, resultadoBalance: "CUADRADO", comentario: "OK", usuario: "jcardona@opperar.com", estado: "APROBADO" },
+            { manifiesto: "750037399", diferencia: 5000, resultadoBalance: "SOBRA DINERO", comentario: "OK", usuario: "jsperez@opperar.com", estado: "APROBADO" },
+            { manifiesto: "750037400", diferencia: -2500, resultadoBalance: "FALTA DINERO", comentario: "Revisar cuadre", usuario: "jsperez@opperar.com", estado: "PENDIENTE" }
+          ];
+          poblarTablasHistorial(simulatedList);
+        }, 300);
+      }
+    }
+
+    function poblarTablasHistorial(list) {
+      const tbodyAprobados = document.querySelector('#tabla-manifiestos-aprobados tbody');
+      const tbodyOtros = document.querySelector('#tabla-manifiestos-otros tbody');
+
+      if (!tbodyAprobados || !tbodyOtros) return;
+
+      tbodyAprobados.innerHTML = '';
+      tbodyOtros.innerHTML = '';
+
+      if (!list || !Array.isArray(list)) {
+        tbodyAprobados.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-slate-400">No hay manifiestos cargados</td></tr>';
+        tbodyOtros.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-slate-400">No hay manifiestos cargados</td></tr>';
+        return;
+      }
+
+      const aprobados = list.filter(item => item.estado === 'APROBADO');
+      const otros = list.filter(item => item.estado === 'PENDIENTE' || item.estado === 'RECHAZADO' || !item.estado);
+
+      if (aprobados.length === 0) {
+        tbodyAprobados.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-slate-400">No hay manifiestos aprobados</td></tr>';
+      } else {
+        aprobados.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-emerald-50 cursor-pointer transition border-b";
+          tr.onclick = function() {
+            document.getElementById('buscar-manifiesto-input').value = item.manifiesto;
+            buscarManifiestoParaImprimir();
+          };
+          
+          let balanceClass = "text-emerald-600 font-semibold";
+          if (item.resultadoBalance === "SOBRA DINERO") balanceClass = "text-blue-600 font-semibold";
+          if (item.resultadoBalance === "FALTA DINERO") balanceClass = "text-rose-600 font-semibold";
+
+          tr.innerHTML = `
+            <td class="p-2 font-bold text-slate-700">${item.manifiesto}</td>
+            <td class="p-2">${formatMoney(item.diferencia || 0)}</td>
+            <td class="p-2 ${balanceClass}">${item.resultadoBalance || 'CUADRADO'}</td>
+            <td class="p-2 text-slate-500 max-w-[100px] truncate" title="${item.comentario || ''}">${item.comentario || '--'}</td>
+            <td class="p-2 text-slate-600 max-w-[120px] truncate" title="${item.usuario || ''}">${(item.usuario || '').split('@')[0].toUpperCase()}</td>
+          `;
+          tbodyAprobados.appendChild(tr);
+        });
+      }
+
+      if (otros.length === 0) {
+        tbodyOtros.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-slate-400">No hay manifiestos pendientes o rechazados</td></tr>';
+      } else {
+        otros.forEach(item => {
+          const tr = document.createElement('tr');
+          const bgClass = item.estado === 'RECHAZADO' ? 'hover:bg-rose-50' : 'hover:bg-amber-50';
+          tr.className = `${bgClass} cursor-pointer transition border-b`;
+          tr.onclick = function() {
+            document.getElementById('buscar-manifiesto-input').value = item.manifiesto;
+            buscarManifiestoParaImprimir();
+          };
+
+          let balanceClass = "text-emerald-600 font-semibold";
+          if (item.resultadoBalance === "SOBRA DINERO") balanceClass = "text-blue-600 font-semibold";
+          if (item.resultadoBalance === "FALTA DINERO") balanceClass = "text-rose-600 font-semibold";
+
+          const badge = item.estado === 'RECHAZADO' 
+            ? '<span class="text-[9px] bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded font-bold">RECHAZADO</span>' 
+            : '<span class="text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold">PENDIENTE</span>';
+
+          tr.innerHTML = `
+            <td class="p-2 font-bold text-slate-700 flex flex-col gap-0.5">${item.manifiesto} ${badge}</td>
+            <td class="p-2">${formatMoney(item.diferencia || 0)}</td>
+            <td class="p-2 ${balanceClass}">${item.resultadoBalance || 'PENDIENTE'}</td>
+            <td class="p-2 text-slate-500 max-w-[100px] truncate" title="${item.comentario || ''}">${item.comentario || '--'}</td>
+            <td class="p-2 text-slate-600 max-w-[120px] truncate" title="${item.usuario || ''}">${(item.usuario || '').split('@')[0].toUpperCase()}</td>
+          `;
+          tbodyOtros.appendChild(tr);
+        });
+      }
+    }
+
+    function mostrarErrorTablas(msg) {
+      const tbodyAprobados = document.querySelector('#tabla-manifiestos-aprobados tbody');
+      const tbodyOtros = document.querySelector('#tabla-manifiestos-otros tbody');
+      if (tbodyAprobados) tbodyAprobados.innerHTML = `<tr><td colspan="5" class="p-3 text-center text-rose-500">Error: ${msg}</td></tr>`;
+      if (tbodyOtros) tbodyOtros.innerHTML = `<tr><td colspan="5" class="p-3 text-center text-rose-500">Error: ${msg}</td></tr>`;
+    }
+
+    function buscarManifiestoParaImprimir() {
+      const inputVal = document.getElementById('buscar-manifiesto-input').value;
+      const manifiesto = inputVal ? inputVal.trim() : "";
+      if (!manifiesto) {
+        showToast('Atención', 'Por favor ingrese un número de manifiesto válido.', 'error');
+        return;
+      }
+
+      showEl('loader-overlay', true);
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(response) {
+            showEl('loader-overlay', false);
+            if (response && response.success) {
+              if (response.data) {
+                response.data.estado = response.estadoAprobacion || response.data.estado || "PENDIENTE";
+              }
+              dibujarPlantillaImpresionHtml(response.data);
+              showToast('Éxito', 'Manifiesto cargado exitosamente en versión imprimible.', 'success');
+            } else {
+              showToast('No encontrado', response ? response.message : 'Error al consultar', 'error');
+            }
+          })
+          .withFailureHandler(function(err) {
+            showEl('loader-overlay', false);
+            showToast('Error', 'No se pudo comunicar con el servidor: ' + err.toString(), 'error');
+          })
+          .buscarLegalizacionPorManifiesto(manifiesto);
+      } else {
+        showEl('loader-overlay', false);
+        showToast('Simulación Local', 'Cargando plantilla imprimible local para manifiesto: ' + manifiesto, 'info');
+      }
+    }
+
+    function poblarTablaImpresion(elementId, items, renderRowFn) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.innerHTML = '';
+      if (items && Array.isArray(items) && items.length > 0) {
+        items.forEach(item => {
+          el.innerHTML += renderRowFn(item);
+        });
+      } else {
+        el.innerHTML = '<tr><td colspan="3" class="p-0.5 text-slate-300 italic text-center">Sin registros</td></tr>';
+      }
+    }
+
+    function dibujarPlantillaImpresionHtml(rawData) {
+
+      
+      function abreviarTipoConsignacion(tipo) {
+        if (!tipo) return "";
+        const t = String(tipo).trim().toUpperCase();
+        if (t.includes('TRANSFERENCIA')) return 'TRANSF.';
+        if (t.includes('CONSIGNACI')) return 'CONSIG.';
+        if (t.includes('PSE')) return 'PSE';
+        if (t.includes('QR')) return 'QR BANC.';
+        return tipo;
+      }
+
+      if (!rawData) return;
+      try {
+        showEl('impresion-vacia-msg', false);
+        showEl('print-tabs-container', true);
+        showEl('impresion-acciones-box', true);
+
+        const data = rawData;
+        const tipoRuta = String(data.tipoRuta || 'CONTADO').toUpperCase().trim();
+        const esCredito = (tipoRuta === 'CREDITO');
+
+        switchPrintMirror(esCredito ? 'CREDITO' : 'CONTADO');
+
+        
+        const estado = String(data.estado || data.estadoAprobacion || 'PENDIENTE').toUpperCase().trim();
+        const esAprobado = (estado === 'APROBADO');
+        const esRechazado = (estado === 'RECHAZADO');
+
+        const watermarkContado = document.getElementById('watermark-contado');
+        const watermarkCredito = document.getElementById('watermark-credito');
+
+        if (watermarkContado && watermarkCredito) {
+          if (esAprobado) {
+            watermarkContado.innerText = ''; watermarkContado.style.display = 'none';
+            watermarkCredito.innerText = ''; watermarkCredito.style.display = 'none';
+          } else if (esRechazado) {
+            const txtRechazado = "Legalización rechazada, no válida para legalización en caja";
+            watermarkContado.innerText = txtRechazado; watermarkContado.style.display = 'block'; watermarkContado.style.color = 'rgba(220, 38, 38, 0.22)';
+            watermarkCredito.innerText = txtRechazado; watermarkCredito.style.display = 'block'; watermarkCredito.style.color = 'rgba(220, 38, 38, 0.22)';
+          } else {
+            const txtPendiente = "Pendiente de aprobación, no válido para legalización en caja";
+            watermarkContado.innerText = txtPendiente; watermarkContado.style.display = 'block'; watermarkContado.style.color = 'rgba(217, 119, 6, 0.22)';
+            watermarkCredito.innerText = txtPendiente; watermarkCredito.style.display = 'block'; watermarkCredito.style.color = 'rgba(217, 119, 6, 0.22)';
+          }
+        }
+
+        
+        const devList = Array.isArray(data.devoluciones) ? data.devoluciones : [];
+        const retList = Array.isArray(data.retenciones) ? data.retenciones : [];
+        const consList = Array.isArray(data.consignaciones) ? data.consignaciones : [];
+        const notasList = Array.isArray(data.notasCredito) ? data.notasCredito : [];
+        const desasList = Array.isArray(data.desasignados) ? data.desasignados : [];
+        const desasCredList = Array.isArray(data.desasignadosCredito) ? data.desasignadosCredito : [];
+        const skList = Array.isArray(data.faltantesSK) ? data.faltantesSK : [];
+        const sobDineroList = Array.isArray(data.sobrantesDinero) ? data.sobrantesDinero : [];
+        const sobMercList = Array.isArray(data.sobrantesMercancia) ? data.sobrantesMercancia : [];
+        const recList = Array.isArray(data.clientes10m) ? data.clientes10m : (Array.isArray(data.recaudos10m) ? data.recaudos10m : []);
+
+        const creditosArray = Array.isArray(data.creditos) ? data.creditos : [];
+        const creditosMixtosArray = Array.isArray(data.creditosMixtos) ? data.creditosMixtos : [];
+        const devCreditoInformativas = Array.isArray(data.devolucionesCreditoInformativas) ? data.devolucionesCreditoInformativas : (Array.isArray(data.devolucionesCredito) ? data.devolucionesCredito : (Array.isArray(data.devolucionesCreditoMixto) ? data.devolucionesCreditoMixto : []));
+        const devCreditoBuenas = Array.isArray(data.devolucionesCreditoBuenas) ? data.devolucionesCreditoBuenas : [];
+        const faltantesCredito = Array.isArray(data.faltantesCreditoInformativos) ? data.faltantesCreditoInformativos : (Array.isArray(data.faltantesCredito) ? data.faltantesCredito : []);
+
+        let validador = data.Usuario_Validador || data.usuario || "";
+        let validadorLimpio = "";
+        if (validador && String(validador).trim() !== "") {
+          validadorLimpio = String(validador).split('@')[0].replace(/[._-]/g, ' ').toUpperCase();
+        }
+
+        
+        
+        
+        setTxt('p-fecha', data.fecha || '');
+        setTxt('p-manifiesto', data.manifiesto || '');
+        setTxt('p-cedula', data.cedula || '');
+        setTxt('p-auxiliar', data.auxiliar || '');
+        setTxt('p-ruta', data.ruta || '');
+        const valRutaContado = parseInt(data.valorRuta) || 0;
+        setTxt('p-valor-ruta', formatMoney(valRutaContado));
+
+        let obsTextoFinal = data.observaciones || 'SIN NOVEDAD';
+        if (sobMercList && sobMercList.length > 0) {
+          const sobMercText = sobMercList
+            .map(item => `Cl: ${item.codigo || 'S/C'} | Ref: ${item.referencia || 'S/R'} | Cant: ${item.cantidad || 1}`)
+            .join('\n');
+          obsTextoFinal += `\n\n[SOBRANTES MERCANCÍA]:\n${sobMercText}`;
+        }
+        setTxt('p-observaciones-txt', obsTextoFinal);
+
+        const b = data.efectivo || data.billetes || {};
+        const b100k = parseInt(b.b100k) || 0, b50k = parseInt(b.b50k) || 0, b20k = parseInt(b.b20k) || 0, b10k = parseInt(b.b10k) || 0, b5k = parseInt(b.b5k) || 0, b2k = parseInt(b.b2k) || 0, b1k = parseInt(b.b1k) || 0;
+        setTxt('p-b100k', b100k); setTxt('p-b50k', b50k); setTxt('p-b20k', b20k);
+        setTxt('p-b10k', b10k); setTxt('p-b5k', b5k); setTxt('p-b2k', b2k); setTxt('p-b1k', b1k);
+        const totBill = (b100k * 100000) + (b50k * 50000) + (b20k * 20000) + (b10k * 10000) + (b5k * 5000) + (b2k * 2000) + (b1k * 1000);
+        setTxt('p-total-billetes', formatMoney(totBill));
+
+        const m = data.efectivo || data.monedas || {};
+        const m1000 = parseInt(m.m1000) || 0, m500 = parseInt(m.m500) || 0, m200 = parseInt(m.m200) || 0, m100 = parseInt(m.m100) || 0, m50 = parseInt(m.m50) || 0;
+        setTxt('p-m1000', m1000); setTxt('p-m500', m500); setTxt('p-m200', m200); setTxt('p-m100', m100); setTxt('p-m50', m50);
+        const totMon = (m1000 * 1000) + (m500 * 500) + (m200 * 200) + (m100 * 100) + (m50 * 50);
+        setTxt('p-total-monedas', formatMoney(totMon));
+
+        
+        const totalEfectivoCalc = totBill + totMon;
+
+        const sumDevMal = devList.filter(d => String(d.estado || '').toUpperCase().includes('MAL')).reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const sumDevBuen = devList.filter(d => !String(d.estado || '').toUpperCase().includes('MAL')).reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totalDevolucionesCalc = sumDevMal + sumDevBuen;
+        const totalRetencionesCalc = retList.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totalConsignacionesCalc = consList.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totalNotasCalc = notasList.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totalDesasignadosCalc = desasList.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totalSKCalc = skList.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totalSobrantesDineroCalc = sobDineroList.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+
+        const totalesObj = data.totales || {};
+        
+        
+        let totEfeFinal = parseInt(totalesObj.efectivo);
+        if (isNaN(totEfeFinal) || totEfeFinal === null || (totEfeFinal === 0 && totalEfectivoCalc > 0)) {
+          totEfeFinal = totalEfectivoCalc;
+        }
+
+        const totDevFinal = totalesObj.devoluciones !== undefined ? parseInt(totalesObj.devoluciones) : totalDevolucionesCalc;
+        const totConsFinal = totalesObj.consignaciones !== undefined ? parseInt(totalesObj.consignaciones) : totalConsignacionesCalc;
+        const totDesasFinal = totalesObj.desasignados !== undefined ? parseInt(totalesObj.desasignados) : totalDesasignadosCalc;
+        const totNotasFinal = totalesObj.notasCredito !== undefined ? parseInt(totalesObj.notasCredito) : totalNotasCalc;
+        const totRetFinal = totalesObj.retenciones !== undefined ? parseInt(totalesObj.retenciones) : totalRetencionesCalc;
+        const totSKFinal = totalesObj.faltantesSK !== undefined ? parseInt(totalesObj.faltantesSK) : totalSKCalc;
+        const totSobDineroFinal = totalesObj.sobrantesDinero !== undefined ? parseInt(totalesObj.sobrantesDinero) : totalSobrantesDineroCalc;
+
+        setTxt('p-sum-efe', formatMoney(totEfeFinal));
+        setTxt('p-sum-dev', formatMoney(totDevFinal));
+        setTxt('p-sum-cons', formatMoney(totConsFinal));
+        setTxt('p-sum-desas', formatMoney(totDesasFinal));
+        setTxt('p-sum-notas', formatMoney(totNotasFinal));
+        setTxt('p-sum-ret', formatMoney(totRetFinal));
+        setTxt('p-sum-sk', formatMoney(totSKFinal));
+        setTxt('p-sum-sob-dinero', formatMoney(totSobDineroFinal));
+        showEl('p-sum-sobrantes-dinero-container', totSobDineroFinal > 0);
+
+        const sumTotalJustificadoContado = totEfeFinal + totDevFinal + totConsFinal + totDesasFinal + totNotasFinal + totRetFinal + totSKFinal - totSobDineroFinal;
+        setTxt('p-sum-total', formatMoney(sumTotalJustificadoContado));
+
+        const diffValContado = sumTotalJustificadoContado - valRutaContado;
+        setTxt('p-diff-val', formatMoney(diffValContado));
+
+        const diffStatusEl = document.getElementById('p-diff-status');
+        if (diffStatusEl) {
+          if (diffValContado === 0 && valRutaContado > 0) {
+            diffStatusEl.innerText = "¡CUADRADO!";
+            diffStatusEl.className = "text-xs font-black block bg-emerald-100 text-emerald-800 border border-emerald-600 rounded px-1.5 py-1 text-center uppercase tracking-wider mt-1";
+          } else if (diffValContado > 0) {
+            diffStatusEl.innerText = "¡SOBRA DINERO!";
+            diffStatusEl.className = "text-xs font-black block bg-blue-100 text-blue-800 border border-blue-600 rounded px-1.5 py-1 text-center uppercase tracking-wider mt-1";
+          } else {
+            diffStatusEl.innerText = "¡OJO! FALTA DINERO";
+            diffStatusEl.className = "text-xs font-black block bg-rose-100 text-rose-800 border border-rose-600 rounded px-1.5 py-1 text-center uppercase tracking-wider mt-1";
+          }
+        }
+
+        setTxt('p-entregado-por', data.auxiliar || '');
+        setTxt('p-aprobado-por', validadorLimpio);
+
+        const devMal = devList.filter(d => String(d.estado || '').toUpperCase().includes('MAL'));
+        const devBuen = devList.filter(d => !String(d.estado || '').toUpperCase().includes('MAL'));
+
+        poblarTablaImpresion('p-devoluciones-mal-tbody', devMal, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-total-dev-mal-val', formatMoney(sumDevMal));
+
+        poblarTablaImpresion('p-devoluciones-buen-tbody', devBuen, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-total-dev-buen-val', formatMoney(sumDevBuen));
+
+        poblarTablaImpresion('p-retenciones-tbody', retList, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-total-ret-val', formatMoney(totalRetencionesCalc));
+
+        poblarTablaImpresion('p-sobrantes-dinero-tbody', sobDineroList, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-total-sob-dinero-val', formatMoney(totalSobrantesDineroCalc));
+
+        poblarTablaImpresion('p-consignaciones-tbody', consList, row => `
+          <tr>
+            <td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td>
+            <td class="p-0.5 border-b border-gray-300 font-semibold">${abreviarTipoConsignacion(row.tipo)}</td>
+            <td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td>
+          </tr>
+        `);
+        setTxt('p-total-consignaciones-val', formatMoney(totalConsignacionesCalc));
+
+        poblarTablaImpresion('p-notas-tbody', notasList, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-total-notas-val', formatMoney(totalNotasCalc));
+
+        poblarTablaImpresion('p-desasignados-tbody', desasList, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-total-desasignados-val', formatMoney(totalDesasignadosCalc));
+
+        poblarTablaImpresion('p-sk-tbody', skList, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300">${row.sk || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-total-sk-val', formatMoney(totalSKCalc));
+
+        const ctrlVal = String(data.control10m || 'NO').toUpperCase();
+        setTxt('p-control-10m-rpta', ctrlVal);
+        const recContainer = document.getElementById('p-recaudos-10m-container');
+        const recRows = document.getElementById('p-recaudos-10m-rows');
+        if (recContainer && recRows) {
+          recRows.innerHTML = '';
+          if (ctrlVal === 'SI' && recList && recList.length > 0) {
+            recContainer.classList.remove('hidden');
+            recList.forEach(cl => {
+              recRows.insertAdjacentHTML('beforeend', `
+                <div class="grid grid-cols-3">
+                  <span>${cl.nombre || ''}</span>
+                  <span>${cl.codigo || ''}</span>
+                  <span class="text-right font-bold">${formatMoney(cl.monto || cl.valor || 0)}</span>
+                </div>
+              `);
+            });
+          } else {
+            recContainer.classList.add('hidden');
+          }
+        }
+
+        
+        
+        
+        setTxt('p-cred-fecha', data.fecha || '');
+        setTxt('p-cred-manifiesto', data.manifiesto || '');
+        setTxt('p-cred-cedula', data.cedula || '');
+        setTxt('p-cred-auxiliar', data.auxiliar || '');
+        setTxt('p-cred-ruta', data.ruta || '');
+        setTxt('p-cred-observaciones-txt', obsTextoFinal);
+
+        const sourceCreditos = (creditosArray.length > 0) ? creditosArray : creditosMixtosArray;
+        const totFactSoportadas = sourceCreditos.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totDevBuenas = devCreditoBuenas.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totDesasCred = desasCredList.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totDevInf = devCreditoInformativas.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+        const totFaltCred = faltantesCredito.reduce((s, r) => s + (parseInt(r.valor) || 0), 0);
+
+        const valTeoricoCredito = (tipoRuta === 'CREDITO') ? (parseInt(data.valorRuta) || 0) : (parseInt(data.valTeoricoCreditoMixto) || 0);
+
+        setTxt('p-cred-valor-ruta', formatMoney(valTeoricoCredito));
+        setTxt('p-cred-sum-soportado', formatMoney(totFactSoportadas));
+        setTxt('p-cred-sum-dev-buenas', formatMoney(totDevBuenas));
+        setTxt('p-cred-sum-desas', formatMoney(totDesasCred));
+        setTxt('p-cred-sum-dev', formatMoney(totDevInf));
+        setTxt('p-cred-sum-faltantes', formatMoney(totFaltCred));
+        setTxt('p-cred-sum-teorico', formatMoney(valTeoricoCredito));
+
+        const diffCreditoVal = (totFactSoportadas + totDevBuenas + totDesasCred) - valTeoricoCredito;
+        setTxt('p-cred-diff-val', formatMoney(diffCreditoVal));
+
+        const diffCredStatus = document.getElementById('p-cred-diff-status');
+        if (diffCredStatus) {
+          if (diffCreditoVal === 0 && valTeoricoCredito > 0) {
+            diffCredStatus.innerText = "¡CARTERA VERIFICADA Y CUADRADA!";
+            diffCredStatus.className = "text-xs font-black block bg-emerald-100 text-emerald-800 border border-emerald-600 rounded px-1.5 py-1 text-center uppercase tracking-wider mt-1";
+          } else if (diffCreditoVal > 0) {
+            diffCredStatus.innerText = "¡SOBRA DOCUMENTACIÓN DE CARTERA!";
+            diffCredStatus.className = "text-xs font-black block bg-blue-100 text-blue-800 border border-blue-600 rounded px-1.5 py-1 text-center uppercase tracking-wider mt-1";
+          } else {
+            diffCredStatus.innerText = "¡OJO! HACE FALTA SOPORTES DE CARTERA";
+            diffCredStatus.className = "text-xs font-black block bg-rose-100 text-rose-800 border border-rose-600 rounded px-1.5 py-1 text-center uppercase tracking-wider mt-1";
+          }
+        }
+
+        setTxt('p-cred-entregado-por', data.auxiliar || '');
+        setTxt('p-cred-aprobado-por', validadorLimpio);
+
+        
+        poblarTablaImpresion('p-cred-facturas-tbody', sourceCreditos, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300">${row.factura || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-cred-total-facturas-val', formatMoney(totFactSoportadas));
+
+        poblarTablaImpresion('p-cred-desasignados-tbody', desasCredList, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''} ${row.factura ? '- ' + row.factura : ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-cred-total-desasignados-val', formatMoney(totDesasCred));
+
+        // Bloque 3 Crédito
+        poblarTablaImpresion('p-cred-devoluciones-tbody', devCreditoInformativas, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300">${row.factura || row.facturaRef || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-cred-total-devoluciones-val', formatMoney(totDevInf));
+
+        poblarTablaImpresion('p-cred-devoluciones-buenas-tbody', devCreditoBuenas, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300">${row.factura || row.facturaRef || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-cred-total-devoluciones-buenas-val', formatMoney(totDevBuenas));
+
+        poblarTablaImpresion('p-cred-faltantes-tbody', faltantesCredito, row => `
+          <tr><td class="p-0.5 border-b border-gray-300">${row.codigo || ''}</td><td class="p-0.5 border-b border-gray-300">${row.factura || row.facturaRef || ''}</td><td class="p-0.5 border-b border-gray-300 text-right font-bold">${formatMoney(row.valor || 0)}</td></tr>
+        `);
+        setTxt('p-cred-total-faltantes-val', formatMoney(totFaltCred));
+
+      } catch (err) {
+        console.error("Error al renderizar la plantilla: ", err);
+        showToast('Error de Renderizado', 'No se pudieron volcar todas las variables de la plantilla: ' + err.message, 'error');
+      }
+    }
+
+    function cargarParametros(response) {
+      if (response && response.success) {
+        globalesAuxiliares = response.auxiliares || [];
+        
+        const listRutas = document.getElementById('list-rutas'); 
+        listRutas.innerHTML = '';
+        if (response.rutas) {
+          response.rutas.forEach(ruta => { 
+            const opt = document.createElement('option'); 
+            opt.value = ruta; 
+            listRutas.appendChild(opt); 
+          });
+        }
+
+        const listCedulas = document.getElementById('list-cedulas'); 
+        listCedulas.innerHTML = '';
+        if (response.auxiliares) {
+          response.auxiliares.forEach(aux => { 
+            const opt = document.createElement('option'); 
+            opt.value = aux.cedula; 
+            opt.textContent = aux.nombre; 
+            listCedulas.appendChild(opt); 
+          });
+        }
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-emerald-600', 'border-b-2', 'border-emerald-500', 'bg-white');
+        btn.classList.add('text-slate-600', 'hover:text-emerald-600');
+      });
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('text-emerald-600', 'border-b-2', 'border-emerald-500', 'bg-white');
+        activeBtn.classList.remove('text-slate-600', 'hover:text-emerald-600');
+      }
+    }
+
+    
+    function agregarFila(tablaId) {
+      const tbody = document.getElementById(tablaId).getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-slate-100 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cód. Cliente">
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-indigo-700 text-right pr-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-indigo-600 block text-right mt-0.5 pr-1"></span>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaDevoluciones(tablaId) {
+      const tbody = document.getElementById(tablaId).getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-slate-100 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cód. Cliente">
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-emerald-700 text-right pr-1 mb-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-emerald-600 block text-right mb-1 pr-1"></span>
+          <select class="est-input w-full border rounded px-2 py-1 text-xs bg-white" onchange="calcularTodo()">
+            <option value="MAL" selected>Mal Estado</option>
+            <option value="BUENO">Buen Estado</option>
+          </select>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaCredito() {
+      const tbody = document.getElementById('tabla-creditos').getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-slate-100 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cód. Cliente">
+          <input type="text" class="fact-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Nº Factura / Doc">
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-blue-700 text-right pr-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-blue-600 block text-right mt-0.5 pr-1"></span>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaDevolucionesCredito() {
+      const tbody = document.getElementById('tabla-devoluciones-credito').getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-slate-100 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cód. Cliente">
+          <input type="text" class="fact-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Nº Factura Ref.">
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-blue-700 text-right pr-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-blue-600 block text-right mt-0.5 pr-1"></span>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaDevolucionesCreditoBuenas() {
+      const tbody = document.getElementById('tabla-devoluciones-credito-buenas').getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-emerald-100/40 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cód. Cliente">
+          <input type="text" class="fact-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Nº Factura Ref.">
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-emerald-700 text-right pr-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-emerald-600 block text-right mt-0.5 pr-1"></span>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaFaltantesCredito() {
+      const tbody = document.getElementById('tabla-faltantes-credito').getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-amber-100/40 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cód. Cliente">
+          <input type="text" class="fact-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Nº Factura Ref.">
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-amber-700 text-right pr-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-amber-600 block text-right mt-0.5 pr-1"></span>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaSoportes(tablaId, tieneTipo) {
+      const tbody = document.getElementById(tablaId).getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-slate-100 transition";
+      let tipoSelect = tieneTipo ? `
+        <select class="tipo-input w-full border rounded px-1.5 py-1 text-xs bg-white mb-1" onchange="calcularTodo()">
+          ${globalesTipos.map(t=>`<option value="${t}">${t}</option>`).join('')}
+        </select>` : '';
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Código">
+          ${tipoSelect}
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-emerald-700 text-right pr-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-emerald-600 block text-right mt-0.5 pr-1"></span>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-circle-minus"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaSK(tablaId) {
+      const tbody = document.getElementById(tablaId).getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-slate-100 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cód. Cliente">
+          <input type="number" inputmode="numeric" class="sk-input w-full border rounded px-2 py-1 text-xs mb-1 bg-white" placeholder="Nº SK">
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-amber-700 text-right pr-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-amber-600 block text-right mt-0.5 pr-1"></span>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaSobrantesMercancia() {
+      const tbody = document.getElementById('tabla-sobrantes-mercancia').getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-slate-100 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="text" class="ref-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cod. Referencia">
+          <input type="number" inputmode="numeric" class="cant-input w-full border rounded px-2 py-1 text-xs" placeholder="Cantidad" min="1" value="">
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaSobrantesDinero() {
+      const tbody = document.getElementById('tabla-sobrantes-dinero').getElementsByTagName('tbody')[0];
+      const tr = document.createElement('tr');
+      tr.className = "border-b hover:bg-slate-100 transition";
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="number" inputmode="numeric" class="cod-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Cód. Cliente">
+          <input type="text" class="fact-input w-full border rounded px-2 py-1 text-xs mb-1" placeholder="Nº Factura">
+          <input type="number" inputmode="numeric" class="val-input w-full border rounded px-2 py-1 text-xs font-semibold text-indigo-700 text-right pr-1" placeholder="Valor ($)" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-indigo-600 block text-right mt-0.5 pr-1"></span>
+        </td>
+        <td class="p-2 text-center align-middle w-10">
+          <button type="button" onclick="eliminarFila(this)" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      calcularTodo();
+    }
+
+    function agregarFilaRecaudo10M() {
+      const container = document.getElementById('contenedor-filas-10m');
+      if (!container) return;
+      const div = document.createElement('div');
+      div.className = "grid grid-cols-12 gap-2 items-center border-b pb-1";
+      div.innerHTML = `
+        <div class="col-span-5"><input type="text" class="nombre-10m w-full border rounded px-1.5 py-1 text-xs" placeholder="Nombre"></div>
+        <div class="col-span-3"><input type="number" inputmode="numeric" class="indigo-10m w-full border rounded px-1.5 py-1 text-xs" placeholder="Código"></div>
+        <div class="col-span-3">
+          <input type="number" inputmode="numeric" class="monto-10m val-input w-full border rounded px-1.5 py-1 text-xs font-semibold text-indigo-700 text-right pr-1" placeholder="Monto" oninput="calcularTodo()">
+          <span class="val-preview text-[10px] font-bold text-indigo-600 block text-right mt-0.5 pr-1"></span>
+        </div>
+        <div class="col-span-1 text-center">
+          <button type="button" onclick="this.parentElement.parentElement.remove(); calcularTodo();" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash text-xs"></i></button>
+        </div>
+      `;
+      container.appendChild(div);
+      calcularTodo();
+    }
+
+    function eliminarFila(btn) { btn.parentNode.parentNode.remove(); calcularTodo(); }
+
+    function formatMoney(value) { return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(value); }
+
+    function calcularSumaTabla(tablaId) {
+      const inputs = document.getElementById(tablaId).getElementsByClassName('val-input');
+      let suma = 0;
+      for (let input of inputs) suma += parseInt(input.value) || 0;
+      return suma;
+    }
+
+    function actualizarTipoRuta() {
+      const tipoRuta = document.getElementById('input-tipo-ruta').value;
+      const tieneMixto = document.getElementById('input-tiene-credito-mixto').value;
+      const esCreditoExclusivo = (tipoRuta === 'CREDITO');
+      const mostrarCarteraMixta = (tipoRuta === 'CONTADO' && tieneMixto === 'SI');
+
+      setTxt('tab-efectivo-titulo', esCreditoExclusivo ? '1. Control Créditos' : '1. Efectivo');
+      setTxt('tab-devoluciones-titulo', esCreditoExclusivo ? '2. Dev. Crédito' : '2. Devoluciones/Ret.');
+      setTxt('tab-soportes-titulo', esCreditoExclusivo ? '3. Desasignados' : '3. Transacciones');
+      setTxt('tab-novedades-titulo', esCreditoExclusivo ? '4. Faltantes Crédito' : '4. Faltantes & Obs.');
+      setTxt('tab-sobrantes-titulo', esCreditoExclusivo ? '5. Sobrantes Mercancía' : '5. Sobrantes');
+
+      showEl('seccion-efectivo-contado', !esCreditoExclusivo);
+      showEl('seccion-cartera', esCreditoExclusivo || mostrarCarteraMixta);
+
+      showEl('grid-devoluciones-contado', !esCreditoExclusivo);
+      showEl('seccion-devoluciones-credito-full', esCreditoExclusivo || mostrarCarteraMixta);
+
+      showEl('panel-consignaciones', !esCreditoExclusivo);
+      showEl('panel-notas-credito', !esCreditoExclusivo);
+      showEl('panel-desasignados-contado', !esCreditoExclusivo);
+      showEl('panel-desasignados-credito', esCreditoExclusivo || mostrarCarteraMixta);
+
+      showEl('seccion-faltantes-sk-contado', !esCreditoExclusivo);
+      showEl('seccion-faltantes-credito', esCreditoExclusivo || mostrarCarteraMixta);
+      showEl('container-control-10m', !esCreditoExclusivo);
+
+      showEl('seccion-sobrantes-dinero', !esCreditoExclusivo);
+      showEl('seccion-sobrantes-mercancia', true);
+
+      showEl('container-valor-contado', !esCreditoExclusivo);
+      showEl('container-pregunta-credito-mixta', !esCreditoExclusivo);
+      showEl('container-val-teorico-credito-mixta', esCreditoExclusivo || mostrarCarteraMixta);
+
+      actualizarControl10M();
+
+      calcularTodo();
+    }
+
+    function actualizarTieneCreditoMixto() { actualizarTipoRuta(); }
+
+    function calcularTodo() {
+      const tipoRuta = document.getElementById('input-tipo-ruta').value;
+      const tieneMixto = document.getElementById('input-tiene-credito-mixto').value;
+
+      // ACTUALIZAR PREVISUALIZACIÓN DE MONEDA EN TIEMPO REAL ALINEADA A LA DERECHA
+      document.querySelectorAll('.val-input, .monto-10m').forEach(input => {
+        let parent = input.parentElement;
+        let preview = parent.querySelector('.val-preview');
+        const v = parseInt(input.value) || 0;
+        if (preview) {
+          if (v > 0) {
+            preview.innerText = formatMoney(v);
+          } else {
+            preview.innerText = '';
+          }
+        }
+      });
+
+      // CÁLCULOS DE EFECTIVO
+      const v100k = (parseInt(document.getElementById('b100k').value) || 0) * 100000;
+      const v50k  = (parseInt(document.getElementById('b50k').value)  || 0) * 50000;
+      const v20k  = (parseInt(document.getElementById('b20k').value)  || 0) * 20000;
+      const v10k  = (parseInt(document.getElementById('b10k').value)  || 0) * 10000;
+      const v5k   = (parseInt(document.getElementById('b5k').value)   || 0) * 5000;
+      const v2k   = (parseInt(document.getElementById('b2k').value)   || 0) * 2000;
+      const v1k   = (parseInt(document.getElementById('b1k').value)   || 0) * 1000;
+
+      const totalBilletes = v100k + v50k + v20k + v10k + v5k + v2k + v1k;
+
+      setTxt('sub-b100k', formatMoney(v100k));
+      setTxt('sub-b50k', formatMoney(v50k));
+      setTxt('sub-b20k', formatMoney(v20k));
+      setTxt('sub-b10k', formatMoney(v10k));
+      setTxt('sub-b5k', formatMoney(v5k));
+      setTxt('sub-b2k', formatMoney(v2k));
+      setTxt('sub-b1k', formatMoney(v1k));
+      setTxt('tot-billetes', formatMoney(totalBilletes));
+
+      const vm1000 = (parseInt(document.getElementById('m1000').value) || 0) * 1000;
+      const vm500  = (parseInt(document.getElementById('m500').value)  || 0) * 500;
+      const vm200  = (parseInt(document.getElementById('m200').value)  || 0) * 200;
+      const vm100  = (parseInt(document.getElementById('m100').value)  || 0) * 100;
+      const vm50   = (parseInt(document.getElementById('m50').value)   || 0) * 50;
+
+      const totalMonedas = vm1000 + vm500 + vm200 + vm100 + vm50;
+
+      setTxt('sub-m1000', formatMoney(vm1000));
+      setTxt('sub-m500', formatMoney(vm500));
+      setTxt('sub-m200', formatMoney(vm200));
+      setTxt('sub-m100', formatMoney(vm100));
+      setTxt('sub-m50', formatMoney(vm50));
+      setTxt('tot-monedas', formatMoney(totalMonedas));
+
+      const totalEfectivo = totalBilletes + totalMonedas;
+      
+      const totalCreditos = calcularSumaTabla('tabla-creditos');
+      const totalDevolucionesContado = calcularSumaTabla('tabla-devoluciones');
+      const totalDevolucionesCreditoInformativas = calcularSumaTabla('tabla-devoluciones-credito');
+      const totalDevolucionesCreditoBuenas = calcularSumaTabla('tabla-devoluciones-credito-buenas');
+      const totalConsignaciones = calcularSumaTabla('tabla-consignaciones');
+      const totalDesasignados = calcularSumaTabla('tabla-desasignados');
+      const totalDesasignadosCredito = calcularSumaTabla('tabla-desasignados-credito');
+      const totalFaltantesCredito = calcularSumaTabla('tabla-faltantes-credito');
+      const totalNotas = calcularSumaTabla('tabla-notas');
+      const totalRetenciones = calcularSumaTabla('tabla-retenciones');
+      const totalSK = calcularSumaTabla('tabla-sk');
+      const totalSobrantesDinero = calcularSumaTabla('tabla-sobrantes-dinero');
+      const totalSobrantesMercancia = calcularSumaTabla('tabla-sobrantes-mercancia');
+
+      setTxt('tot-efectivo', formatMoney(totalEfectivo));
+      setTxt('tot-creditos-val', formatMoney(totalCreditos));
+      setTxt('tot-devoluciones-credito-val', formatMoney(totalDevolucionesCreditoInformativas));
+      setTxt('tot-devoluciones-credito-buenas-val', formatMoney(totalDevolucionesCreditoBuenas));
+      setTxt('tot-faltantes-credito-val', formatMoney(totalFaltantesCredito));
+      setTxt('tot-devoluciones-val', formatMoney(totalDevolucionesContado));
+      setTxt('tot-retenciones-val', formatMoney(totalRetenciones));
+      setTxt('tot-consignaciones-val', formatMoney(totalConsignaciones));
+      setTxt('tot-notas-val', formatMoney(totalNotas));
+      setTxt('tot-desasignados-val', formatMoney(totalDesasignados));
+      setTxt('tot-desasignados-credito-val', formatMoney(totalDesasignadosCredito));
+      setTxt('tot-sk-val', formatMoney(totalSK));
+      setTxt('tot-sobrantes-dinero-val', formatMoney(totalSobrantesDinero));
+      setTxt('tot-sobrantes-mercancia-val', formatMoney(totalSobrantesMercancia));
+
+      let totalDeclarado = 0, valTeorico = 0;
+
+      if (tipoRuta === 'CREDITO') {
+        valTeorico = parseInt(document.getElementById('input-val-teorico-credito-mixto').value) || 0;
+        totalDeclarado = totalCreditos + totalDevolucionesCreditoBuenas + totalDesasignadosCredito;
+        
+        setTxt('lbl-liq-efectivo', '(+) Control de Créditos');
+        setTxt('lbl-liq-devoluciones', '(+) Dev. Crédito Buen estado');
+        setTxt('lbl-liq-desasignados', '(+) Desasignados Crédito');
+        setTxt('liq-efectivo', formatMoney(totalCreditos));
+        setTxt('liq-devoluciones', formatMoney(totalDevolucionesCreditoBuenas));
+        setTxt('liq-desasignados', formatMoney(totalDesasignadosCredito));
+        
+        setTxt('liq-credito-dev-inf', formatMoney(totalDevolucionesCreditoInformativas));
+        setTxt('liq-credito-faltantes', formatMoney(totalFaltantesCredito));
+        showEl('row-liq-credito-dev-inf-container', true);
+        showEl('row-liq-credito-faltantes-container', true);
+
+        showEl('row-liq-consignaciones-container', false);
+        showEl('row-liq-notas-container', false);
+        showEl('row-liq-retenciones-container', false);
+        showEl('row-liq-sk-container', false);
+        showEl('row-liq-sobrantes-dinero-container', false);
+        showEl('balance-credito-mixto-container', false);
+      } else {
+        valTeorico = parseInt(document.getElementById('input-valor-ruta').value) || 0;
+        totalDeclarado = totalEfectivo + totalDevolucionesContado + totalConsignaciones + totalDesasignados + totalNotas + totalRetenciones + totalSK - totalSobrantesDinero;
+        
+        setTxt('lbl-liq-efectivo', '(+) Total Efectivo');
+        setTxt('lbl-liq-devoluciones', '(+) Total Devoluciones');
+        setTxt('lbl-liq-desasignados', '(+) Total Desasignados');
+        setTxt('liq-efectivo', formatMoney(totalEfectivo));
+        setTxt('liq-devoluciones', formatMoney(totalDevolucionesContado));
+        setTxt('liq-consignaciones', formatMoney(totalConsignaciones));
+        setTxt('liq-desasignados', formatMoney(totalDesasignados));
+        setTxt('liq-notas', formatMoney(totalNotas));
+        setTxt('liq-retenciones', formatMoney(totalRetenciones));
+        setTxt('liq-sk', formatMoney(totalSK));
+        setTxt('liq-sobrantes-dinero', formatMoney(totalSobrantesDinero));
+        
+        showEl('row-liq-credito-dev-inf-container', false);
+        showEl('row-liq-credito-faltantes-container', false);
+        
+        showEl('row-liq-consignaciones-container', true);
+        showEl('row-liq-notas-container', true);
+        showEl('row-liq-retenciones-container', true);
+        showEl('row-liq-sk-container', true);
+        showEl('row-liq-sobrantes-dinero-container', totalSobrantesDinero > 0);
+
+        if (tieneMixto === 'SI') {
+            const valTeoricoCredito = parseInt(document.getElementById('input-val-teorico-credito-mixto').value) || 0;
+            const diffCred = (totalCreditos + totalDevolucionesCreditoBuenas + totalDesasignadosCredito) - valTeoricoCredito;
+            showEl('balance-credito-mixto-container', true);
+            setTxt('lbl-total-creditos-mixtos-soportados', formatMoney(totalCreditos));
+            setTxt('lbl-desasignados-credito-mixto', formatMoney(totalDesasignadosCredito));
+            setTxt('lbl-devoluciones-credito-buenas-mixto', formatMoney(totalDevolucionesCreditoBuenas));
+            setTxt('lbl-val-teorico-credito-mixto', formatMoney(valTeoricoCredito));
+            setTxt('lbl-devoluciones-credito-mixto-inf', formatMoney(totalDevolucionesCreditoInformativas));
+            setTxt('lbl-faltantes-credito-mixto-inf', formatMoney(totalFaltantesCredito));
+            setTxt('lbl-diferencia-credito-mixto', formatMoney(diffCred));
+        } else showEl('balance-credito-mixto-container', false);
+      }
+
+      setTxt('liq-total-declarado', formatMoney(totalDeclarado));
+      setTxt('liq-total-ruta', formatMoney(valTeorico));
+      const dif = totalDeclarado - valTeorico;
+      setTxt('liq-diferencia', formatMoney(dif));
+      
+      const header = document.getElementById('liquidador-header');
+      const txtS = document.getElementById('txt-status-balance');
+      if (dif === 0 && valTeorico > 0) { header.className = "bg-emerald-600 text-white p-4 text-center"; txtS.innerText = "CUADRADO"; }
+      else if (dif > 0) { header.className = "bg-blue-600 text-white p-4 text-center"; txtS.innerText = "SOBRA DINERO"; }
+      else if (dif < 0) { header.className = "bg-rose-600 text-white p-4 text-center"; txtS.innerText = "FALTA DINERO"; }
+      else { header.className = "bg-slate-600 text-white p-4 text-center"; txtS.innerText = "ESPERANDO RUTA"; }
+    }
+
+    function obtenerEstructuraDatosTablas(tablaId) {
+      const rows = document.querySelectorAll(`#${tablaId} tbody tr`);
+      const items = [];
+      rows.forEach(tr => {
+        const cod = tr.querySelector('.cod-input')?.value.trim() || "";
+        const val = parseInt(tr.querySelector('.val-input')?.value) || 0;
+        const est = tr.querySelector('.est-input')?.value || "MAL";
+        const fact = tr.querySelector('.fact-input')?.value.trim() || "";
+        const tipo = tr.querySelector('.tipo-input')?.value || "";
+        const sk = tr.querySelector('.sk-input')?.value.trim() || "";
+        if (cod || val > 0 || fact || sk) {
+          items.push({ codigo: cod, valor: val, estado: est, factura: fact, tipo: tipo, sk: sk });
+        }
+      });
+      return items;
+    }
+
+    function obtenerSobrantesMercancia() {
+      const rows = document.querySelectorAll('#tabla-sobrantes-mercancia tbody tr');
+      const items = [];
+      rows.forEach(tr => {
+        const cod = tr.querySelector('.cod-input')?.value.trim() || "";
+        const ref = tr.querySelector('.ref-input')?.value.trim() || "";
+        const cant = parseInt(tr.querySelector('.cant-input')?.value) || 1;
+        if (cod || ref) {
+          items.push({ codigo: cod, referencia: ref, cantidad: cant, valor: 0 });
+        }
+      });
+      return items;
+    }
+
+    function obtenerSobrantesDinero() {
+      const rows = document.querySelectorAll('#tabla-sobrantes-dinero tbody tr');
+      const items = [];
+      rows.forEach(tr => {
+        const cod = tr.querySelector('.cod-input')?.value.trim() || "";
+        const fact = tr.querySelector('.fact-input')?.value.trim() || "";
+        const val = parseInt(tr.querySelector('.val-input')?.value) || 0;
+        if (cod || fact || val > 0) {
+          items.push({ codigo: cod, factura: fact, valor: val });
+        }
+      });
+      return items;
+    }
+
+    function enviarFormulario() {
+      const fecha = document.getElementById('input-fecha').value;
+      const manifiesto = document.getElementById('input-manifiesto').value.trim();
+      const cedula = document.getElementById('input-cedula').value.trim();
+      const auxiliar = document.getElementById('input-auxiliar').value.trim();
+      const ruta = document.getElementById('input-ruta').value.trim();
+      const valorRuta = parseInt(document.getElementById('input-valor-ruta').value) || 0;
+      const tipoRuta = document.getElementById('input-tipo-ruta').value;
+      const tieneCreditoMixto = document.getElementById('input-tiene-credito-mixto').value;
+      const valTeoricoCreditoMixto = parseInt(document.getElementById('input-val-teorico-credito-mixto').value) || 0;
+
+      if (!fecha || !manifiesto || !cedula || !auxiliar || !ruta) {
+        showToast('Campos vacíos', 'Por favor complete todos los datos generales del manifiesto.', 'error');
+        return;
+      }
+
+      if (tipoRuta === 'CONTADO' && valorRuta <= 0) {
+        showToast('Campos vacíos', 'Por favor ingrese el valor manifiesto de contado.', 'error');
+        return;
+      }
+
+      if (tipoRuta === 'CREDITO' && valTeoricoCreditoMixto <= 0) {
+        showToast('Campos vacíos', 'Por favor ingrese el valor manifiesto de crédito.', 'error');
+        return;
+      }
+
+      const numManifiesto = manifiesto;
+
+      // =========================================================================
+      // RESTRICCIONES Y VALIDACIONES DE FILAS INCOMPLETAS EN TODAS LAS TABLAS
+      // =========================================================================
+
+      // 1. Devoluciones Contado
+      const rowsDev = document.querySelectorAll('#tabla-devoluciones tbody tr');
+      for (let row of rowsDev) {
+        const cod = row.querySelector('.cod-input')?.value.trim();
+        const valRaw = row.querySelector('.val-input')?.value;
+        const val = parseInt(valRaw) || 0;
+        if (cod || (valRaw !== "" && valRaw !== undefined)) {
+          if (!cod) { showToast('Falta Campo', `En Devoluciones Contado: ingrese el Código del Cliente.`, 'error'); return; }
+          if (val <= 0) { showToast('Falta Campo', `En Devoluciones Contado (Cód. ${cod}): el valor debe ser mayor a $0.`, 'error'); return; }
+        }
+      }
+
+      // 2. Retenciones
+      if (tipoRuta !== 'CREDITO') {
+        const rowsRet = document.querySelectorAll('#tabla-retenciones tbody tr');
+        for (let row of rowsRet) {
+          const cod = row.querySelector('.cod-input')?.value.trim();
+          const valRaw = row.querySelector('.val-input')?.value;
+          const val = parseInt(valRaw) || 0;
+          if (cod || (valRaw !== "" && valRaw !== undefined)) {
+            if (!cod) { showToast('Falta Campo', `En Retenciones: ingrese el Código del Cliente.`, 'error'); return; }
+            if (val <= 0) { showToast('Falta Campo', `En Retenciones (Cód. ${cod}): el valor debe ser mayor a $0.`, 'error'); return; }
+          }
+        }
+      }
+
+      // 3. Consignaciones
+      if (tipoRuta !== 'CREDITO') {
+        const rowsCons = document.querySelectorAll('#tabla-consignaciones tbody tr');
+        for (let row of rowsCons) {
+          const cod = row.querySelector('.cod-input')?.value.trim();
+          const valRaw = row.querySelector('.val-input')?.value;
+          const val = parseInt(valRaw) || 0;
+          if (cod || (valRaw !== "" && valRaw !== undefined)) {
+            if (!cod) { showToast('Falta Campo', `En Consignaciones: ingrese el Código de transacción.`, 'error'); return; }
+            if (val <= 0) { showToast('Falta Campo', `En Consignaciones (Cód. ${cod}): el valor debe ser mayor a $0.`, 'error'); return; }
+          }
+        }
+      }
+
+      // 4. Notas Crédito
+      if (tipoRuta !== 'CREDITO') {
+        const rowsNotas = document.querySelectorAll('#tabla-notas tbody tr');
+        for (let row of rowsNotas) {
+          const cod = row.querySelector('.cod-input')?.value.trim();
+          const valRaw = row.querySelector('.val-input')?.value;
+          const val = parseInt(valRaw) || 0;
+          if (cod || (valRaw !== "" && valRaw !== undefined)) {
+            if (!cod) { showToast('Falta Campo', `En Notas Crédito: ingrese el Código de la Nota.`, 'error'); return; }
+            if (val <= 0) { showToast('Falta Campo', `En Notas Crédito (Cód. ${cod}): el valor debe ser mayor a $0.`, 'error'); return; }
+          }
+        }
+      }
+
+      // 5. Desasignados Contado
+      if (tipoRuta !== 'CREDITO') {
+        const rowsDesas = document.querySelectorAll('#tabla-desasignados tbody tr');
+        for (let row of rowsDesas) {
+          const cod = row.querySelector('.cod-input')?.value.trim();
+          const valRaw = row.querySelector('.val-input')?.value;
+          const val = parseInt(valRaw) || 0;
+          if (cod || (valRaw !== "" && valRaw !== undefined)) {
+            if (!cod) { showToast('Falta Campo', `En Desasignados Contado: ingrese el Código/Referencia.`, 'error'); return; }
+            if (val <= 0) { showToast('Falta Campo', `En Desasignados Contado (Ref. ${cod}): el valor debe ser mayor a $0.`, 'error'); return; }
+          }
+        }
+      }
+
+      // 6. Desasignados Crédito
+      const rowsDesasCred = document.querySelectorAll('#tabla-desasignados-credito tbody tr');
+      for (let row of rowsDesasCred) {
+        const cod = row.querySelector('.cod-input')?.value.trim();
+        const valRaw = row.querySelector('.val-input')?.value;
+        const val = parseInt(valRaw) || 0;
+        if (cod || (valRaw !== "" && valRaw !== undefined)) {
+          if (!cod) { showToast('Falta Campo', `En Desasignados Crédito: ingrese el Código / Nº Factura.`, 'error'); return; }
+          if (val <= 0) { showToast('Falta Campo', `En Desasignados Crédito (Cód. ${cod}): el valor debe ser mayor a $0.`, 'error'); return; }
+        }
+      }
+
+      // 7. Faltantes SK (Caja)
+      if (tipoRuta !== 'CREDITO') {
+        const rowsSK = document.querySelectorAll('#tabla-sk tbody tr');
+        for (let row of rowsSK) {
+          const cod = row.querySelector('.cod-input')?.value.trim();
+          const sk = row.querySelector('.sk-input')?.value.trim();
+          const valRaw = row.querySelector('.val-input')?.value;
+          const val = parseInt(valRaw) || 0;
+          if (cod || sk || (valRaw !== "" && valRaw !== undefined)) {
+            if (!cod) { showToast('Falta Campo', `En Faltantes SK: ingrese el Código del Cliente.`, 'error'); return; }
+            if (!sk) { showToast('Falta Campo', `En Faltantes SK (Cód. ${cod}): ingrese el Número de SK.`, 'error'); return; }
+            if (val <= 0) { showToast('Falta Campo', `En Faltantes SK (Cód. ${cod}): el valor debe ser mayor a $0.`, 'error'); return; }
+          }
+        }
+      }
+
+      // 8. Control de Créditos / Cartera (SE PERMITE VALOR CERO $0)
+      const rowsCred = document.querySelectorAll('#tabla-creditos tbody tr');
+      for (let row of rowsCred) {
+        const cod = row.querySelector('.cod-input')?.value.trim();
+        const fact = row.querySelector('.fact-input')?.value.trim();
+        const valRaw = row.querySelector('.val-input')?.value;
+        if (cod || fact || (valRaw !== "" && valRaw !== undefined)) {
+          if (!cod) { showToast('Falta Campo', `En Control de Créditos: ingrese el Código del Cliente.`, 'error'); return; }
+          if (!fact) { showToast('Falta Campo', `En Control de Créditos (Cód. ${cod}): ingrese el Número de Factura.`, 'error'); return; }
+          if (valRaw === "" || valRaw === undefined || isNaN(parseInt(valRaw)) || parseInt(valRaw) < 0) {
+            showToast('Falta Campo', `En Control de Créditos (Factura ${fact}): ingrese un valor válido (se permite cero $0).`, 'error');
+            return;
+          }
+        }
+      }
+
+      // 9. Devoluciones Crédito Informativas (SE PERMITE VALOR CERO $0)
+      const rowsDevCred = document.querySelectorAll('#tabla-devoluciones-credito tbody tr');
+      for (let row of rowsDevCred) {
+        const cod = row.querySelector('.cod-input')?.value.trim();
+        const fact = row.querySelector('.fact-input')?.value.trim();
+        const valRaw = row.querySelector('.val-input')?.value;
+        if (cod || fact || (valRaw !== "" && valRaw !== undefined)) {
+          if (!cod) { showToast('Falta Campo', `En Devoluciones Crédito Informativas: ingrese el Código del Cliente.`, 'error'); return; }
+          if (!fact) { showToast('Falta Campo', `En Devoluciones Crédito Informativas (Cód. ${cod}): ingrese la Factura de Referencia.`, 'error'); return; }
+          if (valRaw === "" || valRaw === undefined || isNaN(parseInt(valRaw)) || parseInt(valRaw) < 0) {
+            showToast('Falta Campo', `En Devoluciones Crédito Informativas (Factura ${fact}): ingrese un valor válido (se permite cero $0).`, 'error');
+            return;
+          }
+        }
+      }
+
+      // 10. Devoluciones Crédito Buenas
+      const rowsDevCredBuenas = document.querySelectorAll('#tabla-devoluciones-credito-buenas tbody tr');
+      for (let row of rowsDevCredBuenas) {
+        const cod = row.querySelector('.cod-input')?.value.trim();
+        const fact = row.querySelector('.fact-input')?.value.trim();
+        const valRaw = row.querySelector('.val-input')?.value;
+        const val = parseInt(valRaw) || 0;
+        if (cod || fact || (valRaw !== "" && valRaw !== undefined)) {
+          if (!cod) { showToast('Falta Campo', `En Devoluciones Crédito Buenas: ingrese el Código del Cliente.`, 'error'); return; }
+          if (!fact) { showToast('Falta Campo', `En Devoluciones Crédito Buenas (Cód. ${cod}): ingrese la Factura de Referencia.`, 'error'); return; }
+          if (val <= 0) { showToast('Falta Campo', `En Devoluciones Crédito Buenas (Factura ${fact}): el valor debe ser mayor a $0.`, 'error'); return; }
+        }
+      }
+
+      // 11. Faltantes Crédito Informativos
+      const rowsFaltCred = document.querySelectorAll('#tabla-faltantes-credito tbody tr');
+      for (let row of rowsFaltCred) {
+        const cod = row.querySelector('.cod-input')?.value.trim();
+        const fact = row.querySelector('.fact-input')?.value.trim();
+        const valRaw = row.querySelector('.val-input')?.value;
+        const val = parseInt(valRaw) || 0;
+        if (cod || fact || (valRaw !== "" && valRaw !== undefined)) {
+          if (!cod) { showToast('Falta Campo', `En Faltantes Crédito: ingrese el Código del Cliente.`, 'error'); return; }
+          if (!fact) { showToast('Falta Campo', `En Faltantes Crédito (Cód. ${cod}): ingrese la Factura de Referencia.`, 'error'); return; }
+          if (val <= 0) { showToast('Falta Campo', `En Faltantes Crédito (Factura ${fact}): el valor debe ser mayor a $0.`, 'error'); return; }
+        }
+      }
+
+      // 12. Sobrantes de Mercancía
+      const rowsSobrMerc = document.querySelectorAll('#tabla-sobrantes-mercancia tbody tr');
+      for (let row of rowsSobrMerc) {
+        const ref = row.querySelector('.ref-input')?.value.trim();
+        const cantRaw = row.querySelector('.cant-input')?.value;
+        const cant = parseInt(cantRaw) || 0;
+        if (ref || (cantRaw !== "" && cantRaw !== undefined)) {
+          if (!ref) { showToast('Falta Campo', `En Sobrantes de Mercancía (Cód. ${cod}): ingrese el Código de Referencia.`, 'error'); return; }
+          if (cant <= 0) { showToast('Falta Campo', `En Sobrantes de Mercancía (Cód. ${cod}): la cantidad debe ser mayor a 0.`, 'error'); return; }
+        }
+      }
+
+      // 13. Sobrantes de Dinero
+      if (tipoRuta !== 'CREDITO') {
+        const rowsSobrDin = document.querySelectorAll('#tabla-sobrantes-dinero tbody tr');
+        for (let row of rowsSobrDin) {
+          const cod = row.querySelector('.cod-input')?.value.trim();
+          const fact = row.querySelector('.fact-input')?.value.trim();
+          const valRaw = row.querySelector('.val-input')?.value;
+          const val = parseInt(valRaw) || 0;
+          if (cod || fact || (valRaw !== "" && valRaw !== undefined)) {
+            if (!cod) { showToast('Falta Campo', `En Sobrantes de Dinero: ingrese el Código del Cliente.`, 'error'); return; }
+            if (!fact) { showToast('Falta Campo', `En Sobrantes de Dinero (Cód. ${cod}): ingrese el Número de Factura.`, 'error'); return; }
+            if (val <= 0) { showToast('Falta Campo', `En Sobrantes de Dinero (Factura ${fact}): el valor debe ser mayor a $0.`, 'error'); return; }
+          }
+        }
+      }
+
+      // =========================================================================
+
+      let totalSumaDeclarado = 0;
+      let valTeoricoCalculo = 0;
+
+      if (tipoRuta === 'CREDITO') {
+        valTeoricoCalculo = valTeoricoCreditoMixto;
+        totalSumaDeclarado = calcularSumaTabla('tabla-creditos') + calcularSumaTabla('tabla-devoluciones-credito-buenas') + calcularSumaTabla('tabla-desasignados-credito');
+      } else {
+        valTeoricoCalculo = valorRuta;
+        const totalEfe = (parseInt(document.getElementById('b100k').value) * 100000 || 0) + (parseInt(document.getElementById('b50k').value) * 50000 || 0) + (parseInt(document.getElementById('b20k').value) * 20000 || 0) + (parseInt(document.getElementById('b10k').value) * 10000 || 0) + (parseInt(document.getElementById('b5k').value) * 5000 || 0) + (parseInt(document.getElementById('b2k').value) * 2000 || 0) + (parseInt(document.getElementById('b1k').value) * 1000 || 0) + (parseInt(document.getElementById('m1000').value) * 1000 || 0) + (parseInt(document.getElementById('m500').value) * 500 || 0) + (parseInt(document.getElementById('m200').value) * 200 || 0) + (parseInt(document.getElementById('m100').value) * 100 || 0) + (parseInt(document.getElementById('m50').value) * 50 || 0);
+        totalSumaDeclarado = totalEfe + calcularSumaTabla('tabla-devoluciones') + calcularSumaTabla('tabla-consignaciones') + calcularSumaTabla('tabla-desasignados') + calcularSumaTabla('tabla-notas') + calcularSumaTabla('tabla-retenciones') + calcularSumaTabla('tabla-sk') - calcularSumaTabla('tabla-sobrantes-dinero');
+      }
+
+      const diferencia = totalSumaDeclarado - valTeoricoCalculo;
+
+      if (diferencia > 1000 || diferencia < -1000) {
+        showToast('Registro Bloqueado', `No se permite registrar la legalización si la diferencia final es mayor a $1.000 o menor a -$1.000 COP. Diferencia actual: ${formatMoney(diferencia)}.`, 'error');
+        return;
+      }
+
+      const nombres10m = Array.from(document.querySelectorAll('.nombre-10m')).map(el => el.value.trim());
+      const codigos10m = Array.from(document.querySelectorAll('.indigo-10m')).map(el => el.value.trim());
+      const montos10m = Array.from(document.querySelectorAll('.monto-10m')).map(el => parseInt(el.value) || 0);
+      const clientes10m = [];
+      for (let i = 0; i < nombres10m.length; i++) {
+        if (nombres10m[i] || codigos10m[i] || montos10m[i] > 0) {
+          clientes10m.push({ nombre: nombres10m[i] || '', codigo: codigos10m[i] || '', monto: montos10m[i] || 0 });
+        }
+      }
+
+      // CÁLCULO SEGURO DEL TOTAL EFECTIVO CON FALLBACK || 0 PARA EVITAR NaN Y null EN EL JSON/COLUMNA I
+      const totalEfeSeguro = (parseInt(document.getElementById('b100k').value) || 0) * 100000 
+                           + (parseInt(document.getElementById('b50k').value)  || 0) * 50000 
+                           + (parseInt(document.getElementById('b20k').value)  || 0) * 20000 
+                           + (parseInt(document.getElementById('b10k').value)  || 0) * 10000 
+                           + (parseInt(document.getElementById('b5k').value)   || 0) * 5000 
+                           + (parseInt(document.getElementById('b2k').value)   || 0) * 2000 
+                           + (parseInt(document.getElementById('b1k').value)   || 0) * 1000 
+                           + (parseInt(document.getElementById('m1000').value) || 0) * 1000 
+                           + (parseInt(document.getElementById('m500').value)  || 0) * 500 
+                           + (parseInt(document.getElementById('m200').value)  || 0) * 200 
+                           + (parseInt(document.getElementById('m100').value)  || 0) * 100 
+                           + (parseInt(document.getElementById('m50').value)   || 0) * 50;
+
+      payloadGuardarTemporal = {
+        fecha: fecha,
+        manifiesto: manifiesto,
+        cedula: cedula,
+        auxiliar: auxiliar.toUpperCase(),
+        ruta: ruta.toUpperCase(),
+        valorRuta: valorRuta,
+        tipoRuta: tipoRuta,
+        tieneCreditoMixto: tieneCreditoMixto,
+        valTeoricoCreditoMixto: valTeoricoCreditoMixto,
+        efectivo: {
+          b100k: parseInt(document.getElementById('b100k').value) || 0,
+          b50k: parseInt(document.getElementById('b50k').value) || 0,
+          b20k: parseInt(document.getElementById('b20k').value) || 0,
+          b10k: parseInt(document.getElementById('b10k').value) || 0,
+          b5k: parseInt(document.getElementById('b5k').value) || 0,
+          b2k: parseInt(document.getElementById('b2k').value) || 0,
+          b1k: parseInt(document.getElementById('b1k').value) || 0,
+          m1000: parseInt(document.getElementById('m1000').value) || 0,
+          m500: parseInt(document.getElementById('m500').value) || 0,
+          m200: parseInt(document.getElementById('m200').value) || 0,
+          m100: parseInt(document.getElementById('m100').value) || 0,
+          m50: parseInt(document.getElementById('m50').value) || 0
+        },
+        devoluciones: obtenerEstructuraDatosTablas('tabla-devoluciones'),
+        retenciones: obtenerEstructuraDatosTablas('tabla-retenciones'),
+        consignaciones: obtenerEstructuraDatosTablas('tabla-consignaciones'),
+        notasCredito: obtenerEstructuraDatosTablas('tabla-notas'),
+        desasignados: obtenerEstructuraDatosTablas('tabla-desasignados'),
+        desasignadosCredito: obtenerEstructuraDatosTablas('tabla-desasignados-credito'),
+        faltantesSK: obtenerEstructuraDatosTablas('tabla-sk'),
+        creditos: obtenerEstructuraDatosTablas('tabla-creditos'),
+        devolucionesCreditoInformativas: obtenerEstructuraDatosTablas('tabla-devoluciones-credito'),
+        devolucionesCreditoBuenas: obtenerEstructuraDatosTablas('tabla-devoluciones-credito-buenas'),
+        faltantesCreditoInformativos: obtenerEstructuraDatosTablas('tabla-faltantes-credito'),
+        sobrantesMercancia: obtenerSobrantesMercancia(),
+        sobrantesDinero: obtenerSobrantesDinero(),
+        control10m: document.getElementById('control-10m').value,
+        clientes10m: clientes10m,
+        observaciones: document.getElementById('observaciones').value,
+        totales: {
+          efectivo: tipoRuta === 'CREDITO' ? 0 : totalEfeSeguro,
+          devoluciones: tipoRuta === 'CREDITO' ? 0 : calcularSumaTabla('tabla-devoluciones'),
+          consignaciones: tipoRuta === 'CREDITO' ? 0 : calcularSumaTabla('tabla-consignaciones'),
+          desasignados: tipoRuta === 'CREDITO' ? 0 : calcularSumaTabla('tabla-desasignados'),
+          desasignadosCredito: calcularSumaTabla('tabla-desasignados-credito'), 
+          notasCredito: tipoRuta === 'CREDITO' ? 0 : calcularSumaTabla('tabla-notas'),
+          retenciones: tipoRuta === 'CREDITO' ? 0 : calcularSumaTabla('tabla-retenciones'),
+          faltantesSK: tipoRuta === 'CREDITO' ? 0 : calcularSumaTabla('tabla-sk'),
+          sobrantesDinero: tipoRuta === 'CREDITO' ? 0 : calcularSumaTabla('tabla-sobrantes-dinero'),
+          totalDeclarado: totalSumaDeclarado,
+          diferencia: diferencia
+        }
+      };
+
+      setTxt('confirm-manifiesto', manifiesto);
+      setTxt('confirm-ruta', `${ruta.toUpperCase()} (${tipoRuta})`);
+      setTxt('confirm-auxiliar', auxiliar.toUpperCase());
+      
+      const confirmDiffEl = document.getElementById('confirm-diferencia');
+      if (confirmDiffEl) {
+        confirmDiffEl.innerText = formatMoney(diferencia);
+        if (diferencia === 0) confirmDiffEl.className = "font-black text-emerald-600";
+        else if (diferencia > 0) confirmDiffEl.className = "font-black text-blue-600";
+        else confirmDiffEl.className = "font-black text-rose-600";
+      }
+
+      showEl('confirm-modal', true);
+    }
+
+    function cerrarConfirmacion() { showEl('confirm-modal', false); }
+
+    function ejecutarEnvioFormulario() {
+      if (!payloadGuardarTemporal) {
+        showToast('Error', 'No hay datos preparados para guardar.', 'error');
+        cerrarConfirmacion();
+        return;
+      }
+
+      const numManifiesto = payloadGuardarTemporal.manifiesto;
+      cerrarConfirmacion();
+      showEl('loader-overlay', true);
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(response) {
+            showEl('loader-overlay', false);
+            if (response && response.success) {
+              showToast('Guardado Exitoso', 'Legalización registrada correctamente en base de datos. Manifiesto: ' + numManifiesto, 'success');
+              limpiarFormulario();
+              mostrarPantallaInicio();
+            } else {
+              showToast('Error', response ? response.message : 'Error desconocido al guardar.', 'error');
+            }
+          })
+          .withFailureHandler(function(error) {
+            showEl('loader-overlay', false);
+            showToast('Error de Servidor', error.toString(), 'error');
+          })
+          .guardarLegalizacion(payloadGuardarTemporal);
+      } else {
+        showEl('loader-overlay', false);
+        showToast('Simulación Local', 'Datos preparados correctamente para el manifiesto: ' + numManifiesto, 'info');
+        limpiarFormulario();
+        mostrarPantallaInicio();
+      }
+    }
+
+    function limpiarFormulario() {
+      const inputs = document.querySelectorAll('#pantalla-ingreso input, #pantalla-ingreso textarea');
+      inputs.forEach(input => {
+        if (input.type === 'number') {
+          if (input.classList.contains('cant-efectivo')) {
+            input.value = '0';
+          } else {
+            input.value = '';
+          }
+        } else if (input.type === 'date') {
+          input.value = new Date().toISOString().split('T')[0];
+        } else {
+          input.value = '';
+        }
+      });
+
+      document.getElementById('input-tipo-ruta').value = 'CONTADO';
+      document.getElementById('input-tiene-credito-mixto').value = 'NO';
+      document.getElementById('control-10m').value = 'NO';
+
+      const tablas = [
+        'tabla-devoluciones', 'tabla-retenciones', 'tabla-consignaciones',
+        'tabla-notas', 'tabla-desasignados', 'tabla-desasignados-credito',
+        'tabla-sk', 'tabla-creditos', 'tabla-devoluciones-credito',
+        'tabla-devoluciones-credito-buenas', 'tabla-faltantes-credito',
+        'tabla-sobrantes-mercancia', 'tabla-sobrantes-dinero'
+      ];
+      tablas.forEach(tablaId => {
+        const tbody = document.querySelector(`#${tablaId} tbody`);
+        if (tbody) tbody.innerHTML = '';
+      });
+
+      const container10m = document.getElementById('contenedor-filas-10m');
+      if (container10m) container10m.innerHTML = '';
+
+      agregarFilaDevoluciones('tabla-devoluciones');
+      agregarFila('tabla-retenciones');
+      agregarFilaSoportes('tabla-consignaciones', true);
+      agregarFilaSoportes('tabla-notas', false);
+      agregarFilaSoportes('tabla-desasignados', false);
+      agregarFilaSoportes('tabla-desasignados-credito', false); 
+      agregarFilaSK('tabla-sk');
+      agregarFilaCredito();
+      agregarFilaDevolucionesCredito();
+      agregarFilaDevolucionesCreditoBuenas();
+      agregarFilaFaltantesCredito();
+      agregarFilaSobrantesMercancia();
+      agregarFilaSobrantesDinero();
+      agregarFilaRecaudo10M();
+
+      switchTab('tab-efectivo');
+      actualizarControl10M();
+      actualizarTipoRuta();
+      calcularTodo();
+    }
+
+    // BORRADORES LOCALES
+    const BORRADOR_PREFIX = 'borrador_opperar_';
+
+    function guardarBorradorLocal() {
+      const m = document.getElementById('input-manifiesto').value.trim();
+      if (!m) {
+        alert("Por favor ingrese un número de manifiesto para guardar el borrador.");
+        return;
+      }
+
+      function obtenerDatosTablaBorrador(tablaId) {
+        const filas = [];
+        const trs = document.querySelectorAll(`#${tablaId} tbody tr`);
+        trs.forEach(tr => {
+          const rowData = {};
+          const inputs = tr.querySelectorAll('input, select');
+          inputs.forEach(input => {
+            if (input.classList.contains('cod-input')) rowData.codigo = input.value;
+            if (input.classList.contains('val-input')) rowData.valor = input.value;
+            if (input.classList.contains('est-input')) rowData.estado = input.value;
+            if (input.classList.contains('fact-input')) rowData.factura = input.value;
+            if (input.classList.contains('tipo-input')) rowData.tipo = input.value;
+            if (input.classList.contains('sk-input')) rowData.sk = input.value;
+            if (input.classList.contains('ref-input')) rowData.ref = input.value;
+            if (input.classList.contains('cant-input')) rowData.cantidad = input.value;
+          });
+          filas.push(rowData);
+        });
+        return filas;
+      }
+
+      const borrador = {
+        id: BORRADOR_PREFIX + m,
+        manifiesto: m,
+        fechaGuardado: new Date().toLocaleString('es-CO'),
+        campos: {
+          fecha: document.getElementById('input-fecha').value,
+          manifiesto: document.getElementById('input-manifiesto').value,
+          ruta: document.getElementById('input-ruta').value,
+          cedula: document.getElementById('input-cedula').value,
+          auxiliar: document.getElementById('input-auxiliar').value,
+          valorRuta: document.getElementById('input-valor-ruta').value,
+          tipoRuta: document.getElementById('input-tipo-ruta').value,
+          tieneCreditoMixto: document.getElementById('input-tiene-credito-mixto').value,
+          valTeoricoCreditoMixto: document.getElementById('input-val-teorico-credito-mixto').value,
+          control10m: document.getElementById('control-10m').value,
+          observaciones: document.getElementById('observaciones').value,
+          
+          b100k: document.getElementById('b100k').value,
+          b50k: document.getElementById('b50k').value,
+          b20k: document.getElementById('b20k').value,
+          b10k: document.getElementById('b10k').value,
+          b5k: document.getElementById('b5k').value,
+          b2k: document.getElementById('b2k').value,
+          b1k: document.getElementById('b1k').value,
+          m1000: document.getElementById('m1000').value,
+          m500: document.getElementById('m500').value,
+          m200: document.getElementById('m200').value,
+          m100: document.getElementById('m100').value,
+          m50: document.getElementById('m50').value,
+        },
+        tablas: {
+          devoluciones: obtenerDatosTablaBorrador('tabla-devoluciones'),
+          retenciones: obtenerDatosTablaBorrador('tabla-retenciones'),
+          consignaciones: obtenerDatosTablaBorrador('tabla-consignaciones'),
+          notas: obtenerDatosTablaBorrador('tabla-notas'),
+          desasignados: obtenerDatosTablaBorrador('tabla-desasignados'),
+          desasignadosCredito: obtenerDatosTablaBorrador('tabla-desasignados-credito'),
+          sk: obtenerDatosTablaBorrador('tabla-sk'),
+          creditos: obtenerDatosTablaBorrador('tabla-creditos'),
+          devolucionesCredito: obtenerDatosTablaBorrador('tabla-devoluciones-credito'),
+          devolucionesCreditoBuenas: obtenerDatosTablaBorrador('tabla-devoluciones-credito-buenas'),
+          faltantesCredito: obtenerDatosTablaBorrador('tabla-faltantes-credito'),
+          sobrantesMercancia: obtenerDatosTablaBorrador('tabla-sobrantes-mercancia'),
+          sobrantesDinero: obtenerDatosTablaBorrador('tabla-sobrantes-dinero')
+        }
+      };
+
+      localStorage.setItem(borrador.id, JSON.stringify(borrador));
+      alert(`Borrador del manifiesto ${m} guardado exitosamente.`);
+    }
+
+    function abrirModalBorradores() {
+      const container = document.getElementById('lista-borradores-container');
+      container.innerHTML = '';
+      let borradorCount = 0;
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key.startsWith(BORRADOR_PREFIX)) {
+          borradorCount++;
+          const data = JSON.parse(localStorage.getItem(key));
+          const div = document.createElement('div');
+          div.className = "flex justify-between items-center bg-slate-50 p-3 rounded-xl border hover:border-indigo-300 transition";
+          div.innerHTML = `
+            <div>
+              <h5 class="font-bold text-slate-800 text-xs">Manifiesto: ${data.manifiesto}</h5>
+              <p class="text-[10px] text-slate-400">Guardado: ${data.fechaGuardado || data.fecha || 'Sin fecha'}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="cargarBorrador('${data.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">Cargar</button>
+              <button onclick="eliminarBorrador('${data.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs px-2.5 py-1.5 rounded-lg transition"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          `;
+          container.appendChild(div);
+        }
+      }
+
+      if (borradorCount === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">No hay borradores guardados localmente.</p>';
+      }
+
+      showEl('modal-borradores', true);
+    }
+
+    function cerrarModalBorradores() { showEl('modal-borradores', false); }
+
+    function eliminarBorrador(key) {
+      if (confirm("¿Desea eliminar este borrador?")) {
+        localStorage.removeItem(key);
+        abrirModalBorradores();
+      }
+    }
+
+    function cargarBorrador(key) {
+      const jsonStr = localStorage.getItem(key);
+      if (!jsonStr) return;
+      const borrador = JSON.parse(jsonStr);
+      const c = borrador.campos || borrador.encabezado || {};
+      const t = borrador.tablas || {};
+
+      if (c.fecha) document.getElementById('input-fecha').value = c.fecha;
+      if (c.manifiesto || borrador.manifiesto) document.getElementById('input-manifiesto').value = c.manifiesto || borrador.manifiesto;
+      if (c.ruta) document.getElementById('input-ruta').value = c.ruta;
+      if (c.cedula) document.getElementById('input-cedula').value = c.cedula;
+      if (c.auxiliar) document.getElementById('input-auxiliar').value = c.auxiliar;
+      if (c.valorRuta) document.getElementById('input-valor-ruta').value = c.valorRuta;
+      if (c.tipoRuta) document.getElementById('input-tipo-ruta').value = c.tipoRuta;
+      if (c.tieneCreditoMixto) document.getElementById('input-tiene-credito-mixto').value = c.tieneCreditoMixto;
+      if (c.valTeoricoCreditoMixto) document.getElementById('input-val-teorico-credito-mixto').value = c.valTeoricoCreditoMixto;
+      if (c.control10m) document.getElementById('control-10m').value = c.control10m;
+      if (c.observaciones) document.getElementById('observaciones').value = c.observaciones;
+
+      const efects = ['b100k','b50k','b20k','b10k','b5k','b2k','b1k','m1000','m500','m200','m100','m50'];
+      efects.forEach(id => {
+        const efecVal = borrador.efectivo ? borrador.efectivo[id] : c[id];
+        if (efecVal !== undefined) document.getElementById(id).value = efecVal;
+      });
+
+      function repoblarTabla(tablaId, datos, addFn) {
+        const tbody = document.querySelector(`#${tablaId} tbody`);
+        if (tbody) tbody.innerHTML = '';
+        if (datos && datos.length > 0) {
+          datos.forEach(row => {
+            addFn();
+            const tr = tbody.lastElementChild;
+            if (!tr) return;
+            const cod = row.codigo || row.col_0;
+            const val = row.valor || row.col_1;
+            const fact = row.factura || row.col_1;
+            const est = row.estado || row.col_2;
+            const ref = row.ref || row.referencia || row.col_1;
+            const cant = row.cantidad || row.col_2;
+
+            if (cod !== undefined && tr.querySelector('.cod-input')) tr.querySelector('.cod-input').value = cod;
+            if (val !== undefined && tr.querySelector('.val-input')) tr.querySelector('.val-input').value = val;
+            if (est !== undefined && tr.querySelector('.est-input')) tr.querySelector('.est-input').value = est;
+            if (fact !== undefined && tr.querySelector('.fact-input')) tr.querySelector('.fact-input').value = fact;
+            if (row.tipo !== undefined && tr.querySelector('.tipo-input')) tr.querySelector('.tipo-input').value = row.tipo;
+            if (row.sk !== undefined && tr.querySelector('.sk-input')) tr.querySelector('.sk-input').value = row.sk;
+            if (ref !== undefined && tr.querySelector('.ref-input')) tr.querySelector('.ref-input').value = ref;
+            if (cant !== undefined && tr.querySelector('.cant-input')) tr.querySelector('.cant-input').value = cant;
+          });
+        } else {
+          addFn();
+        }
+      }
+
+      repoblarTabla('tabla-devoluciones', t.devoluciones, () => agregarFilaDevoluciones('tabla-devoluciones'));
+      repoblarTabla('tabla-retenciones', t.retenciones, () => agregarFila('tabla-retenciones'));
+      repoblarTabla('tabla-consignaciones', t.consignaciones, () => agregarFilaSoportes('tabla-consignaciones', true));
+      repoblarTabla('tabla-notas', t.notas, () => agregarFilaSoportes('tabla-notas', false));
+      repoblarTabla('tabla-desasignados', t.desasignados, () => agregarFilaSoportes('tabla-desasignados', false));
+      repoblarTabla('tabla-desasignados-credito', t.desasignadosCredito, () => agregarFilaSoportes('tabla-desasignados-credito', false));
+      repoblarTabla('tabla-sk', t.sk, () => agregarFilaSK('tabla-sk'));
+      repoblarTabla('tabla-creditos', t.creditos, agregarFilaCredito);
+      repoblarTabla('tabla-devoluciones-credito', t.devolucionesCredito, agregarFilaDevolucionesCredito);
+      repoblarTabla('tabla-devoluciones-credito-buenas', t.devolucionesCreditoBuenas, agregarFilaDevolucionesCreditoBuenas);
+      repoblarTabla('tabla-faltantes-credito', t.faltantesCredito, agregarFilaFaltantesCredito);
+      repoblarTabla('tabla-sobrantes-mercancia', t.sobrantesMercancia, agregarFilaSobrantesMercancia);
+      repoblarTabla('tabla-sobrantes-dinero', t.sobrantesDinero, agregarFilaSobrantesDinero);
+
+      cerrarModalBorradores();
+      actualizarTipoRuta();
+      calcularTodo();
+      alert(`Borrador del manifiesto ${borrador.manifiesto} cargado con éxito.`);
+    }
+
+    function showToast(title, msg, type = 'info') {
+      const toast = document.getElementById('custom-toast');
+      const tTitle = document.getElementById('toast-title');
+      const tMsg = document.getElementById('toast-msg');
+      const tIconBox = document.getElementById('toast-icon-box');
+      const tIcon = document.getElementById('toast-icon');
+
+      if (!toast || !tTitle || !tMsg) return;
+
+      tTitle.innerText = title;
+      tMsg.innerText = msg;
+
+      if (type === 'success') {
+        tIconBox.className = "p-1 rounded-full text-lg bg-emerald-100 text-emerald-800";
+        tIcon.className = "fa-solid fa-circle-check";
+      } else if (type === 'error') {
+        tIconBox.className = "p-1 rounded-full text-lg bg-rose-100 text-rose-800";
+        tIcon.className = "fa-solid fa-circle-exclamation";
+      } else {
+        tIconBox.className = "p-1 rounded-full text-lg bg-blue-100 text-blue-800";
+        tIcon.className = "fa-solid fa-circle-info";
+      }
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 5500);
+    }
+  </script>
+</body>
+</html>

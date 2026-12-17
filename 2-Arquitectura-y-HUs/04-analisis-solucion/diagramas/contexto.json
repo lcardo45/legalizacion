@@ -1,0 +1,160 @@
+{
+  "titulo": "Diagrama de contexto",
+  "subtitulo": "Liquidador y Legalización de Caja - Cali — Servicios · quién usa la solución y con qué conversa",
+  "direccion": "LR",
+  "grupos": [
+    {
+      "id": "actores",
+      "titulo": "Actores",
+      "nodos": [
+        {
+          "id": "aux",
+          "texto": "Conductor (auxiliar de distribución)",
+          "detalle": "Teléfono del vehículo · cuenta corporativa del vehículo",
+          "icono": "persona"
+        },
+        {
+          "id": "aud",
+          "texto": "Auditor de control",
+          "detalle": "Grupo de auditores",
+          "icono": "grupo"
+        },
+        {
+          "id": "inf",
+          "texto": "Auxiliar de información",
+          "detalle": "Grupo de consulta e impresión",
+          "icono": "grupo"
+        },
+        {
+          "id": "coo",
+          "texto": "Coordinador / jefe",
+          "detalle": "Grupo del tablero",
+          "icono": "grupo"
+        },
+        {
+          "id": "adm",
+          "texto": "Administrador del personal",
+          "detalle": "Grupo de administración",
+          "icono": "persona"
+        },
+        {
+          "id": "caja",
+          "texto": "Caja y Cartera",
+          "detalle": "Sin acceso · formato impreso",
+          "icono": "persona"
+        }
+      ]
+    },
+    {
+      "id": "solucion",
+      "titulo": "Solución",
+      "nodos": [
+        {
+          "id": "sol",
+          "texto": "Legalización de Caja Cali",
+          "detalle": "Sol - SRV - Liquidador y Legalización · Power Platform",
+          "icono": "power-apps",
+          "destacado": true
+        }
+      ]
+    },
+    {
+      "id": "m365",
+      "titulo": "Microsoft 365",
+      "nodos": [
+        {
+          "id": "sp",
+          "texto": "SharePoint Online",
+          "detalle": "Sitio regional sur · 6 listas",
+          "icono": "sharepoint"
+        },
+        {
+          "id": "outlook",
+          "texto": "Outlook",
+          "detalle": "Avisos a grupos",
+          "icono": "outlook"
+        },
+        {
+          "id": "od",
+          "texto": "OneDrive",
+          "detalle": "Conversión HTML a PDF",
+          "icono": "onedrive"
+        },
+        {
+          "id": "entra",
+          "texto": "Microsoft Entra ID",
+          "detalle": "Identidad y grupos",
+          "icono": "entra-id"
+        }
+      ]
+    }
+  ],
+  "conexiones": [
+    {
+      "de": "aux",
+      "a": "sol",
+      "texto": "registra en la app de captura"
+    },
+    {
+      "de": "aud",
+      "a": "sol",
+      "texto": "revisa y dictamina"
+    },
+    {
+      "de": "inf",
+      "a": "sol",
+      "texto": "consulta e imprime"
+    },
+    {
+      "de": "coo",
+      "a": "sol",
+      "texto": "ve el tablero"
+    },
+    {
+      "de": "adm",
+      "a": "sp",
+      "texto": "edita auxiliares"
+    },
+    {
+      "de": "inf",
+      "a": "caja",
+      "texto": "entrega formato",
+      "estilo": "punteada"
+    },
+    {
+      "de": "sol",
+      "a": "sp",
+      "texto": "lee / escribe"
+    },
+    {
+      "de": "sol",
+      "a": "outlook",
+      "texto": "notifica"
+    },
+    {
+      "de": "sol",
+      "a": "od",
+      "texto": "convierte PDF"
+    },
+    {
+      "de": "sol",
+      "a": "entra",
+      "texto": "autentica",
+      "estilo": "secundaria"
+    }
+  ],
+  "leyenda": [
+    {
+      "estilo": "solida",
+      "texto": "Síncrono"
+    },
+    {
+      "estilo": "punteada",
+      "texto": "Por evento / fuera del sistema"
+    },
+    {
+      "estilo": "secundaria",
+      "texto": "Autenticación"
+    }
+  ]
+}

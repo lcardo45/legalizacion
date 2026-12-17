@@ -1,0 +1,1044 @@
+{
+  "version": 4,
+  "fecha": "2026-11-30",
+  "estado": "Propuesta para C1-ARQ (no aprobada)",
+  "unidad": "SRV",
+  "sitio": "Variable nut_SRV_SitioUrl (sitio DEV en config/DEV.json › sitio_sharepoint_dev; sitio del tablero de informes diarios de la regional sur)",
+  "nota": "6 listas = 3 propias (legalizaciones, legalizacion-lineas, auxiliares) + 3 reutilizadas del sitio regional (rutas, clientes, causales). Las reutilizadas se declaran solo con las columnas que esta solución lee y con existente_en_sitio = true: no se crean ni se modifican sin acuerdo con su dueño (aprovisionar con -Listas legalizaciones,legalizacion-lineas,auxiliares). Las 13 entidades del Modelo físico v1.2 se consolidan en cabecera + líneas (D-04). La bitácora de auditoría y los envíos rechazados viven en legalizacion-lineas con TipoLinea = EVENTO (D-05). Escritura solo por flujos con la cuenta de servicio (D-07). Sesión 2 (2026-11-24): la captura pasa a una app de lienzo con cuenta corporativa por vehículo; cada legalización guarda la cuenta del vehículo (CuentaVehiculo, tomada de la identidad de la invocación) y el conductor elegido de Auxiliares (Auxiliar, CedulaAuxiliar, NombreConductor). Se mantienen 6 listas (D-19, D-20). Sesión 3 (2026-11-25): alcance nacional (D-22): columna Ciudad (Bogotá, Medellín, Pereira, Cartagena, Barranquilla, Cali; indexada) en Legalizaciones, Legalizacion Lineas y Auxiliares, y en Rutas por acuerdo con su dueño; una carpeta por ciudad en las 3 listas propias con permisos de los grupos de esa ciudad (nut_SRV_GruposPorCiudad); la ciudad del registro la toma el flujo del grupo de vehículos de la cuenta. Comprobantes de pago (D-23) como adjuntos de la línea de consignación o pago, con ComprobanteAdjunto, EstadoComprobante y ObservacionComprobante. Siguen 6 listas. Versión 4 (2026-11-30, propuesta D-25): se agrega la lista PROPIA «Manifiestos» con la precarga diaria desde Celuweb (manifiesto, placa y valores de contado y crédito) y la columna OrigenManifiesto en Legalizaciones. Quedan 7 listas (4 propias + 3 reutilizadas): supera la regla A9 de 6; se justifica en D-25. D-27 (2026-12-01): cuenta genérica temporal; se agrega Placa en Legalizaciones y los comprobantes se nombran <manifiesto>_<placa>_<cédula>_<tipo>_<fila>.",
+  "listas": [
+    {
+      "clave": "rutas",
+      "titulo": "LST - Servicios - Rutas",
+      "descripcion": "REUTILIZADA del sitio regional (otra iniciativa): catálogo de rutas autorizadas. Solo lectura desde esta solución; su dueño la administra. 82 elementos en DEV. Sesión 3 (D-22): para el alcance nacional necesita la columna Ciudad y las rutas de las seis ciudades (acuerdo pendiente con su dueño, RA-10).",
+      "variable_entorno": "nut_SRV_ListaRutas",
+      "existente_en_sitio": true,
+      "registros_estimados": 100,
+      "origen_google": "Configuracion columna D (rutas autorizadas)",
+      "titulo_columna_title": "Nombre de la ruta",
+      "columnas": [
+        {
+          "interno": "CodigoOperacion",
+          "titulo": "Código de operación",
+          "tipo": "Text",
+          "requerida": true,
+          "descripcion": "Filtra las rutas de la operación del piloto (nut_SRV_OperacionPiloto)"
+        },
+        {
+          "interno": "Activa",
+          "titulo": "Activa",
+          "tipo": "Boolean"
+        },
+        {
+          "interno": "Ciudad",
+          "titulo": "Ciudad",
+          "tipo": "Choice",
+          "opciones": [
+            "Bogotá",
+            "Medellín",
+            "Pereira",
+            "Cartagena",
+            "Barranquilla",
+            "Cali"
+          ],
+          "descripcion": "POR ACORDAR con el dueño de la lista (D-22): ciudad de la ruta para el alcance nacional. Si no se acuerda, Rutas pasa a lista propia de la solución (siguen 6 listas)"
+        }
+      ]
+    },
+    {
+      "clave": "clientes",
+      "titulo": "LST - Servicios - Clientes",
+      "descripcion": "REUTILIZADA del sitio regional: catálogo de clientes (razón social y código). Solo lectura desde esta solución. Hoy 12 elementos frente a ~1.300 del origen: la carga se acuerda con su dueño (HU-13). Sesión 3 (D-22): la columna Ciudad ya existe; la carga de clientes de las seis ciudades se acuerda con su dueño.",
+      "variable_entorno": "nut_SRV_ListaClientes",
+      "existente_en_sitio": true,
+      "registros_estimados": 1300,
+      "origen_google": "Configuracion columnas H (código) e I (nombre)",
+      "titulo_columna_title": "Razón social",
+      "columnas": [
+        {
+          "interno": "CodigoCliente",
+          "titulo": "Código de cliente",
+          "tipo": "Text",
+          "requerida": true
+        },
+        {
+          "interno": "Ciudad",
+          "titulo": "Ciudad",
+          "tipo": "Text"
+        },
+        {
+          "interno": "Activo",
+          "titulo": "Activo",
+          "tipo": "Boolean"
+        }
+      ]
+    },
+    {
+      "clave": "causales",
+      "titulo": "LST - Servicios - Causales",
+      "descripcion": "REUTILIZADA del sitio regional: motivos de rechazo del dictamen con TipoCausal = «Legalización». La opción «Legalización» no existe hoy: agregarla requiere acuerdo con el dueño de la lista (pendiente). Solo lectura desde esta solución.",
+      "variable_entorno": "nut_SRV_ListaCausales",
+      "existente_en_sitio": true,
+      "registros_estimados": 50,
+      "origen_google": "No existe en el origen (nuevo en la versión 1)",
+      "titulo_columna_title": "Causal",
+      "columnas": [
+        {
+          "interno": "TipoCausal",
+          "titulo": "Tipo de causal",
+          "tipo": "Choice",
+          "opciones": [
+            "Legalización"
+          ],
+          "descripcion": "Solo se lista la opción que usa esta solución; las demás opciones existentes no se tocan"
+        },
+        {
+          "interno": "Definicion",
+          "titulo": "Definición",
+          "tipo": "Note"
+        },
+        {
+          "interno": "Activa",
+          "titulo": "Activa",
+          "tipo": "Boolean"
+        }
+      ]
+    },
+    {
+      "clave": "manifiestos",
+      "titulo": "LST - Servicios - Manifiestos",
+      "descripcion": "PROPIA (propuesta D-25). Precarga diaria de manifiestos desde Celuweb (servicio service_effectiveness_deliverer, ventana de 24 h). La escribe solo el proceso de carga; la app de captura la lee para precargar los valores del manifiesto y el flujo común la usa para validar. Title = número de manifiesto (number_travel_main).",
+      "variable_entorno": "nut_SRV_ListaManifiestos",
+      "registros_estimados": 30000,
+      "origen_google": "No existe en el origen (nuevo, integración Celuweb)",
+      "titulo_columna_title": "Manifiesto",
+      "columnas": [
+        {
+          "interno": "Placa",
+          "titulo": "Placa",
+          "tipo": "Text",
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "user_code de Celuweb (placa del vehículo)"
+        },
+        {
+          "interno": "Entregador",
+          "titulo": "Entregador",
+          "tipo": "Text",
+          "descripcion": "deliverer de Celuweb"
+        },
+        {
+          "interno": "Ciudad",
+          "titulo": "Ciudad",
+          "tipo": "Choice",
+          "opciones": [
+            "Bogotá",
+            "Medellín",
+            "Pereira",
+            "Cartagena",
+            "Barranquilla",
+            "Cali"
+          ],
+          "indexada": true,
+          "descripcion": "Se resuelve con la placa en LST - Servicios - Vehiculos del sitio regional"
+        },
+        {
+          "interno": "FechaCarga",
+          "titulo": "Fecha de carga",
+          "tipo": "DateTime",
+          "requerida": true,
+          "indexada": true
+        },
+        {
+          "interno": "ValorContado",
+          "titulo": "Valor factura contado",
+          "tipo": "Currency",
+          "descripcion": "total_cash_invoice. POR CONFIRMAR con el dueño del proceso si equivale al valor de manifiesto de contado"
+        },
+        {
+          "interno": "ValorCredito",
+          "titulo": "Valor factura crédito",
+          "tipo": "Currency",
+          "descripcion": "total_credit_invoice"
+        },
+        {
+          "interno": "ValorRecogidas",
+          "titulo": "Valor recogidas",
+          "tipo": "Currency",
+          "descripcion": "total_return"
+        },
+        {
+          "interno": "ValorCobros",
+          "titulo": "Valor cobros",
+          "tipo": "Currency",
+          "descripcion": "total_scheduled_account"
+        },
+        {
+          "interno": "ValorCobrosNoProgramados",
+          "titulo": "Valor cobros no programados",
+          "tipo": "Currency",
+          "descripcion": "total_not_scheduled_account"
+        },
+        {
+          "interno": "Figura",
+          "titulo": "Figura Celuweb",
+          "tipo": "Choice",
+          "opciones": [
+            "deliverers",
+            "meals_deliverers",
+            "zenu_deliverers"
+          ],
+          "descripcion": "Parámetro service de la API"
+        },
+        {
+          "interno": "Legalizado",
+          "titulo": "Legalizado",
+          "tipo": "Boolean",
+          "defecto": "0",
+          "indexada": true,
+          "descripcion": "Lo marca el flujo común al registrar la versión 1"
+        }
+      ],
+      "vistas": [
+        {
+          "nombre": "Pendientes de legalizar",
+          "campos": [
+            "Title",
+            "Placa",
+            "Ciudad",
+            "FechaCarga",
+            "ValorContado",
+            "ValorCredito"
+          ],
+          "caml": "<Where><Eq><FieldRef Name='Legalizado'/><Value Type='Boolean'>0</Value></Eq></Where><OrderBy><FieldRef Name='FechaCarga' Ascending='FALSE'/></OrderBy>",
+          "predeterminada": true
+        }
+      ]
+    },
+    {
+      "clave": "auxiliares",
+      "titulo": "LST - Servicios - Auxiliares",
+      "descripcion": "PROPIA. Personal activo de auxiliares de distribución (solo ellos; los auditores son un grupo aparte). La edita el administrador del personal desde la vista de la lista. Baja lógica (Activo = No). Datos personales (documento y nombre): acceso mínimo por grupo; sintéticos en DEV. También es el catálogo de conductores: el grupo de vehículos lee solo los activos (nombre y documento) para el selector de la app de captura (HU-01, CA-12.8). Sesión 3 (D-22): una carpeta por ciudad; el administrador del personal de cada ciudad solo edita su carpeta.",
+      "variable_entorno": "nut_SRV_ListaAuxiliares",
+      "registros_estimados": 150,
+      "origen_google": "Configuracion columnas A (cédula) y B (nombre)",
+      "titulo_columna_title": "Nombre",
+      "columnas": [
+        {
+          "interno": "Documento",
+          "titulo": "Documento",
+          "tipo": "Text",
+          "requerida": true,
+          "unica": true,
+          "descripcion": "Número de documento, solo dígitos (validación de columna: entero sin signos; ver D-13). Dato personal: sintético en DEV"
+        },
+        {
+          "interno": "TipoDocumento",
+          "titulo": "Tipo de documento",
+          "tipo": "Choice",
+          "opciones": [
+            "CC",
+            "CE",
+            "PPT",
+            "PAS"
+          ],
+          "defecto": "CC",
+          "descripcion": "Por confirmar (H-12): si solo se usan cédulas, queda fija en CC"
+        },
+        {
+          "interno": "Cargo",
+          "titulo": "Cargo",
+          "tipo": "Text"
+        },
+        {
+          "interno": "Ciudad",
+          "titulo": "Ciudad",
+          "tipo": "Choice",
+          "opciones": [
+            "Bogotá",
+            "Medellín",
+            "Pereira",
+            "Cartagena",
+            "Barranquilla",
+            "Cali"
+          ],
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Ciudad donde trabaja el auxiliar (D-22). Filtra el selector de conductores de la app de captura por la ciudad del vehículo; el flujo común rechaza un conductor de otra ciudad"
+        },
+        {
+          "interno": "Operacion",
+          "titulo": "Operación",
+          "tipo": "Text",
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Código de operación (mismo valor que Rutas.CodigoOperacion)"
+        },
+        {
+          "interno": "Empleador",
+          "titulo": "Empleador",
+          "tipo": "Text",
+          "requerida": true
+        },
+        {
+          "interno": "Activo",
+          "titulo": "Activo",
+          "tipo": "Boolean",
+          "defecto": "1",
+          "indexada": true
+        },
+        {
+          "interno": "UsuarioAuditorVinculado",
+          "titulo": "Usuario auditor vinculado",
+          "tipo": "User",
+          "descripcion": "Opcional (CA-12.7): si la persona también es auditor, el flujo de dictamen le impide dictaminar sus propias cédulas"
+        }
+      ],
+      "vistas": [
+        {
+          "nombre": "Activos",
+          "campos": [
+            "Title",
+            "Documento",
+            "Ciudad",
+            "Operacion",
+            "Empleador",
+            "Activo"
+          ],
+          "caml": "<Where><Eq><FieldRef Name='Activo'/><Value Type='Boolean'>1</Value></Eq></Where>",
+          "predeterminada": true
+        }
+      ]
+    },
+    {
+      "clave": "legalizaciones",
+      "titulo": "LST - Servicios - Legalizaciones",
+      "descripcion": "PROPIA. Cabecera de cada versión de legalización (una fila por envío válido): balances de contado y crédito, estado, dictamen, versionamiento, marcas y trazabilidad de origen. Title = LegalizacionId único. Datos financieros y personales (cédula): acceso por grupo; sintéticos en DEV. Escribe solo el flujo común y el de dictamen. Sesión 3 (D-22): cada legalización se guarda en la carpeta de su ciudad; los grupos de la ciudad leen solo esa carpeta.",
+      "variable_entorno": "nut_SRV_ListaLegalizaciones",
+      "registros_estimados": 12000,
+      "origen_google": "Legalización Cali › Historial_Legalizaciones (22 columnas; 3.782 filas desde 07/2026) + reglas de cálculo de index.html",
+      "titulo_columna_title": "Id de legalización",
+      "columnas": [
+        {
+          "interno": "IdOrigen",
+          "titulo": "Id de origen",
+          "tipo": "Text",
+          "requerida": true,
+          "unica": true,
+          "descripcion": "Identificador del envío: GUID generado por la app de captura, ID Registro de Google (migración) o id de la prueba de contrato. Evita duplicar en reproceso"
+        },
+        {
+          "interno": "Manifiesto",
+          "titulo": "Manifiesto",
+          "tipo": "Text",
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Entero de exactamente 9 dígitos (validado por el flujo). No es único: hay una fila por versión"
+        },
+        {
+          "interno": "Placa",
+          "titulo": "Placa",
+          "tipo": "Text",
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Placa del vehículo: de Celuweb (manifiesto precargado) o digitada si no hay precarga (D-27). Con el manifiesto y la cédula liga la legalización y sus comprobantes"
+        },
+        {
+          "interno": "Version",
+          "titulo": "Versión",
+          "tipo": "Number",
+          "requerida": true,
+          "defecto": "1"
+        },
+        {
+          "interno": "RegistroOrigen",
+          "titulo": "Registro origen",
+          "tipo": "Text",
+          "indexada": true,
+          "descripcion": "LegalizacionId de la versión 1 del manifiesto"
+        },
+        {
+          "interno": "RegistroAnterior",
+          "titulo": "Registro anterior",
+          "tipo": "Text",
+          "descripcion": "LegalizacionId de la versión inmediatamente anterior"
+        },
+        {
+          "interno": "Vigente",
+          "titulo": "Vigente",
+          "tipo": "Boolean",
+          "defecto": "1",
+          "indexada": true,
+          "descripcion": "Exactamente una versión vigente por manifiesto (RN-11)"
+        },
+        {
+          "interno": "PosibleDuplicado",
+          "titulo": "Posible duplicado",
+          "tipo": "Boolean",
+          "defecto": "0",
+          "indexada": true
+        },
+        {
+          "interno": "Ciudad",
+          "titulo": "Ciudad",
+          "tipo": "Choice",
+          "opciones": [
+            "Bogotá",
+            "Medellín",
+            "Pereira",
+            "Cartagena",
+            "Barranquilla",
+            "Cali"
+          ],
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Ciudad del registro, tomada por el flujo común del grupo de vehículos de la cuenta que envió (no de la app); debe coincidir con la del conductor y la ruta (D-22, CA-02.10)"
+        },
+        {
+          "interno": "Operacion",
+          "titulo": "Operación",
+          "tipo": "Text",
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Código de operación tomado de nut_SRV_OperacionPiloto (no lookup, para no superar 6 listas)"
+        },
+        {
+          "interno": "FechaOperacion",
+          "titulo": "Fecha de operación",
+          "tipo": "DateTime",
+          "requerida": true,
+          "indexada": true
+        },
+        {
+          "interno": "FechaRegistro",
+          "titulo": "Fecha de registro",
+          "tipo": "DateTime",
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Fecha y hora de recepción del envío (o la del origen en la migración); base del tiempo de validación (RN-10)"
+        },
+        {
+          "interno": "CedulaAuxiliar",
+          "titulo": "Cédula del auxiliar",
+          "tipo": "Text",
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Cédula del conductor elegido en la app (dato personal). Se conserva aunque el auxiliar se dé de baja"
+        },
+        {
+          "interno": "Auxiliar",
+          "titulo": "Auxiliar",
+          "tipo": "Lookup",
+          "lista": "auxiliares",
+          "campo": "Title",
+          "indexada": true,
+          "descripcion": "Conductor elegido de la lista de auxiliares activos en la app de captura"
+        },
+        {
+          "interno": "NombreConductor",
+          "titulo": "Nombre del conductor",
+          "tipo": "Text",
+          "requerida": true,
+          "descripcion": "Nombre del conductor elegido, copiado al registrar para que el formato impreso («Aux. Distri.») no cambie si se edita Auxiliares. Dato personal"
+        },
+        {
+          "interno": "CuentaVehiculo",
+          "titulo": "Cuenta que registró",
+          "tipo": "User",
+          "indexada": true,
+          "descripcion": "Cuenta corporativa que invocó el flujo (tomada de la identidad, no de la app). Con D-27 es una cuenta genérica temporal (nacional o por ciudad): NO identifica al conductor; la identidad del conductor es la cédula elegida más la placa y el manifiesto. Vacía en la migración"
+        },
+        {
+          "interno": "Ruta",
+          "titulo": "Ruta",
+          "tipo": "Lookup",
+          "lista": "rutas",
+          "campo": "Title",
+          "indexada": true
+        },
+        {
+          "interno": "RutaCapturada",
+          "titulo": "Ruta capturada",
+          "tipo": "Text",
+          "descripcion": "Texto recibido del canal o del histórico, por trazabilidad"
+        },
+        {
+          "interno": "TipoRuta",
+          "titulo": "Tipo de ruta",
+          "tipo": "Choice",
+          "opciones": [
+            "CONTADO",
+            "CREDITO"
+          ],
+          "requerida": true,
+          "indexada": true
+        },
+        {
+          "interno": "TieneCreditoMixto",
+          "titulo": "Tiene crédito mixto",
+          "tipo": "Boolean",
+          "defecto": "0",
+          "descripcion": "Solo aplica a CONTADO (RN-002)"
+        },
+        {
+          "interno": "ValorManifiestoContado",
+          "titulo": "Valor manifiesto contado",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "ValorManifiestoCredito",
+          "titulo": "Valor manifiesto crédito",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "OrigenManifiesto",
+          "titulo": "Origen del manifiesto",
+          "tipo": "Choice",
+          "opciones": [
+            "CELUWEB",
+            "MANUAL"
+          ],
+          "defecto": "MANUAL",
+          "indexada": true,
+          "descripcion": "CELUWEB si el manifiesto estaba precargado y los valores coinciden; MANUAL si el conductor los digitó (D-25)"
+        },
+        {
+          "interno": "Control10M",
+          "titulo": "Recaudo en efectivo ≥ umbral",
+          "tipo": "Choice",
+          "opciones": [
+            "SI",
+            "NO",
+            "NO_APLICA"
+          ],
+          "defecto": "NO_APLICA",
+          "descripcion": "Umbral en nut_SRV_UmbralControlEfectivoCOP; informativo, no modifica balances"
+        },
+        {
+          "interno": "ObservacionesLegalizacion",
+          "titulo": "Observaciones del auxiliar",
+          "tipo": "Note"
+        },
+        {
+          "interno": "TotalLegalizadoContado",
+          "titulo": "Total legalizado contado",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "DiferenciaContado",
+          "titulo": "Diferencia contado",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "ResultadoContado",
+          "titulo": "Resultado contado",
+          "tipo": "Choice",
+          "opciones": [
+            "CUADRADO",
+            "SOBRA",
+            "FALTA",
+            "NO_APLICA"
+          ],
+          "defecto": "NO_APLICA"
+        },
+        {
+          "interno": "TotalLegalizadoCredito",
+          "titulo": "Total legalizado crédito",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "DiferenciaCredito",
+          "titulo": "Diferencia crédito",
+          "tipo": "Currency"
+        },
+        {
+          "interno": "ResultadoCredito",
+          "titulo": "Resultado crédito",
+          "tipo": "Choice",
+          "opciones": [
+            "CUADRADO",
+            "SOBRA",
+            "FALTA",
+            "NO_APLICA"
+          ],
+          "defecto": "NO_APLICA"
+        },
+        {
+          "interno": "FueraTolerancia",
+          "titulo": "Fuera de tolerancia",
+          "tipo": "Boolean",
+          "defecto": "0",
+          "indexada": true,
+          "descripcion": "Algún balance fuera de ±nut_SRV_ToleranciaCOP (S-04)"
+        },
+        {
+          "interno": "Estado",
+          "titulo": "Estado",
+          "tipo": "Choice",
+          "opciones": [
+            "PENDIENTE",
+            "APROBADO",
+            "RECHAZADO"
+          ],
+          "defecto": "PENDIENTE",
+          "requerida": true,
+          "indexada": true,
+          "formato": "estado-chip.json"
+        },
+        {
+          "interno": "Auditor",
+          "titulo": "Auditor",
+          "tipo": "User",
+          "indexada": true
+        },
+        {
+          "interno": "FechaValidacion",
+          "titulo": "Fecha de validación",
+          "tipo": "DateTime"
+        },
+        {
+          "interno": "MotivoRechazo",
+          "titulo": "Motivo de rechazo",
+          "tipo": "Lookup",
+          "lista": "causales",
+          "campo": "Title"
+        },
+        {
+          "interno": "ComentarioAuditor",
+          "titulo": "Comentario del auditor",
+          "tipo": "Note",
+          "descripcion": "Opcional al aprobar, obligatorio al rechazar (RN-012)"
+        },
+        {
+          "interno": "ConfirmacionIdentidad",
+          "titulo": "Confirmó identidad y soportes",
+          "tipo": "Boolean",
+          "defecto": "0",
+          "descripcion": "Casilla obligatoria para autorizar: «Confirmo la identidad del conductor y los soportes físicos» (CA-08.2)"
+        },
+        {
+          "interno": "Canal",
+          "titulo": "Canal",
+          "tipo": "Choice",
+          "opciones": [
+            "APP_CAPTURA",
+            "MIGRACION",
+            "CONTINGENCIA",
+            "PRUEBA_CONTRATO"
+          ],
+          "requerida": true,
+          "descripcion": "APP_CAPTURA reemplaza a FORMS_V1 (sesión 2)"
+        },
+        {
+          "interno": "VersionContrato",
+          "titulo": "Versión del contrato",
+          "tipo": "Text",
+          "descripcion": "Versión del contrato de datos con que llegó el envío (RNF-16)"
+        },
+        {
+          "interno": "ResultadoValidacion",
+          "titulo": "Resultado de validación",
+          "tipo": "Choice",
+          "opciones": [
+            "VALIDADO",
+            "MIGRADO",
+            "RECONSTRUIDO"
+          ],
+          "defecto": "VALIDADO"
+        },
+        {
+          "interno": "Reconstruido",
+          "titulo": "Reconstruido",
+          "tipo": "Boolean",
+          "defecto": "0",
+          "descripcion": "Migración: detalle reconstruido desde columnas H–Q o con valores de relleno (HU-14)"
+        },
+        {
+          "interno": "FechaMigracion",
+          "titulo": "Fecha de migración",
+          "tipo": "DateTime"
+        }
+      ],
+      "vistas": [
+        {
+          "nombre": "Bandeja pendientes",
+          "campos": [
+            "Title",
+            "Manifiesto",
+            "Version",
+            "FechaOperacion",
+            "Ruta",
+            "Auxiliar",
+            "TipoRuta",
+            "DiferenciaContado",
+            "DiferenciaCredito",
+            "FueraTolerancia",
+            "Control10M"
+          ],
+          "caml": "<Where><And><Eq><FieldRef Name='Estado'/><Value Type='Choice'>PENDIENTE</Value></Eq><Eq><FieldRef Name='Vigente'/><Value Type='Boolean'>1</Value></Eq></And></Where><OrderBy><FieldRef Name='FechaRegistro' Ascending='TRUE'/></OrderBy>",
+          "predeterminada": true
+        },
+        {
+          "nombre": "Fuera de tolerancia",
+          "campos": [
+            "Title",
+            "Manifiesto",
+            "Version",
+            "FechaOperacion",
+            "DiferenciaContado",
+            "DiferenciaCredito",
+            "Estado"
+          ],
+          "caml": "<Where><And><Eq><FieldRef Name='FueraTolerancia'/><Value Type='Boolean'>1</Value></Eq><Eq><FieldRef Name='Estado'/><Value Type='Choice'>PENDIENTE</Value></Eq></And></Where>",
+          "predeterminada": false
+        },
+        {
+          "nombre": "Posibles duplicados",
+          "campos": [
+            "Title",
+            "Manifiesto",
+            "Version",
+            "FechaRegistro",
+            "Estado",
+            "Vigente"
+          ],
+          "caml": "<Where><And><Eq><FieldRef Name='PosibleDuplicado'/><Value Type='Boolean'>1</Value></Eq><Eq><FieldRef Name='Estado'/><Value Type='Choice'>PENDIENTE</Value></Eq></And></Where>",
+          "predeterminada": false
+        }
+      ]
+    },
+    {
+      "clave": "legalizacion-lineas",
+      "titulo": "LST - Servicios - Legalizacion Lineas",
+      "descripcion": "PROPIA. Una fila por detalle de la legalización (los 12 detalles del Modelo físico v1.2, distinguidos por TipoLinea y AfectaBalance) y, con TipoLinea = EVENTO, la bitácora de auditoría y los envíos rechazados por validación (sin Legalizacion asociada). Solo lectura para usuarios finales; escriben los flujos. Sesión 3: carpeta por ciudad (D-22); los comprobantes de pago son datos adjuntos del elemento de la línea de consignación o pago (adjuntos habilitados, valor por omisión de la lista; D-23).",
+      "variable_entorno": "nut_SRV_ListaLegalizacionLineas",
+      "registros_estimados": 160000,
+      "origen_google": "JSON Detalle (columna V) de Historial_Legalizaciones y respaldo en columnas H–Q; bitácora nueva (no existía)",
+      "titulo_columna_title": "Descripción",
+      "columnas": [
+        {
+          "interno": "IdOrigen",
+          "titulo": "Id de origen",
+          "tipo": "Text",
+          "requerida": true,
+          "unica": true,
+          "descripcion": "<IdOrigen del envío>-<TipoLinea>-<fila> o -E<n> para eventos: reproceso sin duplicar"
+        },
+        {
+          "interno": "Legalizacion",
+          "titulo": "Legalización",
+          "tipo": "Lookup",
+          "lista": "legalizaciones",
+          "campo": "Title",
+          "indexada": true,
+          "descripcion": "Vacía solo en eventos de envíos rechazados por validación (no existe LegalizacionId)"
+        },
+        {
+          "interno": "Manifiesto",
+          "titulo": "Manifiesto",
+          "tipo": "Text",
+          "indexada": true,
+          "descripcion": "Copia para consultar eventos de envíos rechazados por manifiesto"
+        },
+        {
+          "interno": "Ciudad",
+          "titulo": "Ciudad",
+          "tipo": "Choice",
+          "opciones": [
+            "Bogotá",
+            "Medellín",
+            "Pereira",
+            "Cartagena",
+            "Barranquilla",
+            "Cali"
+          ],
+          "requerida": true,
+          "indexada": true,
+          "descripcion": "Ciudad de la legalización (la copia el flujo en cada línea y evento) para filtrar la bitácora y los envíos rechazados por ciudad (D-22)"
+        },
+        {
+          "interno": "TipoLinea",
+          "titulo": "Tipo de detalle",
+          "tipo": "Choice",
+          "opciones": [
+            "EFECTIVO",
+            "DEVOLUCION",
+            "CONSIGNACION",
+            "RETENCION",
+            "NOTA_CREDITO",
+            "DESASIGNADO",
+            "FALTANTE_SK",
+            "SOBRANTE_DINERO",
+            "DOC_CONTADO_ESPECIAL",
+            "CONTROL_10M",
+            "CREDITO",
+            "SOBRANTE_MERCANCIA",
+            "EVENTO"
+          ],
+          "requerida": true,
+          "indexada": true
+        },
+        {
+          "interno": "Componente",
+          "titulo": "Componente",
+          "tipo": "Choice",
+          "opciones": [
+            "CONTADO",
+            "CREDITO",
+            "TRANSVERSAL",
+            "AUDITORIA"
+          ],
+          "requerida": true
+        },
+        {
+          "interno": "AfectaBalance",
+          "titulo": "Afecta balance",
+          "tipo": "Choice",
+          "opciones": [
+            "SUMA",
+            "RESTA",
+            "NO"
+          ],
+          "requerida": true,
+          "descripcion": "SUMA o RESTA al balance de su componente; NO para informativos (dev. crédito mala, faltante crédito, control 10M, sobrante de mercancía, eventos)"
+        },
+        {
+          "interno": "NumeroFila",
+          "titulo": "Número de fila",
+          "tipo": "Number"
+        },
+        {
+          "interno": "TipoComponenteCredito",
+          "titulo": "Tipo de componente crédito",
+          "tipo": "Choice",
+          "opciones": [
+            "CREDITO_SOPORTADO",
+            "DEVOLUCION_CREDITO_MALA",
+            "DEVOLUCION_CREDITO_BUENA",
+            "DESASIGNADO_CREDITO",
+            "FALTANTE_CREDITO"
+          ]
+        },
+        {
+          "interno": "TipoDenominacion",
+          "titulo": "Tipo de denominación",
+          "tipo": "Choice",
+          "opciones": [
+            "BILLETE",
+            "MONEDA"
+          ]
+        },
+        {
+          "interno": "Denominacion",
+          "titulo": "Denominación",
+          "tipo": "Number"
+        },
+        {
+          "interno": "Cantidad",
+          "titulo": "Cantidad",
+          "tipo": "Number",
+          "descripcion": "Entera; efectivo y sobrante de mercancía"
+        },
+        {
+          "interno": "CodigoCliente",
+          "titulo": "Código de cliente",
+          "tipo": "Text",
+          "indexada": true
+        },
+        {
+          "interno": "NombreCliente",
+          "titulo": "Nombre del cliente",
+          "tipo": "Text",
+          "descripcion": "Obligatorio en el control 10M (RN-008)"
+        },
+        {
+          "interno": "EstadoMercancia",
+          "titulo": "Estado de la mercancía",
+          "tipo": "Choice",
+          "opciones": [
+            "BUENO",
+            "MAL"
+          ]
+        },
+        {
+          "interno": "TipoConsignacion",
+          "titulo": "Tipo de consignación",
+          "tipo": "Choice",
+          "opciones": [
+            "POR_CONFIRMAR"
+          ],
+          "descripcion": "Catálogo de Configuracion columna F (valores por confirmar, HU-13). Lo mantiene el dueño en la configuración de la columna; el flujo lee las opciones vigentes y valida contra ellas (D-13)"
+        },
+        {
+          "interno": "Factura",
+          "titulo": "Factura",
+          "tipo": "Text"
+        },
+        {
+          "interno": "NumeroSK",
+          "titulo": "Número SK",
+          "tipo": "Text"
+        },
+        {
+          "interno": "Referencia",
+          "titulo": "Referencia",
+          "tipo": "Text",
+          "descripcion": "Sobrante de mercancía"
+        },
+        {
+          "interno": "Valor",
+          "titulo": "Valor",
+          "tipo": "Currency",
+          "descripcion": "Contado > 0; crédito ≥ 0; efectivo = denominación × cantidad (calculado por el flujo)"
+        },
+        {
+          "interno": "Observacion",
+          "titulo": "Observación",
+          "tipo": "Note"
+        },
+        {
+          "interno": "ComprobanteAdjunto",
+          "titulo": "Comprobante adjunto",
+          "tipo": "Boolean",
+          "defecto": "0",
+          "descripcion": "Sí cuando la línea de consignación o pago tiene su comprobante como dato adjunto del elemento (D-23, HU-18)"
+        },
+        {
+          "interno": "EstadoComprobante",
+          "titulo": "Estado del comprobante",
+          "tipo": "Choice",
+          "opciones": [
+            "PENDIENTE",
+            "VALIDO",
+            "NO_VALIDO"
+          ],
+          "descripcion": "Lo pone PENDIENTE el flujo común al adjuntar; VALIDO o NO_VALIDO lo escribe el flujo de dictamen (HU-19). Vacío si no hay comprobante"
+        },
+        {
+          "interno": "ObservacionComprobante",
+          "titulo": "Observación del comprobante",
+          "tipo": "Note",
+          "descripcion": "Obligatoria cuando el auditor marca el comprobante NO_VALIDO (CA-19.3)"
+        },
+        {
+          "interno": "Accion",
+          "titulo": "Acción",
+          "tipo": "Choice",
+          "opciones": [
+            "ENVIO_RECIBIDO",
+            "REGISTRO",
+            "NUEVA_VERSION",
+            "MARCA_DUPLICADO",
+            "CAMBIO_VIGENCIA",
+            "APROBACION",
+            "RECHAZO",
+            "DICTAMEN_DENEGADO",
+            "ENVIO_RECHAZADO_VALIDACION",
+            "ALERTA_ENVIOS_CEDULA",
+            "MIGRACION",
+            "ERROR_PROCESO",
+            "VALIDACION_COMPROBANTE"
+          ],
+          "indexada": true,
+          "descripcion": "Solo en TipoLinea = EVENTO (bitácora, RN-21)"
+        },
+        {
+          "interno": "FechaEvento",
+          "titulo": "Fecha del evento",
+          "tipo": "DateTime",
+          "indexada": true
+        },
+        {
+          "interno": "UsuarioAccion",
+          "titulo": "Usuario",
+          "tipo": "User",
+          "descripcion": "Usuario corporativo que actuó: la cuenta del vehículo en ENVIO_RECIBIDO y ENVIO_RECHAZADO_VALIDACION, o el auditor en el dictamen; vacío cuando actúa solo el flujo o la migración"
+        },
+        {
+          "interno": "Actor",
+          "titulo": "Actor",
+          "tipo": "Text",
+          "descripcion": "Flujo común, migración o conductor elegido (cédula enmascarada)"
+        },
+        {
+          "interno": "EstadoAnterior",
+          "titulo": "Estado anterior",
+          "tipo": "Text"
+        },
+        {
+          "interno": "EstadoNuevo",
+          "titulo": "Estado nuevo",
+          "tipo": "Text"
+        },
+        {
+          "interno": "VersionEvento",
+          "titulo": "Versión",
+          "tipo": "Number"
+        },
+        {
+          "interno": "IdOrigenEnvio",
+          "titulo": "Id del envío",
+          "tipo": "Text",
+          "indexada": true,
+          "descripcion": "Id del envío generado por la app de captura"
+        },
+        {
+          "interno": "CedulaEnvio",
+          "titulo": "Cédula del envío",
+          "tipo": "Text",
+          "indexada": true,
+          "descripcion": "Solo en ENVIO_RECIBIDO, para contar envíos por cédula y día (nut_SRV_MaxEnviosDiaCedula). Dato personal"
+        },
+        {
+          "interno": "MotivosValidacion",
+          "titulo": "Motivos",
+          "tipo": "Note",
+          "descripcion": "Errores de validación con tipo de detalle y número de fila (CA-03.8, CA-17.1)"
+        },
+        {
+          "interno": "Atendido",
+          "titulo": "Atendido",
+          "tipo": "Boolean",
+          "defecto": "0",
+          "indexada": true,
+          "descripcion": "Envío rechazado ya corregido por un reenvío válido (CA-17.4)"
+        },
+        {
+          "interno": "LegalizacionResultante",
+          "titulo": "Legalización resultante",
+          "tipo": "Text",
+          "descripcion": "LegalizacionId que atendió el envío rechazado"
+        }
+      ],
+      "vistas": [
+        {
+          "nombre": "Envíos rechazados por validación",
+          "campos": [
+            "Manifiesto",
+            "FechaEvento",
+            "MotivosValidacion",
+            "IdOrigenEnvio",
+            "Atendido"
+          ],
+          "caml": "<Where><Eq><FieldRef Name='Accion'/><Value Type='Choice'>ENVIO_RECHAZADO_VALIDACION</Value></Eq></Where><OrderBy><FieldRef Name='FechaEvento' Ascending='FALSE'/></OrderBy>",
+          "predeterminada": false
+        },
+        {
+          "nombre": "Bitácora últimos 30 días",
+          "campos": [
+            "Legalizacion",
+            "Manifiesto",
+            "Accion",
+            "FechaEvento",
+            "UsuarioAccion",
+            "Actor",
+            "EstadoAnterior",
+            "EstadoNuevo",
+            "VersionEvento"
+          ],
+          "caml": "<Where><And><Geq><FieldRef Name='FechaEvento'/><Value Type='DateTime'><Today OffsetDays='-30'/></Value></Geq><Eq><FieldRef Name='TipoLinea'/><Value Type='Choice'>EVENTO</Value></Eq></And></Where><OrderBy><FieldRef Name='FechaEvento' Ascending='FALSE'/></OrderBy>",
+          "predeterminada": false
+        }
+      ]
+    }
+  ]
+}

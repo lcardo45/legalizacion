@@ -1,0 +1,673 @@
+# Detalle por pestañas y tablas (HU-01: CA-01.3 a CA-01.6, CA-01.11; HU-18: CA-18.1 a CA-18.3, CA-18.5).
+# gblPestana / gblTabla eligen la sección; codFilas, defFilas y camposFilas (App.Formulas) dicen qué fila se pide.
+# Comprobante: AddMedia solo acepta imágenes (JPG o PNG); el PDF queda pendiente (DISENO-APP-CAPTURA.md).
+Screens:
+  scrDetalle:
+    Properties:
+      Fill: =nfTema.Superficie
+      OnVisible: |-
+        =If(
+            gblResetDetalle,
+            Reset(txtObservacionesDetalle);
+            Reset(drpControl10MDetalle);
+            Set(gblResetDetalle, false)
+        );
+        If(
+            IsBlank(LookUp(pestanas, n = gblPestana)) || !(("," & gblTabla & ",") in ("," & LookUp(pestanas, n = gblPestana, tablas) & ",")),
+            Set(gblPestana, First(pestanas).n);
+            Set(gblTabla, First(Split(First(pestanas).tablas, ",")).Value)
+        );
+        UpdateContext({locMensaje: "", locVerComprobante: false})
+    Children:
+      - cntRaizDetalle:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Superficie
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+            - cmpEncabezadoDetalle:
+                Control: CanvasComponent
+                ComponentName: cmpEncabezado
+                Properties:
+                  Height: =90
+                  Subtitulo: ="Manifiesto " & manifiesto & " · " & If(tipoRuta = "CREDITO", "Crédito exclusiva", hayMixto, "Contado con crédito", "Contado")
+                  Titulo: ="Detalle"
+                  Width: =Parent.Width
+            - galPestanasDetalle:
+                Control: Gallery
+                Variant: Horizontal
+                Properties:
+                  FillPortions: =0
+                  AccessibleLabel: ="Pestañas de la legalización"
+                  Height: =52
+                  Items: =pestanas
+                  TemplateSize: =180
+                Children:
+                  - btnPestanaDetalle:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Pestaña " & ThisItem.titulo
+                        Appearance: =If(ThisItem.n = gblPestana, ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: |-
+                          =Set(gblPestana, ThisItem.n);
+                          Set(gblTabla, First(Split(ThisItem.tablas, ",")).Value)
+                        Text: =ThisItem.titulo
+                        Width: =Parent.TemplateWidth - 8
+                        X: =4
+                        Y: =6
+            - galTablasDetalle:
+                Control: Gallery
+                Variant: Horizontal
+                Properties:
+                  FillPortions: =0
+                  AccessibleLabel: ="Tablas de la pestaña"
+                  Height: =If(CountRows(tablasDePestana) > 1, 48, 0)
+                  Items: =tablasDePestana
+                  TemplateSize: =200
+                  Visible: =CountRows(tablasDePestana) > 1
+                Children:
+                  - btnTablaDetalle:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Tabla " & ThisItem.titulo
+                        Appearance: =If(ThisItem.codTabla = gblTabla, ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =36
+                        OnSelect: =Set(gblTabla, ThisItem.codTabla)
+                        Text: =ThisItem.titulo
+                        Width: =Parent.TemplateWidth - 8
+                        X: =4
+                        Y: =6
+            - cntCuerpoDetalle:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =1
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =nfTema.Espacio2
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =nfTema.Espacio4
+                  PaddingLeft: =nfTema.Espacio3
+                  PaddingRight: =nfTema.Espacio3
+                  PaddingTop: =nfTema.Espacio2
+                Children:
+                  - lblAvisoDetalle:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =If(locTipoMensaje = "exito", nfTema.Primario, nfTema.Error)
+                        Fill: =If(locTipoMensaje = "exito", nfTema.ExitoFondo, nfTema.ErrorFondo)
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        PaddingBottom: =nfTema.Espacio2
+                        PaddingLeft: =nfTema.Espacio3
+                        PaddingRight: =nfTema.Espacio3
+                        PaddingTop: =nfTema.Espacio2
+                        Text: =locMensaje
+                        Visible: =!IsBlank(locMensaje)
+                  - lblTituloTablaDetalle:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.FuenteTitulos
+                        FontWeight: =FontWeight.Semibold
+                        Height: =32
+                        Size: =nfTema.TamLG
+                        Text: =LookUp(tablasDef, codTabla = gblTabla, titulo)
+                  # ── Efectivo: cantidad por denominación ──
+                  - galEfectivoDetalle:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        FillPortions: =0
+                        AccessibleLabel: ="Efectivo por denominación"
+                        Height: =CountRows(colEfectivo) * 52 + 4
+                        Items: =colEfectivo
+                        TemplateSize: =52
+                        Visible: =gblTabla = "@efectivo"
+                      Children:
+                        - lblDenominacionEfectivoDetalle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =nfTema.Texto
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              Text: =If(ThisItem.tipo = "BILLETE", "Billete ", "Moneda ") & pesos(ThisItem.den)
+                              Width: =Parent.TemplateWidth * 0.4
+                              X: =0
+                              Y: =4
+                        - txtCantidadEfectivoDetalle:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Cantidad de " & If(ThisItem.tipo = "BILLETE", "billetes", "monedas") & " de " & pesos(ThisItem.den)
+                              TriggerOutput: =TriggerOutput.FocusOut
+                              Font: =nfTema.Fuente
+                              Height: =40
+                              OnChange: |-
+                                =Patch(colEfectivo, ThisItem, {cantidad: Trim(Self.Text)})
+                              Placeholder: ="0"
+                              Default: =ThisItem.cantidad
+                              Width: =Parent.TemplateWidth * 0.25
+                              X: =Parent.TemplateWidth * 0.4
+                              Y: =6
+                        - lblSubtotalEfectivoDetalle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Align: =Align.Right
+                              Color: =nfTema.TextoSecundario
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              Text: =pesos(ThisItem.den * num(ThisItem.cantidad))
+                              Width: =Parent.TemplateWidth * 0.33
+                              X: =Parent.TemplateWidth * 0.67
+                              Y: =4
+                  - lblTotalesEfectivoDetalle:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =nfTema.Texto
+                        Fill: =nfTema.Fondo
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        PaddingLeft: =nfTema.Espacio3
+                        Text: ="Billetes " & pesos(totalBilletes) & " · Monedas " & pesos(totalMonedas) & " · Total " & pesos(totalBilletes + totalMonedas)
+                        Visible: =gblTabla = "@efectivo"
+                  # ── Recaudos > $10M ──
+                  - lblControl10MDetalle:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        Text: ="¿Algún cliente pagó más de " & pesos(umbralControl) & " en efectivo?"
+                        Visible: =gblTabla = "@c10m"
+                  - drpControl10MDetalle:
+                      Control: ModernCombobox
+                      Properties:
+                        AccessibleLabel: ="Recaudos mayores al umbral de control"
+                        DefaultSelectedItems: =Filter(["NO", "SI"], Value = If(IsBlank(gblBorrador.control10M), "NO", gblBorrador.control10M))
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =["NO", "SI"]
+                        SelectMultiple: =false
+                        Visible: =gblTabla = "@c10m"
+                  # ── Observaciones ──
+                  - txtObservacionesDetalle:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Observaciones de la legalización"
+                        Type: =TextInputType.Multiline
+                        Font: =nfTema.Fuente
+                        Height: =120
+                        Placeholder: ="Escribe aquí las observaciones"
+                        Default: =gblBorrador.observaciones
+                        Visible: =gblTabla = "@obs"
+                  # ── Filas de las demás tablas ──
+                  - galFilasDetalle:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        FillPortions: =0
+                        AccessibleLabel: ="Filas de la tabla " & defFilas.titulo
+                        Height: =CountRows(Filter(colLineas, tabla = codFilas)) * (camposFilas * 48 + 96) + 4
+                        Items: =Filter(colLineas, tabla = codFilas)
+                        TemplateSize: =camposFilas * 48 + 96
+                        Visible: =!IsBlank(codFilas)
+                      Children:
+                        - shpFondoFilaDetalle:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              AccessibleLabel: =""
+                              Fill: =nfTema.Fondo
+                              Height: =Parent.TemplateHeight - 8
+                              TabIndex: =-1
+                              Width: =Parent.TemplateWidth
+                              X: =0
+                              Y: =0
+                        - lblFilaDetalle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =nfTema.Texto
+                              Font: =nfTema.Fuente
+                              FontWeight: =FontWeight.Semibold
+                              Height: =36
+                              Text: ="Fila " & ThisItem.fila
+                              Width: =Parent.TemplateWidth - 160
+                              X: =8
+                              Y: =4
+                        - btnQuitarFilaDetalle:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Quitar la fila " & ThisItem.fila
+                              Appearance: =ButtonAppearance.Subtle
+                              BasePaletteColor: =nfTema.Primario
+                              Font: =nfTema.Fuente
+                              Height: =36
+                              Icon: ="Delete"
+                              OnSelect: =Remove(colLineas, ThisItem)
+                              Text: ="Quitar fila"
+                              Width: =140
+                              X: =Parent.TemplateWidth - 148
+                              Y: =4
+                        - txtCodigoFilaDetalle:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Código del cliente, fila " & ThisItem.fila
+                              Default: =ThisItem.codigo
+                              TriggerOutput: =TriggerOutput.FocusOut
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {codigo: Self.Text})
+                              Placeholder: ="Código del cliente"
+                              Visible: ="|codigo|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("codigo")
+                        - txtNombreFilaDetalle:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Nombre del cliente, fila " & ThisItem.fila
+                              Default: =ThisItem.nombre
+                              TriggerOutput: =TriggerOutput.FocusOut
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {nombre: Self.Text})
+                              Placeholder: ="Nombre del cliente"
+                              Visible: ="|nombre|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("nombre")
+                        - txtFacturaFilaDetalle:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Factura, fila " & ThisItem.fila
+                              Default: =ThisItem.factura
+                              TriggerOutput: =TriggerOutput.FocusOut
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {factura: Self.Text})
+                              Placeholder: ="Factura"
+                              Visible: ="|factura|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("factura")
+                        - txtSKFilaDetalle:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Número SK, fila " & ThisItem.fila
+                              Default: =ThisItem.sk
+                              TriggerOutput: =TriggerOutput.FocusOut
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {sk: Self.Text})
+                              Placeholder: ="Número SK"
+                              Visible: ="|sk|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("sk")
+                        - txtReferenciaFilaDetalle:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Referencia del producto, fila " & ThisItem.fila
+                              Default: =ThisItem.referencia
+                              TriggerOutput: =TriggerOutput.FocusOut
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {referencia: Self.Text})
+                              Placeholder: ="Referencia del producto"
+                              Visible: ="|referencia|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("referencia")
+                        - drpTipoConsFilaDetalle:
+                            Control: ModernCombobox
+                            Properties:
+                              AccessibleLabel: ="Tipo de consignación, fila " & ThisItem.fila
+                              DefaultSelectedItems: =Filter(tiposConsignacion, Value = ThisItem.tipoCons)
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              InputTextPlaceholder: ="Tipo de consignación"
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =tiposConsignacion
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {tipoCons: Self.Selected.Value})
+                              SelectMultiple: =false
+                              Visible: ="|tipoCons|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("tipoCons")
+                        - drpEstadoFilaDetalle:
+                            Control: ModernCombobox
+                            Properties:
+                              AccessibleLabel: ="Estado de la mercancía, fila " & ThisItem.fila
+                              DefaultSelectedItems: =Filter(["BUENO", "MAL"], Value = ThisItem.estado)
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              InputTextPlaceholder: ="Estado de la mercancía"
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =["BUENO", "MAL"]
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {estado: Self.Selected.Value})
+                              SelectMultiple: =false
+                              Visible: ="|estado|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("estado")
+                        - txtValorFilaDetalle:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Valor en pesos, fila " & ThisItem.fila
+                              Default: =ThisItem.valor
+                              TriggerOutput: =TriggerOutput.FocusOut
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {valor: Trim(Self.Text)})
+                              Placeholder: ="Valor en pesos, sin puntos"
+                              Visible: ="|valor|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("valor")
+                        - txtCantidadFilaDetalle:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Cantidad, fila " & ThisItem.fila
+                              Default: =ThisItem.cantidad
+                              TriggerOutput: =TriggerOutput.FocusOut
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              OnChange: |-
+                                =Patch(colLineas, ThisItem, {cantidad: Trim(Self.Text)})
+                              Placeholder: ="Cantidad (número entero)"
+                              Visible: ="|cantidad|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 16
+                              X: =8
+                              Y: =yCampo("cantidad")
+                        - lblComprobanteFilaDetalle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =If(IsBlank(ThisItem.base64), nfTema.TextoSecundario, nfTema.Primario)
+                              Font: =nfTema.Fuente
+                              Height: =40
+                              Text: =If(IsBlank(ThisItem.base64), "Sin comprobante (opcional)", ThisItem.archivo)
+                              Visible: ="|comprobante|" in defFilas.campos
+                              Width: =Parent.TemplateWidth - 230
+                              X: =8
+                              Y: =yCampo("comprobante")
+                        - btnAdjuntarFilaDetalle:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Adjuntar comprobante a la fila " & ThisItem.fila
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =nfTema.Primario
+                              Font: =nfTema.Fuente
+                              Height: =40
+                              Icon: ="Attach"
+                              OnSelect: |-
+                                =If(
+                                    comprobantesAdjuntos >= maxComprobantes,
+                                    UpdateContext({locMensaje: "Llegó al máximo de comprobantes por legalización.", locTipoMensaje: "error"}),
+                                    Set(gblFilaComp, ThisItem.id);
+                                    Reset(imgAdjuntarComprobanteDetalle);
+                                    UpdateContext({locMensaje: "", locVerComprobante: true})
+                                )
+                              Text: ="Adjuntar comprobante"
+                              Visible: ="|comprobante|" in defFilas.campos && IsBlank(ThisItem.base64)
+                              Width: =210
+                              X: =Parent.TemplateWidth - 218
+                              Y: =yCampo("comprobante")
+                        - btnQuitarComprobanteFilaDetalle:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Quitar el comprobante de la fila " & ThisItem.fila
+                              Appearance: =ButtonAppearance.Subtle
+                              BasePaletteColor: =nfTema.Primario
+                              Font: =nfTema.Fuente
+                              Height: =40
+                              OnSelect: |-
+                                =Patch(colLineas, ThisItem, {archivo: "", tamano: 0, base64: ""})
+                              Text: ="Quitar"
+                              Visible: ="|comprobante|" in defFilas.campos && !IsBlank(ThisItem.base64)
+                              Width: =100
+                              X: =Parent.TemplateWidth - 108
+                              Y: =yCampo("comprobante")
+                  - btnAgregarDetalle:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Agregar una fila a " & defFilas.titulo
+                        AlignInContainer: =AlignInContainer.Start
+                        Appearance: =ButtonAppearance.Outline
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        Icon: ="Add"
+                        OnSelect: |-
+                          =With(
+                              {tl: defFilas.tipoLinea},
+                              Collect(
+                                  colLineas,
+                                  {
+                                      id: Text(GUID()),
+                                      tabla: codFilas,
+                                      fila: Coalesce(Max(Filter(colLineas, LookUp(tablasDef, codTabla = tabla, tipoLinea) = tl), fila), 0) + 1,
+                                      codigo: "",
+                                      nombre: "",
+                                      factura: "",
+                                      sk: "",
+                                      referencia: "",
+                                      tipoCons: "",
+                                      estado: "",
+                                      valor: "",
+                                      cantidad: "",
+                                      archivo: "",
+                                      tamano: 0,
+                                      base64: ""
+                                  }
+                              )
+                          )
+                        Text: ="Agregar fila"
+                        Visible: =!IsBlank(codFilas)
+                        Width: =160
+                  - lblSubtotalDetalle:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =32
+                        Text: |-
+                          ="Subtotal " & defFilas.titulo & ": " & pesos(sumaTabla(codFilas))
+                        Visible: =!IsBlank(codFilas) && "|valor|" in defFilas.campos
+            # ── Balance en vivo (vista previa; el oficial lo calcula el flujo) ──
+            - cntBalanceDetalle:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTema.SuperficieAcento
+                  Height: =If(esContado && aplicaCredito, 64, 40)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  PaddingLeft: =nfTema.Espacio3
+                  PaddingRight: =nfTema.Espacio3
+                  PaddingTop: =nfTema.Espacio1
+                Children:
+                  - lblBalanceContadoDetalle:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Contado " & pesos(totalContado) & " de " & pesos(num(txtValorContadoDatos.Text)) & " · " & etiquetaBalance(difContado) & If(difContado <> 0, " " & pesos(Abs(difContado)), "")
+                        Visible: =esContado
+                  - lblBalanceCreditoDetalle:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.Texto
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Text: ="Crédito " & pesos(totalCredito) & " de " & pesos(num(txtValorCreditoDatos.Text)) & " · " & etiquetaBalance(difCredito) & If(difCredito <> 0, " " & pesos(Abs(difCredito)), "")
+                        Visible: =aplicaCredito
+            - cntAccionesDetalle:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  DropShadow: =DropShadow.Regular
+                  Fill: =nfTema.Fondo
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio2
+                  PaddingLeft: =nfTema.Espacio2
+                  PaddingRight: =nfTema.Espacio2
+                Children:
+                  - btnVolverDetalle:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Volver a los datos de la cabecera"
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =nfTema.Primario
+                        FillPortions: =1
+                        Font: =nfTema.Fuente
+                        Height: =44
+                        OnSelect: =Navigate(scrDatos, ScreenTransition.UnCover)
+                        Text: ="Volver"
+                  - btnBorradorDetalle:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Guardar borrador en este teléfono"
+                        Appearance: =ButtonAppearance.Outline
+                        BasePaletteColor: =nfTema.Primario
+                        FillPortions: =1
+                        Font: =nfTema.Fuente
+                        Height: =44
+                        OnSelect: |-
+                          =If(
+                              !manifiestoValido,
+                              UpdateContext({locMensaje: "El borrador necesita un manifiesto de 9 dígitos.", locTipoMensaje: "error"}),
+                              IfError(
+                                  SaveData(Table(borradorCab), "borradorCab");
+                                  SaveData(colLineas, "borradorLineas");
+                                  SaveData(colEfectivo, "borradorEfectivo"),
+                                  UpdateContext({locMensaje: "No se pudo guardar el borrador en este dispositivo. (" & FirstError.Message & ")", locTipoMensaje: "error"}),
+                                  UpdateContext({locMensaje: "Borrador guardado en este teléfono.", locTipoMensaje: "exito"})
+                              )
+                          )
+                        Text: ="Guardar borrador"
+                  - btnRevisarDetalle:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Revisar y enviar la legalización"
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =nfTema.Primario
+                        FillPortions: =1
+                        Font: =nfTema.Fuente
+                        Height: =44
+                        OnSelect: =Navigate(scrResumen, ScreenTransition.Cover)
+                        Text: ="Revisar y enviar"
+      # ── Ventana para adjuntar el comprobante (HU-18) ──
+      - cmpFondoModalDetalle:
+          Control: CanvasComponent
+          ComponentName: cmpFondoModal
+          Properties:
+            Visible: =locVerComprobante
+      - cntComprobanteDetalle:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.Regular
+            Fill: =nfTema.Fondo
+            Height: =380
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio3
+            PaddingBottom: =nfTema.Espacio4
+            PaddingLeft: =nfTema.Espacio4
+            PaddingRight: =nfTema.Espacio4
+            PaddingTop: =nfTema.Espacio4
+            RadiusBottomLeft: =nfTema.RadioLg
+            RadiusBottomRight: =nfTema.RadioLg
+            RadiusTopLeft: =nfTema.RadioLg
+            RadiusTopRight: =nfTema.RadioLg
+            Visible: =locVerComprobante
+            Width: =Min(Parent.Width - 32, 420)
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - lblTituloComprobanteDetalle:
+                Control: ModernText@1.0.0
+                Properties:
+                  Color: =nfTema.Texto
+                  Font: =nfTema.FuenteTitulos
+                  FontWeight: =FontWeight.Semibold
+                  Height: =32
+                  Size: =nfTema.TamLG
+                  Text: ="Adjuntar comprobante"
+            - lblAyudaComprobanteDetalle:
+                Control: ModernText@1.0.0
+                Properties:
+                  AutoHeight: =true
+                  Color: =nfTema.TextoSecundario
+                  Font: =nfTema.Fuente
+                  Text: ="Toma una foto o elige una imagen JPG o PNG de máximo " & maxTamanoMB & " MB."
+            - imgAdjuntarComprobanteDetalle:
+                Control: AddMedia
+                Properties:
+                  FillPortions: =1
+                  OnChange: |-
+                    =If(
+                        !IsBlank(Self.Media),
+                        With(
+                            {
+                                nombreArchivo: If(IsBlank(Self.FileName), "comprobante.jpg", Self.FileName),
+                                j: JSON(Self.Media, JSONFormat.IncludeBinaryData)
+                            },
+                            With(
+                                {b64: Mid(j, Find(",", j) + 1, Len(j) - Find(",", j) - 1)},
+                                If(
+                                    !(EndsWith(Lower(nombreArchivo), ".jpg") || EndsWith(Lower(nombreArchivo), ".jpeg") || EndsWith(Lower(nombreArchivo), ".png")),
+                                    UpdateContext({locMensaje: "El comprobante debe ser JPG o PNG de máximo " & maxTamanoMB & " MB.", locTipoMensaje: "error", locVerComprobante: false}),
+                                    Len(b64) * 0.75 > maxTamanoMB * 1048576,
+                                    UpdateContext({locMensaje: "El comprobante debe ser JPG o PNG de máximo " & maxTamanoMB & " MB.", locTipoMensaje: "error", locVerComprobante: false}),
+                                    Patch(
+                                        colLineas,
+                                        LookUp(colLineas, id = gblFilaComp),
+                                        {archivo: nombreArchivo, tamano: RoundDown(Len(b64) * 0.75, 0), base64: b64}
+                                    );
+                                    UpdateContext({locMensaje: "Comprobante adjunto: " & nombreArchivo, locTipoMensaje: "exito", locVerComprobante: false})
+                                )
+                            )
+                        )
+                    )
+            - btnCerrarComprobanteDetalle:
+                Control: ModernButton@1.0.0
+                Properties:
+                  AccessibleLabel: ="Cerrar sin adjuntar"
+                  Appearance: =ButtonAppearance.Outline
+                  BasePaletteColor: =nfTema.Primario
+                  Font: =nfTema.Fuente
+                  Height: =40
+                  OnSelect: |-
+                    =UpdateContext({locVerComprobante: false})
+                  Text: ="Cerrar"

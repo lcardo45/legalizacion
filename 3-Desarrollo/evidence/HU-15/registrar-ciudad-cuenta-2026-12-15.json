@@ -1,0 +1,51 @@
+{
+  "fecha": "2026-12-15",
+  "sesion": "Hija 12 · Registrar valida ciudad de cuenta",
+  "hu": "HU-15 (D-32), CA-02.10",
+  "entorno": "PowerPagesDeveloper-113026-155638 (personal, datos sintéticos)",
+  "cambio": {
+    "Flow - Servicios - Registrar Legalizacion": "Entrada nueva text_4 ciudadesCuenta (lista ';'). Regla: la ciudad deducida (cuenta > manifiesto Celuweb > conductor) debe estar en la lista; si no: 'La ciudad X no corresponde a la cuenta que envía'. Canal APP_CAPTURA con lista vacía rechaza; PRUEBA_CONTRATO sin lista no restringe.",
+    "Flow - Servicios - Recepcion Captura Legalizacion": "Pasa text_4 = join(arr_Ciudades, ';') (permisos efectivos en carpetas de Auxiliares).",
+    "Flow - Servicios - Prueba Contrato Legalizacion": "Pasa text_4 = caso.ciudadesCuenta.",
+    "reglas_legalizacion.py": "Contexto.ciudades_cuenta (None = sin restricción) y prueba unitaria nueva (38/38 OK).",
+    "generar_casos.py": "HABILITADAS = 5 ciudades (igual a DEV), caso 25 con Pereira (alineado con el JSON), catálogo sintético de la hija 11, casos 41-44; los 40 previos salen idénticos."
+  },
+  "importacion": {
+    "paquete": "3-Desarrollo/solucion/empaquetado/SolSRVLiquidadorLegalizacionCaja.zip",
+    "comando": "pac solution import --environment https://orgc18482b9.crm.dynamics.com --publish-changes",
+    "resultado": "Solution Imported successfully",
+    "diferencias_con_lo_importado": "Solo Workflows de PruebaContratoLegalizacion, RecepcionCapturaLegalizacion y RegistrarLegalizacion"
+  },
+  "apagar_encender": {
+    "Registrar Legalizacion": "Off → On",
+    "Prueba Contrato Legalizacion": "Off → On",
+    "Recepcion Captura Legalizacion": "Off → On",
+    "Configuracion Captura": "Sin cambio (On)",
+    "Aprovisionar Listas": "Sin cambio (On)"
+  },
+  "corrida": {
+    "flujo": "Flow - Servicios - Prueba Contrato Legalizacion -> Flow - Servicios - Registrar Legalizacion",
+    "casos": "3-Desarrollo/contrato/casos-prueba-flujo.json (44 casos)",
+    "id": "08584042435447973387013346965CU31",
+    "inicio": "2026-12-15 14:35",
+    "duracion": "00:03:25",
+    "estado": "Succeeded",
+    "resumen": {
+      "total": 44,
+      "fallidos": 0
+    }
+  },
+  "casos_nuevos": {
+    "41 cuenta de Costa con conductor de Medellín (manifiesto manual 730205198)": "RECHAZADA: La ciudad Medellín no corresponde a la cuenta que envía",
+    "42 cuenta de Costa con manifiesto de Cali (730205171)": "RECHAZADA: La ciudad Cali no corresponde a la cuenta que envía",
+    "43 cuenta de Costa con conductor de Barranquilla (manifiesto manual 730205197)": "REGISTRADA (control positivo)",
+    "44 cuenta de Cali con una sola ciudad": "REGISTRADA"
+  },
+  "validadores": {
+    "lint_flujos": "3-Desarrollo/evidence/HU-15/lint-flujos-hija12.json (6 L-NOMBRE-REF aceptados por D-30, igual a la línea base)",
+    "validar_politicas": "3-Desarrollo/evidence/validacion-politicas-2026-12-15-hija12.json (0 críticos, 0 altos, 2 medios previos)",
+    "secretos": "3-Desarrollo/evidence/secretos-2026-12-15-hija12.json (sin hallazgos)"
+  },
+  "no_cubierto": "Envío real desde la app con una cuenta regional de varias ciudades (Costa): el paso de Recepcion a Registrar solo se verificó en la definición importada.",
+  "ejecutado_por": "Claude, en el portal (Claude in Chrome) con la sesión de la persona, con su autorización en el chat"
+}

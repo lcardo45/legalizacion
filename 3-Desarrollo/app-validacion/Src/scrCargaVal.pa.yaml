@@ -1,0 +1,96 @@
+# Pantalla de arranque (StartScreen): prepara colecciones y variables, pide la configuración al flujo
+# «Configuracion Validacion» y lleva a la bandeja (auditor de ciudad o nacional) o a scrSinAccesoVal (CA-07.5).
+# btnReintentarCargaVal tiene la lógica; OnVisible la ejecuta con Select. Mientras carga, cmpCargandoVal la tapa.
+Screens:
+  scrCargaVal:
+    Properties:
+      Fill: =nfTema.Fondo
+      OnVisible: =Select(btnReintentarCargaVal)
+    Children:
+      - cntRaizCargaVal:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Fondo
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio4
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =nfTema.Espacio5
+            PaddingLeft: =nfTema.Espacio5
+            PaddingRight: =nfTema.Espacio5
+            PaddingTop: =nfTema.Espacio5
+            Width: =Parent.Width
+          Children:
+            - lblTituloCargaVal:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  Color: =nfTema.Primario
+                  Font: =nfTema.FuenteTitulos
+                  FontWeight: =FontWeight.Semibold
+                  Height: =48
+                  Size: =nfTema.TamXL
+                  Text: =nombreApp
+            - lblAvisoCargaVal:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  Color: =nfTema.Error
+                  Fill: =nfTema.ErrorFondo
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  PaddingBottom: =nfTema.Espacio3
+                  PaddingLeft: =nfTema.Espacio3
+                  PaddingRight: =nfTema.Espacio3
+                  PaddingTop: =nfTema.Espacio3
+                  Text: =locMensaje
+                  Visible: =!IsBlank(locMensaje)
+            - btnReintentarCargaVal:
+                Control: ModernButton@1.0.0
+                Properties:
+                  AccessibleLabel: ="Reintentar la carga de la configuración"
+                  AlignInContainer: =AlignInContainer.Center
+                  Appearance: =ButtonAppearance.Primary
+                  BasePaletteColor: =nfTema.Primario
+                  Font: =nfTema.Fuente
+                  Height: =44
+                  OnSelect: |-
+                    =UpdateContext({locCargando: true, locMensaje: ""});
+                    //Forma de las colecciones y variables que usan las fórmulas con nombre
+                    ClearCollect(colComp, {id: "", estado: "", obs: "", url: "", abs: "", valor: 0, referencia: "", tipoCons: ""});
+                    Clear(colComp);
+                    ClearCollect(colDetalle, {k: "", orden: 0, fila: 0, titulo: "", c1: "", c2: "", c3: "", c4: "", id: "", comp: false});
+                    Clear(colDetalle);
+                    Set(gblDecision, "");
+                    Set(gblSoloLectura, false);
+                    Set(gblTab, 1);
+                    Set(gblCompId, "");
+                    //Configuración y autorización del auditor (flujo «Configuracion Validacion»)
+                    IfError(
+                        Set(gblConfig, 'Flow-Servicios-ConfiguracionValidacion'.Run()),
+                        UpdateContext({locMensaje: "No se pudo leer la configuración. Revisa la conexión e intenta de nuevo. (" & FirstError.Message & ")"})
+                    );
+                    Set(gblCiudad, First(opcionesCiudad).Value);
+                    UpdateContext({locCargando: false});
+                    If(
+                        IsBlank(locMensaje) && gblConfig.autorizada = "1",
+                        Navigate(scrBandejaVal, ScreenTransition.Fade),
+                        IsBlank(locMensaje),
+                        Navigate(scrSinAccesoVal, ScreenTransition.Fade)
+                    )
+                  RadiusBottomLeft: =nfTema.RadioPastilla
+                  RadiusBottomRight: =nfTema.RadioPastilla
+                  RadiusTopLeft: =nfTema.RadioPastilla
+                  RadiusTopRight: =nfTema.RadioPastilla
+                  Text: ="Reintentar"
+                  Width: =200
+      - cmpCargandoVal:
+          Control: CanvasComponent
+          ComponentName: cmpCargando
+          Properties:
+            MensajeEspera: ="Preparando la validación…"
+            Visible: =locCargando

@@ -1,0 +1,617 @@
+{
+  "origen": "3-Desarrollo\\solucion\\empaquetado\\export-20261214b-app.zip",
+  "manifiesto": {
+    "nombre_unico": "SolSRVLiquidadorLegalizacionCaja",
+    "nombre": "Sol - SRV - Liquidador y Legalización de Caja - Cali",
+    "version": "1.0.0.1",
+    "administrada": false,
+    "publicador": "Nutresa",
+    "prefijo": "nut",
+    "prefijo_opciones": "37258"
+  },
+  "componentes_raiz": [
+    {
+      "tipo": "Proceso/Flujo",
+      "nombre": "{2293f729-de7f-5ceb-8432-6908a08c5f05}"
+    },
+    {
+      "tipo": "Proceso/Flujo",
+      "nombre": "{45eba630-63d2-5835-8126-8a7cfeb6a3d7}"
+    },
+    {
+      "tipo": "Proceso/Flujo",
+      "nombre": "{617b8a0f-36eb-54d8-b82f-29df6bb1832d}"
+    },
+    {
+      "tipo": "Proceso/Flujo",
+      "nombre": "{a503f004-288f-593e-9867-415c08beeb81}"
+    },
+    {
+      "tipo": "Proceso/Flujo",
+      "nombre": "{f1059877-43ed-5cb2-b853-2acefe4ef054}"
+    },
+    {
+      "tipo": "App de lienzo",
+      "nombre": "cr392_appservicioscapturalegalizacin_18a73"
+    }
+  ],
+  "tablas_dataverse": [],
+  "variables_entorno": {
+    "nut_SRV_CarpetaTemporalPdf": {
+      "nombre": "nut_SRV_CarpetaTemporalPdf",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "/Temporal-Legalizacion",
+      "descripcion": "Carpeta del OneDrive de la cuenta de servicio para el archivo HTML temporal de la conversión a PDF (se borra al terminar)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_CiudadesHabilitadas": {
+      "nombre": "nut_SRV_CiudadesHabilitadas",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "Cali",
+      "descripcion": "Ciudades que ya operan, separadas por punto y coma; el flujo común rechaza envíos de otras ciudades («La ciudad aún no está habilitada»). Reemplaza a nut_SRV_OperacionPiloto (D-22, D-24)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_CorreoAuditores": {
+      "nombre": "nut_SRV_CorreoAuditores",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": null,
+      "descripcion": "Buzón o grupo de correo de los auditores de control",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_CorreoInformacion": {
+      "nombre": "nut_SRV_CorreoInformacion",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": null,
+      "descripcion": "Buzón o grupo de correo de los auxiliares de información",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_CorreoSoporte": {
+      "nombre": "nut_SRV_CorreoSoporte",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": null,
+      "descripcion": "Buzón o grupo de soporte que recibe fallos de los flujos y dudas de los usuarios",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_DatosAuxiliares": {
+      "nombre": "nut_SRV_DatosAuxiliares",
+      "tipo": "Origen de datos",
+      "conector": "shared_sharepointonline",
+      "parametro": "table",
+      "padre": "nut_SRV_DatosSitio",
+      "valor_defecto": null,
+      "descripcion": null,
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_DatosManifiestos": {
+      "nombre": "nut_SRV_DatosManifiestos",
+      "tipo": "Origen de datos",
+      "conector": "shared_sharepointonline",
+      "parametro": "table",
+      "padre": "nut_SRV_DatosSitio",
+      "valor_defecto": null,
+      "descripcion": null,
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_DatosRutas": {
+      "nombre": "nut_SRV_DatosRutas",
+      "tipo": "Origen de datos",
+      "conector": "shared_sharepointonline",
+      "parametro": "table",
+      "padre": "nut_SRV_DatosSitio",
+      "valor_defecto": null,
+      "descripcion": null,
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_DatosSitio": {
+      "nombre": "nut_SRV_DatosSitio",
+      "tipo": "Origen de datos",
+      "conector": "shared_sharepointonline",
+      "parametro": "dataset",
+      "padre": null,
+      "valor_defecto": null,
+      "descripcion": null,
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ExigirPrecargaCeluweb": {
+      "nombre": "nut_SRV_ExigirPrecargaCeluweb",
+      "tipo": "Booleano",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "no",
+      "descripcion": "Si es Sí, el flujo común rechaza manifiestos que no estén precargados desde Celuweb (control compensatorio de la cuenta genérica, D-27)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_GrupoAdministracion": {
+      "nombre": "nut_SRV_GrupoAdministracion",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "SRV Legalización Administración DEV",
+      "descripcion": "Grupo de SharePoint de administración del personal de auxiliares (Contribuir en Auxiliares). Debe ser disjunto de nut_SRV_GrupoAuditores (D-18). Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_GrupoAuditores": {
+      "nombre": "nut_SRV_GrupoAuditores",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "SRV Legalización Auditores DEV",
+      "descripcion": "Nombre del grupo de SharePoint de auditores (autorización del dictamen y de la bandeja). Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_GrupoInformacion": {
+      "nombre": "nut_SRV_GrupoInformacion",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "SRV Legalización Información DEV",
+      "descripcion": "Grupo de SharePoint de consulta e impresión. Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_GruposPorCiudad": {
+      "nombre": "nut_SRV_GruposPorCiudad",
+      "tipo": "JSON",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "{}",
+      "descripcion": "Por ciudad: Id de los grupos de vehículos, auditores, información, tablero y administración del personal, y correo de auditores de la ciudad. La usan el adaptador (ciudad del vehículo), Dictaminar (auditor de la ciudad), Roles y Notificar (D-22)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_GrupoTablero": {
+      "nombre": "nut_SRV_GrupoTablero",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "SRV Legalización Tablero DEV",
+      "descripcion": "Grupo de SharePoint del tablero (coordinadores y jefes). Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_GrupoVehiculos": {
+      "nombre": "nut_SRV_GrupoVehiculos",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "SRV Legalización Vehículos DEV",
+      "descripcion": "Grupo de seguridad de las cuentas corporativas de los teléfonos de vehículo: comparte la app de captura, lee Auxiliares activos y Rutas, y el flujo común verifica la pertenencia antes de registrar (D-20). Sesión 3 (D-22): es el grupo NACIONAL que anida a los grupos de cada ciudad de nut_SRV_GruposPorCiudad D-27: mientras dure la cuenta genérica, el grupo contiene solo las cuentas genéricas (una nacional o una por ciudad).",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_HoraCorteManana": {
+      "nombre": "nut_SRV_HoraCorteManana",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "12:00",
+      "descripcion": "Hora (HH:mm) que separa el corte de mañana del de tarde para el tiempo de validación (RN-10)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ListaAuxiliares": {
+      "nombre": "nut_SRV_ListaAuxiliares",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "701908ef-8c7c-4750-b56d-5e681457235e",
+      "descripcion": "Id de LST - Servicios - Auxiliares",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ListaCausales": {
+      "nombre": "nut_SRV_ListaCausales",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "2ae77d23-2516-4351-bc93-19250a255b7e",
+      "descripcion": "Id de la lista reutilizada LST - Servicios - Causales",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ListaClientes": {
+      "nombre": "nut_SRV_ListaClientes",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "c9b4cf1b-601a-4f43-b2a2-5dcba51eb618",
+      "descripcion": "Id de la lista reutilizada LST - Servicios - Clientes",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ListaLegalizaciones": {
+      "nombre": "nut_SRV_ListaLegalizaciones",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "6fe91e09-4720-407e-b97c-f2ed54c122e0",
+      "descripcion": "Id de LST - Servicios - Legalizaciones",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ListaLegalizacionLineas": {
+      "nombre": "nut_SRV_ListaLegalizacionLineas",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "48b347c5-64e3-4e56-a9bc-ac8af446b1b6",
+      "descripcion": "Id de LST - Servicios - Legalizacion Lineas",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ListaManifiestos": {
+      "nombre": "nut_SRV_ListaManifiestos",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "44ef3715-06e1-4d64-872b-08c83c2c5b5d",
+      "descripcion": "Id de LST - Servicios - Manifiestos (precarga Celuweb, D-25)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ListaRutas": {
+      "nombre": "nut_SRV_ListaRutas",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "f5562972-38be-4ead-bbcd-29271373b639",
+      "descripcion": "Id de la lista reutilizada LST - Servicios - Rutas",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_LogoFormatoUrl": {
+      "nombre": "nut_SRV_LogoFormatoUrl",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": null,
+      "descripcion": "Ubicación del logo que llevan los formatos F-0073 y F-0092 (archivo en una biblioteca del sitio, no la URL de Google actual)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_MaxComprobantes": {
+      "nombre": "nut_SRV_MaxComprobantes",
+      "tipo": "Número",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "10",
+      "descripcion": "Máximo de comprobantes de pago por legalización (D-23, HU-18)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_MaxEnviosDiaCedula": {
+      "nombre": "nut_SRV_MaxEnviosDiaCedula",
+      "tipo": "Número",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "3",
+      "descripcion": "Envíos por cédula y día a partir de los cuales se alerta a los auditores (sin bloquear)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_MaxFilasDetalle": {
+      "nombre": "nut_SRV_MaxFilasDetalle",
+      "tipo": "JSON",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "{\"DEVOLUCION\": 30, \"CONSIGNACION\": 30, \"RETENCION\": 30, \"NOTA_CREDITO\": 30, \"DESASIGNADO\": 30, \"FALTANTE_SK\": 30, \"SOBRANTE_DINERO\": 30, \"DOC_CONTADO_ESPECIAL\": 30, \"CONTROL_10M\": 30, \"CREDITO\": 30, \"SOBRANTE_MERCANCIA\": 30}",
+      "descripcion": "Tope técnico de filas por tipo de detalle en la app de captura (ya no lo limita el canal; se fija desde el histórico). Lo valida también el flujo común",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_MaxTamanoComprobanteMB": {
+      "nombre": "nut_SRV_MaxTamanoComprobanteMB",
+      "tipo": "Número",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "5",
+      "descripcion": "Tamaño máximo de cada comprobante en MB (D-23, HU-18)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_SitioUrl": {
+      "nombre": "nut_SRV_SitioUrl",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "https://serviciosnutresa.sharepoint.com/sites/opperar_legalizacion",
+      "descripcion": "URL del sitio de SharePoint que aloja las 6 listas",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ToleranciaCOP": {
+      "nombre": "nut_SRV_ToleranciaCOP",
+      "tipo": "Número",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "1000",
+      "descripcion": "Tolerancia de cada balance en pesos (±)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_UmbralControlEfectivoCOP": {
+      "nombre": "nut_SRV_UmbralControlEfectivoCOP",
+      "tipo": "Número",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "10000000",
+      "descripcion": "Umbral del control de recaudo en efectivo",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_UrlApp": {
+      "nombre": "nut_SRV_UrlApp",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": null,
+      "descripcion": "Vínculo a la app de validación para los correos de notificación (N-01 a N-06)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_VentanaConsultaMeses": {
+      "nombre": "nut_SRV_VentanaConsultaMeses",
+      "tipo": "Número",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "3",
+      "descripcion": "Meses máximos por consulta en la app (mantiene cada consulta bajo el umbral de 5.000 elementos)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_VersionContrato": {
+      "nombre": "nut_SRV_VersionContrato",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "1.3",
+      "descripcion": "Versión vigente del contrato de datos del flujo común (1.3: origen del manifiesto Celuweb, D-25; 1.2: comprobantes, D-23)",
+      "valor_actual_en_fuente": false
+    },
+    "nut_SRV_ZonaHoraria": {
+      "nombre": "nut_SRV_ZonaHoraria",
+      "tipo": "Texto",
+      "conector": null,
+      "parametro": null,
+      "padre": null,
+      "valor_defecto": "SA Pacific Standard Time",
+      "descripcion": "Zona horaria para fechas y cortes",
+      "valor_actual_en_fuente": false
+    }
+  },
+  "referencias_conexion": [
+    {
+      "nombre_logico": "nut_srv_sharepoint",
+      "nombre": "nut_SRV_SharePoint",
+      "conector": "shared_sharepointonline"
+    }
+  ],
+  "apps_lienzo": [
+    {
+      "nombre": "cr392_appservicioscapturalegalizacin_18a73",
+      "nombre_visible": "App - Servicios - Captura Legalización",
+      "formato": "Tablet",
+      "tamano": "600x768",
+      "version_cliente": "3.26112.12.0",
+      "origenes": [
+        {
+          "nombre": "LST - Servicios - Auxiliares",
+          "conector": "shared_sharepointonline",
+          "variable_sitio": "nut_SRV_DatosSitio",
+          "variable_lista": "nut_SRV_DatosAuxiliares"
+        },
+        {
+          "nombre": "LST - Servicios - Manifiestos",
+          "conector": "shared_sharepointonline",
+          "variable_sitio": "nut_SRV_DatosSitio",
+          "variable_lista": "new_shared_sharepointonline_d2637c1c74d74a28afa618c56f99180c"
+        },
+        {
+          "nombre": "LST - Servicios - Rutas",
+          "conector": "shared_sharepointonline",
+          "variable_sitio": "nut_SRV_DatosSitio",
+          "variable_lista": "new_shared_sharepointonline_198c8ee0dc2c4653887ca577ad8eabdf"
+        },
+        {
+          "nombre": "Flow-Servicios-ConfiguracionCaptura",
+          "conector": "shared_logicflows",
+          "variable_sitio": null,
+          "variable_lista": null
+        },
+        {
+          "nombre": "Flow-Servicios-RecepcionCapturaLegalizacion",
+          "conector": "shared_logicflows",
+          "variable_sitio": null,
+          "variable_lista": null
+        }
+      ],
+      "code_app": false
+    }
+  ],
+  "flujos": [
+    {
+      "nombre": "Flow - Servicios - Aprovisionar Listas",
+      "archivo": "Workflows/Flow-Servicios-AprovisionarListas-45EBA630-63D2-5835-8126-8A7CFEB6A3D7.json",
+      "desencadenador": "Request/Button",
+      "referencias": [
+        "nut_srv_sharepoint"
+      ],
+      "variables": []
+    },
+    {
+      "nombre": "Flow - Servicios - Configuracion Captura",
+      "archivo": "Workflows/Flow-Servicios-ConfiguracionCaptura-2293F729-DE7F-5CEB-8432-6908A08C5F05.json",
+      "desencadenador": "Request/PowerAppV2",
+      "referencias": [
+        "nut_srv_sharepoint"
+      ],
+      "variables": [
+        "nut_SRV_CiudadesHabilitadas",
+        "nut_SRV_ExigirPrecargaCeluweb",
+        "nut_SRV_ListaAuxiliares",
+        "nut_SRV_ListaLegalizacionLineas",
+        "nut_SRV_ListaLegalizaciones",
+        "nut_SRV_ListaManifiestos",
+        "nut_SRV_ListaRutas",
+        "nut_SRV_MaxComprobantes",
+        "nut_SRV_MaxFilasDetalle",
+        "nut_SRV_MaxTamanoComprobanteMB",
+        "nut_SRV_SitioUrl",
+        "nut_SRV_ToleranciaCOP",
+        "nut_SRV_UmbralControlEfectivoCOP",
+        "nut_SRV_VersionContrato",
+        "nut_SRV_ZonaHoraria"
+      ]
+    },
+    {
+      "nombre": "Flow - Servicios - Prueba Contrato Legalizacion",
+      "archivo": "Workflows/Flow-Servicios-PruebaContratoLegalizacion-A503F004-288F-593E-9867-415C08BEEB81.json",
+      "desencadenador": "Request/Button",
+      "referencias": [
+        "nut_srv_sharepoint"
+      ],
+      "variables": []
+    },
+    {
+      "nombre": "Flow - Servicios - Recepcion Captura Legalizacion",
+      "archivo": "Workflows/Flow-Servicios-RecepcionCapturaLegalizacion-F1059877-43ED-5CB2-B853-2ACEFE4EF054.json",
+      "desencadenador": "Request/PowerAppV2",
+      "referencias": [
+        "nut_srv_sharepoint"
+      ],
+      "variables": [
+        "nut_SRV_CiudadesHabilitadas",
+        "nut_SRV_ExigirPrecargaCeluweb",
+        "nut_SRV_ListaAuxiliares",
+        "nut_SRV_ListaLegalizacionLineas",
+        "nut_SRV_ListaLegalizaciones",
+        "nut_SRV_ListaManifiestos",
+        "nut_SRV_ListaRutas",
+        "nut_SRV_MaxComprobantes",
+        "nut_SRV_MaxFilasDetalle",
+        "nut_SRV_MaxTamanoComprobanteMB",
+        "nut_SRV_SitioUrl",
+        "nut_SRV_ToleranciaCOP",
+        "nut_SRV_UmbralControlEfectivoCOP",
+        "nut_SRV_VersionContrato",
+        "nut_SRV_ZonaHoraria"
+      ]
+    },
+    {
+      "nombre": "Flow - Servicios - Registrar Legalizacion",
+      "archivo": "Workflows/Flow-Servicios-RegistrarLegalizacion-617B8A0F-36EB-54D8-B82F-29DF6BB1832D.json",
+      "desencadenador": "Request/Button",
+      "referencias": [
+        "nut_srv_sharepoint"
+      ],
+      "variables": [
+        "nut_SRV_CiudadesHabilitadas",
+        "nut_SRV_ExigirPrecargaCeluweb",
+        "nut_SRV_ListaAuxiliares",
+        "nut_SRV_ListaLegalizacionLineas",
+        "nut_SRV_ListaLegalizaciones",
+        "nut_SRV_ListaManifiestos",
+        "nut_SRV_ListaRutas",
+        "nut_SRV_MaxComprobantes",
+        "nut_SRV_MaxFilasDetalle",
+        "nut_SRV_MaxTamanoComprobanteMB",
+        "nut_SRV_SitioUrl",
+        "nut_SRV_ToleranciaCOP",
+        "nut_SRV_UmbralControlEfectivoCOP",
+        "nut_SRV_VersionContrato",
+        "nut_SRV_ZonaHoraria"
+      ]
+    }
+  ],
+  "recursos_web": [],
+  "hallazgos": [
+    {
+      "id": "P-NOMBRE",
+      "severidad": "bajo",
+      "archivo": "environmentvariabledefinitions/nut_SRV_DatosAuxiliares",
+      "linea": null,
+      "mensaje": "Variable 'nut_SRV_DatosAuxiliares' sin descripción (documente para qué sirve).",
+      "regla": "§8.2 nomenclatura de recursos",
+      "alternativa": "Aplicar la convención de nomenclatura del paquete de políticas."
+    },
+    {
+      "id": "P-NOMBRE",
+      "severidad": "bajo",
+      "archivo": "environmentvariabledefinitions/nut_SRV_DatosManifiestos",
+      "linea": null,
+      "mensaje": "Variable 'nut_SRV_DatosManifiestos' sin descripción (documente para qué sirve).",
+      "regla": "§8.2 nomenclatura de recursos",
+      "alternativa": "Aplicar la convención de nomenclatura del paquete de políticas."
+    },
+    {
+      "id": "P-NOMBRE",
+      "severidad": "bajo",
+      "archivo": "environmentvariabledefinitions/nut_SRV_DatosRutas",
+      "linea": null,
+      "mensaje": "Variable 'nut_SRV_DatosRutas' sin descripción (documente para qué sirve).",
+      "regla": "§8.2 nomenclatura de recursos",
+      "alternativa": "Aplicar la convención de nomenclatura del paquete de políticas."
+    },
+    {
+      "id": "P-NOMBRE",
+      "severidad": "bajo",
+      "archivo": "environmentvariabledefinitions/nut_SRV_DatosSitio",
+      "linea": null,
+      "mensaje": "Variable 'nut_SRV_DatosSitio' sin descripción (documente para qué sirve).",
+      "regla": "§8.2 nomenclatura de recursos",
+      "alternativa": "Aplicar la convención de nomenclatura del paquete de políticas."
+    },
+    {
+      "id": "P-NOMBRE",
+      "severidad": "medio",
+      "archivo": "Customizations.xml",
+      "linea": null,
+      "mensaje": "Referencia de conexión 'nut_srv_sharepoint' no cumple 'nut_HEL_sharepoint'.",
+      "regla": "§8.2 nomenclatura de recursos",
+      "alternativa": "Aplicar la convención de nomenclatura del paquete de políticas."
+    },
+    {
+      "id": "P-LITERALES",
+      "severidad": "alto",
+      "archivo": "CanvasApps",
+      "linea": null,
+      "mensaje": "App 'App - Servicios - Captura Legalización': 'LST - Servicios - Manifiestos' usa new_shared_sharepointonline_d2637c1c74d74a28afa618c56f99180c, que no está en la solución.",
+      "regla": "§8.3 Reusabilidad / ALM",
+      "alternativa": "Variables de entorno (nut_<COD>_<Nombre>) y referencias de conexión; valores por ambiente en deployment-settings."
+    },
+    {
+      "id": "P-LITERALES",
+      "severidad": "alto",
+      "archivo": "CanvasApps",
+      "linea": null,
+      "mensaje": "App 'App - Servicios - Captura Legalización': 'LST - Servicios - Rutas' usa new_shared_sharepointonline_198c8ee0dc2c4653887ca577ad8eabdf, que no está en la solución.",
+      "regla": "§8.3 Reusabilidad / ALM",
+      "alternativa": "Variables de entorno (nut_<COD>_<Nombre>) y referencias de conexión; valores por ambiente en deployment-settings."
+    }
+  ],
+  "resumen": {
+    "critico": 0,
+    "alto": 2,
+    "medio": 1,
+    "bajo": 4
+  }
+}

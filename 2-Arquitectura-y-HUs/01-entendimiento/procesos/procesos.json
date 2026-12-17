@@ -1,0 +1,412 @@
+{
+  "titulo": "Liquidador y Legalización de Caja - Cali — procesos",
+  "procesos": [
+    {
+      "id": "asis-p1",
+      "nombre": "Legalización de caja en ruta y validación física",
+      "vista": "AS-IS",
+      "carriles": [
+        "Auxiliar de distribución",
+        "Auxiliar de control / auditoría",
+        "Hoja + Apps Script (web apps)",
+        "Analista / jefatura de operaciones"
+      ],
+      "pasos": [
+        {
+          "id": "a1",
+          "carril": "Auxiliar de distribución",
+          "tipo": "inicio",
+          "texto": "Cierra la ruta y debe legalizar el manifiesto",
+          "siguiente": [
+            "a2"
+          ]
+        },
+        {
+          "id": "a2",
+          "carril": "Auxiliar de distribución",
+          "tipo": "tarea",
+          "texto": "Cuenta el efectivo por denominación y reúne soportes (consignaciones, devoluciones, desasignados, retenciones, faltantes)",
+          "siguiente": [
+            "a3"
+          ],
+          "fuente": "resumen-codigo.md › Reglas de cálculo",
+          "dolor": "Conteo y digitación manual"
+        },
+        {
+          "id": "a3",
+          "carril": "Auxiliar de distribución",
+          "tipo": "tarea",
+          "texto": "Diligencia el portal: cabecera, efectivo, devoluciones, novedades, sobrantes, soportes; puede guardar borrador en el navegador",
+          "siguiente": [
+            "a4"
+          ],
+          "fuente": "resumen-codigo.md › Proyecto 1 (index.html, localStorage)",
+          "dolor": "Borradores solo en el equipo del navegador"
+        },
+        {
+          "id": "a4",
+          "carril": "Hoja + Apps Script (web apps)",
+          "tipo": "sistema",
+          "texto": "El portal valida (campos obligatorios, filas incompletas) y calcula total declarado y diferencia",
+          "siguiente": [
+            "a5"
+          ],
+          "fuente": "resumen-codigo.md › Reglas de cálculo / validaciones al guardar"
+        },
+        {
+          "id": "a5",
+          "carril": "Hoja + Apps Script (web apps)",
+          "tipo": "sistema",
+          "texto": "guardarLegalizacion agrega una fila (22 columnas + JSON) con estado PENDIENTE y llena la Plantilla F-0073",
+          "siguiente": [
+            "a6"
+          ],
+          "fuente": "resumen-codigo.md › guardarLegalizacion",
+          "dolor": "Sin bloqueo de concurrencia ni control de manifiesto duplicado"
+        },
+        {
+          "id": "a6",
+          "carril": "Auxiliar de control / auditoría",
+          "tipo": "tarea",
+          "texto": "Abre la bandeja de validación y revisa físicamente los soportes de los pendientes con novedad",
+          "siguiente": [
+            "a7"
+          ],
+          "fuente": "resumen-codigo.md › Proyecto 2 getManifiestosConNovedad"
+        },
+        {
+          "id": "a7",
+          "carril": "Auxiliar de control / auditoría",
+          "tipo": "decision",
+          "texto": "¿Los soportes cuadran?",
+          "siguiente": [
+            {
+              "a": "a8",
+              "texto": "sí: Autorizar"
+            },
+            {
+              "a": "a9",
+              "texto": "no: Rechazar"
+            }
+          ],
+          "fuente": "resumen-codigo.md › registrarAprobacionInventario",
+          "dolor": "Nada impide que quien registra también dictamine; se puede re-dictaminar"
+        },
+        {
+          "id": "a8",
+          "carril": "Hoja + Apps Script (web apps)",
+          "tipo": "sistema",
+          "texto": "Escribe APROBADO, validador (correo de sesión), fecha y observaciones en la fila",
+          "siguiente": [
+            "a10"
+          ],
+          "fuente": "resumen-codigo.md › registrarAprobacionInventario"
+        },
+        {
+          "id": "a9",
+          "carril": "Hoja + Apps Script (web apps)",
+          "tipo": "sistema",
+          "texto": "Escribe RECHAZADO con comentario; el flujo de corrección no está definido",
+          "siguiente": [
+            "a10"
+          ],
+          "fuente": "resumen-codigo.md › registrarAprobacionInventario",
+          "dolor": "Por confirmar qué pasa tras un rechazo"
+        },
+        {
+          "id": "a10",
+          "carril": "Auxiliar de distribución",
+          "tipo": "tarea",
+          "texto": "Consulta o reimprime el formato F-0073 por manifiesto o ID (portal o celda D8 de la Plantilla) para firma",
+          "siguiente": [
+            "a11"
+          ],
+          "fuente": "resumen-codigo.md › onEdit / buscarLegalizacionPorManifiesto",
+          "dolor": "Impresión desde el navegador o desde la hoja"
+        },
+        {
+          "id": "a11",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "fin",
+          "texto": "Revisa el tablero con indicadores, rankings y SLA de validación",
+          "siguiente": [],
+          "fuente": "resumen-codigo.md › Proyecto 3 obtenerDatosDashboard"
+        }
+      ]
+    },
+    {
+      "id": "tobe-p1",
+      "nombre": "Legalización de caja en ruta y validación física",
+      "vista": "TO-BE",
+      "carriles": [
+        "Auxiliar de distribución",
+        "Auxiliar de control / auditoría",
+        "App y flujos",
+        "Analista / jefatura de operaciones"
+      ],
+      "pasos": [
+        {
+          "id": "t1",
+          "carril": "Auxiliar de distribución",
+          "tipo": "inicio",
+          "texto": "Cierra la ruta y debe legalizar",
+          "siguiente": [
+            "t2"
+          ]
+        },
+        {
+          "id": "t2",
+          "carril": "Auxiliar de distribución",
+          "tipo": "tarea",
+          "texto": "Registra la legalización en la app (captura): catálogos desde listas, cálculos en pantalla",
+          "siguiente": [
+            "t3"
+          ]
+        },
+        {
+          "id": "t3",
+          "carril": "App y flujos",
+          "tipo": "sistema",
+          "texto": "Flujo crea el elemento en la lista de legalizaciones y sus líneas de detalle; control de duplicado por manifiesto; estado Pendiente",
+          "siguiente": [
+            "t4"
+          ]
+        },
+        {
+          "id": "t4",
+          "carril": "Auxiliar de control / auditoría",
+          "tipo": "decision",
+          "texto": "¿Valida los soportes? (rol distinto del que registra)",
+          "siguiente": [
+            {
+              "a": "t5",
+              "texto": "autoriza"
+            },
+            {
+              "a": "t6",
+              "texto": "rechaza"
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "carril": "App y flujos",
+          "tipo": "sistema",
+          "texto": "Registra dictamen, validador, fecha y comentario; genera el F-0073 imprimible; notifica",
+          "siguiente": [
+            "t7"
+          ]
+        },
+        {
+          "id": "t6",
+          "carril": "App y flujos",
+          "tipo": "sistema",
+          "texto": "Registra rechazo y devuelve al auxiliar para corrección (por definir)",
+          "siguiente": [
+            "t2"
+          ]
+        },
+        {
+          "id": "t7",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "fin",
+          "texto": "Consulta el tablero de análisis (Power BI o vista de lista) separado de la captura",
+          "siguiente": []
+        }
+      ]
+    },
+    {
+      "id": "asis-p2",
+      "nombre": "Seguimiento analítico y SLA de validación",
+      "vista": "AS-IS",
+      "carriles": [
+        "Analista / jefatura de operaciones",
+        "Hoja + Apps Script (web apps)"
+      ],
+      "pasos": [
+        {
+          "id": "b1",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "inicio",
+          "texto": "Necesita seguimiento de legalizaciones, diferencias y productividad de la validación",
+          "siguiente": [
+            "b2"
+          ]
+        },
+        {
+          "id": "b2",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "tarea",
+          "texto": "Abre el dashboard y filtra por período, ruta, auxiliar, tipo de ruta y estado",
+          "siguiente": [
+            "b3"
+          ],
+          "fuente": "resumen-codigo.md › Proyecto 3 filtros"
+        },
+        {
+          "id": "b3",
+          "carril": "Hoja + Apps Script (web apps)",
+          "tipo": "sistema",
+          "texto": "obtenerDatosDashboard lee toda Historial_Legalizaciones y el mapa de clientes y calcula KPI y 10 gráficos en el cliente",
+          "siguiente": [
+            "b4"
+          ],
+          "fuente": "resumen-codigo.md › obtenerDatosDashboard",
+          "dolor": "Rendimiento decrece con el volumen (~3.800 filas en 4 meses)"
+        },
+        {
+          "id": "b4",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "fin",
+          "texto": "Identifica rechazos, faltantes, desasignados y SLA por validador",
+          "siguiente": [],
+          "fuente": "resumen-codigo.md › KPI"
+        }
+      ]
+    },
+    {
+      "id": "tobe-p2",
+      "nombre": "Seguimiento analítico y SLA de validación",
+      "vista": "TO-BE",
+      "carriles": [
+        "Analista / jefatura de operaciones",
+        "Power BI o vista de lista"
+      ],
+      "pasos": [
+        {
+          "id": "u1",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "inicio",
+          "texto": "Necesita seguimiento",
+          "siguiente": [
+            "u2"
+          ]
+        },
+        {
+          "id": "u2",
+          "carril": "Power BI o vista de lista",
+          "tipo": "sistema",
+          "texto": "Tablero sobre las listas con filtros y SLA calculado",
+          "siguiente": [
+            "u3"
+          ]
+        },
+        {
+          "id": "u3",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "fin",
+          "texto": "Decide sobre rechazos y productividad",
+          "siguiente": []
+        }
+      ]
+    },
+    {
+      "id": "asis-p3",
+      "nombre": "Legalización de abonos (proceso paralelo)",
+      "vista": "AS-IS",
+      "carriles": [
+        "Auxiliar de distribución",
+        "Hoja + Apps Script (web apps)",
+        "Analista / jefatura de operaciones"
+      ],
+      "pasos": [
+        {
+          "id": "c1",
+          "carril": "Auxiliar de distribución",
+          "tipo": "inicio",
+          "texto": "Recauda abonos durante la ruta",
+          "siguiente": [
+            "c2"
+          ]
+        },
+        {
+          "id": "c2",
+          "carril": "Auxiliar de distribución",
+          "tipo": "tarea",
+          "texto": "Diligencia el formulario: manifiesto, cédula, ruta, valor, billetes y monedas, casillas de abonos recaudados y observaciones",
+          "siguiente": [
+            "c3"
+          ],
+          "fuente": "estructura-formulario.md › Secciones y preguntas",
+          "dolor": "Cantidades y valor son texto libre; cédula y ruta sin lista"
+        },
+        {
+          "id": "c3",
+          "carril": "Hoja + Apps Script (web apps)",
+          "tipo": "sistema",
+          "texto": "La respuesta cae en la hoja de respuestas (aux. distri2)",
+          "siguiente": [
+            "c4"
+          ],
+          "fuente": "estructura-hoja-y-formulario.md › aux. distri2"
+        },
+        {
+          "id": "c4",
+          "carril": "Hoja + Apps Script (web apps)",
+          "tipo": "sistema",
+          "texto": "Un script no localizado regenera las ~160 opciones de abonos desde la pestaña Abonos",
+          "siguiente": [
+            "c5"
+          ],
+          "fuente": "estructura-formulario.md › Hallazgos",
+          "dolor": "Origen de las opciones sin confirmar"
+        },
+        {
+          "id": "c5",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "fin",
+          "texto": "Analiza con tablas dinámicas (dinamicas, 12.507 filas)",
+          "siguiente": [],
+          "fuente": "estructura-hoja-y-formulario.md › dinamicas",
+          "dolor": "Quién la usa y qué indicadores salen: por confirmar"
+        }
+      ]
+    },
+    {
+      "id": "tobe-p3",
+      "nombre": "Legalización de abonos (proceso paralelo)",
+      "vista": "TO-BE",
+      "carriles": [
+        "Auxiliar de distribución",
+        "App y flujos",
+        "Analista / jefatura de operaciones"
+      ],
+      "pasos": [
+        {
+          "id": "v1",
+          "carril": "Auxiliar de distribución",
+          "tipo": "inicio",
+          "texto": "Recauda abonos",
+          "siguiente": [
+            "v2"
+          ]
+        },
+        {
+          "id": "v2",
+          "carril": "Auxiliar de distribución",
+          "tipo": "tarea",
+          "texto": "Registra el recaudo de abonos en la app con validación numérica y abonos pendientes de una lista",
+          "siguiente": [
+            "v3"
+          ]
+        },
+        {
+          "id": "v3",
+          "carril": "App y flujos",
+          "tipo": "sistema",
+          "texto": "Flujo registra en lista y actualiza abonos recaudados (por confirmar fuente de la relación de abonos)",
+          "siguiente": [
+            "v4"
+          ]
+        },
+        {
+          "id": "v4",
+          "carril": "Analista / jefatura de operaciones",
+          "tipo": "fin",
+          "texto": "Analiza el recaudo en el tablero",
+          "siguiente": []
+        }
+      ]
+    }
+  ]
+}

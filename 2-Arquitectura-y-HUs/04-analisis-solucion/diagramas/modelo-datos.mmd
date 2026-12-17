@@ -1,0 +1,123 @@
+erDiagram
+    rutas {
+        Número ID PK
+        Texto Title
+        Texto CodigoOperacion
+        Sí_No Activa
+        Opción Ciudad
+    }
+    clientes {
+        Número ID PK
+        Texto Title
+        Texto CodigoCliente
+        Texto Ciudad
+        Sí_No Activo
+    }
+    causales {
+        Número ID PK
+        Texto Title
+        Opción TipoCausal
+        Texto Definicion
+        Sí_No Activa
+    }
+    auxiliares {
+        Número ID PK
+        Texto Title
+        Texto Documento UK
+        Opción TipoDocumento
+        Texto Cargo
+        Opción Ciudad
+        Texto Operacion
+        Texto Empleador
+        Sí_No Activo
+        Persona UsuarioAuditorVinculado
+    }
+    legalizaciones {
+        Número ID PK
+        Texto Title
+        Texto IdOrigen UK
+        Texto Manifiesto
+        Número Version
+        Texto RegistroOrigen
+        Texto RegistroAnterior
+        Sí_No Vigente
+        Sí_No PosibleDuplicado
+        Opción Ciudad
+        Texto Operacion
+        Fecha FechaOperacion
+        Fecha FechaRegistro
+        Texto CedulaAuxiliar
+        Búsqueda Auxiliar FK
+        Texto NombreConductor
+        Persona CuentaVehiculo
+        Búsqueda Ruta FK
+        Texto RutaCapturada
+        Opción TipoRuta
+        Sí_No TieneCreditoMixto
+        Moneda ValorManifiestoContado
+        Moneda ValorManifiestoCredito
+        Opción Control10M
+        Texto ObservacionesLegalizacion
+        Moneda TotalLegalizadoContado
+        Moneda DiferenciaContado
+        Opción ResultadoContado
+        Moneda TotalLegalizadoCredito
+        Moneda DiferenciaCredito
+        Opción ResultadoCredito
+        Sí_No FueraTolerancia
+        Opción Estado
+        Persona Auditor
+        Fecha FechaValidacion
+        Búsqueda MotivoRechazo FK
+        Texto ComentarioAuditor
+        Sí_No ConfirmacionIdentidad
+        Opción Canal
+        Texto VersionContrato
+        Opción ResultadoValidacion
+        Sí_No Reconstruido
+        Fecha FechaMigracion
+    }
+    legalizacion_lineas {
+        Número ID PK
+        Texto Title
+        Texto IdOrigen UK
+        Búsqueda Legalizacion FK
+        Texto Manifiesto
+        Opción Ciudad
+        Opción TipoLinea
+        Opción Componente
+        Opción AfectaBalance
+        Número NumeroFila
+        Opción TipoComponenteCredito
+        Opción TipoDenominacion
+        Número Denominacion
+        Número Cantidad
+        Texto CodigoCliente
+        Texto NombreCliente
+        Opción EstadoMercancia
+        Opción TipoConsignacion
+        Texto Factura
+        Texto NumeroSK
+        Texto Referencia
+        Moneda Valor
+        Texto Observacion
+        Sí_No ComprobanteAdjunto
+        Opción EstadoComprobante
+        Texto ObservacionComprobante
+        Opción Accion
+        Fecha FechaEvento
+        Persona UsuarioAccion
+        Texto Actor
+        Texto EstadoAnterior
+        Texto EstadoNuevo
+        Número VersionEvento
+        Texto IdOrigenEnvio
+        Texto CedulaEnvio
+        Texto MotivosValidacion
+        Sí_No Atendido
+        Texto LegalizacionResultante
+    }
+    auxiliares ||--o{ legalizaciones : "Auxiliar"
+    rutas ||--o{ legalizaciones : "Ruta"
+    causales ||--o{ legalizaciones : "Motivo de rechazo"
+    legalizaciones ||--o{ legalizacion_lineas : "Legalización"

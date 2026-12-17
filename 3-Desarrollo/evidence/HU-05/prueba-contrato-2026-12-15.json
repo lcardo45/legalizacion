@@ -1,0 +1,33 @@
+{
+ "fecha": "2026-12-15",
+ "sesion": "Hija 14 · HU-06 y verificar HU-05",
+ "entorno": "PowerPagesDeveloper-113026-155638 (personal, datos sintéticos)",
+ "importacion": {
+  "paquete": "3-Desarrollo/solucion/empaquetado/SolSRVLiquidadorLegalizacionCaja.zip",
+  "comando": "importación de la solución con --environment https://orgc18482b9.crm.dynamics.com --publish-changes",
+  "diferencias_con_lo_importado": "Solo Workflows de RegistrarLegalizacion y PruebaContratoLegalizacion",
+  "nota": "Registrar quedó en Borrador tras la 1.ª importación (InvalidConcurrencyConfiguration: Power Automate no admite simultaneidad en el desencadenador con respuesta síncrona); se quitó, se reimportó y la persona lo activó."
+ },
+ "corrida": {
+  "flujo": "Flow - Servicios - Prueba Contrato Legalizacion -> Flow - Servicios - Registrar Legalizacion",
+  "casos": "3-Desarrollo/contrato/casos-prueba-flujo.json (56 casos)",
+  "resumen": {
+   "total": 56,
+   "fallidos": 0,
+   "detalleFallidos": [],
+   "eventosErrorProceso": []
+  },
+  "reportado_por": "responsable de la iniciativa (salida de la acción Resumen)"
+ },
+ "hu": "HU-05",
+ "cobertura": {
+  "CA-05.1": "Casos 01/02 y 45-50: TotalLegalizadoContado 1.520.000 (efectivo 1.000.000 + consignación 500.000 + retención 50.000 - sobrante 30.000); caso 26 todos los componentes de contado. Prueba Contrato compara ahora los totales.",
+  "CA-05.2": "Casos 01 y 45-50: TotalLegalizadoCredito 950.000 sin MALA ni FALTANTE; caso 37 los cinco componentes (4.100.000).",
+  "CA-05.3": "Resultado CUADRADO/SOBRA/FALTA y diferencias comparados en todos los casos válidos (13, 14, 45-50).",
+  "CA-05.4": "Casos 45 (-1.000) y 46 (+1.000) sin marca; 47 (-1.001) y 48 (+1.001) fuera de tolerancia; umbral nut_SRV_ToleranciaCOP.",
+  "CA-05.5": "Casos 13, 47, 48, 49 y H06-5: fuera de tolerancia se registra PENDIENTE con FueraTolerancia (no se bloquea).",
+  "CA-05.6": "Casos 49 (contado cuadrado, crédito +1.001 -> marca) y 50 (+1.000 / -1.000 -> sin marca).",
+  "CA-05.7": "Casos 01 y 26: diferencia 0, CUADRADO, sin marca."
+ },
+ "resultado": "Todos PASAN (56/56)"
+}

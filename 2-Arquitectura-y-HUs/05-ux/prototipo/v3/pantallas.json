@@ -1,0 +1,378 @@
+{
+  "app": "App - Servicios - Captura Legalización Cali + App - Servicios - Validación Legalización Cali",
+  "descripcion": "Captura de la legalización en el teléfono del vehículo (cuenta corporativa del vehículo, conductor elegido de la lista) y validación, impresión y análisis con la estructura del módulo actual de Apps Script.",
+  "entidad": "Legalización",
+  "version_prototipo": "v3",
+  "campos": [
+    {
+      "nombre": "Manifiesto",
+      "etiqueta": "Manifiesto",
+      "tipo": "texto",
+      "requerido": true
+    },
+    {
+      "nombre": "Version",
+      "etiqueta": "Versión",
+      "tipo": "numero"
+    },
+    {
+      "nombre": "FechaOperacion",
+      "etiqueta": "Fecha de operación",
+      "tipo": "fecha",
+      "requerido": true
+    },
+    {
+      "nombre": "Ruta",
+      "etiqueta": "Ruta",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "Auxiliar",
+      "etiqueta": "Auxiliar",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "NombreConductor",
+      "etiqueta": "Conductor",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "CuentaVehiculo",
+      "etiqueta": "Cuenta del vehículo",
+      "tipo": "persona"
+    },
+    {
+      "nombre": "TipoRuta",
+      "etiqueta": "Tipo de ruta",
+      "tipo": "opcion",
+      "opciones": [
+        "CONTADO",
+        "CREDITO"
+      ]
+    },
+    {
+      "nombre": "DiferenciaContado",
+      "etiqueta": "Diferencia de contado",
+      "tipo": "numero"
+    },
+    {
+      "nombre": "DiferenciaCredito",
+      "etiqueta": "Diferencia de crédito",
+      "tipo": "numero"
+    },
+    {
+      "nombre": "FueraTolerancia",
+      "etiqueta": "Fuera de tolerancia",
+      "tipo": "sino"
+    },
+    {
+      "nombre": "PosibleDuplicado",
+      "etiqueta": "Posible duplicado",
+      "tipo": "sino"
+    },
+    {
+      "nombre": "Estado",
+      "etiqueta": "Estado",
+      "tipo": "opcion",
+      "opciones": [
+        "PENDIENTE",
+        "APROBADO",
+        "RECHAZADO"
+      ]
+    },
+    {
+      "nombre": "Auditor",
+      "etiqueta": "Auditor",
+      "tipo": "persona"
+    },
+    {
+      "nombre": "FechaValidacion",
+      "etiqueta": "Fecha de validación",
+      "tipo": "fecha"
+    },
+    {
+      "nombre": "MotivoRechazo",
+      "etiqueta": "Motivo de rechazo",
+      "tipo": "texto"
+    },
+    {
+      "nombre": "ComentarioAuditor",
+      "etiqueta": "Comentario del auditor",
+      "tipo": "texto"
+    }
+  ],
+  "roles": {
+    "Auditor de control": [
+      "scrBandeja",
+      "scrDetalle",
+      "scrRechazados",
+      "scrConsulta"
+    ],
+    "Auxiliar de información": [
+      "scrConsulta",
+      "scrDetalle",
+      "scrVistaPrevia",
+      "scrRechazados",
+      "scrTablero"
+    ],
+    "Coordinador o jefe": [
+      "scrTablero"
+    ],
+    "Administrador del personal": [
+      "scrAuxiliares"
+    ],
+    "Sin rol (Caja, auxiliar de distribución)": [
+      "scrSinAcceso"
+    ]
+  },
+  "pantallas": [
+    {
+      "id": "capInicioDatos",
+      "app": "Captura",
+      "titulo": "Datos del manifiesto y conductor",
+      "tipo": "formulario-pasos",
+      "rol": "Conductor (cuenta del vehículo)",
+      "descripcion": "Selector de conductor (activos de Auxiliares, nombre y cédula), fecha, manifiesto, ruta, tipo de ruta, crédito en la ruta y valores; como «Datos del Manifiesto» del portal.",
+      "hu": [
+        "HU-01",
+        "HU-12"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Auxiliares",
+        "LST - Servicios - Rutas"
+      ]
+    },
+    {
+      "id": "capDetalle",
+      "app": "Captura",
+      "titulo": "Pestañas del detalle (1 a 5, más 6 en mixta)",
+      "tipo": "formulario-pasos",
+      "rol": "Conductor (cuenta del vehículo)",
+      "descripcion": "Pestañas del portal con «Agregar» por tabla, balance en vivo CUADRADO / SOBRA DINERO / FALTA DINERO, borradores locales.",
+      "hu": [
+        "HU-01",
+        "HU-05",
+        "HU-13"
+      ],
+      "lista_origen": [
+        "colecciones locales (SaveData)"
+      ]
+    },
+    {
+      "id": "capResumen",
+      "app": "Captura",
+      "titulo": "Revisar y enviar · resultado",
+      "tipo": "formulario-pasos",
+      "rol": "Conductor (cuenta del vehículo)",
+      "descripcion": "Resumen, aviso Ley 1581, envío al adaptador de captura y respuesta del flujo (registrada con versión o motivos del rechazo).",
+      "hu": [
+        "HU-01",
+        "HU-02",
+        "HU-17"
+      ],
+      "lista_origen": [
+        "Flow - Recepcion Captura Legalizacion"
+      ]
+    },
+    {
+      "id": "capSinGrupo",
+      "app": "Captura",
+      "titulo": "Cuenta no habilitada",
+      "tipo": "detalle",
+      "rol": "Cuenta fuera del grupo de vehículos",
+      "descripcion": "Mensaje cuando la cuenta no pertenece a nut_SRV_GrupoVehiculos.",
+      "hu": [
+        "HU-01",
+        "HU-15"
+      ],
+      "lista_origen": []
+    },
+    {
+      "id": "scrCarga",
+      "titulo": "Cargando",
+      "tipo": "bienvenida",
+      "rol": "Todos",
+      "descripcion": "Bienvenida y consulta de roles al abrir (flujo Roles).",
+      "hu": [
+        "HU-15"
+      ],
+      "lista_origen": [
+        "flujo Roles"
+      ],
+      "app": "Validación"
+    },
+    {
+      "id": "scrBandeja",
+      "titulo": "Pendientes por validar",
+      "tipo": "bandeja-aprobacion",
+      "filtro": {
+        "Estado": "PENDIENTE"
+      },
+      "rol": "Auditor de control",
+      "descripcion": "Como el módulo actual: filtros manifiesto, fecha de operación y tipo de ruta; tabla con devoluciones, faltantes SK, sobrantes de mercancía, desasignados y marcas.",
+      "hu": [
+        "HU-07"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizaciones"
+      ],
+      "app": "Validación"
+    },
+    {
+      "id": "scrDetalle",
+      "titulo": "Detalle por categoría y decisión del auxiliar de control",
+      "tipo": "detalle",
+      "rol": "Auditor de control; Auxiliar de información (sin dictamen)",
+      "descripcion": "Cabecera con conductor y cuenta del vehículo, detalle por categoría con totales, «Observaciones y hallazgos de la verificación» y Autorizar / Rechazar con casilla y motivo.",
+      "columnas": [
+        "Manifiesto",
+        "Version",
+        "FechaOperacion",
+        "Ruta",
+        "Auxiliar",
+        "TipoRuta",
+        "DiferenciaContado",
+        "DiferenciaCredito",
+        "Estado"
+      ],
+      "hu": [
+        "HU-07",
+        "HU-08"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizaciones",
+        "LST - Servicios - Legalizacion Lineas",
+        "LST - Servicios - Causales",
+        "flujo Dictaminar"
+      ],
+      "app": "Validación"
+    },
+    {
+      "id": "scrHistorial",
+      "app": "Validación",
+      "titulo": "Historial auditado",
+      "tipo": "lista",
+      "rol": "Auditor de control",
+      "descripcion": "Fecha de operación, estado, aprobador, fecha de validación y comentario (pestaña del módulo actual).",
+      "hu": [
+        "HU-07",
+        "HU-08"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizaciones"
+      ]
+    },
+    {
+      "id": "scrRechazados",
+      "titulo": "Envíos rechazados por validación",
+      "tipo": "lista",
+      "rol": "Auditor de control; Auxiliar de información",
+      "descripcion": "Eventos ENVIO_RECHAZADO_VALIDACION en solo lectura.",
+      "columnas": [
+        "Manifiesto",
+        "FechaOperacion",
+        "MotivoRechazo",
+        "Estado"
+      ],
+      "hu": [
+        "HU-07",
+        "HU-17"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizacion Lineas"
+      ],
+      "app": "Validación"
+    },
+    {
+      "id": "scrConsulta",
+      "titulo": "Imprimir legalización",
+      "tipo": "lista",
+      "rol": "Auxiliar de información; Auditor de control",
+      "descripcion": "Como el portal: buscador, «Manifiestos aprobados», «Pendientes y rechazados»; más las versiones del manifiesto.",
+      "columnas": [
+        "Manifiesto",
+        "Version",
+        "Estado",
+        "FechaOperacion",
+        "Auditor",
+        "FechaValidacion",
+        "MotivoRechazo"
+      ],
+      "hu": [
+        "HU-09",
+        "HU-10"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Legalizaciones"
+      ],
+      "app": "Validación"
+    },
+    {
+      "id": "scrVistaPrevia",
+      "titulo": "Formato de Caja (Contado) / Formato de Cartera (Crédito)",
+      "tipo": "detalle",
+      "rol": "Auxiliar de información",
+      "descripcion": "Réplica del formato aprobado actual F-0073 v4 y F-0092 v3 con su marca de agua; «Imprimir o guardar en PDF».",
+      "columnas": [
+        "Manifiesto",
+        "Version",
+        "Estado"
+      ],
+      "hu": [
+        "HU-10"
+      ],
+      "lista_origen": [
+        "flujo Generar Formato"
+      ],
+      "app": "Validación"
+    },
+    {
+      "id": "scrTablero",
+      "titulo": "Tablero",
+      "tipo": "tablero",
+      "agrupar_por": "Estado",
+      "rol": "Coordinador o jefe; Auxiliar de información",
+      "descripcion": "Indicadores informativos, tiempo de validación por corte, rechazo por motivo y ranking informativo. Sin semáforos.",
+      "hu": [
+        "HU-11"
+      ],
+      "lista_origen": [
+        "flujo Indicadores"
+      ],
+      "app": "Validación"
+    },
+    {
+      "id": "scrAuxiliares",
+      "titulo": "Personal de auxiliares",
+      "tipo": "lista",
+      "rol": "Administrador del personal",
+      "descripcion": "Alta, edición e inactivación de auxiliares, con empleador y usuario auditor vinculado.",
+      "columnas": [
+        "Auxiliar",
+        "Estado"
+      ],
+      "hu": [
+        "HU-12"
+      ],
+      "lista_origen": [
+        "LST - Servicios - Auxiliares"
+      ],
+      "app": "Validación"
+    },
+    {
+      "id": "scrSinAcceso",
+      "titulo": "Sin acceso",
+      "tipo": "detalle",
+      "rol": "Sin rol",
+      "descripcion": "Mensaje para quien no pertenece a ningún grupo (Caja, auxiliares de distribución).",
+      "hu": [
+        "HU-15"
+      ],
+      "lista_origen": [
+        "flujo Roles"
+      ],
+      "app": "Validación"
+    }
+  ],
+  "datos_ejemplo": []
+}

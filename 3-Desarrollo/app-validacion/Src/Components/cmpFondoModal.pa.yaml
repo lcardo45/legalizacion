@@ -1,0 +1,11 @@
+# Plantilla One Nutresa — fondo oscuro (nfTema.Overlay) detrás de ventanas emergentes.
+# Colóquelo como hermano a nivel de pantalla, antes de las ventanas (orden = z-index),
+# con Visible: =Or(mostrarVentanaA, mostrarVentanaB, ...).
+ComponentDefinitions:
+  cmpFondoModal:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    Properties:
+      Fill: =nfTema.Overlay
+      Height: =App.Height
+      Width: =App.Width

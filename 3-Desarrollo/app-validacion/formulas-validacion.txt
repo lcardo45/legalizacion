@@ -1,0 +1,64 @@
+
+      //─── Identidad ───
+      nombreApp = "Validación Física de Soportes";
+      currentUser = User();
+      modoPruebas = Param("pruebas") = "1";
+      pesos(valor: Number): Text = "$ " & Text(valor, "#,##0");
+      fecha(f: DateTime): Text = If(IsBlank(f), "", Text(f, "dd/mm/yyyy"));
+      fechaHora(f: DateTime): Text = If(IsBlank(f), "", Text(f, "dd/mm/yyyy hh:mm"));
+
+      //─── Configuración que entrega el flujo «Configuracion Validacion» al abrir (gblConfig) ───
+      // Auditor de ciudad = miembro de «Auditores - <Ciudad>»; nacional = miembro del grupo de nut_SRV_GrupoAuditores.
+      esNacional = gblConfig.nacional = "1";
+      ciudadesUsuario = Filter(Split(gblConfig.ciudades, ";"), !IsBlank(Value));
+      opcionesCiudad = If(esNacional, Table({Value: "Todas"}, ciudadesUsuario), ciudadesUsuario);
+      ciudadFiltro = If(IsBlank(gblCiudad) || gblCiudad = "Todas", "", gblCiudad);
+      tolerancia = Value(gblConfig.tolerancia);
+      motivoSuplantacion = gblConfig.motivoSuplantacion;
+
+      //─── Filtros de la bandeja (delegables: columnas indexadas; vacío = sin filtro) ───
+      filtroManifiesto = Trim(txtManifiestoBandeja.Text);
+      filtroDesde = If(IsBlank(dtpFechaBandeja.SelectedDate), Date(2000, 1, 1), dtpFechaBandeja.SelectedDate);
+      filtroHasta = If(IsBlank(dtpFechaBandeja.SelectedDate), Date(2100, 1, 1), DateAdd(dtpFechaBandeja.SelectedDate, 1, TimeUnit.Days));
+      filtroTipo = Switch(drpTipoRutaBandeja.Selected.Value, "Contado / Mixta", "CONTADO", "Crédito exclusiva", "CREDITO", "");
+      filtroTolerancia = chkToleranciaBandeja.Checked;
+
+      //─── Catálogo de categorías del detalle (mismas tablas que la app de captura y el formato) ───
+      categoriasDetalle = Table(
+          {orden: 1, tipo: "EFECTIVO", comp: "", titulo: "Efectivo"},
+          {orden: 2, tipo: "DEVOLUCION", comp: "", titulo: "Devoluciones"},
+          {orden: 3, tipo: "RETENCION", comp: "", titulo: "Retenciones"},
+          {orden: 4, tipo: "CONSIGNACION", comp: "", titulo: "Consignaciones y comprobantes de pago"},
+          {orden: 5, tipo: "NOTA_CREDITO", comp: "", titulo: "Notas crédito"},
+          {orden: 6, tipo: "DESASIGNADO", comp: "", titulo: "Desasignados"},
+          {orden: 7, tipo: "DOC_CONTADO_ESPECIAL", comp: "", titulo: "Intercompañía / salida varia"},
+          {orden: 8, tipo: "FALTANTE_SK", comp: "", titulo: "Faltantes SK"},
+          {orden: 9, tipo: "SOBRANTE_DINERO", comp: "", titulo: "Sobrantes de dinero"},
+          {orden: 10, tipo: "CONTROL_10M", comp: "", titulo: "Control $10M · clientes"},
+          {orden: 11, tipo: "CREDITO", comp: "CREDITO_SOPORTADO", titulo: "Créditos entregados"},
+          {orden: 12, tipo: "CREDITO", comp: "DEVOLUCION_CREDITO_BUENA", titulo: "Devolución crédito buen estado"},
+          {orden: 13, tipo: "CREDITO", comp: "DEVOLUCION_CREDITO_MALA", titulo: "Devolución crédito mal estado"},
+          {orden: 14, tipo: "CREDITO", comp: "DESASIGNADO_CREDITO", titulo: "Desasignados crédito"},
+          {orden: 15, tipo: "CREDITO", comp: "FALTANTE_CREDITO", titulo: "Faltantes crédito"},
+          {orden: 16, tipo: "SOBRANTE_MERCANCIA", comp: "", titulo: "Sobrantes de mercancía"}
+      );
+      estadoComprobanteTexto(e: Text): Text = Switch(e, "VALIDO", "Válido", "NO_VALIDO", "No válido", "Pendiente");
+
+      //─── Legalización abierta (gblLeg) y dictamen ───
+      esPendiente = gblLeg.Estado.Value = "PENDIENTE";
+      puedeDictaminar = esPendiente && gblLeg.Vigente && !gblSoloLectura;
+      compTotal = CountRows(colComp);
+      compValidados = CountRows(Filter(colComp, estado <> "PENDIENTE"));
+      compPendientes = compTotal - compValidados;
+      compNoValidos = CountRows(Filter(colComp, estado = "NO_VALIDO"));
+      motivosDictamen = Filter('LST - Servicios - Causales', TipoCausal.Value = "Legalización" && Activa);
+      erroresDictamen = Filter(
+          Table(
+              {m: If(IsBlank(gblDecision), "Elija Autorizar o Rechazar.")},
+              {m: If(gblDecision = "APROBADO" && !chkConfirmoDictamen.Checked, "Confirme la identidad del conductor y los soportes físicos para autorizar.")},
+              {m: If(gblDecision = "APROBADO" && compPendientes > 0, "Valide todos los comprobantes de pago antes de autorizar.")},
+              {m: If(gblDecision = "RECHAZADO" && (IsBlank(drpMotivoDictamen.Selected.ID) || IsBlank(Trim(txtComentarioDictamen.Text))), "Para rechazar seleccione un motivo e indique un comentario.")}
+          ),
+          !IsBlank(m)
+      );
+      comprobantesJson = JSON(ForAll(colComp As c, {id: c.id, estado: c.estado, observacion: c.obs}), JSONFormat.Compact);

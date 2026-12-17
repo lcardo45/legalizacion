@@ -1,0 +1,10 @@
+# Orden de pantallas y componentes en Studio · App - Servicios - Validación Legalización.
+EditorState:
+  ScreensOrder:
+    - scrCargaVal
+    - scrSinAccesoVal
+    - scrBandejaVal
+    - scrDetalleVal
+  ComponentDefinitionsOrder:
+    - cmpCargando
+    - cmpFondoModal

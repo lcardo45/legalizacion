@@ -1,0 +1,784 @@
+# Detalle y dictamen de una legalización (HU-07 CA-07.3/07.7/07.11, HU-08, HU-19).
+# Izquierda: cabecera y detalle plano por categoría (colDetalle: encabezado, filas y total; sin galerías anidadas).
+# Derecha: comprobantes (colComp; Válido/No válido solo cambian la colección), observaciones y decisión.
+# El dictamen lo escribe el flujo «Dictaminar Legalizacion» (acceso, propia cédula, concurrencia y datos);
+# la app solo bloquea antes con erroresDictamen. gblSoloLectura o un estado distinto de PENDIENTE = solo lectura (CA-08.4, CA-19.7).
+Screens:
+  scrDetalleVal:
+    Properties:
+      Fill: =nfTema.Superficie
+      OnVisible: |-
+        =UpdateContext({locCargando: true, locVerComp: false, locConfirmar: false, locIntento: false, locMsgComp: "", locRes: {estado: "", mensaje: ""}});
+        Set(gblDecision, "");
+        Reset(txtComentarioDictamen);
+        Reset(chkConfirmoDictamen);
+        Reset(drpMotivoDictamen);
+        ClearCollect(
+            colLineas,
+            Filter('LST - Servicios - Legalizacion Lineas', Legalizacion.Id = gblLeg.ID && TipoLinea.Value <> "EVENTO")
+        );
+        Clear(colDetalle);
+        ForAll(
+            categoriasDetalle As cat,
+            With(
+                {filas: Filter(colLineas, TipoLinea.Value = cat.tipo && (cat.comp = "" || TipoComponenteCredito.Value = cat.comp))},
+                If(
+                    !IsEmpty(filas),
+                    Collect(colDetalle, {k: "H", orden: cat.orden, fila: 0, titulo: cat.titulo, c1: "", c2: "", c3: "", c4: "", id: "", comp: false});
+                    Collect(
+                        colDetalle,
+                        ForAll(
+                            filas As l,
+                            {
+                                k: "F",
+                                orden: cat.orden,
+                                fila: l.NumeroFila,
+                                titulo: "",
+                                c1: If(!IsBlank(l.Denominacion), pesos(l.Denominacion) & " " & Lower(l.TipoDenominacion.Value), l.CodigoCliente),
+                                c2: If(
+                                    !IsBlank(l.Denominacion),
+                                    "Cantidad: " & l.Cantidad,
+                                    Coalesce(l.NombreCliente, If(!IsBlank(l.CodigoCliente), LookUp('LST - Servicios - Clientes', CodigoCliente = l.CodigoCliente).Title))
+                                ),
+                                c3: Trim(
+                                    If(!IsBlank(l.Factura), "Fact. " & l.Factura & "   ") &
+                                    If(!IsBlank(l.NumeroSK), "SK " & l.NumeroSK & "   ") &
+                                    If(!IsBlank(l.Referencia), "Ref. " & l.Referencia & "   ") &
+                                    If(!IsBlank(l.EstadoMercancia.Value), "Mercancía " & Lower(l.EstadoMercancia.Value) & "   ") &
+                                    If(!IsBlank(l.Observacion), "· " & l.Observacion)
+                                ),
+                                c4: pesos(l.Valor),
+                                id: Text(l.ID),
+                                comp: l.ComprobanteAdjunto
+                            }
+                        )
+                    );
+                    Collect(colDetalle, {k: "T", orden: cat.orden, fila: 99999, titulo: "Total " & cat.titulo, c1: "", c2: "", c3: "", c4: pesos(Sum(filas, Valor)), id: "", comp: false})
+                )
+            )
+        );
+        ClearCollect(
+            colComp,
+            ForAll(
+                Filter(colLineas, ComprobanteAdjunto) As l,
+                {
+                    id: Text(l.ID),
+                    estado: Coalesce(l.EstadoComprobante.Value, "PENDIENTE"),
+                    obs: l.ObservacionComprobante,
+                    url: First(l.Attachments).Value,
+                    abs: First(l.Attachments).AbsoluteUri,
+                    valor: l.Valor,
+                    referencia: l.Referencia,
+                    tipoCons: l.TipoConsignacion.Value
+                }
+            )
+        );
+        UpdateContext({locCargando: false})
+    Children:
+      - cntRaizDetalleVal:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Superficie
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio3
+            PaddingBottom: =nfTema.Espacio4
+            PaddingLeft: =nfTema.Espacio5
+            PaddingRight: =nfTema.Espacio5
+            PaddingTop: =nfTema.Espacio4
+            Width: =Parent.Width
+          Children:
+            - cntBarraDetalleVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTema.Primario
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio4
+                  PaddingLeft: =nfTema.Espacio3
+                  PaddingRight: =nfTema.Espacio4
+                  RadiusBottomLeft: =nfTema.RadioMd
+                  RadiusBottomRight: =nfTema.RadioMd
+                  RadiusTopLeft: =nfTema.RadioMd
+                  RadiusTopRight: =nfTema.RadioMd
+                Children:
+                  - btnVolverDetalleVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Volver a la bandeja"
+                        Appearance: =ButtonAppearance.Secondary
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: =Navigate(scrBandejaVal, ScreenTransition.Fade)
+                        Text: ="← Bandeja"
+                        Width: =130
+                  - lblTituloDetalleVal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Color: =nfTema.SobrePrimario
+                        FillPortions: =1
+                        Font: =nfTema.FuenteTitulos
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        Size: =nfTema.TamLG
+                        Text: ="Manifiesto " & gblLeg.Manifiesto & " · versión " & gblLeg.Version
+                  - lblEstadoDetalleVal:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Align: =Align.Center
+                        Color: =nfTema.Texto
+                        Fill: =Switch(gblLeg.Estado.Value, "APROBADO", nfTema.ExitoFondo, "RECHAZADO", nfTema.ErrorFondo, nfTema.AdvertenciaFondo)
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        Height: =36
+                        Text: =Switch(gblLeg.Estado.Value, "APROBADO", "Aprobado", "RECHAZADO", "Rechazado", "Pendiente") & If(gblLeg.Vigente, "", " · no vigente")
+                        Width: =200
+            - cntCuerpoDetalleVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =1
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio4
+                Children:
+                  - cntIzqDetalleVal:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =3
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =nfTema.Espacio3
+                      Children:
+                        - cntCabeceraDetalleVal:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTema.Fondo
+                              FillPortions: =0
+                              Height: =200
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =nfTema.Espacio1
+                              PaddingBottom: =nfTema.Espacio3
+                              PaddingLeft: =nfTema.Espacio4
+                              PaddingRight: =nfTema.Espacio4
+                              PaddingTop: =nfTema.Espacio3
+                              RadiusBottomLeft: =nfTema.RadioMd
+                              RadiusBottomRight: =nfTema.RadioMd
+                              RadiusTopLeft: =nfTema.RadioMd
+                              RadiusTopRight: =nfTema.RadioMd
+                            Children:
+                              - lblDatosDetalleVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =nfTema.Texto
+                                    Font: =nfTema.Fuente
+                                    Height: =28
+                                    Text: |-
+                                      ="Ciudad: " & gblLeg.Ciudad.Value & "   ·   Fecha de operación: " & fecha(gblLeg.FechaOperacion) & "   ·   Ruta: " & Coalesce(gblLeg.RutaCapturada, gblLeg.Ruta.Value) & "   ·   Tipo: " & If(gblLeg.TipoRuta.Value = "CREDITO", "Crédito exclusiva", If(gblLeg.TieneCreditoMixto, "Mixta", "Contado"))
+                                    Width: =Parent.Width - 32
+                              - lblConductorDetalleVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =nfTema.Texto
+                                    Font: =nfTema.Fuente
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =28
+                                    Text: |-
+                                      ="Conductor: " & gblLeg.NombreConductor & " (cédula " & gblLeg.CedulaAuxiliar & ")   ·   Cuenta del vehículo: " & gblLeg.CuentaVehiculo.DisplayName
+                                    Width: =Parent.Width - 32
+                              - lblContadoDetalleVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblLeg.ResultadoContado.Value = "CUADRADO" || gblLeg.ResultadoContado.Value = "NO_APLICA", nfTema.Texto, nfTema.Error)
+                                    Font: =nfTema.Fuente
+                                    Height: =28
+                                    Text: |-
+                                      =If(
+                                          gblLeg.ResultadoContado.Value = "NO_APLICA",
+                                          "Contado: no aplica",
+                                          "Contado: manifiesto " & pesos(gblLeg.ValorManifiestoContado) & " · legalizado " & pesos(gblLeg.TotalLegalizadoContado) & " · diferencia " & pesos(gblLeg.DiferenciaContado) & " · " & Proper(gblLeg.ResultadoContado.Value)
+                                      )
+                                    Width: =Parent.Width - 32
+                              - lblCreditoDetalleVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblLeg.ResultadoCredito.Value = "CUADRADO" || gblLeg.ResultadoCredito.Value = "NO_APLICA", nfTema.Texto, nfTema.Error)
+                                    Font: =nfTema.Fuente
+                                    Height: =28
+                                    Text: |-
+                                      =If(
+                                          gblLeg.ResultadoCredito.Value = "NO_APLICA",
+                                          "Crédito: no aplica",
+                                          "Crédito: manifiesto " & pesos(gblLeg.ValorManifiestoCredito) & " · legalizado " & pesos(gblLeg.TotalLegalizadoCredito) & " · diferencia " & pesos(gblLeg.DiferenciaCredito) & " · " & Proper(gblLeg.ResultadoCredito.Value)
+                                      )
+                                    Width: =Parent.Width - 32
+                              - lblControl10MDetalleVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblLeg.Control10M.Value = "SI", nfTema.AdvertenciaTexto, nfTema.Texto)
+                                    Fill: =If(gblLeg.Control10M.Value = "SI", nfTema.AdvertenciaFondo, nfTema.InfoFondo)
+                                    Font: =nfTema.Fuente
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =28
+                                    PaddingLeft: =nfTema.Espacio2
+                                    Text: |-
+                                      ="Control $10M: " & Switch(gblLeg.Control10M.Value, "SI", "SI", "NO", "NO", "No aplica")
+                                    Width: =260
+                              - lblDictamenDetalleVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =nfTema.TextoSecundario
+                                    Font: =nfTema.Fuente
+                                    Height: =28
+                                    Text: |-
+                                      ="Dictamen: " & gblLeg.Auditor.DisplayName & " · " & fechaHora(gblLeg.FechaValidacion) & If(IsBlank(gblLeg.MotivoRechazo.Value), "", " · Motivo: " & gblLeg.MotivoRechazo.Value) & If(IsBlank(gblLeg.ComentarioAuditor), "", " · " & gblLeg.ComentarioAuditor)
+                                    Visible: =!esPendiente
+                                    Width: =Parent.Width - 32
+                        - lblAvisosDetalleVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AutoHeight: =true
+                              Color: =nfTema.AdvertenciaTexto
+                              Fill: =nfTema.AdvertenciaFondo
+                              Font: =nfTema.Fuente
+                              FontWeight: =FontWeight.Semibold
+                              PaddingBottom: =nfTema.Espacio2
+                              PaddingLeft: =nfTema.Espacio3
+                              PaddingTop: =nfTema.Espacio2
+                              Text: |-
+                                =Concat(
+                                    Filter(
+                                        Table(
+                                            {t: If(gblLeg.FueraTolerancia, "Esta legalización está fuera de tolerancia")},
+                                            {t: If(esPendiente && !gblLeg.Vigente, "Posible duplicado: dictamine primero la versión vigente del manifiesto")},
+                                            {t: If(compNoValidos > 0, "Hay comprobantes no válidos")}
+                                        ),
+                                        !IsBlank(t)
+                                    ),
+                                    t,
+                                    Char(10)
+                                )
+                              Visible: =gblLeg.FueraTolerancia || (esPendiente && !gblLeg.Vigente) || compNoValidos > 0
+                        - galDetalleVal:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              AccessibleLabel: ="Detalle de la legalización por componente"
+                              FillPortions: =1
+                              Items: =SortByColumns(colDetalle, "orden", SortOrder.Ascending, "fila", SortOrder.Ascending)
+                              TemplateFill: =Switch(ThisItem.k, "H", nfTema.SuperficieAcento, "T", nfTema.Superficie, nfTema.Fondo)
+                              TemplateSize: =36
+                            Children:
+                              - lblTituloFilaVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(ThisItem.k = "H", nfTema.Primario, nfTema.Texto)
+                                    Font: =nfTema.Fuente
+                                    FontWeight: =If(ThisItem.k = "F", FontWeight.Normal, FontWeight.Semibold)
+                                    Height: =Parent.TemplateHeight
+                                    Size: =nfTema.TamSM
+                                    Text: =If(ThisItem.k = "F", ThisItem.c1, ThisItem.titulo)
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =If(ThisItem.k = "F", 150, Parent.TemplateWidth - 180)
+                                    X: =8
+                                    Y: =0
+                              - lblNombreFilaVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =nfTema.Texto
+                                    Font: =nfTema.Fuente
+                                    Height: =Parent.TemplateHeight
+                                    Size: =nfTema.TamSM
+                                    Text: =ThisItem.c2
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Visible: =ThisItem.k = "F"
+                                    Width: =220
+                                    X: =166
+                                    Y: =0
+                              - lblRefFilaVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =nfTema.TextoSecundario
+                                    Font: =nfTema.Fuente
+                                    Height: =Parent.TemplateHeight
+                                    Size: =nfTema.TamXS
+                                    Text: =ThisItem.c3
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Visible: =ThisItem.k = "F"
+                                    Width: =Parent.TemplateWidth - 394 - 300
+                                    X: =394
+                                    Y: =0
+                              - btnCompFilaVal:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Ver comprobante de la fila " & ThisItem.fila
+                                    Appearance: =ButtonAppearance.Subtle
+                                    BasePaletteColor: =nfTema.Primario
+                                    Font: =nfTema.Fuente
+                                    Height: =30
+                                    OnSelect: |-
+                                      =Set(gblCompId, ThisItem.id);
+                                      UpdateContext({locVerComp: true, locMsgComp: ""})
+                                    Text: ="📎 " & estadoComprobanteTexto(LookUp(colComp, id = ThisItem.id).estado)
+                                    Visible: =ThisItem.comp
+                                    Width: =150
+                                    X: =Parent.TemplateWidth - 300
+                                    Y: =3
+                              - lblValorFilaVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Align: =Align.Right
+                                    Color: =nfTema.Texto
+                                    Font: =nfTema.Fuente
+                                    FontWeight: =If(ThisItem.k = "T", FontWeight.Semibold, FontWeight.Normal)
+                                    Height: =Parent.TemplateHeight
+                                    Size: =nfTema.TamSM
+                                    Text: =ThisItem.c4
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =140
+                                    X: =Parent.TemplateWidth - 148
+                                    Y: =0
+                  - cntDerDetalleVal:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTema.Fondo
+                        FillPortions: =2
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =nfTema.Espacio2
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        PaddingBottom: =nfTema.Espacio3
+                        PaddingLeft: =nfTema.Espacio4
+                        PaddingRight: =nfTema.Espacio4
+                        PaddingTop: =nfTema.Espacio3
+                        RadiusBottomLeft: =nfTema.RadioMd
+                        RadiusBottomRight: =nfTema.RadioMd
+                        RadiusTopLeft: =nfTema.RadioMd
+                        RadiusTopRight: =nfTema.RadioMd
+                      Children:
+                        - lblCompTituloVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =nfTema.Primario
+                              Font: =nfTema.Fuente
+                              FontWeight: =FontWeight.Semibold
+                              Height: =32
+                              Text: |-
+                                ="Comprobantes: validados " & compValidados & " de " & compTotal
+                              Visible: =compTotal > 0
+                        - galCompVal:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              AccessibleLabel: ="Comprobantes de pago"
+                              FillPortions: =0
+                              Height: =Min(CountRows(colComp), 4) * 44
+                              Items: =colComp
+                              TemplateSize: =44
+                              Visible: =compTotal > 0
+                            Children:
+                              - btnVerCompVal:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Ver comprobante de " & pesos(ThisItem.valor)
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =nfTema.Primario
+                                    Font: =nfTema.Fuente
+                                    Height: =36
+                                    OnSelect: |-
+                                      =Set(gblCompId, ThisItem.id);
+                                      UpdateContext({locVerComp: true, locMsgComp: ""})
+                                    Text: ="📎 Ver comprobante"
+                                    Width: =170
+                                    X: =0
+                                    Y: =4
+                              - lblCompResumenVal:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =Switch(ThisItem.estado, "VALIDO", nfTema.Exito, "NO_VALIDO", nfTema.Error, nfTema.Texto)
+                                    Font: =nfTema.Fuente
+                                    Height: =Parent.TemplateHeight
+                                    Size: =nfTema.TamSM
+                                    Text: =pesos(ThisItem.valor) & " · " & estadoComprobanteTexto(ThisItem.estado)
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =Parent.TemplateWidth - 180
+                                    X: =178
+                                    Y: =0
+                        - lblObsAuxTituloVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =nfTema.Primario
+                              Font: =nfTema.Fuente
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              Text: ="Observaciones del auxiliar"
+                        - lblObsAuxVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AutoHeight: =true
+                              Color: =nfTema.Texto
+                              Font: =nfTema.Fuente
+                              Text: =Coalesce(gblLeg.ObservacionesLegalizacion, "Sin observaciones.")
+                        - lblDecisionTituloVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =nfTema.Primario
+                              Font: =nfTema.Fuente
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              Text: ="Decisión del auxiliar de control"
+                              Visible: =puedeDictaminar
+                        - cntDecisionVal:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =44
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =nfTema.Espacio2
+                              Visible: =puedeDictaminar
+                            Children:
+                              - btnAutorizarVal:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Autorizar la legalización"
+                                    Appearance: =If(gblDecision = "APROBADO", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    BasePaletteColor: =nfTema.Primario
+                                    Font: =nfTema.Fuente
+                                    Height: =40
+                                    OnSelect: =Set(gblDecision, "APROBADO")
+                                    Text: ="Autorizar"
+                                    Width: =140
+                              - btnRechazarVal:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Rechazar la legalización"
+                                    Appearance: =If(gblDecision = "RECHAZADO", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                                    BasePaletteColor: =nfTema.Error
+                                    Font: =nfTema.Fuente
+                                    Height: =40
+                                    OnSelect: =Set(gblDecision, "RECHAZADO")
+                                    Text: ="Rechazar"
+                                    Width: =140
+                        - chkConfirmoDictamen:
+                            Control: ModernCheckbox@1.0.2
+                            Properties:
+                              BasePaletteColor: =nfTema.Primario
+                              Default: =false
+                              Height: =40
+                              Label: ="Confirmo la identidad del conductor y los soportes físicos"
+                              Visible: =puedeDictaminar
+                        - drpMotivoDictamen:
+                            Control: ModernCombobox
+                            Properties:
+                              AccessibleLabel: ="Motivo del rechazo"
+                              DefaultSelectedItems: |-
+                                =If(
+                                    compNoValidos > 0,
+                                    Filter(motivosDictamen, Title = "Comprobante de pago no válido"),
+                                    gblLeg.FueraTolerancia,
+                                    Filter(motivosDictamen, Title = "Fuera de tolerancia")
+                                )
+                              Font: =nfTema.Fuente
+                              Height: =40
+                              InputTextPlaceholder: ="Motivo del rechazo"
+                              ItemDisplayText: =ThisItem.Title
+                              Items: =motivosDictamen
+                              SelectMultiple: =false
+                              Visible: =puedeDictaminar && gblDecision = "RECHAZADO"
+                        - lblComentarioTituloVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =nfTema.Texto
+                              Font: =nfTema.Fuente
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              Text: ="Observaciones y hallazgos de la verificación"
+                              Visible: =puedeDictaminar
+                        - txtComentarioDictamen:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Observaciones y hallazgos de la verificación"
+                              Font: =nfTema.Fuente
+                              Height: =88
+                              Mode: =TextInputMode.Multiline
+                              Placeholder: ="Obligatorio para rechazar"
+                              Visible: =puedeDictaminar
+                        - lblErroresDictamenVal:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AutoHeight: =true
+                              Color: =nfTema.Error
+                              Fill: =nfTema.ErrorFondo
+                              Font: =nfTema.Fuente
+                              FontWeight: =FontWeight.Semibold
+                              PaddingBottom: =nfTema.Espacio2
+                              PaddingLeft: =nfTema.Espacio2
+                              PaddingTop: =nfTema.Espacio2
+                              Text: =If(locIntento, Concat(erroresDictamen, m, Char(10)), "") & If(!IsBlank(locRes.mensaje) && locRes.estado <> "OK", locRes.mensaje, "")
+                              Visible: =(locIntento && !IsEmpty(erroresDictamen)) || (!IsBlank(locRes.mensaje) && locRes.estado <> "OK")
+                        - btnConfirmarDictamenVal:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Confirmar el dictamen"
+                              Appearance: =ButtonAppearance.Primary
+                              BasePaletteColor: =nfTema.Primario
+                              Font: =nfTema.Fuente
+                              Height: =44
+                              OnSelect: |-
+                                =UpdateContext({locIntento: true, locRes: {estado: "", mensaje: ""}});
+                                If(IsEmpty(erroresDictamen), UpdateContext({locConfirmar: true}))
+                              Text: ="Confirmar dictamen"
+                              Visible: =puedeDictaminar
+                        - btnActualizarConflictoVal:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Actualizar la bandeja"
+                              Appearance: =ButtonAppearance.Outline
+                              BasePaletteColor: =nfTema.Primario
+                              Font: =nfTema.Fuente
+                              Height: =40
+                              OnSelect: |-
+                                =Refresh('LST - Servicios - Legalizaciones');
+                                Navigate(scrBandejaVal, ScreenTransition.Fade)
+                              Text: ="Actualizar bandeja"
+                              Visible: =locRes.estado = "CONFLICTO"
+      - cmpFondoComprobanteVal:
+          Control: CanvasComponent
+          ComponentName: cmpFondoModal
+          Properties:
+            Visible: =locVerComp
+      - cntComprobanteVal:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.Regular
+            Fill: =nfTema.Fondo
+            Height: =Parent.Height - 80
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio2
+            PaddingBottom: =nfTema.Espacio4
+            PaddingLeft: =nfTema.Espacio4
+            PaddingRight: =nfTema.Espacio4
+            PaddingTop: =nfTema.Espacio4
+            RadiusBottomLeft: =nfTema.RadioLg
+            RadiusBottomRight: =nfTema.RadioLg
+            RadiusTopLeft: =nfTema.RadioLg
+            RadiusTopRight: =nfTema.RadioLg
+            Visible: =locVerComp
+            Width: =Min(960, Parent.Width - 80)
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =40
+          Children:
+            - lblCompDatosVal:
+                Control: ModernText@1.0.0
+                Properties:
+                  Color: =nfTema.Texto
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  Height: =32
+                  Text: |-
+                    =With(
+                        {c: LookUp(colComp, id = gblCompId)},
+                        "Valor: " & pesos(c.valor) & "   ·   Referencia: " & c.referencia & "   ·   Tipo: " & Coalesce(c.tipoCons, "—") & "   ·   Estado: " & estadoComprobanteTexto(c.estado)
+                    )
+            - imgComprobanteVal:
+                Control: Image
+                Properties:
+                  AccessibleLabel: ="Comprobante de pago"
+                  FillPortions: =1
+                  Image: =LookUp(colComp, id = gblCompId).url
+                  ImagePosition: =ImagePosition.Fit
+            - txtObsComprobanteVal:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: ="Observación del comprobante"
+                  Default: =LookUp(colComp, id = gblCompId).obs
+                  DisplayMode: =If(puedeDictaminar, DisplayMode.Edit, DisplayMode.View)
+                  Font: =nfTema.Fuente
+                  Height: =40
+                  Placeholder: ="Observación (obligatoria si no es válido)"
+            - lblMsgComprobanteVal:
+                Control: ModernText@1.0.0
+                Properties:
+                  Color: =nfTema.Error
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  Height: =28
+                  Text: =locMsgComp
+                  Visible: =!IsBlank(locMsgComp)
+            - cntBotonesComprobanteVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =44
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio2
+                  LayoutJustifyContent: =LayoutJustifyContent.End
+                Children:
+                  - btnAbrirComprobanteVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Abrir el comprobante en grande"
+                        Appearance: =ButtonAppearance.Outline
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: =Launch(LookUp(colComp, id = gblCompId).abs)
+                        Text: ="Abrir en grande"
+                        Width: =160
+                  - btnValidoComprobanteVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Marcar el comprobante como válido"
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: |-
+                          =Patch(colComp, LookUp(colComp, id = gblCompId), {estado: "VALIDO", obs: Trim(txtObsComprobanteVal.Text)});
+                          UpdateContext({locVerComp: false})
+                        Text: ="Válido"
+                        Visible: =puedeDictaminar
+                        Width: =120
+                  - btnNoValidoComprobanteVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Marcar el comprobante como no válido"
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =nfTema.Error
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: |-
+                          =If(
+                              IsBlank(Trim(txtObsComprobanteVal.Text)),
+                              UpdateContext({locMsgComp: "Indique la observación del comprobante no válido."}),
+                              UpdateContext({locMsgComp: ""});
+                              Patch(colComp, LookUp(colComp, id = gblCompId), {estado: "NO_VALIDO", obs: Trim(txtObsComprobanteVal.Text)});
+                              UpdateContext({locVerComp: false})
+                          )
+                        Text: ="No válido"
+                        Visible: =puedeDictaminar
+                        Width: =120
+                  - btnCerrarComprobanteVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Cerrar el comprobante"
+                        Appearance: =ButtonAppearance.Secondary
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: |-
+                          =UpdateContext({locVerComp: false})
+                        Text: ="Cerrar"
+                        Width: =120
+      - cmpFondoConfirmarVal:
+          Control: CanvasComponent
+          ComponentName: cmpFondoModal
+          Properties:
+            Visible: =locConfirmar
+      - cntConfirmarVal:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.Regular
+            Fill: =nfTema.Fondo
+            Height: =220
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =nfTema.Espacio4
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =nfTema.Espacio4
+            PaddingLeft: =nfTema.Espacio4
+            PaddingRight: =nfTema.Espacio4
+            PaddingTop: =nfTema.Espacio4
+            RadiusBottomLeft: =nfTema.RadioLg
+            RadiusBottomRight: =nfTema.RadioLg
+            RadiusTopLeft: =nfTema.RadioLg
+            RadiusTopRight: =nfTema.RadioLg
+            Visible: =locConfirmar
+            Width: =520
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - lblConfirmarVal:
+                Control: ModernText@1.0.0
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  Color: =nfTema.Texto
+                  Font: =nfTema.Fuente
+                  FontWeight: =FontWeight.Semibold
+                  Size: =nfTema.TamMD
+                  Text: ="¿Confirma " & If(gblDecision = "APROBADO", "AUTORIZAR", "RECHAZAR") & " la legalización del manifiesto " & gblLeg.Manifiesto & " (versión " & gblLeg.Version & ")?"
+            - cntBotonesConfirmarVal:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =44
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio3
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                Children:
+                  - btnCancelarConfirmarVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Cancelar"
+                        Appearance: =ButtonAppearance.Secondary
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: |-
+                          =UpdateContext({locConfirmar: false})
+                        Text: ="Cancelar"
+                        Width: =160
+                  - btnSiConfirmarVal:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Confirmar el dictamen"
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =nfTema.Primario
+                        Font: =nfTema.Fuente
+                        Height: =40
+                        OnSelect: |-
+                          =UpdateContext({locConfirmar: false, locCargando: true});
+                          IfError(
+                              UpdateContext({locRes: 'Flow-Servicios-DictaminarLegalizacion'.Run(Text(gblLeg.ID), gblDecision, If(gblDecision = "RECHAZADO", Text(drpMotivoDictamen.Selected.ID), ""), Trim(txtComentarioDictamen.Text), If(chkConfirmoDictamen.Checked, "1", "0"), comprobantesJson)}),
+                              UpdateContext({locRes: {estado: "ERROR", mensaje: "No se pudo registrar el dictamen. Intente de nuevo. (" & FirstError.Message & ")"}})
+                          );
+                          UpdateContext({locCargando: false});
+                          If(
+                              locRes.estado = "OK",
+                              Refresh('LST - Servicios - Legalizaciones');
+                              Navigate(scrBandejaVal, ScreenTransition.Fade)
+                          )
+                        Text: ="Sí, confirmar"
+                        Width: =160
+      - cmpCargandoDetalleVal:
+          Control: CanvasComponent
+          ComponentName: cmpCargando
+          Properties:
+            MensajeEspera: ="Procesando…"
+            Visible: =locCargando

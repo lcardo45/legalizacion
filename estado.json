@@ -1,0 +1,644 @@
+{
+  "esquema": "acelerador-nutresa/estado@2",
+  "modelo_fases": "4-fases",
+  "iniciativa": {
+    "id": "SD-2026-0015",
+    "nombre": "Liquidador y Legalización de Caja - Cali",
+    "unidad": "SRV",
+    "unidad_nombre": "Servicios",
+    "categoria": "Automatización",
+    "origen_google": "Apps Script + Google Sheets (URLs por determinar)",
+    "dueno_proceso": "Jose Ramiro Cardona Perez",
+    "acelerador": "por determinar",
+    "perfil": "digital-master"
+  },
+  "entorno_dev": "NUT-PP-SRV-DEV",
+  "fase_actual": "F2",
+  "estado_especial": null,
+  "fases": {
+    "F1": {
+      "estado": "completada",
+      "inicio": "2026-11-19 08:40:47-0500",
+      "fin": "2026-12-14 13:59:23-0500",
+      "pendientes": [
+        "C1-HU (Historias de usuario aprobadas) queda pendiente de confirmación por Acelerador (la persona que usa el plugin)",
+        "C1-ARQ (Arquitectura aprobada (Análisis de Solución)) queda pendiente de confirmación por Acelerador (la persona que usa el plugin) o el acelerador de su unidad de negocio",
+        "C1-PROTO (Prototipo validado) queda pendiente de confirmación por Dueño del proceso y usuarios clave"
+      ]
+    },
+    "F2": {
+      "estado": "en_curso",
+      "inicio": "2026-12-14 13:59:23-0500"
+    },
+    "F3": {
+      "estado": "pendiente"
+    },
+    "F4": {
+      "estado": "pendiente"
+    }
+  },
+  "clasificacion": {},
+  "compuertas": {
+    "C1-HU": {
+      "estado": "pendiente de confirmación"
+    },
+    "C1-ARQ": {
+      "estado": "pendiente de confirmación"
+    },
+    "C1-PROTO": {
+      "estado": "pendiente de confirmación"
+    },
+    "C3-CALIDAD": {
+      "estado": "pendiente"
+    },
+    "C4-TRASPASO": {
+      "estado": "pendiente"
+    }
+  },
+  "comite": {},
+  "aprobadores": {},
+  "politicas": {
+    "version_paquete_inicial": "1.3.3",
+    "version_paquete_vigente": "1.7.0",
+    "deriva_de": {
+      "politica": "Políticas de Gobierno de Power Platform — Grupo Nutresa v6.0 (31/08/2026)",
+      "metodo": "Método Consultivo del CoE v1.2 (01/09/2026)",
+      "contexto": "Contexto de gobierno del tenant (estado 13/09/2026, notas 05/10/2026)",
+      "propuesta": "Propuesta Plugin Acelerador One To Leap v1.0 (19/10/2026)"
+    }
+  },
+  "plugin": {
+    "version_inicial": "0.8.1"
+  },
+  "creado": "2026-11-19 08:40:47-0500",
+  "historial": [
+    {
+      "fecha": "2026-11-19 08:40:47-0500",
+      "evento": "Iniciativa creada (Fase 1 · Entendimiento y diseño inicial)"
+    },
+    {
+      "fecha": "2026-11-19 08:40:59-0500",
+      "evento": "Sesión madre registrada: «SD-2026-0015 Liquidador y Legalización de Caja - Cali»"
+    },
+    {
+      "fecha": "2026-11-19 08:41:58-0500",
+      "evento": "Sesión hija creada: «1 - Migración completa»"
+    },
+    {
+      "fecha": "2026-11-19 08:42:22-0500",
+      "evento": "Conversación vinculada a la hija «1 - Migración completa»"
+    },
+    {
+      "fecha": "2026-11-19 08:42:49-0500",
+      "evento": "Conversación vinculada a la hija «1 - Migración completa»"
+    },
+    {
+      "fecha": "2026-11-24 13:51:30-0500",
+      "evento": "Sesión hija creada: «2 - Captura por app de lienzo»"
+    },
+    {
+      "fecha": "2026-11-24 13:52:02-0500",
+      "evento": "Conversación vinculada a la hija «2 - Captura por app de lienzo»"
+    },
+    {
+      "fecha": "2026-11-24 13:52:25-0500",
+      "evento": "Conversación vinculada a la hija «2 - Captura por app de lienzo»"
+    },
+    {
+      "fecha": "2026-11-24 13:57:19-0500",
+      "evento": "Pasa al modelo de entorno personal (0.10.0) desde el DEV de la unidad (NUT-PP-SRV-DEV, Fase 1)"
+    },
+    {
+      "fecha": "2026-11-24 13:57:20-0500",
+      "evento": "Entorno personal de construcción registrado (sin verificar): https://orgf6c7e72e.crm2.dynamics.com/"
+    },
+    {
+      "fecha": "2026-11-24 13:59:17-0500",
+      "evento": "Verificación del entorno personal: correcta (Developer, no administrado)"
+    },
+    {
+      "fecha": "2026-11-24 14:22:59-0500",
+      "evento": "Verificación del entorno personal: correcta (Developer, no administrado)"
+    },
+    {
+      "fecha": "2026-11-24 14:23:32-0500",
+      "evento": "Sesión hija «2 - Captura por app de lienzo» terminada: Captura rediseñada en app de lienzo con cuenta por vehículo y conductor elegido (D-19); riesgo de cuenta compartida D-20; app de validación como la actual (D-21"
+    },
+    {
+      "fecha": "2026-11-25 11:06:18-0500",
+      "evento": "Sesión hija «2 - Captura por app de lienzo» terminada: Captura en app de lienzo con cuenta por vehículo y conductor elegido (D-19), riesgo D-20, app de validación como la actual (D-21), formatos = aprobados; tras la"
+    },
+    {
+      "fecha": "2026-11-25 13:51:08-0500",
+      "evento": "Sesión hija creada: «3 - Alcance nacional y comprobantes»"
+    },
+    {
+      "fecha": "2026-11-25 13:51:38-0500",
+      "evento": "Conversación vinculada a la hija «3 - Alcance nacional y comprobantes»"
+    },
+    {
+      "fecha": "2026-11-25 13:51:52-0500",
+      "evento": "Conversación vinculada a la hija «3 - Alcance nacional y comprobantes»"
+    },
+    {
+      "fecha": "2026-11-25 14:12:10-0500",
+      "evento": "Sesión hija «3 - Alcance nacional y comprobantes» terminada: Alcance nacional (D-22), comprobantes de pago (D-23, HU-18/19), producto minimo 15/12 (D-24), D-20 dominio sin definir; 19 HU/156 CA, data-model v3, Analisis v3"
+    },
+    {
+      "fecha": "2026-11-25 14:13:27-0500",
+      "evento": "Sesión hija «3 - Alcance nacional y comprobantes» terminada: Alcance nacional (D-22), comprobantes de pago (D-23, HU-18/19), producto minimo 15/12 (D-24), D-20 dominio sin definir; 19 HU/156 CA, data-model v3, Analisis v3"
+    },
+    {
+      "fecha": "2026-11-25 14:17:53-0500",
+      "evento": "Sesión hija «3 - Alcance nacional y comprobantes» terminada: Alcance nacional (D-22), comprobantes de pago (D-23, HU-18/19), producto minimo 15/12 (D-24), D-20 dominio sin definir; 19 HU/156 CA, data-model v3, Analisis v3"
+    },
+    {
+      "fecha": "2026-11-25 14:39:17-0500",
+      "evento": "Sesión hija «1 - Migración completa» terminada: Fase 1 completa (entendimiento, HU, arquitectura, prototipo); entorno personal Entorno_Ramiro_DEV registrado y verificado; el trabajo continúa en hijas nuevas d"
+    },
+    {
+      "fecha": "2026-12-10 09:42:04-0500",
+      "evento": "Entorno personal de construcción registrado (sin verificar): https://orgc18482b9.crm.dynamics.com/"
+    },
+    {
+      "fecha": "2026-12-10 09:43:12-0500",
+      "evento": "Verificación del entorno personal: correcta (Developer, no administrado)"
+    },
+    {
+      "fecha": "2026-12-14 13:59:23-0500",
+      "evento": "Avanza de Fase 1 a Fase 2 con pendientes: C1-HU (Historias de usuario aprobadas) queda pendiente de confirmación por Acelerador (la persona que usa el plugin); C1-ARQ (Arquitectura aprobada (Análisis de Solución)) queda pendiente de confirmación por Acelerador (la persona que usa el plugin) o el acelerador de su unidad de negocio; C1-PROTO (Prototipo validado) queda pendiente de confirmación por Dueño del proceso y usuarios clave"
+    },
+    {
+      "fecha": "2026-12-14 14:05:53-0500",
+      "evento": "Sesión hija creada: «4 - HU-02 Validar datos generales y»"
+    },
+    {
+      "fecha": "2026-12-14 14:05:53-0500",
+      "evento": "Conversación vinculada a la hija «4 - HU-02 Validar datos generales y»"
+    },
+    {
+      "fecha": "2026-12-14 14:19:02-0500",
+      "evento": "Sesión hija «4 - HU-02 Validar datos generales y» terminada: HU-02 validada: evento ERROR_PROCESO en la compensación del flujo común; 25/25 casos de contrato en DEV (6 nuevos para CA-02.5, 02.6 y 02.10); lint y políticas "
+    },
+    {
+      "fecha": "2026-12-14 14:24:59-0500",
+      "evento": "Sesión hija creada: «5 - Relevo app y HU-17»"
+    },
+    {
+      "fecha": "2026-12-14 14:24:59-0500",
+      "evento": "Conversación vinculada a la hija «5 - Relevo app y HU-17»"
+    },
+    {
+      "fecha": "2026-12-14 14:25:00-0500",
+      "evento": "Sesión hija «5 - Relevo app y HU-17» terminada: App de captura publicada y probada en celular (HU-01, HU-18 validadas); HU-17 validada: avisos de rechazo por ciudad, rechazos atendidos, alerta por cedula enma"
+    },
+    {
+      "fecha": "2026-12-14 14:29:39-0500",
+      "evento": "Sesión hija creada: «6 - HU-03 Validar los componentes de»"
+    },
+    {
+      "fecha": "2026-12-14 14:30:03-0500",
+      "evento": "Conversación vinculada a la hija «6 - HU-03 Validar los componentes de»"
+    },
+    {
+      "fecha": "2026-12-14 14:30:09-0500",
+      "evento": "Conversación vinculada a la hija «6 - HU-03 Validar los componentes de»"
+    },
+    {
+      "fecha": "2026-12-14 14:42:05-0500",
+      "evento": "Sesión hija «6 - HU-03 Validar los componentes de» terminada: HU-03 validada: el flujo común ya cubría las reglas; 11 casos nuevos de contrato (26-36) y Prueba Contrato 36/36 en DEV; evidencia en 3-Desarrollo/evidence/HU-0"
+    },
+    {
+      "fecha": "2026-12-14 14:47:39-0500",
+      "evento": "Sesión hija creada: «7 - HU-04 Validar los componentes de»"
+    },
+    {
+      "fecha": "2026-12-14 14:52:37-0500",
+      "evento": "Conversación vinculada a la hija «7 - HU-04 Validar los componentes de»"
+    },
+    {
+      "fecha": "2026-12-14 14:52:42-0500",
+      "evento": "Conversación vinculada a la hija «7 - HU-04 Validar los componentes de»"
+    },
+    {
+      "fecha": "2026-12-14 15:04:08-0500",
+      "evento": "Sesión hija «7 - HU-04 Validar los componentes de» terminada: HU-04 validada: el flujo común ya cubría las reglas de crédito; 4 casos nuevos de contrato (40/40 en el entorno personal, corrida 08584043285846574085353143541C"
+    },
+    {
+      "fecha": "2026-12-14 15:05:41-0500",
+      "evento": "Sesión hija creada: «8 - HU-13 Disponer de los catálogos»"
+    },
+    {
+      "fecha": "2026-12-14 15:07:35-0500",
+      "evento": "Conversación vinculada a la hija «8 - HU-13 Disponer de los catálogos»"
+    },
+    {
+      "fecha": "2026-12-14 15:07:40-0500",
+      "evento": "Conversación vinculada a la hija «8 - HU-13 Disponer de los catálogos»"
+    },
+    {
+      "fecha": "2026-12-14 15:20:36-0500",
+      "evento": "Sesión hija «8 - HU-13 Disponer de los catálogos» terminada: HU-13 validada: catálogos leídos en tiempo de ejecución, sin cambios en listas ni flujos; 3 casos nuevos de contrato (casos-hu13-a/b) aprobados en dos fases; Co"
+    },
+    {
+      "fecha": "2026-12-14 15:21:45-0500",
+      "evento": "Sesión hija creada: «9 - Cierre incremento 2»"
+    },
+    {
+      "fecha": "2026-12-14 15:22:12-0500",
+      "evento": "Conversación vinculada a la hija «9 - Cierre incremento 2»"
+    },
+    {
+      "fecha": "2026-12-14 15:22:17-0500",
+      "evento": "Conversación vinculada a la hija «9 - Cierre incremento 2»"
+    },
+    {
+      "fecha": "2026-12-14 15:50:48-0500",
+      "evento": "Sesión hija «9 - Cierre incremento 2» terminada: Incremento 2 cerrado (HU-02/03/04/13): revisión ligera, variables de flujo renombradas y reimportadas con regresión 40/40, guarda DEV en scripts PnP, ajuste D-3"
+    },
+    {
+      "fecha": "2026-12-15 08:52:18-0500",
+      "evento": "Sesión hija creada: «10 - Cuentas de vehículo y permisos»"
+    },
+    {
+      "fecha": "2026-12-15 08:52:26-0500",
+      "evento": "Conversación vinculada a la hija «10 - Cuentas de vehículo y permisos»"
+    },
+    {
+      "fecha": "2026-12-15 10:31:10-0500",
+      "evento": "Sesión hija «10 - Cuentas de vehículo y permisos» terminada: Cuentas regionales de vehículo habilitadas: grupo Vehículos - Cali (lectura carpeta Cali de Auxiliares, Rutas y Manifiestos; sin Legalizaciones/Líneas) aplicado"
+    },
+    {
+      "fecha": "2026-12-15 10:39:19-0500",
+      "evento": "Sesión hija creada: «11 - Habilitar cuatro ciudades»"
+    },
+    {
+      "fecha": "2026-12-15 10:39:42-0500",
+      "evento": "Conversación vinculada a la hija «11 - Habilitar cuatro ciudades»"
+    },
+    {
+      "fecha": "2026-12-15 10:39:51-0500",
+      "evento": "Conversación vinculada a la hija «11 - Habilitar cuatro ciudades»"
+    },
+    {
+      "fecha": "2026-12-15 14:18:23-0500",
+      "evento": "Sesión hija «11 - Habilitar cuatro ciudades» terminada: Medellín, Bogotá, Barranquilla y Cartagena habilitadas: grupos Vehículos - <Ciudad> con [cuenta-regional] (30 pasos, 0 errores), nut_SRV_CiudadesHabilitadas rei"
+    },
+    {
+      "fecha": "2026-12-15 14:20:29-0500",
+      "evento": "Sesión hija creada: «12 - Registrar valida ciudad de cuenta»"
+    },
+    {
+      "fecha": "2026-12-15 14:20:52-0500",
+      "evento": "Conversación vinculada a la hija «12 - Registrar valida ciudad de cuenta»"
+    },
+    {
+      "fecha": "2026-12-15 14:21:01-0500",
+      "evento": "Conversación vinculada a la hija «12 - Registrar valida ciudad de cuenta»"
+    },
+    {
+      "fecha": "2026-12-15 14:40:18-0500",
+      "evento": "Sesión hija «12 - Registrar valida ciudad de cuenta» terminada: Registrar rechaza una ciudad deducida que no sea de la cuenta que envía (ciudadesCuenta desde Recepcion); casos 41-44; regresión 44/44 en DEV personal"
+    },
+    {
+      "fecha": "2026-12-15 14:58:29-0500",
+      "evento": "Sesión hija creada: «13 - Prueba app cuenta Costa»"
+    },
+    {
+      "fecha": "2026-12-15 14:58:52-0500",
+      "evento": "Conversación vinculada a la hija «13 - Prueba app cuenta Costa»"
+    },
+    {
+      "fecha": "2026-12-15 14:58:58-0500",
+      "evento": "Conversación vinculada a la hija «13 - Prueba app cuenta Costa»"
+    },
+    {
+      "fecha": "2026-12-15 15:10:17-0500",
+      "evento": "Sesión hija creada: «14 - HU-06 y verificar HU-05»"
+    },
+    {
+      "fecha": "2026-12-15 15:10:40-0500",
+      "evento": "Conversación vinculada a la hija «14 - HU-06 y verificar HU-05»"
+    },
+    {
+      "fecha": "2026-12-15 15:10:50-0500",
+      "evento": "Conversación vinculada a la hija «14 - HU-06 y verificar HU-05»"
+    },
+    {
+      "fecha": "2026-12-15 15:12:00-0500",
+      "evento": "Sesión hija «13 - Prueba app cuenta Costa» terminada: App de captura con cuenta de Costa probada en el celular: envío válido de Cartagena registrado (legalización 76, ciudad Cartagena) y manifiesto de Medellín rech"
+    },
+    {
+      "fecha": "2026-12-15 15:41:42-0500",
+      "evento": "Sesión hija «14 - HU-06 y verificar HU-05» terminada: HU-05 validada (casos 45-50, totales en Prueba Contrato); HU-06 construida en Registrar (versión max+1, posible duplicado no vigente, origen/anterior por Title,"
+    },
+    {
+      "fecha": "2026-12-15 15:46:45-0500",
+      "evento": "Sesión hija creada: «15 - App de revisión y dictamen»"
+    },
+    {
+      "fecha": "2026-12-15 15:47:09-0500",
+      "evento": "Conversación vinculada a la hija «15 - App de revisión y dictamen»"
+    },
+    {
+      "fecha": "2026-12-15 15:47:17-0500",
+      "evento": "Conversación vinculada a la hija «15 - App de revisión y dictamen»"
+    },
+    {
+      "fecha": "2026-12-15 16:01:02-0500",
+      "evento": "Sesión hija «15 - App de revisión y dictamen» terminada: Flujos Dictaminar y Configuracion Validacion generados (lint ok), grupos Auditores por ciudad y motivos de rechazo en DEV, App.pa.yaml base y diseño de pantalla"
+    },
+    {
+      "fecha": "2026-12-15 16:08:31-0500",
+      "evento": "Sesión hija creada: «16 - App de validación pantallas»"
+    },
+    {
+      "fecha": "2026-12-15 16:08:55-0500",
+      "evento": "Conversación vinculada a la hija «16 - App de validación pantallas»"
+    },
+    {
+      "fecha": "2026-12-15 16:09:05-0500",
+      "evento": "Conversación vinculada a la hija «16 - App de validación pantallas»"
+    }
+  ],
+  "actualizado": "2026-12-15 16:09:05-0500",
+  "sesiones": {
+    "madre": {
+      "id": "2f233f90-219f-4b29-8399-9ad17c060c7f",
+      "ids": [
+        "2f233f90-219f-4b29-8399-9ad17c060c7f"
+      ],
+      "titulo": "SD-2026-0015 Liquidador y Legalización de Caja - Cali",
+      "registrada": "2026-11-19 08:40:59-0500"
+    },
+    "hijas": [
+      {
+        "n": 1,
+        "titulo": "1 - Migración completa",
+        "resumen": "Migración completa",
+        "objetivo": "Seguir el método (Fases 1 a 4) hasta tener la solución terminada: entendimiento, HU, arquitectura, prototipo si aplica, construcción por incrementos en DEV, pruebas y traspaso.",
+        "estado": "terminada",
+        "fecha": "2026-11-19",
+        "creada": "2026-11-19 08:41:58-0500",
+        "ids": [
+          "3ba49085-2019-4abd-a86e-e8452737ccec",
+          "local_0b0fa192-3ca0-4b73-829d-9b309a2d6439"
+        ],
+        "resultado": "Fase 1 completa (entendimiento, HU, arquitectura, prototipo); entorno personal Entorno_Ramiro_DEV registrado y verificado; el trabajo continúa en hijas nuevas desde la carpeta compartida de OneDrive",
+        "pendiente": "Fases 2 a 4: construcción por HU, pruebas y traspaso, en hijas nuevas abiertas desde OneDrive",
+        "cerrada": "2026-11-25 14:39:17-0500"
+      },
+      {
+        "n": 2,
+        "titulo": "2 - Captura por app de lienzo",
+        "resumen": "Captura por app de lienzo",
+        "objetivo": "Rediseñar la captura de la legalización: reemplazar el formulario de varias páginas por una app de lienzo usada con una cuenta corporativa por vehículo (teléfono asignado), con el conductor (nombre y cédula) elegido de una lista; mantener la app de validación lo más parecida posible a la actual (solo el módulo de impresión puede cambiar un poco) y los formatos de impresión iguales al formato aprobado actual. Ajustar HU, Análisis de Solución, data-model y prototipo v3 para volver a presentar C1-HU, C1-ARQ y C1-PROTO.",
+        "estado": "terminada",
+        "fecha": "2026-11-24",
+        "creada": "2026-11-24 13:51:30-0500",
+        "ids": [
+          "79b9fb08-9264-4030-b670-ed9fef113b36",
+          "local_b81ac30d-75d1-4550-9baa-bcaff6200072"
+        ],
+        "resultado": "Captura en app de lienzo con cuenta por vehículo y conductor elegido (D-19), riesgo D-20, app de validación como la actual (D-21), formatos = aprobados; tras la revisión de la v3: prototipo v4 con subtotales por tabla, pestaña 6. Créditos, historial auditado en solo lectura y auditor sin impresión. HU, análisis, data-model y prototipo ajustados; validadores sin críticos ni altos",
+        "pendiente": "Respuestas del dueño del proceso a P2-P5, P9-P13, P15-P20; confirmación de D-20 por Seguridad o Arquitecto del CoE; volver a presentar C1-HU, C1-ARQ y C1-PROTO (v4)",
+        "cerrada": "2026-11-25 11:06:18-0500"
+      },
+      {
+        "n": 3,
+        "titulo": "3 - Alcance nacional y comprobantes",
+        "resumen": "Alcance nacional y comprobantes",
+        "objetivo": "Incorporar lo decidido tras la reunión de validación del 25/11/2026: el alcance pasa de Cali a nacional; en esta versión se agrega solo el adjunto de comprobantes de pago (los demás adjuntos quedan en el backlog para una versión posterior); la cuenta por teléfono corporativo se mantiene con el dominio por definir. Ajustar HU, Análisis de Solución, data-model y prototipo; revisar solapamientos con otras ciudades.",
+        "estado": "terminada",
+        "fecha": "2026-11-25",
+        "creada": "2026-11-25 13:51:08-0500",
+        "ids": [
+          "1ec14e4e-ebac-4d1c-84d0-392b295d5590",
+          "local_f0a9815f-bcce-4466-a8d7-3f7963a36548"
+        ],
+        "resultado": "Alcance nacional (D-22), comprobantes de pago (D-23, HU-18/19), producto minimo 15/12 (D-24), D-20 dominio sin definir; 19 HU/156 CA, data-model v3, Analisis v3, prototipo v5; solapamientos con el inventario del programa: ninguna legalizacion de otra ciudad; validadores 0 criticos 0 altos",
+        "pendiente": "Confirmar y registrar decisiones de solapamientos y la fuente del inventario (estado.py config); volver a presentar C1-HU, C1-ARQ y C1-PROTO; D-20 con Seguridad o CoE; acuerdo Rutas y grupos por ciudad; P21-P26; tramites de alcance",
+        "cerrada": "2026-11-25 14:17:53-0500"
+      },
+      {
+        "n": 4,
+        "titulo": "4 - HU-02 Validar datos generales y",
+        "resumen": "HU-02 Validar datos generales y",
+        "objetivo": "Implementar la HU-02 con /implementar-hu HU-02 (construir, validar en línea y probar cada CA en DEV).",
+        "estado": "terminada",
+        "fecha": "2026-12-14",
+        "creada": "2026-12-14 14:05:53-0500",
+        "ids": [
+          "0b18f0ed-75b0-49cc-a055-95b155410ffc"
+        ],
+        "resultado": "HU-02 validada: evento ERROR_PROCESO en la compensación del flujo común; 25/25 casos de contrato en DEV (6 nuevos para CA-02.5, 02.6 y 02.10); lint y políticas sin críticos ni altos",
+        "pendiente": "Probar desde la app el reproceso con el mismo IdOrigen (CA-02.8) y una cuenta fuera del grupo de vehículos (CA-02.9); 11 errores de nombres del lint (heredados) en /cerrar-incremento 2; siguiente: /implementar-hu HU-03",
+        "hu": "HU-02",
+        "cerrada": "2026-12-14 14:19:02-0500"
+      },
+      {
+        "n": 5,
+        "titulo": "5 - Relevo app y HU-17",
+        "resumen": "Relevo app y HU-17",
+        "objetivo": "Relevo 2026-12-10: publicar y ajustar la app de captura en celular (HU-01, HU-18) e implementar HU-17 (avisos por correo)",
+        "estado": "terminada",
+        "fecha": "2026-12-14",
+        "creada": "2026-12-14 14:24:59-0500",
+        "ids": [
+          "eb3d3eb5-f983-4963-95f3-12e6b4de9398"
+        ],
+        "resultado": "App de captura publicada y probada en celular (HU-01, HU-18 validadas); HU-17 validada: avisos de rechazo por ciudad, rechazos atendidos, alerta por cedula enmascarada, aviso a soporte (D-30); commits 2bada65 y 03b0d7c sin subir",
+        "pendiente": "/implementar-hu HU-03; confirmar en la lista la vista de rechazados y Atendido (CA-17.3, 17.4); pruebas pendientes de la app (sin acceso, sin conexion, limite de comprobantes)",
+        "cerrada": "2026-12-14 14:25:00-0500"
+      },
+      {
+        "n": 6,
+        "titulo": "6 - HU-03 Validar los componentes de",
+        "resumen": "HU-03 Validar los componentes de",
+        "objetivo": "Implementar la HU-03 con /implementar-hu HU-03 (construir, validar en línea y probar cada CA en DEV).",
+        "estado": "terminada",
+        "fecha": "2026-12-14",
+        "creada": "2026-12-14 14:29:39-0500",
+        "ids": [
+          "5bf60d63-d93b-4376-9ee7-dae30e2ec90c",
+          "local_6e4085fb-616d-45fa-9cb1-55a1ceecef00"
+        ],
+        "resultado": "HU-03 validada: el flujo común ya cubría las reglas; 11 casos nuevos de contrato (26-36) y Prueba Contrato 36/36 en DEV; evidencia en 3-Desarrollo/evidence/HU-03/",
+        "pendiente": "/implementar-hu HU-04; en /cerrar-incremento 2: nomenclatura de lint (referencias nut_srv_* y nombres de variables); az login falla por el certificado del proxy (las pruebas las ejecuta la persona en el portal)",
+        "hu": "HU-03",
+        "cerrada": "2026-12-14 14:42:05-0500"
+      },
+      {
+        "n": 7,
+        "titulo": "7 - HU-04 Validar los componentes de",
+        "resumen": "HU-04 Validar los componentes de",
+        "objetivo": "Implementar la HU-04 con /implementar-hu HU-04 (construir, validar en línea y probar cada CA en DEV).",
+        "estado": "terminada",
+        "fecha": "2026-12-14",
+        "creada": "2026-12-14 14:47:39-0500",
+        "ids": [
+          "4729e2b6-bf3d-4cab-ae87-8410a03149d7",
+          "local_035a6fe0-17a3-43e9-a758-d8ded7f60917"
+        ],
+        "resultado": "HU-04 validada: el flujo común ya cubría las reglas de crédito; 4 casos nuevos de contrato (40/40 en el entorno personal, corrida 08584043285846574085353143541CU23)",
+        "pendiente": "Siguiente: HU-13 (incremento 2). TI: certificado raíz del proxy sin Basic Constraints crítico bloquea Azure CLI y el MCP de flujos. Revisar si Configuracion Captura y Recepcion Captura deben estar apagados.",
+        "hu": "HU-04",
+        "cerrada": "2026-12-14 15:04:08-0500"
+      },
+      {
+        "n": 8,
+        "titulo": "8 - HU-13 Disponer de los catálogos",
+        "resumen": "HU-13 Disponer de los catálogos",
+        "objetivo": "Implementar la HU-13 con /implementar-hu HU-13 (construir, validar en línea y probar cada CA en DEV).",
+        "estado": "terminada",
+        "fecha": "2026-12-14",
+        "creada": "2026-12-14 15:05:41-0500",
+        "ids": [
+          "a566587f-c550-4e99-9247-fe231d548942",
+          "local_0a2df2bf-69a2-4896-b8e8-9b2d2d7229ec"
+        ],
+        "resultado": "HU-13 validada: catálogos leídos en tiempo de ejecución, sin cambios en listas ni flujos; 3 casos nuevos de contrato (casos-hu13-a/b) aprobados en dos fases; Configuracion Captura encendido; D-31",
+        "pendiente": "/cerrar-incremento 2; HU-08 debe filtrar Causales por TipoCausal Legalización y Activa; HU-07 debe mostrar la razón social del cliente; Recepcion Captura sigue apagado",
+        "hu": "HU-13",
+        "cerrada": "2026-12-14 15:20:36-0500"
+      },
+      {
+        "n": 9,
+        "titulo": "9 - Cierre incremento 2",
+        "resumen": "Cierre incremento 2",
+        "objetivo": "Ejecutar /cerrar-incremento 2 (HU-02, HU-03, HU-04, HU-13): verificar gobierno, revisión ligera, corregir los 11 errores de nomenclatura heredados del lint de flujos, exportación de respaldo, Incremento_2.md, memoria y lecciones.",
+        "estado": "terminada",
+        "fecha": "2026-12-14",
+        "creada": "2026-12-14 15:21:45-0500",
+        "ids": [
+          "093581a4-c7ad-4aa4-9bfb-b4f98ebcaf8e",
+          "local_30a71d88-2621-4289-b484-a04245521bd3"
+        ],
+        "resultado": "Incremento 2 cerrado (HU-02/03/04/13): revisión ligera, variables de flujo renombradas y reimportadas con regresión 40/40, guarda DEV en scripts PnP, ajuste D-30, respaldo no administrado e Incremento_2.md",
+        "pendiente": "Decidir el destino del entorno personal (se suspende 15/12): CoE o /empaquetar a NUT-PP-SRV-DEV; H-003 volver a ligar Manifiestos/Rutas de la app (registrar nut_SRV_Datos* con D-NN); encender Recepcion Captura (Draft); registrar la verificación de H-002/H-004 por el revisor; lote H-001/H-005; HU-07, HU-08, CA-02.8/02.9, CA-17.3/17.4; nada confirmado en git",
+        "cerrada": "2026-12-14 15:50:48-0500"
+      },
+      {
+        "n": 10,
+        "titulo": "10 - Cuentas de vehículo y permisos",
+        "resumen": "Cuentas de vehículo y permisos",
+        "objetivo": "Habilitar las cuentas genéricas de vehículo: permisos por carpeta de ciudad (HU-15 parcial), app compartida y prueba en celular (CA-02.8, CA-02.9)",
+        "estado": "terminada",
+        "fecha": "2026-12-15",
+        "creada": "2026-12-15 08:52:18-0500",
+        "ids": [
+          "f78b4b73-c5cd-48ff-957d-a58dceac41cf"
+        ],
+        "resultado": "Cuentas regionales de vehículo habilitadas: grupo Vehículos - Cali (lectura carpeta Cali de Auxiliares, Rutas y Manifiestos; sin Legalizaciones/Líneas) aplicado con Aprovisionar Listas (+ marcador @@ID@@, generar_permisos_vehiculos.py); app de captura compartida con las 4 cuentas (D-32); CA-02.9 y CA-02.8 probados en celular con evidencia en HU-02 y HU-15; validar_politicas 0 críticos/0 altos",
+        "pendiente": "17 ciudades de las regiones fuera del modelo (amplía D-22); texto de scrSinAcceso distinto al motivo de CA-02.9; grupos de Entra por ciudad (CA-15.7) con TI; habilitar más ciudades en nut_SRV_CiudadesHabilitadas; decisión con el acelerador entorno personal vs NUT-PP-SRV-DEV antes de cargar datos reales; Seguridad debe conocer D-27/D-32; commit pendiente de la persona",
+        "cerrada": "2026-12-15 10:31:10-0500"
+      },
+      {
+        "n": 11,
+        "titulo": "11 - Habilitar cuatro ciudades",
+        "resumen": "Habilitar cuatro ciudades",
+        "objetivo": "Habilitar Medellín, Bogotá, Barranquilla y Cartagena para las cuentas regionales: grupos Vehículos por ciudad, permisos de lectura sobre sus carpetas, nut_SRV_CiudadesHabilitadas y prueba en celular",
+        "estado": "terminada",
+        "fecha": "2026-12-15",
+        "creada": "2026-12-15 10:39:19-0500",
+        "ids": [
+          "85829fd1-1e83-4b99-b9df-c3b61b1958af",
+          "local_305326fd-5ebc-4a0c-8ef2-3e97baa5442e"
+        ],
+        "resultado": "Medellín, Bogotá, Barranquilla y Cartagena habilitadas: grupos Vehículos - <Ciudad> con [cuenta-regional] (30 pasos, 0 errores), nut_SRV_CiudadesHabilitadas reimportada, aperturas OK en 3 cuentas, envío Medellín Id 61 OK, derivación Costa→Cartagena verificada por rechazos 708/709; validar_politicas 0 críticos/altos",
+        "pendiente": "Envíos registrados de Oriente y Costa (decisión de la persona: no necesarios); Pereira y ciudades de región fuera del modelo; texto de scrSinAcceso; grupos de Entra con TI; Registrar compruebe ciudad derivada entre las de la cuenta; datos reales y entorno con el acelerador",
+        "cerrada": "2026-12-15 14:18:23-0500"
+      },
+      {
+        "n": 12,
+        "titulo": "12 - Registrar valida ciudad de cuenta",
+        "resumen": "Registrar valida ciudad de cuenta",
+        "objetivo": "Endurecer el flujo Registrar: comprobar que la ciudad que deduce (del manifiesto o del conductor) es una de las ciudades habilitadas de la cuenta que envía (permisos efectivos en las carpetas de Auxiliares) y rechazar con motivo claro si no; agregar casos de contrato (cuenta de Costa con conductor de otra región) y probar en DEV con regresión completa",
+        "estado": "terminada",
+        "fecha": "2026-12-15",
+        "creada": "2026-12-15 14:20:29-0500",
+        "ids": [
+          "7ebe99e6-b667-4975-aa4d-a1f77123ecd6",
+          "local_bedb7f25-e6b6-46f4-adff-b82bcb5f7252"
+        ],
+        "resultado": "Registrar rechaza una ciudad deducida que no sea de la cuenta que envía (ciudadesCuenta desde Recepcion); casos 41-44; regresión 44/44 en DEV personal",
+        "pendiente": "Probar desde la app un envío con cuenta de Costa (conductor de otra región); commit pendiente de la persona",
+        "cerrada": "2026-12-15 14:40:18-0500"
+      },
+      {
+        "n": 13,
+        "titulo": "13 - Prueba app cuenta Costa",
+        "resumen": "Prueba app cuenta Costa",
+        "objetivo": "Probar desde la app de captura en el celular con la cuenta regional de Costa ([cuenta-regional]): envío válido con conductor de Barranquilla o Cartagena que se registra con la ciudad correcta, y envío con conductor o manifiesto de otra región que se rechaza con 'La ciudad X no corresponde a la cuenta que envía'; dejar evidencia en 3-Desarrollo/evidence/HU-15/ sin correos",
+        "estado": "terminada",
+        "fecha": "2026-12-15",
+        "creada": "2026-12-15 14:58:29-0500",
+        "ids": [
+          "41decf44-a8cd-4973-91a2-d95516978bcf",
+          "local_9fc2fe08-69f8-409d-94f0-6dbad73eedbf"
+        ],
+        "resultado": "App de captura con cuenta de Costa probada en el celular: envío válido de Cartagena registrado (legalización 76, ciudad Cartagena) y manifiesto de Medellín rechazado con 'La ciudad Medellín no corresponde a la cuenta que envía'. Evidencia en 3-Desarrollo/evidence/HU-15/prueba-app-cuenta-costa-2026-12-15.json",
+        "pendiente": "H-13-01: Registrar escribe ERROR_PROCESO 'Registro compensado' tras cada registro exitoso desde el 14/12 (Evento_error con runAfter Compensar Skipped en flujo_registrar.py:568); corregir y endurecer la prueba de contrato",
+        "cerrada": "2026-12-15 15:12:00-0500"
+      },
+      {
+        "n": 14,
+        "titulo": "14 - HU-06 y verificar HU-05",
+        "resumen": "HU-06 y verificar HU-05",
+        "objetivo": "Verificar la HU-05 (balances y tolerancia de más o menos mil pesos) contra el flujo Registrar con casos de contrato y registrarla con evidencia; luego implementar la HU-06 (versionar la legalización tras un rechazo) con /implementar-hu HU-06: construir, validar en línea y probar cada CA en el entorno personal con regresión completa",
+        "estado": "terminada",
+        "fecha": "2026-12-15",
+        "creada": "2026-12-15 15:10:17-0500",
+        "ids": [
+          "749f407e-383d-4934-9136-2d30faecb917",
+          "local_6d411209-2d8f-4e78-aeef-8f073cc5b83e"
+        ],
+        "resultado": "HU-05 validada (casos 45-50, totales en Prueba Contrato); HU-06 construida en Registrar (versión max+1, posible duplicado no vigente, origen/anterior por Title, comprobación posterior de simultaneidad) con CA-06.1-06.6 y 06.8 probados (56/56 y verificar_hu06 8/8); H-13-01 corregido (sin ERROR_PROCESO falso, regresión lo vigila); D-08: el desencadenador no admite simultaneidad",
+        "pendiente": "CA-06.7 con el flujo de dictamen (HU-08); depurar en DEV las versiones antiguas con varias vigentes (p. ej. 35 de 730205171); commit cuando la persona lo pida",
+        "cerrada": "2026-12-15 15:41:42-0500"
+      },
+      {
+        "n": 15,
+        "titulo": "15 - App de revisión y dictamen",
+        "resumen": "App de revisión y dictamen",
+        "objetivo": "Construir la app de validación (revisión) con /implementar-hu para HU-07 (bandeja de pendientes y detalle completo, con la razón social del cliente), HU-08 (aprobar o rechazar con motivo de catálogo filtrado por TipoCausal Legalización y Activa, con control de concurrencia, incluido el flujo de dictamen y CA-06.7) y HU-19 (validar los comprobantes de pago en el dictamen); validar en línea y probar cada CA en el entorno personal con evidencia",
+        "estado": "terminada",
+        "fecha": "2026-12-15",
+        "creada": "2026-12-15 15:46:45-0500",
+        "ids": [
+          "5606ba66-3bdb-458a-8061-fc95aa964591",
+          "local_e4058752-9f0a-42df-8d62-add487f34231"
+        ],
+        "resultado": "Flujos Dictaminar y Configuracion Validacion generados (lint ok), grupos Auditores por ciudad y motivos de rechazo en DEV, App.pa.yaml base y diseño de pantallas",
+        "pendiente": "Importar la solución (pac auth create), valores de nut_SRV_Datos*, crear la app en Studio, escribir pantallas según DISENO-APP-VALIDACION.md, compilar y probar HU-07, HU-08 (con CA-06.7, cierra HU-06) y HU-19",
+        "cerrada": "2026-12-15 16:01:02-0500"
+      },
+      {
+        "n": 16,
+        "titulo": "16 - App de validación pantallas",
+        "resumen": "App de validación pantallas",
+        "objetivo": "Continuar la hija 15 siguiendo 3-Desarrollo/app-validacion/DISENO-APP-VALIDACION.md: importar la solución (flujos Dictaminar y Configuracion Validacion y 4 variables nut_SRV_Datos*), fijar sus valores, crear la app de validación en Studio, escribir las 4 pantallas, compilar y publicar, y probar HU-07, HU-08 (con CA-06.7, que cierra HU-06) y HU-19 en el entorno personal con evidencia y validar_politicas sin críticos ni altos",
+        "estado": "en_curso",
+        "fecha": "2026-12-15",
+        "creada": "2026-12-15 16:08:31-0500",
+        "ids": [
+          "ff06f310-9a93-4a58-99ad-bbfa3cbd2827",
+          "local_5fce334c-f29f-4395-b5a6-bcb223b7d733"
+        ],
+        "resultado": "",
+        "pendiente": ""
+      }
+    ]
+  },
+  "entornos": {
+    "modelo": "personal",
+    "migrada": {
+      "fecha": "2026-11-24 13:57:19-0500",
+      "desde": "unidad",
+      "fase": "F1"
+    }
+  },
+  "entorno_negocio": {
+    "estado": "pendiente"
+  }
+}

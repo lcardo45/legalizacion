@@ -1,0 +1,176 @@
+{
+ "manifiestos": [
+  "730205161",
+  "730205162"
+ ],
+ "resultado": [
+  {
+   "ca": "precondición",
+   "ok": true,
+   "detalle": "730205161: 5 versiones (esperadas 5); 730205162: 2 (esperadas 2)"
+  },
+  {
+   "ca": "CA-06.1",
+   "ok": true,
+   "detalle": "v1 730205161-MAN161-v1: Version 1.0, RegistroOrigen 730205161-MAN161-v1, RegistroAnterior None"
+  },
+  {
+   "ca": "CA-06.5",
+   "ok": true,
+   "detalle": "reenvío con v1 PENDIENTE -> 730205161-MAN161-v2: PosibleDuplicado True, Vigente False, Estado PENDIENTE"
+  },
+  {
+   "ca": "CA-06.2",
+   "ok": true,
+   "detalle": "corrección tras rechazar v1 -> 730205161-MAN161-v3: RegistroOrigen 730205161-MAN161-v1, RegistroAnterior 730205161-MAN161-v1"
+  },
+  {
+   "ca": "CA-06.3",
+   "ok": true,
+   "detalle": "rechazadas conservan estado y comentario y quedan Vigente No: v1 RECHAZADO/False/'Prueba HU-06: valores mal digitados'; v3 RECHAZADO/False"
+  },
+  {
+   "ca": "CA-06.6",
+   "ok": true,
+   "detalle": "dos envíos simultáneos tras rechazar v3: versiones [1, 2, 3, 4, 5]; v4 vigente True, v5 duplicado True vigente False"
+  },
+  {
+   "ca": "CA-06.4",
+   "ok": true,
+   "detalle": "vigentes por manifiesto: 730205161=1, 730205162=1"
+  },
+  {
+   "ca": "CA-06.8",
+   "ok": true,
+   "detalle": "fuera de tolerancia rechazado 730205162-MAN162-v1 -> corrección 730205162-MAN162-v2 vigente True, RegistroAnterior 730205162-MAN162-v1"
+  }
+ ],
+ "versiones": [
+  {
+   "ID": 97,
+   "Title": "730205161-MAN161-v1",
+   "Manifiesto": "730205161",
+   "Version": 1.0,
+   "RegistroOrigen": "730205161-MAN161-v1",
+   "RegistroAnterior": null,
+   "Vigente": false,
+   "PosibleDuplicado": false,
+   "Estado": "RECHAZADO",
+   "ComentarioAuditor": "Prueba HU-06: valores mal digitados",
+   "FechaValidacion": null,
+   "FueraTolerancia": false,
+   "ResultadoContado": "CUADRADO",
+   "DiferenciaContado": 0.0,
+   "IdOrigen": "de12fc7d-d8a3-4c58-951d-4ce4e762d479",
+   "Created": "2026-12-15T20:35:50Z"
+  },
+  {
+   "ID": 98,
+   "Title": "730205161-MAN161-v2",
+   "Manifiesto": "730205161",
+   "Version": 2.0,
+   "RegistroOrigen": "730205161-MAN161-v1",
+   "RegistroAnterior": "730205161-MAN161-v1",
+   "Vigente": false,
+   "PosibleDuplicado": true,
+   "Estado": "PENDIENTE",
+   "ComentarioAuditor": null,
+   "FechaValidacion": null,
+   "FueraTolerancia": false,
+   "ResultadoContado": "CUADRADO",
+   "DiferenciaContado": 0.0,
+   "IdOrigen": "4390b8f0-9e90-4ac4-be88-d8c27dd401dc",
+   "Created": "2026-12-15T20:35:55Z"
+  },
+  {
+   "ID": 99,
+   "Title": "730205161-MAN161-v3",
+   "Manifiesto": "730205161",
+   "Version": 3.0,
+   "RegistroOrigen": "730205161-MAN161-v1",
+   "RegistroAnterior": "730205161-MAN161-v1",
+   "Vigente": false,
+   "PosibleDuplicado": false,
+   "Estado": "RECHAZADO",
+   "ComentarioAuditor": "Prueba HU-06: rechazo antes de envíos simultáneos",
+   "FechaValidacion": null,
+   "FueraTolerancia": false,
+   "ResultadoContado": "CUADRADO",
+   "DiferenciaContado": 0.0,
+   "IdOrigen": "dcdb8448-f459-41d9-8868-93921d4f836b",
+   "Created": "2026-12-15T20:36:03Z"
+  },
+  {
+   "ID": 100,
+   "Title": "730205161-MAN161-v4",
+   "Manifiesto": "730205161",
+   "Version": 4.0,
+   "RegistroOrigen": "730205161-MAN161-v1",
+   "RegistroAnterior": "730205161-MAN161-v3",
+   "Vigente": true,
+   "PosibleDuplicado": false,
+   "Estado": "PENDIENTE",
+   "ComentarioAuditor": null,
+   "FechaValidacion": null,
+   "FueraTolerancia": false,
+   "ResultadoContado": "CUADRADO",
+   "DiferenciaContado": 0.0,
+   "IdOrigen": "cc9b1dd8-31ba-4aed-88c0-a6e1b85fb2a8",
+   "Created": "2026-12-15T20:36:12Z"
+  },
+  {
+   "ID": 101,
+   "Title": "730205161-MAN161-v5",
+   "Manifiesto": "730205161",
+   "Version": 5.0,
+   "RegistroOrigen": "730205161-MAN161-v1",
+   "RegistroAnterior": "730205161-MAN161-v4",
+   "Vigente": false,
+   "PosibleDuplicado": true,
+   "Estado": "PENDIENTE",
+   "ComentarioAuditor": null,
+   "FechaValidacion": null,
+   "FueraTolerancia": false,
+   "ResultadoContado": "CUADRADO",
+   "DiferenciaContado": 0.0,
+   "IdOrigen": "4658b2c4-0fc8-4a15-a22a-e5842b0aa9d0",
+   "Created": "2026-12-15T20:36:13Z"
+  },
+  {
+   "ID": 102,
+   "Title": "730205162-MAN162-v1",
+   "Manifiesto": "730205162",
+   "Version": 1.0,
+   "RegistroOrigen": "730205162-MAN162-v1",
+   "RegistroAnterior": null,
+   "Vigente": false,
+   "PosibleDuplicado": false,
+   "Estado": "RECHAZADO",
+   "ComentarioAuditor": "Prueba HU-06: fuera de tolerancia",
+   "FechaValidacion": null,
+   "FueraTolerancia": true,
+   "ResultadoContado": "FALTA",
+   "DiferenciaContado": -10000.0,
+   "IdOrigen": "ee211414-b126-4e43-a148-b21683219496",
+   "Created": "2026-12-15T20:36:22Z"
+  },
+  {
+   "ID": 103,
+   "Title": "730205162-MAN162-v2",
+   "Manifiesto": "730205162",
+   "Version": 2.0,
+   "RegistroOrigen": "730205162-MAN162-v1",
+   "RegistroAnterior": "730205162-MAN162-v1",
+   "Vigente": true,
+   "PosibleDuplicado": false,
+   "Estado": "PENDIENTE",
+   "ComentarioAuditor": null,
+   "FechaValidacion": null,
+   "FueraTolerancia": false,
+   "ResultadoContado": "CUADRADO",
+   "DiferenciaContado": 0.0,
+   "IdOrigen": "ec03eddf-b2b3-41c0-bedf-977d1537d77e",
+   "Created": "2026-12-15T20:36:29Z"
+  }
+ ]
+}

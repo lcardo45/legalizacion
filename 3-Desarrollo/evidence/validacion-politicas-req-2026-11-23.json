@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-11-23 10:29:22-0500",
+  "paquete": "1.5.0",
+  "destino": "unidad",
+  "politica_dlp": "NUT-PP-DLP-BASE",
+  "dlp_referencia": "NUT-PP-DLP-NEGOCIO",
+  "objetivo": "2-Arquitectura-y-HUs\\03-requerimientos",
+  "resumen": {
+    "critico": 0,
+    "alto": 0,
+    "medio": 0,
+    "requiere_aprobacion": 0,
+    "aviso": 0
+  },
+  "hallazgos": []
+}

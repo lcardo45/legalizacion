@@ -1,0 +1,138 @@
+{
+  "fecha": "2026-12-15 14:25:26-0500",
+  "objetivo": "C:\\Users\\oclfcardona\\AppData\\Local\\Temp\\claude\\s\\734004125989\\scratchpad\\wf12",
+  "flujos": [
+    {
+      "flujo": "FlowServicios-AprovisionarListas-45EBA630-63D2-5835-8126-8A7CFEB6A3D7.json",
+      "nombre": "",
+      "errores": [
+        {
+          "id": "L-NOMBRE-REF",
+          "mensaje": "Referencia de conexión «nut_srv_sharepoint» no cumple nut_<COD>_<conector> (ej. nut_HEL_sharepoint)."
+        }
+      ],
+      "avisos": [
+        {
+          "id": "L-MANEJO-ERRORES",
+          "mensaje": "Hay manejo puntual (runAfter Failed) pero no un Scope «Procesar» con rama «Capturar_error»: revise si basta."
+        },
+        {
+          "id": "L-TERMINAR",
+          "mensaje": "La rama de error no termina con Terminate en Failed: la ejecución quedará como correcta y nadie verá el fallo."
+        }
+      ],
+      "estadisticas": {
+        "acciones": 22,
+        "bucles": 1,
+        "desencadenadores": 1,
+        "manejo_errores": false,
+        "llamado_por_agente": false
+      }
+    },
+    {
+      "flujo": "FlowServicios-ConfiguracionCaptura-2293F729-DE7F-5CEB-8432-6908A08C5F05.json",
+      "nombre": "",
+      "errores": [
+        {
+          "id": "L-NOMBRE-REF",
+          "mensaje": "Referencia de conexión «nut_srv_sharepoint» no cumple nut_<COD>_<conector> (ej. nut_HEL_sharepoint)."
+        }
+      ],
+      "avisos": [
+        {
+          "id": "L-MANEJO-ERRORES",
+          "mensaje": "Hay manejo puntual (runAfter Failed) pero no un Scope «Procesar» con rama «Capturar_error»: revise si basta."
+        },
+        {
+          "id": "L-TERMINAR",
+          "mensaje": "La rama de error no termina con Terminate en Failed: la ejecución quedará como correcta y nadie verá el fallo."
+        }
+      ],
+      "estadisticas": {
+        "acciones": 12,
+        "bucles": 1,
+        "desencadenadores": 1,
+        "manejo_errores": false,
+        "llamado_por_agente": false
+      }
+    },
+    {
+      "flujo": "FlowServicios-PruebaContratoLegalizacion-A503F004-288F-593E-9867-415C08BEEB81.json",
+      "nombre": "",
+      "errores": [
+        {
+          "id": "L-NOMBRE-REF",
+          "mensaje": "Referencia de conexión «nut_srv_sharepoint» no cumple nut_<COD>_<conector> (ej. nut_HEL_sharepoint)."
+        }
+      ],
+      "avisos": [
+        {
+          "id": "L-MANEJO-ERRORES",
+          "mensaje": "Hay manejo puntual (runAfter Failed) pero no un Scope «Procesar» con rama «Capturar_error»: revise si basta."
+        },
+        {
+          "id": "L-TERMINAR",
+          "mensaje": "La rama de error no termina con Terminate en Failed: la ejecución quedará como correcta y nadie verá el fallo."
+        }
+      ],
+      "estadisticas": {
+        "acciones": 11,
+        "bucles": 1,
+        "desencadenadores": 1,
+        "manejo_errores": false,
+        "llamado_por_agente": false
+      }
+    },
+    {
+      "flujo": "FlowServicios-RecepcionCapturaLegalizacion-F1059877-43ED-5CB2-B853-2ACEFE4EF054.json",
+      "nombre": "",
+      "errores": [
+        {
+          "id": "L-NOMBRE-REF",
+          "mensaje": "Referencia de conexión «nut_srv_sharepoint» no cumple nut_<COD>_<conector> (ej. nut_HEL_sharepoint)."
+        }
+      ],
+      "avisos": [
+        {
+          "id": "L-MANEJO-ERRORES",
+          "mensaje": "Hay manejo puntual (runAfter Failed) pero no un Scope «Procesar» con rama «Capturar_error»: revise si basta."
+        },
+        {
+          "id": "L-TERMINAR",
+          "mensaje": "La rama de error no termina con Terminate en Failed: la ejecución quedará como correcta y nadie verá el fallo."
+        }
+      ],
+      "estadisticas": {
+        "acciones": 14,
+        "bucles": 1,
+        "desencadenadores": 1,
+        "manejo_errores": false,
+        "llamado_por_agente": false
+      }
+    },
+    {
+      "flujo": "FlowServicios-RegistrarLegalizacion-617B8A0F-36EB-54D8-B82F-29DF6BB1832D.json",
+      "nombre": "",
+      "errores": [
+        {
+          "id": "L-NOMBRE-REF",
+          "mensaje": "Referencia de conexión «nut_srv_sharepoint» no cumple nut_<COD>_<conector> (ej. nut_HEL_sharepoint)."
+        },
+        {
+          "id": "L-NOMBRE-REF",
+          "mensaje": "Referencia de conexión «nut_srv_outlook» no cumple nut_<COD>_<conector> (ej. nut_HEL_sharepoint)."
+        }
+      ],
+      "avisos": [],
+      "estadisticas": {
+        "acciones": 73,
+        "bucles": 4,
+        "desencadenadores": 1,
+        "manejo_errores": true,
+        "llamado_por_agente": false
+      }
+    }
+  ],
+  "errores": 6,
+  "avisos": 8
+}

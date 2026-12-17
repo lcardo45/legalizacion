@@ -1,0 +1,1716 @@
+{
+ "properties": {
+  "connectionReferences": {
+   "shared_sharepointonline": {
+    "runtimeSource": "embedded",
+    "connection": {
+     "connectionReferenceLogicalName": "nut_srv_sharepoint"
+    },
+    "api": {
+     "name": "shared_sharepointonline"
+    }
+   }
+  },
+  "definition": {
+   "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+   "contentVersion": "1.0.0.0",
+   "parameters": {
+    "$connections": {
+     "defaultValue": {},
+     "type": "Object"
+    },
+    "$authentication": {
+     "defaultValue": {},
+     "type": "SecureObject"
+    },
+    "nut_SRV_SitioUrl (nut_SRV_SitioUrl)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_SitioUrl"
+     }
+    },
+    "nut_SRV_VersionContrato (nut_SRV_VersionContrato)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_VersionContrato"
+     }
+    },
+    "nut_SRV_CiudadesHabilitadas (nut_SRV_CiudadesHabilitadas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CiudadesHabilitadas"
+     }
+    },
+    "nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ZonaHoraria"
+     }
+    },
+    "nut_SRV_ToleranciaCOP (nut_SRV_ToleranciaCOP)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_ToleranciaCOP"
+     }
+    },
+    "nut_SRV_UmbralControlEfectivoCOP (nut_SRV_UmbralControlEfectivoCOP)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_UmbralControlEfectivoCOP"
+     }
+    },
+    "nut_SRV_MaxComprobantes (nut_SRV_MaxComprobantes)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxComprobantes"
+     }
+    },
+    "nut_SRV_MaxTamanoComprobanteMB (nut_SRV_MaxTamanoComprobanteMB)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxTamanoComprobanteMB"
+     }
+    },
+    "nut_SRV_MaxFilasDetalle (nut_SRV_MaxFilasDetalle)": {
+     "defaultValue": {},
+     "type": "Object",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxFilasDetalle"
+     }
+    },
+    "nut_SRV_ExigirPrecargaCeluweb (nut_SRV_ExigirPrecargaCeluweb)": {
+     "defaultValue": false,
+     "type": "Bool",
+     "metadata": {
+      "schemaName": "nut_SRV_ExigirPrecargaCeluweb"
+     }
+    },
+    "nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaLegalizaciones"
+     }
+    },
+    "nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaLegalizacionLineas"
+     }
+    },
+    "nut_SRV_ListaAuxiliares (nut_SRV_ListaAuxiliares)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaAuxiliares"
+     }
+    },
+    "nut_SRV_ListaRutas (nut_SRV_ListaRutas)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaRutas"
+     }
+    },
+    "nut_SRV_ListaManifiestos (nut_SRV_ListaManifiestos)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaManifiestos"
+     }
+    },
+    "nut_SRV_GruposPorCiudad (nut_SRV_GruposPorCiudad)": {
+     "defaultValue": {},
+     "type": "Object",
+     "metadata": {
+      "schemaName": "nut_SRV_GruposPorCiudad"
+     }
+    },
+    "nut_SRV_CorreoAuditores (nut_SRV_CorreoAuditores)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CorreoAuditores"
+     }
+    },
+    "nut_SRV_CorreoSoporte (nut_SRV_CorreoSoporte)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_CorreoSoporte"
+     }
+    },
+    "nut_SRV_MaxEnviosDiaCedula (nut_SRV_MaxEnviosDiaCedula)": {
+     "defaultValue": 0,
+     "type": "Int",
+     "metadata": {
+      "schemaName": "nut_SRV_MaxEnviosDiaCedula"
+     }
+    },
+    "nut_SRV_GrupoAuditores (nut_SRV_GrupoAuditores)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_GrupoAuditores"
+     }
+    },
+    "nut_SRV_ListaCausales (nut_SRV_ListaCausales)": {
+     "defaultValue": "",
+     "type": "String",
+     "metadata": {
+      "schemaName": "nut_SRV_ListaCausales"
+     }
+    }
+   },
+   "triggers": {
+    "manual": {
+     "type": "Request",
+     "kind": "PowerAppV2",
+     "inputs": {
+      "schema": {
+       "type": "object",
+       "required": [
+        "text",
+        "text_1",
+        "text_2",
+        "text_3",
+        "text_4",
+        "text_5"
+       ],
+       "properties": {
+        "text": {
+         "title": "legalizacionId",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "Id de la cabecera en Legalizaciones",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_1": {
+         "title": "decision",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "APROBADO o RECHAZADO",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_2": {
+         "title": "motivoId",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "Id del motivo en Causales (vacío al autorizar)",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_3": {
+         "title": "comentario",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "Comentario del auditor",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_4": {
+         "title": "confirmacion",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "1 si marcó la casilla de identidad y soportes",
+         "x-ms-content-hint": "TEXT"
+        },
+        "text_5": {
+         "title": "comprobantes",
+         "type": "string",
+         "x-ms-dynamically-added": true,
+         "description": "JSON [{id, estado, observacion}] de las líneas con comprobante",
+         "x-ms-content-hint": "TEXT"
+        }
+       }
+      }
+     }
+    }
+   },
+   "actions": {
+    "Ciudades": {
+     "type": "InitializeVariable",
+     "runAfter": {},
+     "inputs": {
+      "variables": [
+       {
+        "name": "arr_Ciudades",
+        "type": "array",
+        "value": []
+       }
+      ]
+     }
+    },
+    "Correo": {
+     "type": "Compose",
+     "inputs": "@{toLower(trim(coalesce(triggerOutputs()?['headers']?['x-ms-user-email'], if(empty(triggerOutputs()?['headers']?['x-ms-user-email-encoded']), '', base64ToString(triggerOutputs()?['headers']?['x-ms-user-email-encoded'])))))}",
+     "runAfter": {
+      "Ciudades": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Leer_cabecera": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Correo": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items(', string(int(triggerBody()?['text'])), ')?$select=Id,Title,Estado,Vigente,Ciudad,CedulaAuxiliar,Manifiesto,Version,FueraTolerancia,Modified')}",
+       "parameters/headers": {
+        "Accept": "application/json;odata=verbose"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Leer_configuracion_regional": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Correo": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "_api/web/RegionalSettings?$select=DateFormat",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Formato_fecha": {
+     "type": "Compose",
+     "inputs": "@{if(equals(body('Leer_configuracion_regional')?['DateFormat'], 1), 'd/M/yyyy', if(equals(body('Leer_configuracion_regional')?['DateFormat'], 2), 'yyyy/M/d', 'M/d/yyyy'))}",
+     "runAfter": {
+      "Leer_configuracion_regional": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Leer_carpeta_lineas": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Correo": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/RootFolder?$select=ServerRelativeUrl')}",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Grupo_ciudad": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Leer_cabecera": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "@{concat('_api/web/sitegroups/getbyname(@g)/users/getByLoginName(@u)?@g=''', encodeUriComponent(replace(concat('Auditores - ', coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')), '''', '''''')), '''&@u=''', encodeUriComponent(concat('i:0#.f|membership|', outputs('Correo'))), '''')}",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Grupo_nacional": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Correo": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "@{concat('_api/web/sitegroups/getbyname(@g)/users/getByLoginName(@u)?@g=''', encodeUriComponent(replace(parameters('nut_SRV_GrupoAuditores (nut_SRV_GrupoAuditores)'), '''', '''''')), '''&@u=''', encodeUriComponent(concat('i:0#.f|membership|', outputs('Correo'))), '''')}",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Auxiliar_vinculado": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Leer_cabecera": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaAuxiliares (nut_SRV_ListaAuxiliares)'), ''')/items?$select=Id,UsuarioAuditorVinculado/Name&$expand=UsuarioAuditorVinculado&$filter=', encodeUriComponent(concat('Documento eq ''', replace(string(coalesce(body('Leer_cabecera')?['d']?['CedulaAuxiliar'], '')), '''', ''''''), '''')))}",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Propia_cedula": {
+     "type": "Query",
+     "runAfter": {
+      "Auxiliar_vinculado": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(body('Auxiliar_vinculado')?['value'], createArray())",
+      "where": "@endswith(toLower(string(coalesce(item()?['UsuarioAuditorVinculado']?['Name'], ''))), concat('|', outputs('Correo')))"
+     }
+    },
+    "Leer_motivo": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Correo": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaCausales (nut_SRV_ListaCausales)'), ''')/items(', trim(coalesce(triggerBody()?['text_2'], '')), ')?$select=Id,Title,TipoCausal,Activa')}",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Lineas_comprobante": {
+     "type": "OpenApiConnection",
+     "runAfter": {
+      "Correo": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+       "parameters/method": "GET",
+       "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/items?$select=Id,EstadoComprobante,ObservacionComprobante,TipoLinea,NumeroFila,Valor&$top=500&$filter=', encodeUriComponent(concat('LegalizacionId eq ', string(int(triggerBody()?['text'])), ' and ComprobanteAdjunto eq 1')))}",
+       "parameters/headers": {
+        "Accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Comprobantes_entrada": {
+     "type": "ParseJson",
+     "runAfter": {
+      "Correo": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "content": "@json(if(empty(trim(coalesce(triggerBody()?['text_5'], ''))), '[]', triggerBody()?['text_5']))",
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "Revisados": {
+     "type": "Select",
+     "runAfter": {
+      "Comprobantes_entrada": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(body('Comprobantes_entrada'), createArray())",
+      "select": "@if(contains(createArray('VALIDO', 'NO_VALIDO'), toUpper(string(coalesce(item()?['estado'], '')))), concat('|', string(item()?['id']), '|'), '')"
+     }
+    },
+    "Sin_validar": {
+     "type": "Query",
+     "runAfter": {
+      "Revisados": [
+       "Succeeded"
+      ],
+      "Lineas_comprobante": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(body('Lineas_comprobante')?['value'], createArray())",
+      "where": "@and(not(contains(join(body('Revisados'), ''), concat('|', string(item()?['Id']), '|'))), not(contains(createArray('VALIDO', 'NO_VALIDO'), coalesce(item()?['EstadoComprobante'], ''))))"
+     }
+    },
+    "No_validos_sin_observacion": {
+     "type": "Query",
+     "runAfter": {
+      "Comprobantes_entrada": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(body('Comprobantes_entrada'), createArray())",
+      "where": "@and(equals(toUpper(string(coalesce(item()?['estado'], ''))), 'NO_VALIDO'), empty(trim(string(coalesce(item()?['observacion'], '')))))"
+     }
+    },
+    "Ids_de_lineas": {
+     "type": "Select",
+     "runAfter": {
+      "Lineas_comprobante": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(body('Lineas_comprobante')?['value'], createArray())",
+      "select": "@concat('|', string(item()?['Id']), '|')"
+     }
+    },
+    "Comprobantes_a_guardar": {
+     "type": "Query",
+     "runAfter": {
+      "Ids_de_lineas": [
+       "Succeeded"
+      ],
+      "Revisados": [
+       "Succeeded"
+      ]
+     },
+     "inputs": {
+      "from": "@coalesce(body('Comprobantes_entrada'), createArray())",
+      "where": "@and(contains(join(body('Ids_de_lineas'), ''), concat('|', string(item()?['id']), '|')), contains(createArray('VALIDO', 'NO_VALIDO'), toUpper(string(coalesce(item()?['estado'], '')))))"
+     }
+    },
+    "Denegado": {
+     "type": "Compose",
+     "inputs": "@{concat(if(not(or(equals(actions('Grupo_ciudad')?['status'], 'Succeeded'), equals(actions('Grupo_nacional')?['status'], 'Succeeded'))), concat('No tiene permiso para dictaminar legalizaciones de esta ciudad.', '|'), ''), if(greater(length(body('Propia_cedula')), 0), concat('No puede dictaminar legalizaciones de su propia cédula.', '|'), ''))}",
+     "runAfter": {
+      "Formato_fecha": [
+       "Succeeded"
+      ],
+      "Leer_carpeta_lineas": [
+       "Succeeded"
+      ],
+      "Propia_cedula": [
+       "Succeeded"
+      ],
+      "Sin_validar": [
+       "Succeeded"
+      ],
+      "No_validos_sin_observacion": [
+       "Succeeded"
+      ],
+      "Comprobantes_a_guardar": [
+       "Succeeded"
+      ],
+      "Grupo_ciudad": [
+       "Succeeded",
+       "Failed"
+      ],
+      "Grupo_nacional": [
+       "Succeeded",
+       "Failed"
+      ],
+      "Leer_motivo": [
+       "Succeeded",
+       "Failed",
+       "Skipped"
+      ]
+     }
+    },
+    "Conflicto": {
+     "type": "Compose",
+     "inputs": "@not(and(equals(body('Leer_cabecera')?['d']?['Estado'], 'PENDIENTE'), equals(body('Leer_cabecera')?['d']?['Vigente'], true)))",
+     "runAfter": {
+      "Denegado": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Errores": {
+     "type": "Compose",
+     "inputs": "@{concat(if(not(or(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'APROBADO'), equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'RECHAZADO'))), concat('La decisión debe ser Autorizar o Rechazar.', '|'), ''), if(and(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'APROBADO'), not(equals(trim(coalesce(triggerBody()?['text_4'], '')), '1'))), concat('Confirme la identidad del conductor y los soportes físicos para autorizar.', '|'), ''), if(and(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'RECHAZADO'), or(empty(trim(coalesce(triggerBody()?['text_2'], ''))), empty(trim(coalesce(triggerBody()?['text_3'], ''))))), concat('Para rechazar seleccione un motivo e indique un comentario.', '|'), ''), if(and(not(empty(trim(coalesce(triggerBody()?['text_2'], '')))), not(and(equals(actions('Leer_motivo')?['status'], 'Succeeded'), equals(body('Leer_motivo')?['TipoCausal'], 'Legalización'), equals(body('Leer_motivo')?['Activa'], true)))), concat('El motivo seleccionado no está activo en el catálogo de legalización.', '|'), ''), if(and(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'APROBADO'), greater(length(body('Sin_validar')), 0)), concat('Valide todos los comprobantes de pago antes de autorizar.', '|'), ''), if(greater(length(body('No_validos_sin_observacion')), 0), concat('Indique la observación de cada comprobante no válido.', '|'), ''))}",
+     "runAfter": {
+      "Conflicto": [
+       "Succeeded"
+      ]
+     }
+    },
+    "Resultado": {
+     "type": "If",
+     "runAfter": {
+      "Errores": [
+       "Succeeded"
+      ]
+     },
+     "expression": {
+      "not": {
+       "equals": [
+        "@outputs('Denegado')",
+        ""
+       ]
+      }
+     },
+     "actions": {
+      "Evento_denegado": {
+       "type": "OpenApiConnection",
+       "runAfter": {},
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+         "parameters/method": "POST",
+         "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+         "parameters/headers": {
+          "Accept": "application/json;odata=nometadata",
+          "Content-Type": "application/json;odata=verbose"
+         },
+         "parameters/body": {
+          "listItemCreateInfo": {
+           "__metadata": {
+            "type": "SP.ListItemCreationInformationUsingPath"
+           },
+           "FolderPath": {
+            "__metadata": {
+             "type": "SP.ResourcePath"
+            },
+            "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')), '', concat('/', coalesce(body('Leer_cabecera')?['d']?['Ciudad'], ''))))}"
+           },
+           "UnderlyingObjectType": 0
+          },
+          "formValues": [
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Title",
+            "FieldValue": "@{'DICTAMEN_DENEGADO'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "IdOrigen",
+            "FieldValue": "@{concat('DICT-', workflow()?['run']?['name'], '-N')}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Legalizacion",
+            "FieldValue": "@{string(triggerBody()?['text'])}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Manifiesto",
+            "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Manifiesto'], '')}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Ciudad",
+            "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "TipoLinea",
+            "FieldValue": "@{'EVENTO'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Componente",
+            "FieldValue": "@{'AUDITORIA'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "AfectaBalance",
+            "FieldValue": "@{'NO'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Accion",
+            "FieldValue": "@{'DICTAMEN_DENEGADO'}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "FechaEvento",
+            "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Formato_fecha'), ' HH:mm'))}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Actor",
+            "FieldValue": "@{outputs('Correo')}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "VersionEvento",
+            "FieldValue": "@{string(coalesce(body('Leer_cabecera')?['d']?['Version'], ''))}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "CedulaEnvio",
+            "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['CedulaAuxiliar'], '')}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "EstadoAnterior",
+            "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Estado'], '')}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "EstadoNuevo",
+            "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Estado'], '')}"
+           },
+           {
+            "__metadata": {
+             "type": "SP.ListItemFormUpdateValue"
+            },
+            "FieldName": "Observacion",
+            "FieldValue": "@{concat(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), ': ', outputs('Denegado'))}"
+           }
+          ],
+          "bNewDocumentUpdate": false
+         }
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      },
+      "Responder_denegado": {
+       "type": "Response",
+       "kind": "PowerApp",
+       "runAfter": {
+        "Evento_denegado": [
+         "Succeeded",
+         "Failed"
+        ]
+       },
+       "inputs": {
+        "statusCode": 200,
+        "body": {
+         "estado": "DENEGADO",
+         "mensaje": "@{replace(substring(outputs('Denegado'), 0, sub(length(outputs('Denegado')), 1)), '|', ' ')}"
+        },
+        "schema": {
+         "type": "object",
+         "properties": {
+          "estado": {
+           "title": "estado",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          },
+          "mensaje": {
+           "title": "mensaje",
+           "x-ms-dynamically-added": true,
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "else": {
+      "actions": {
+       "Sin_conflicto": {
+        "type": "If",
+        "runAfter": {},
+        "expression": {
+         "equals": [
+          "@outputs('Conflicto')",
+          false
+         ]
+        },
+        "actions": {
+         "Datos_validos": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+           "equals": [
+            "@outputs('Errores')",
+            ""
+           ]
+          },
+          "actions": {
+           "Escribir": {
+            "type": "Scope",
+            "runAfter": {},
+            "actions": {
+             "Usuario_auditor": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+               "host": {
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest",
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+               },
+               "parameters": {
+                "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                "parameters/method": "POST",
+                "parameters/uri": "_api/web/ensureuser",
+                "parameters/headers": {
+                 "Accept": "application/json;odata=nometadata",
+                 "Content-Type": "application/json;odata=nometadata"
+                },
+                "parameters/body": {
+                 "logonName": "@{concat('i:0#.f|membership|', outputs('Correo'))}"
+                }
+               },
+               "authentication": "@parameters('$authentication')"
+              }
+             },
+             "Guardar_dictamen": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+               "Usuario_auditor": [
+                "Succeeded"
+               ]
+              },
+              "inputs": {
+               "host": {
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest",
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+               },
+               "parameters": {
+                "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                "parameters/method": "POST",
+                "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items(', string(int(triggerBody()?['text'])), ')')}",
+                "parameters/headers": {
+                 "Accept": "application/json;odata=nometadata",
+                 "Content-Type": "application/json;odata=nometadata",
+                 "X-HTTP-Method": "MERGE",
+                 "IF-MATCH": "@{body('Leer_cabecera')?['d']?['__metadata']?['etag']}"
+                },
+                "parameters/body": {
+                 "Estado": "@{if(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'APROBADO'), 'APROBADO', 'RECHAZADO')}",
+                 "AuditorId": "@body('Usuario_auditor')?['Id']",
+                 "FechaValidacion": "@{utcNow()}",
+                 "ComentarioAuditor": "@{trim(coalesce(triggerBody()?['text_3'], ''))}",
+                 "ConfirmacionIdentidad": "@equals(trim(coalesce(triggerBody()?['text_4'], '')), '1')",
+                 "MotivoRechazoId": "@if(empty(trim(coalesce(triggerBody()?['text_2'], ''))), null, int(trim(coalesce(triggerBody()?['text_2'], ''))))"
+                }
+               },
+               "authentication": "@parameters('$authentication')"
+              }
+             },
+             "Cada_comprobante": {
+              "type": "Foreach",
+              "runAfter": {
+               "Guardar_dictamen": [
+                "Succeeded"
+               ]
+              },
+              "foreach": "@body('Comprobantes_a_guardar')",
+              "runtimeConfiguration": {
+               "concurrency": {
+                "repetitions": 1
+               }
+              },
+              "actions": {
+               "Guardar_comprobante": {
+                "type": "OpenApiConnection",
+                "runAfter": {},
+                "inputs": {
+                 "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "HttpRequest",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                 },
+                 "parameters": {
+                  "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                  "parameters/method": "POST",
+                  "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/items(', string(int(items('Cada_comprobante')?['id'])), ')')}",
+                  "parameters/headers": {
+                   "Accept": "application/json;odata=nometadata",
+                   "Content-Type": "application/json;odata=nometadata",
+                   "X-HTTP-Method": "MERGE",
+                   "IF-MATCH": "*"
+                  },
+                  "parameters/body": {
+                   "EstadoComprobante": "@{toUpper(string(items('Cada_comprobante')?['estado']))}",
+                   "ObservacionComprobante": "@{trim(string(coalesce(items('Cada_comprobante')?['observacion'], '')))}"
+                  }
+                 },
+                 "authentication": "@parameters('$authentication')"
+                }
+               },
+               "Evento_comprobante": {
+                "type": "OpenApiConnection",
+                "runAfter": {
+                 "Guardar_comprobante": [
+                  "Succeeded"
+                 ]
+                },
+                "inputs": {
+                 "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "HttpRequest",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                 },
+                 "parameters": {
+                  "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                  "parameters/method": "POST",
+                  "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+                  "parameters/headers": {
+                   "Accept": "application/json;odata=nometadata",
+                   "Content-Type": "application/json;odata=verbose"
+                  },
+                  "parameters/body": {
+                   "listItemCreateInfo": {
+                    "__metadata": {
+                     "type": "SP.ListItemCreationInformationUsingPath"
+                    },
+                    "FolderPath": {
+                     "__metadata": {
+                      "type": "SP.ResourcePath"
+                     },
+                     "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')), '', concat('/', coalesce(body('Leer_cabecera')?['d']?['Ciudad'], ''))))}"
+                    },
+                    "UnderlyingObjectType": 0
+                   },
+                   "formValues": [
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "Title",
+                     "FieldValue": "@{'VALIDACION_COMPROBANTE'}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "IdOrigen",
+                     "FieldValue": "@{concat('DICT-', workflow()?['run']?['name'], '-C', string(items('Cada_comprobante')?['id']), '')}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "Legalizacion",
+                     "FieldValue": "@{string(triggerBody()?['text'])}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "Manifiesto",
+                     "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Manifiesto'], '')}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "Ciudad",
+                     "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "TipoLinea",
+                     "FieldValue": "@{'EVENTO'}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "Componente",
+                     "FieldValue": "@{'AUDITORIA'}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "AfectaBalance",
+                     "FieldValue": "@{'NO'}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "Accion",
+                     "FieldValue": "@{'VALIDACION_COMPROBANTE'}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "FechaEvento",
+                     "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Formato_fecha'), ' HH:mm'))}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "Actor",
+                     "FieldValue": "@{outputs('Correo')}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "VersionEvento",
+                     "FieldValue": "@{string(coalesce(body('Leer_cabecera')?['d']?['Version'], ''))}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "CedulaEnvio",
+                     "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['CedulaAuxiliar'], '')}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "EstadoAnterior",
+                     "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Estado'], '')}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "EstadoNuevo",
+                     "FieldValue": "@{toUpper(string(items('Cada_comprobante')?['estado']))}"
+                    },
+                    {
+                     "__metadata": {
+                      "type": "SP.ListItemFormUpdateValue"
+                     },
+                     "FieldName": "Observacion",
+                     "FieldValue": "@{concat('Línea ', string(items('Cada_comprobante')?['id']), '. ', trim(string(coalesce(items('Cada_comprobante')?['observacion'], ''))))}"
+                    }
+                   ],
+                   "bNewDocumentUpdate": false
+                  }
+                 },
+                 "authentication": "@parameters('$authentication')"
+                }
+               }
+              }
+             },
+             "Evento_dictamen": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+               "Cada_comprobante": [
+                "Succeeded"
+               ]
+              },
+              "inputs": {
+               "host": {
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest",
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+               },
+               "parameters": {
+                "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                "parameters/method": "POST",
+                "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+                "parameters/headers": {
+                 "Accept": "application/json;odata=nometadata",
+                 "Content-Type": "application/json;odata=verbose"
+                },
+                "parameters/body": {
+                 "listItemCreateInfo": {
+                  "__metadata": {
+                   "type": "SP.ListItemCreationInformationUsingPath"
+                  },
+                  "FolderPath": {
+                   "__metadata": {
+                    "type": "SP.ResourcePath"
+                   },
+                   "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')), '', concat('/', coalesce(body('Leer_cabecera')?['d']?['Ciudad'], ''))))}"
+                  },
+                  "UnderlyingObjectType": 0
+                 },
+                 "formValues": [
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "Title",
+                   "FieldValue": "@{if(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'APROBADO'), 'APROBACION', 'RECHAZO')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "IdOrigen",
+                   "FieldValue": "@{concat('DICT-', workflow()?['run']?['name'], '-D')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "Legalizacion",
+                   "FieldValue": "@{string(triggerBody()?['text'])}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "Manifiesto",
+                   "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Manifiesto'], '')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "Ciudad",
+                   "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "TipoLinea",
+                   "FieldValue": "@{'EVENTO'}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "Componente",
+                   "FieldValue": "@{'AUDITORIA'}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "AfectaBalance",
+                   "FieldValue": "@{'NO'}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "Accion",
+                   "FieldValue": "@{if(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'APROBADO'), 'APROBACION', 'RECHAZO')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "FechaEvento",
+                   "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Formato_fecha'), ' HH:mm'))}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "Actor",
+                   "FieldValue": "@{outputs('Correo')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "VersionEvento",
+                   "FieldValue": "@{string(coalesce(body('Leer_cabecera')?['d']?['Version'], ''))}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "CedulaEnvio",
+                   "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['CedulaAuxiliar'], '')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "EstadoAnterior",
+                   "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Estado'], '')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "EstadoNuevo",
+                   "FieldValue": "@{if(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'APROBADO'), 'APROBADO', 'RECHAZADO')}"
+                  },
+                  {
+                   "__metadata": {
+                    "type": "SP.ListItemFormUpdateValue"
+                   },
+                   "FieldName": "Observacion",
+                   "FieldValue": "@{concat(if(empty(trim(coalesce(triggerBody()?['text_2'], ''))), '', concat('Motivo: ', coalesce(body('Leer_motivo')?['Title'], ''), '. ')), trim(coalesce(triggerBody()?['text_3'], '')))}"
+                  }
+                 ],
+                 "bNewDocumentUpdate": false
+                }
+               },
+               "authentication": "@parameters('$authentication')"
+              }
+             },
+             "Suplantacion": {
+              "type": "If",
+              "runAfter": {
+               "Evento_dictamen": [
+                "Succeeded"
+               ]
+              },
+              "expression": {
+               "equals": [
+                "@and(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'RECHAZADO'), equals(coalesce(body('Leer_motivo')?['Title'], ''), 'Envío no válido o suplantación'))",
+                true
+               ]
+              },
+              "actions": {
+               "Version_marcada": {
+                "type": "OpenApiConnection",
+                "runAfter": {},
+                "inputs": {
+                 "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "HttpRequest",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                 },
+                 "parameters": {
+                  "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                  "parameters/method": "GET",
+                  "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items?$select=Id,Version&$orderby=Version desc&$top=1&$filter=', encodeUriComponent(concat('Manifiesto eq ''', replace(string(coalesce(body('Leer_cabecera')?['d']?['Manifiesto'], '')), '''', ''''''), ''' and Estado eq ''PENDIENTE'' and Vigente eq 0 and PosibleDuplicado eq 1 and Version gt ', string(coalesce(body('Leer_cabecera')?['d']?['Version'], 0)))))}",
+                  "parameters/headers": {
+                   "Accept": "application/json;odata=nometadata"
+                  }
+                 },
+                 "authentication": "@parameters('$authentication')"
+                }
+               },
+               "Hay_marcada": {
+                "type": "If",
+                "runAfter": {
+                 "Version_marcada": [
+                  "Succeeded"
+                 ]
+                },
+                "expression": {
+                 "greater": [
+                  "@length(coalesce(body('Version_marcada')?['value'], createArray()))",
+                  0
+                 ]
+                },
+                "actions": {
+                 "Quitar_vigencia_rechazada": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                   "host": {
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "HttpRequest",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                   },
+                   "parameters": {
+                    "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                    "parameters/method": "POST",
+                    "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items(', string(int(triggerBody()?['text'])), ')')}",
+                    "parameters/headers": {
+                     "Accept": "application/json;odata=nometadata",
+                     "Content-Type": "application/json;odata=nometadata",
+                     "X-HTTP-Method": "MERGE",
+                     "IF-MATCH": "*"
+                    },
+                    "parameters/body": {
+                     "Vigente": false
+                    }
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 },
+                 "Dar_vigencia_marcada": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {
+                   "Quitar_vigencia_rechazada": [
+                    "Succeeded"
+                   ]
+                  },
+                  "inputs": {
+                   "host": {
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "HttpRequest",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                   },
+                   "parameters": {
+                    "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                    "parameters/method": "POST",
+                    "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizaciones (nut_SRV_ListaLegalizaciones)'), ''')/items(', string(first(coalesce(body('Version_marcada')?['value'], createArray()))?['Id']), ')')}",
+                    "parameters/headers": {
+                     "Accept": "application/json;odata=nometadata",
+                     "Content-Type": "application/json;odata=nometadata",
+                     "X-HTTP-Method": "MERGE",
+                     "IF-MATCH": "*"
+                    },
+                    "parameters/body": {
+                     "Vigente": true
+                    }
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 },
+                 "Evento_vigencia": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {
+                   "Dar_vigencia_marcada": [
+                    "Succeeded"
+                   ]
+                  },
+                  "inputs": {
+                   "host": {
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "HttpRequest",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                   },
+                   "parameters": {
+                    "dataset": "@parameters('nut_SRV_SitioUrl (nut_SRV_SitioUrl)')",
+                    "parameters/method": "POST",
+                    "parameters/uri": "@{concat('_api/web/lists(guid''', parameters('nut_SRV_ListaLegalizacionLineas (nut_SRV_ListaLegalizacionLineas)'), ''')/AddValidateUpdateItemUsingPath')}",
+                    "parameters/headers": {
+                     "Accept": "application/json;odata=nometadata",
+                     "Content-Type": "application/json;odata=verbose"
+                    },
+                    "parameters/body": {
+                     "listItemCreateInfo": {
+                      "__metadata": {
+                       "type": "SP.ListItemCreationInformationUsingPath"
+                      },
+                      "FolderPath": {
+                       "__metadata": {
+                        "type": "SP.ResourcePath"
+                       },
+                       "DecodedUrl": "@{concat(body('Leer_carpeta_lineas')?['ServerRelativeUrl'], if(empty(coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')), '', concat('/', coalesce(body('Leer_cabecera')?['d']?['Ciudad'], ''))))}"
+                      },
+                      "UnderlyingObjectType": 0
+                     },
+                     "formValues": [
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "Title",
+                       "FieldValue": "@{'CAMBIO_VIGENCIA'}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "IdOrigen",
+                       "FieldValue": "@{concat('DICT-', workflow()?['run']?['name'], '-V')}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "Legalizacion",
+                       "FieldValue": "@{string(first(coalesce(body('Version_marcada')?['value'], createArray()))?['Id'])}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "Manifiesto",
+                       "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Manifiesto'], '')}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "Ciudad",
+                       "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Ciudad'], '')}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "TipoLinea",
+                       "FieldValue": "@{'EVENTO'}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "Componente",
+                       "FieldValue": "@{'AUDITORIA'}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "AfectaBalance",
+                       "FieldValue": "@{'NO'}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "Accion",
+                       "FieldValue": "@{'CAMBIO_VIGENCIA'}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "FechaEvento",
+                       "FieldValue": "@{convertFromUtc(utcNow(), parameters('nut_SRV_ZonaHoraria (nut_SRV_ZonaHoraria)'), concat(outputs('Formato_fecha'), ' HH:mm'))}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "Actor",
+                       "FieldValue": "@{outputs('Correo')}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "VersionEvento",
+                       "FieldValue": "@{string(first(coalesce(body('Version_marcada')?['value'], createArray()))?['Version'])}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "CedulaEnvio",
+                       "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['CedulaAuxiliar'], '')}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "EstadoAnterior",
+                       "FieldValue": "@{coalesce(body('Leer_cabecera')?['d']?['Estado'], '')}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "EstadoNuevo",
+                       "FieldValue": "@{'PENDIENTE'}"
+                      },
+                      {
+                       "__metadata": {
+                        "type": "SP.ListItemFormUpdateValue"
+                       },
+                       "FieldName": "Observacion",
+                       "FieldValue": "@{concat('Rechazo por suplantación: la versión ', string(first(coalesce(body('Version_marcada')?['value'], createArray()))?['Version']), ' queda vigente.')}"
+                      }
+                     ],
+                     "bNewDocumentUpdate": false
+                    }
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 }
+                },
+                "else": {
+                 "actions": {}
+                }
+               }
+              },
+              "else": {
+               "actions": {}
+              }
+             }
+            }
+           },
+           "Responder_ok": {
+            "type": "Response",
+            "kind": "PowerApp",
+            "runAfter": {
+             "Escribir": [
+              "Succeeded"
+             ]
+            },
+            "inputs": {
+             "statusCode": 200,
+             "body": {
+              "estado": "OK",
+              "mensaje": "@{if(equals(toUpper(trim(coalesce(triggerBody()?['text_1'], ''))), 'APROBADO'), 'Legalización autorizada.', 'Legalización rechazada.')}"
+             },
+             "schema": {
+              "type": "object",
+              "properties": {
+               "estado": {
+                "title": "estado",
+                "x-ms-dynamically-added": true,
+                "type": "string"
+               },
+               "mensaje": {
+                "title": "mensaje",
+                "x-ms-dynamically-added": true,
+                "type": "string"
+               }
+              }
+             }
+            }
+           },
+           "Responder_conflicto_escritura": {
+            "type": "Response",
+            "kind": "PowerApp",
+            "runAfter": {
+             "Escribir": [
+              "Failed",
+              "TimedOut"
+             ]
+            },
+            "inputs": {
+             "statusCode": 200,
+             "body": {
+              "estado": "@{if(equals(outputs('Guardar_dictamen')?['statusCode'], 412), 'CONFLICTO', 'ERROR')}",
+              "mensaje": "@{if(equals(outputs('Guardar_dictamen')?['statusCode'], 412), 'Esta legalización ya fue dictaminada o fue reemplazada por otra versión. Actualice la bandeja.', 'No se pudo guardar el dictamen. Intente de nuevo en unos minutos; si persiste, avise a soporte.')}"
+             },
+             "schema": {
+              "type": "object",
+              "properties": {
+               "estado": {
+                "title": "estado",
+                "x-ms-dynamically-added": true,
+                "type": "string"
+               },
+               "mensaje": {
+                "title": "mensaje",
+                "x-ms-dynamically-added": true,
+                "type": "string"
+               }
+              }
+             }
+            }
+           },
+           "Fallo_real": {
+            "type": "If",
+            "runAfter": {
+             "Responder_conflicto_escritura": [
+              "Succeeded"
+             ]
+            },
+            "expression": {
+             "not": {
+              "equals": [
+               "@outputs('Guardar_dictamen')?['statusCode']",
+               412
+              ]
+             }
+            },
+            "actions": {
+             "Terminar_error": {
+              "type": "Terminate",
+              "runAfter": {},
+              "inputs": {
+               "runStatus": "Failed",
+               "runError": {
+                "code": "DICTAMEN",
+                "message": "No se pudo guardar el dictamen. Intente de nuevo en unos minutos; si persiste, avise a soporte."
+               }
+              }
+             }
+            },
+            "else": {
+             "actions": {}
+            }
+           }
+          },
+          "else": {
+           "actions": {
+            "Responder_invalido": {
+             "type": "Response",
+             "kind": "PowerApp",
+             "runAfter": {},
+             "inputs": {
+              "statusCode": 200,
+              "body": {
+               "estado": "INVALIDO",
+               "mensaje": "@{replace(substring(outputs('Errores'), 0, sub(length(outputs('Errores')), 1)), '|', ' ')}"
+              },
+              "schema": {
+               "type": "object",
+               "properties": {
+                "estado": {
+                 "title": "estado",
+                 "x-ms-dynamically-added": true,
+                 "type": "string"
+                },
+                "mensaje": {
+                 "title": "mensaje",
+                 "x-ms-dynamically-added": true,
+                 "type": "string"
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "else": {
+         "actions": {
+          "Responder_conflicto": {
+           "type": "Response",
+           "kind": "PowerApp",
+           "runAfter": {},
+           "inputs": {
+            "statusCode": 200,
+            "body": {
+             "estado": "CONFLICTO",
+             "mensaje": "Esta legalización ya fue dictaminada o fue reemplazada por otra versión. Actualice la bandeja."
+            },
+            "schema": {
+             "type": "object",
+             "properties": {
+              "estado": {
+               "title": "estado",
+               "x-ms-dynamically-added": true,
+               "type": "string"
+              },
+              "mensaje": {
+               "title": "mensaje",
+               "x-ms-dynamically-added": true,
+               "type": "string"
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "Responder_sin_cabecera": {
+     "type": "Response",
+     "kind": "PowerApp",
+     "runAfter": {
+      "Leer_cabecera": [
+       "Failed"
+      ]
+     },
+     "inputs": {
+      "statusCode": 200,
+      "body": {
+       "estado": "CONFLICTO",
+       "mensaje": "Esta legalización ya fue dictaminada o fue reemplazada por otra versión. Actualice la bandeja."
+      },
+      "schema": {
+       "type": "object",
+       "properties": {
+        "estado": {
+         "title": "estado",
+         "x-ms-dynamically-added": true,
+         "type": "string"
+        },
+        "mensaje": {
+         "title": "mensaje",
+         "x-ms-dynamically-added": true,
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "templateName": null
+ },
+ "schemaVersion": "1.0.0.0"
+}

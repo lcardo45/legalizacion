@@ -1,0 +1,322 @@
+# App - Servicios - Captura Legalizacion (HU-01, HU-18) · SD-2026-0015.
+# El bloque del tema (entre las marcas TEMA ONE NUTRESA) lo escribe generar_tema.py --app-yaml: no lo edite a mano.
+# Las fórmulas de la app se mantienen en 3-Desarrollo/app/formulas-captura.txt (fuente) y se copian aquí.
+# La configuración (ciudad, límites, tipos de consignación) la entrega el flujo «Configuracion Captura» en gblConfig.
+App:
+  Properties:
+    ConfirmExit: =!modoPruebas
+    ConfirmExitMessage: ="¿Quieres salir? Lo que no hayas guardado como borrador se pierde."
+    Formulas: |-
+      =//─── App.Formulas · Captura Legalización ───
+      //─── TEMA ONE NUTRESA · inicio (GENERADO por generar_tema.py; no editar a mano) ───
+      // nfTemaHex: los mismos colores como texto HEX (para SVG en línea e HTML). nfTema: colores tipados para los controles.
+      nfTemaHex = {
+          Primario: "#375738",
+          PrimarioHover: "#2C462D",
+          PrimarioPresionado: "#223623",
+          SobrePrimario: "#FFFFFF",
+          Texto: "#000000",
+          TextoSecundario: "#5B5E60",
+          Fondo: "#FFFFFF",
+          Superficie: "#F3F6EE",
+          SuperficieAcento: "#E9F1D3",
+          Seleccion: "#E9F1D3",
+          Borde: "#C9D1C2",
+          Foco: "#375738",
+          Acento: "#94BB20",
+          Destacado: "#F5D940",
+          SobreDestacado: "#000000",
+          Exito: "#375738",
+          ExitoFondo: "#E9F1D3",
+          AdvertenciaFondo: "#F5D940",
+          AdvertenciaTexto: "#000000",
+          Error: "#B3261E",
+          ErrorFondo: "#FBE9E7",
+          Info: "#375738",
+          InfoFondo: "#F3F6EE",
+          Neutro: "#5B5E60",
+          NeutroFondo: "#E6E8E3",
+          DeshabilitadoFondo: "#E6E8E3",
+          DeshabilitadoTexto: "#6B6E70"
+      };
+      nfTema = {
+          Primario: ColorValue(nfTemaHex.Primario),
+          PrimarioHover: ColorValue(nfTemaHex.PrimarioHover),
+          PrimarioPresionado: ColorValue(nfTemaHex.PrimarioPresionado),
+          SobrePrimario: ColorValue(nfTemaHex.SobrePrimario),
+          Texto: ColorValue(nfTemaHex.Texto),
+          TextoSecundario: ColorValue(nfTemaHex.TextoSecundario),
+          Fondo: ColorValue(nfTemaHex.Fondo),
+          Superficie: ColorValue(nfTemaHex.Superficie),
+          SuperficieAcento: ColorValue(nfTemaHex.SuperficieAcento),
+          Seleccion: ColorValue(nfTemaHex.Seleccion),
+          Borde: ColorValue(nfTemaHex.Borde),
+          Foco: ColorValue(nfTemaHex.Foco),
+          Acento: ColorValue(nfTemaHex.Acento),
+          Destacado: ColorValue(nfTemaHex.Destacado),
+          SobreDestacado: ColorValue(nfTemaHex.SobreDestacado),
+          Exito: ColorValue(nfTemaHex.Exito),
+          ExitoFondo: ColorValue(nfTemaHex.ExitoFondo),
+          AdvertenciaFondo: ColorValue(nfTemaHex.AdvertenciaFondo),
+          AdvertenciaTexto: ColorValue(nfTemaHex.AdvertenciaTexto),
+          Error: ColorValue(nfTemaHex.Error),
+          ErrorFondo: ColorValue(nfTemaHex.ErrorFondo),
+          Info: ColorValue(nfTemaHex.Info),
+          InfoFondo: ColorValue(nfTemaHex.InfoFondo),
+          Neutro: ColorValue(nfTemaHex.Neutro),
+          NeutroFondo: ColorValue(nfTemaHex.NeutroFondo),
+          DeshabilitadoFondo: ColorValue(nfTemaHex.DeshabilitadoFondo),
+          DeshabilitadoTexto: ColorValue(nfTemaHex.DeshabilitadoTexto),
+          Overlay: RGBA(0, 0, 0, 0.4),
+          Fuente: Font.'Segoe UI',
+          FuenteTitulos: Font.'Segoe UI',
+          TamXS: 12,
+          TamSM: 14,
+          TamMD: 16,
+          TamLG: 20,
+          TamXL: 24,
+          TamXXL: 32,
+          Espacio1: 4,
+          Espacio2: 8,
+          Espacio3: 12,
+          Espacio4: 16,
+          Espacio5: 24,
+          Espacio6: 32,
+          Espacio7: 40,
+          Espacio8: 48,
+          RadioSm: 4,
+          RadioMd: 8,
+          RadioLg: 16,
+          RadioPastilla: 999
+      };
+      // Accesibilidad: verde medio (#628A38) solo en texto grande; verde claro, lima y amarillo nunca como texto sobre blanco.
+      nfTextoGrandeVerde = ColorValue("#628A38");
+      //─── TEMA ONE NUTRESA · fin ───
+
+      //─── Identidad ───
+      nombreApp = "Captura Legalización";
+      currentUser = User();
+
+      //─── Pruebas automatizadas: la app abierta con &pruebas=1 no pide confirmación al salir ───
+      modoPruebas = Param("pruebas") = "1";
+
+      //─── Números escritos por la persona: Value(texto) depende del idioma del navegador («2.5» = 25 en español) ───
+      esEntero(texto: Text): Boolean = IsMatch(Trim(texto), "\d+");
+      esDecimal(texto: Text): Boolean = IsMatch(Trim(texto), "\d+([.,]\d+)?");
+      aNumero(texto: Text): Number = Value(Substitute(Trim(texto), ",", "."), "en-US");
+      num(texto: Text): Number = If(esDecimal(texto), aNumero(texto), 0);
+      pesos(valor: Number): Text = "$ " & Text(valor, "#,##0");
+
+      //─── Configuración que entrega el flujo «Configuracion Captura» al abrir (gblConfig) ───
+      // La app no lee variables de entorno (requiere Dataverse): límites, ciudad y opciones vienen del flujo.
+      ciudadCuenta = gblConfig.ciudad;
+      tiposConsignacion = Split(gblConfig.tiposConsignacion, ";");
+      maxComprobantes = num(gblConfig.maxComprobantes);
+      maxTamanoMB = num(gblConfig.maxTamanoMB);
+      umbralControl = num(gblConfig.umbralControl);
+
+      //─── Catálogo de tablas de detalle (prototipo v5 › TABLAS; reglas en 3-Desarrollo/reglas) ───
+      // campos: los que pide la fila. Códigos con @ = secciones especiales (efectivo, control > $10M, observaciones).
+      tablasDef = Table(
+          {codTabla: "@efectivo", titulo: "Efectivo", tipoLinea: "EFECTIVO", comp: "", campos: ""},
+          {codTabla: "@c10m", titulo: "Recaudos > $10M", tipoLinea: "CONTROL_10M", comp: "", campos: ""},
+          {codTabla: "@obs", titulo: "Observaciones", tipoLinea: "", comp: "", campos: ""},
+          {codTabla: "devoluciones", titulo: "Devoluciones", tipoLinea: "DEVOLUCION", comp: "", campos: "|codigo|valor|estado|"},
+          {codTabla: "retenciones", titulo: "Retenciones", tipoLinea: "RETENCION", comp: "", campos: "|codigo|valor|"},
+          {codTabla: "consignaciones", titulo: "Consignaciones", tipoLinea: "CONSIGNACION", comp: "", campos: "|codigo|tipoCons|valor|comprobante|"},
+          {codTabla: "notas", titulo: "Notas crédito", tipoLinea: "NOTA_CREDITO", comp: "", campos: "|codigo|factura|valor|"},
+          {codTabla: "desasignados", titulo: "Desasignados", tipoLinea: "DESASIGNADO", comp: "", campos: "|codigo|valor|"},
+          {codTabla: "interco", titulo: "Intercompañía / salida varia", tipoLinea: "DOC_CONTADO_ESPECIAL", comp: "", campos: "|codigo|factura|valor|"},
+          {codTabla: "sk", titulo: "Faltantes SK", tipoLinea: "FALTANTE_SK", comp: "", campos: "|codigo|sk|valor|"},
+          {codTabla: "clientes10m", titulo: "Recaudos > $10M", tipoLinea: "CONTROL_10M", comp: "", campos: "|nombre|codigo|valor|"},
+          {codTabla: "sobDinero", titulo: "Sobrantes de dinero", tipoLinea: "SOBRANTE_DINERO", comp: "", campos: "|codigo|factura|valor|"},
+          {codTabla: "sobMerc", titulo: "Sobrantes de mercancía", tipoLinea: "SOBRANTE_MERCANCIA", comp: "", campos: "|codigo|referencia|cantidad|"},
+          {codTabla: "facturas", titulo: "Créditos entregados", tipoLinea: "CREDITO", comp: "CREDITO_SOPORTADO", campos: "|codigo|factura|valor|comprobante|"},
+          {codTabla: "devCredMal", titulo: "Dev. crédito mal estado", tipoLinea: "CREDITO", comp: "DEVOLUCION_CREDITO_MALA", campos: "|codigo|factura|valor|"},
+          {codTabla: "devCredBuen", titulo: "Dev. crédito buen estado", tipoLinea: "CREDITO", comp: "DEVOLUCION_CREDITO_BUENA", campos: "|codigo|factura|valor|"},
+          {codTabla: "desasCred", titulo: "Desasignados crédito", tipoLinea: "CREDITO", comp: "DESASIGNADO_CREDITO", campos: "|codigo|factura|valor|"},
+          {codTabla: "faltCred", titulo: "Faltantes crédito", tipoLinea: "CREDITO", comp: "FALTANTE_CREDITO", campos: "|codigo|factura|valor|"}
+      );
+      pestanasContado = Table(
+          {n: 1, titulo: "1. Efectivo", tablas: "@efectivo"},
+          {n: 2, titulo: "2. Devoluciones/Ret.", tablas: "devoluciones,retenciones"},
+          {n: 3, titulo: "3. Transacciones", tablas: "consignaciones,notas,desasignados,interco"},
+          {n: 4, titulo: "4. Faltantes & Obs.", tablas: "sk,@c10m,@obs"},
+          {n: 5, titulo: "5. Sobrantes", tablas: "sobDinero,sobMerc"}
+      );
+      pestanaCartera = Table({n: 6, titulo: "6. Créditos", tablas: "facturas,devCredBuen,devCredMal,desasCred,faltCred"});
+      pestanasCredito = Table(
+          {n: 1, titulo: "1. Control Créditos", tablas: "facturas"},
+          {n: 2, titulo: "2. Dev. Crédito", tablas: "devCredMal,devCredBuen"},
+          {n: 3, titulo: "3. Desasignados", tablas: "desasCred"},
+          {n: 4, titulo: "4. Faltantes Crédito", tablas: "faltCred,@obs"},
+          {n: 5, titulo: "5. Sobrantes Mercancía", tablas: "sobMerc"}
+      );
+      denominaciones = Table(
+          {orden: 1, tipo: "BILLETE", den: 100000}, {orden: 2, tipo: "BILLETE", den: 50000},
+          {orden: 3, tipo: "BILLETE", den: 20000}, {orden: 4, tipo: "BILLETE", den: 10000},
+          {orden: 5, tipo: "BILLETE", den: 5000}, {orden: 6, tipo: "BILLETE", den: 2000},
+          {orden: 7, tipo: "BILLETE", den: 1000}, {orden: 8, tipo: "MONEDA", den: 1000},
+          {orden: 9, tipo: "MONEDA", den: 500}, {orden: 10, tipo: "MONEDA", den: 200},
+          {orden: 11, tipo: "MONEDA", den: 100}, {orden: 12, tipo: "MONEDA", den: 50}
+      );
+
+      //─── Cabecera (controles de scrDatos) ───
+      tipoRuta = If(IsBlank(drpTipoRutaDatos.Selected.Value), "", drpTipoRutaDatos.Selected.Value = "Crédito exclusiva", "CREDITO", "CONTADO");
+      esContado = tipoRuta = "CONTADO";
+      hayMixto = esContado && chkMixtoDatos.Checked;
+      aplicaCredito = tipoRuta = "CREDITO" || hayMixto;
+      manifiesto = Trim(txtManifiestoDatos.Text);
+      manifiestoValido = IsMatch(manifiesto, "\d{9}");
+      precarga = If(manifiestoValido, LookUp('LST - Servicios - Manifiestos', Title = manifiesto));
+      placa = Upper(Trim(If(IsBlank(precarga), txtPlacaDatos.Text, precarga.Placa)));
+      control10M = If(esContado, Coalesce(drpControl10MDetalle.Selected.Value, "NO"), "");
+      pestanas = If(tipoRuta = "CREDITO", pestanasCredito, hayMixto, Table(pestanasContado, pestanaCartera), pestanasContado);
+      tablasEnUso = "," & Concat(pestanas, tablas, ",") & "," & If(control10M = "SI", "clientes10m,", "");
+      enUso(cod: Text): Boolean = ("," & cod & ",") in tablasEnUso;
+
+      //─── Balance en vivo (vista previa; el resultado oficial lo calcula el flujo, HU-05) ───
+      sumaTabla(cod: Text): Number = Sum(Filter(colLineas, tabla = cod), num(valor));
+      totalBilletes = Sum(Filter(colEfectivo, tipo = "BILLETE"), den * num(cantidad));
+      totalMonedas = Sum(Filter(colEfectivo, tipo = "MONEDA"), den * num(cantidad));
+      totalContado = If(esContado, totalBilletes + totalMonedas, 0)
+          + sumaTabla("devoluciones") + sumaTabla("retenciones") + sumaTabla("consignaciones") + sumaTabla("notas")
+          + sumaTabla("desasignados") + sumaTabla("interco") + sumaTabla("sk") - sumaTabla("sobDinero");
+      difContado = totalContado - num(txtValorContadoDatos.Text);
+      totalCredito = sumaTabla("facturas") + sumaTabla("devCredBuen") + sumaTabla("desasCred");
+      difCredito = totalCredito - num(txtValorCreditoDatos.Text);
+      etiquetaBalance(d: Number): Text = If(d = 0, "CUADRADO", d > 0, "SOBRA DINERO", "FALTA DINERO");
+      comprobantesAdjuntos = CountRows(Filter(colLineas, !IsBlank(base64) && enUso(tabla)));
+
+      //─── Errores antes de enviar (CA-01.6): pestaña y fila de cada uno ───
+      pestanaDe(cod: Text): Text = LookUp(pestanas, ("," & cod & ",") in ("," & tablas & ","), titulo);
+      erroresCabecera = Filter(
+          Table(
+              {m: If(IsBlank(gblConductor.Documento), "Elige el conductor.")},
+              {m: If(IsBlank(dtpFechaDatos.SelectedDate), "Falta la fecha de operación.")},
+              {m: If(!manifiestoValido, "El manifiesto debe tener 9 dígitos.")},
+              {m: If(IsBlank(placa), "Falta la placa del vehículo.")},
+              {m: If(IsBlank(drpRutaDatos.Selected.Title), "Elige la ruta.")},
+              {m: If(IsBlank(tipoRuta), "Elige el tipo de ruta.")},
+              {m: If(esContado && !esDecimal(txtValorContadoDatos.Text), "Falta el valor de manifiesto de contado.")},
+              {m: If(aplicaCredito && !esDecimal(txtValorCreditoDatos.Text), "Falta el valor de manifiesto de crédito.")}
+          ),
+          !IsBlank(m)
+      );
+      erroresEfectivo = ForAll(
+          Filter(colEfectivo, !IsBlank(Trim(cantidad)) && !esEntero(cantidad)) As e,
+          {m: "1. Efectivo · " & If(e.tipo = "BILLETE", "billete", "moneda") & " de " & pesos(e.den) & ": la cantidad debe ser un número entero."}
+      );
+      erroresFilas = Filter(
+          ForAll(
+              Filter(colLineas, enUso(tabla)) As r,
+              With(
+                  {d: LookUp(tablasDef, codTabla = r.tabla)},
+                  With(
+                      {
+                          faltan: Concat(
+                              Filter(
+                                  Table(
+                                      {n: "código", f: "|codigo|" in d.campos && IsBlank(Trim(r.codigo))},
+                                      {n: "nombre del cliente", f: "|nombre|" in d.campos && IsBlank(Trim(r.nombre))},
+                                      {n: "factura", f: "|factura|" in d.campos && IsBlank(Trim(r.factura))},
+                                      {n: "número SK", f: "|sk|" in d.campos && IsBlank(Trim(r.sk))},
+                                      {n: "referencia", f: "|referencia|" in d.campos && IsBlank(Trim(r.referencia))},
+                                      {n: "tipo", f: "|tipoCons|" in d.campos && IsBlank(r.tipoCons)},
+                                      {n: "estado", f: "|estado|" in d.campos && IsBlank(r.estado)},
+                                      {n: "valor", f: "|valor|" in d.campos && (!esDecimal(r.valor) || (d.tipoLinea <> "CREDITO" && num(r.valor) <= 0))},
+                                      {n: "cantidad entera", f: "|cantidad|" in d.campos && !esEntero(r.cantidad)}
+                                  ),
+                                  f
+                              ),
+                              n,
+                              ", "
+                          )
+                      },
+                      {m: If(!IsBlank(faltan), pestanaDe(r.tabla) & " · " & d.titulo & " · fila " & r.fila & ": falta " & faltan & ".")}
+                  )
+              )
+          ),
+          !IsBlank(m)
+      );
+      erroresEnvio = Table(erroresCabecera, erroresEfectivo, erroresFilas);
+
+      //─── Contrato v1.3 (3-Desarrollo/contrato/contrato-legalizacion-v1.3.schema.json) ───
+      // La app no envía ciudad ni cuenta: el adaptador las toma de la identidad (D-20, D-22).
+      contratoCabecera = {
+          fechaOperacion: Text(dtpFechaDatos.SelectedDate, "yyyy-mm-dd"),
+          manifiesto: manifiesto,
+          origenManifiesto: If(IsBlank(precarga), "MANUAL", "CELUWEB"),
+          placa: placa,
+          cedulaAuxiliar: gblConductor.Documento,
+          nombreConductor: gblConductor.Title,
+          ruta: drpRutaDatos.Selected.Title,
+          tipoRuta: tipoRuta,
+          tieneCreditoMixto: hayMixto,
+          valorManifiestoContado: If(esContado, num(txtValorContadoDatos.Text)),
+          valorManifiestoCredito: If(aplicaCredito, num(txtValorCreditoDatos.Text)),
+          control10M: If(esContado, control10M),
+          observaciones: Trim(txtObservacionesDetalle.Text),
+          aceptoAvisoDatos: true
+      };
+      contratoEfectivo = If(
+          esContado,
+          ForAll(
+              Filter(colEfectivo, num(cantidad) > 0) As e,
+              {tipoLinea: "EFECTIVO", numeroFila: e.orden, tipoDenominacion: e.tipo, denominacion: e.den, cantidad: num(e.cantidad)}
+          )
+      );
+      contratoLineas = ForAll(
+          Filter(colLineas, enUso(tabla)) As r,
+          With(
+              {d: LookUp(tablasDef, codTabla = r.tabla)},
+              {
+                  tipoLinea: d.tipoLinea,
+                  numeroFila: r.fila,
+                  tipoComponenteCredito: If(!IsBlank(d.comp), d.comp),
+                  codigoCliente: If(!IsBlank(Trim(r.codigo)), Trim(r.codigo)),
+                  nombreCliente: If(!IsBlank(Trim(r.nombre)), Trim(r.nombre)),
+                  factura: If(!IsBlank(Trim(r.factura)), Trim(r.factura)),
+                  numeroSK: If(!IsBlank(Trim(r.sk)), Trim(r.sk)),
+                  referencia: If(!IsBlank(Trim(r.referencia)), Trim(r.referencia)),
+                  tipoConsignacion: If(!IsBlank(r.tipoCons), r.tipoCons),
+                  estadoMercancia: If(!IsBlank(r.estado), r.estado),
+                  valor: If("|valor|" in d.campos, num(r.valor)),
+                  cantidad: If("|cantidad|" in d.campos, num(r.cantidad)),
+                  comprobante: If(
+                      !IsBlank(r.base64),
+                      {nombreArchivo: r.archivo, tamanoBytes: r.tamano, contenidoBase64: r.base64}
+                  )
+              }
+          )
+      );
+
+      //─── Navegación del detalle (gblPestana, gblTabla) ───
+      tablasDePestana = Filter(tablasDef, ("," & codTabla & ",") in ("," & LookUp(pestanas, n = gblPestana, tablas) & ","));
+      codFilas = If(gblTabla = "@c10m", If(control10M = "SI", "clientes10m", ""), Left(gblTabla, 1) = "@", "", gblTabla);
+      defFilas = LookUp(tablasDef, codTabla = codFilas);
+      camposFilas = Max(CountRows(Split(defFilas.campos, "|")) - 2, 0);
+      // Posición vertical de un campo en la fila: según su orden en defFilas.campos (galería sin contenedores).
+      yCampo(campo: Text): Number = With(
+          {previo: Left(defFilas.campos, Coalesce(Find("|" & campo & "|", defFilas.campos), 1))},
+          44 + 48 * Max(Len(previo) - Len(Substitute(previo, "|", "")) - 1, 0)
+      );
+
+      //─── Borrador en el teléfono (SaveData / LoadData; CA-01.7, CA-18.5) ───
+      borradorVacio = {conductorNombre: "", conductorDoc: "", fecha: "", manifiesto: "", placa: "", ruta: "", tipoRuta: "", mixto: false, valorContado: "", valorCredito: "", control10M: "", observaciones: ""};
+      borradorCab = {
+          conductorNombre: gblConductor.Title,
+          conductorDoc: gblConductor.Documento,
+          fecha: Text(dtpFechaDatos.SelectedDate, "yyyy-mm-dd"),
+          manifiesto: manifiesto,
+          placa: Trim(txtPlacaDatos.Text),
+          ruta: drpRutaDatos.Selected.Title,
+          tipoRuta: tipoRuta,
+          mixto: chkMixtoDatos.Checked,
+          valorContado: Trim(txtValorContadoDatos.Text),
+          valorCredito: Trim(txtValorCreditoDatos.Text),
+          control10M: control10M,
+          observaciones: txtObservacionesDetalle.Text
+      };
+    StartScreen: =scrCarga
+    Theme: =PowerAppsTheme

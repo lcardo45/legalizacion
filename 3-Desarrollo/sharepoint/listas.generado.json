@@ -1,0 +1,35 @@
+{
+  "sitio": "sites/opperar_legalizacion (D-28, ajuste 2026-12-07); URL en nut_SRV_SitioUrl",
+  "fecha": "2026-12-07",
+  "origen": "Flow - Servicios - Aprovisionar Listas (155/155 pasos, 0 errores)",
+  "listas": {
+    "nut_SRV_ListaRutas": {
+      "titulo": "LST - Servicios - Rutas",
+      "id": "f5562972-38be-4ead-bbcd-29271373b639"
+    },
+    "nut_SRV_ListaClientes": {
+      "titulo": "LST - Servicios - Clientes",
+      "id": "c9b4cf1b-601a-4f43-b2a2-5dcba51eb618"
+    },
+    "nut_SRV_ListaCausales": {
+      "titulo": "LST - Servicios - Causales",
+      "id": "2ae77d23-2516-4351-bc93-19250a255b7e"
+    },
+    "nut_SRV_ListaManifiestos": {
+      "titulo": "LST - Servicios - Manifiestos",
+      "id": "44ef3715-06e1-4d64-872b-08c83c2c5b5d"
+    },
+    "nut_SRV_ListaAuxiliares": {
+      "titulo": "LST - Servicios - Auxiliares",
+      "id": "701908ef-8c7c-4750-b56d-5e681457235e"
+    },
+    "nut_SRV_ListaLegalizaciones": {
+      "titulo": "LST - Servicios - Legalizaciones",
+      "id": "6fe91e09-4720-407e-b97c-f2ed54c122e0"
+    },
+    "nut_SRV_ListaLegalizacionLineas": {
+      "titulo": "LST - Servicios - Legalizacion Lineas",
+      "id": "48b347c5-64e3-4e56-a9bc-ac8af446b1b6"
+    }
+  }
+}

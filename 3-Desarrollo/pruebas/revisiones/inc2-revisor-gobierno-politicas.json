@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-12-14 15:25:22-0500",
+  "paquete": "1.7.0",
+  "destino": "unidad",
+  "politica_dlp": "NUT-PP-DLP-BASE",
+  "dlp_referencia": "NUT-PP-DLP-NEGOCIO",
+  "objetivo": "C:\\Users\\oclfcardona\\Documents\\GitHub\\Leglizacion-migracon\\3-Desarrollo",
+  "resumen": {
+    "critico": 0,
+    "alto": 0,
+    "medio": 2,
+    "requiere_aprobacion": 0,
+    "aviso": 0,
+    "exceptuado": 0
+  },
+  "hallazgos": [
+    {
+      "id": "P-DLP-REFERENCIA",
+      "severidad": "medio",
+      "archivo": "3-Desarrollo/solucion/__pycache__/flujo_registrar.cpython-314.pyc",
+      "linea": 32,
+      "mensaje": "Conector 'shared_office365ra' fuera de la lista Empresarial de la DLP vigente (NUT-PP-DLP-BASE) y de NUT-PP-DLP-NEGOCIO (referencia): verifique que funcione en el entorno o pida al CoE incluirlo.",
+      "regla": "Política v6.0 §6.3 (DLP diseñada, no aplicada aún)",
+      "alternativa": "Preferir SharePoint, Outlook, Teams, Excel Online, Approvals y Forms; si se necesita otro, confirmar que funcione con la DLP vigente o pedir al CoE incluirlo."
+    },
+    {
+      "id": "P-NOMBRE",
+      "severidad": "medio",
+      "archivo": "2-Arquitectura-y-HUs/04-analisis-solucion/data-model.json",
+      "linea": null,
+      "mensaje": "El modelo tiene 7 listas relacionadas (>6): revise la regla de corte A9 (posible Rojo) o evalúe Dataverse con aprobación.",
+      "regla": "§8.2 nomenclatura de recursos",
+      "alternativa": "Aplicar la convención de nomenclatura del paquete de políticas."
+    }
+  ],
+  "excepciones": {
+    "archivo": "2-Arquitectura-y-HUs/excepciones-politicas.json",
+    "aplicadas": 0,
+    "nota": "Excepciones justificadas: no cuentan para el código de salida; el revisor de gobierno las confirma o las rechaza."
+  }
+}

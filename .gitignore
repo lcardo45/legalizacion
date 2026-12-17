@@ -1,0 +1,17 @@
+# Credenciales y secretos: nunca al repositorio (D-25)
+*.env
+.env*
+*.secret.*
+secrets.json
+*credencial*
+*password*
+3-Desarrollo/integracion-celuweb/*.pdf
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
+
+# Generados / temporales
+__pycache__/
+*.pyc
+3-Desarrollo/solucion/empaquetado/
+~$*

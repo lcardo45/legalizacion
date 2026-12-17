@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-11-23 17:31:07-0500",
+  "paquete": "1.5.0",
+  "destino": "unidad",
+  "politica_dlp": "NUT-PP-DLP-BASE",
+  "dlp_referencia": "NUT-PP-DLP-NEGOCIO",
+  "objetivo": "2-Arquitectura-y-HUs",
+  "resumen": {
+    "critico": 0,
+    "alto": 0,
+    "medio": 1,
+    "requiere_aprobacion": 0,
+    "aviso": 0
+  },
+  "hallazgos": [
+    {
+      "id": "P-DLP-REFERENCIA",
+      "severidad": "medio",
+      "archivo": "2-Arquitectura-y-HUs/04-analisis-solucion/variables-y-referencias.json",
+      "linea": 339,
+      "mensaje": "Conector 'OneDrive for Business' permitido por la DLP vigente (NUT-PP-DLP-BASE) pero fuera de la lista Empresarial de NUT-PP-DLP-NEGOCIO (referencia). Se prefiere SharePoint/Outlook/Teams.",
+      "regla": "Política v6.0 §6.3 (DLP diseñada, no aplicada aún)",
+      "alternativa": "Preferir SharePoint, Outlook, Teams, Excel Online, Approvals y Forms; si se necesita otro, confirmar que funcione con la DLP vigente o pedir al CoE incluirlo."
+    }
+  ]
+}

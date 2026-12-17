@@ -1,0 +1,98 @@
+{
+ "revisor": "revisor-gobierno",
+ "origen": "revisor-gobierno",
+ "incremento": 2,
+ "fecha": "2026-12-14",
+ "alcance": "Revisión ligera del incremento 2 (HU-02, HU-03, HU-04, HU-13) con validadores sobre toda la solución",
+ "hallazgos": [
+  {
+   "severidad": "Alta",
+   "componente": "flujo",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/solucion/construir_solucion.py",
+   "regla": "PA-EVIDENCIA-DEV",
+   "descripcion": "El renombre de referencias de conexión (nut_srv_* → nut_SRV_sharepoint/outlook) y de variables (arr_/str_) se hizo a las 15:23, después de la última prueba en DEV (HU-13, 15:20). No se reconstruyó ni importó: DEV, el paquete y la app siguen con nut_srv_*. La evidencia de HU-02/03/04/13 no corresponde a la fuente actual; riesgo de referencia duplicada o desligada al importar [VERIFICAR].",
+   "evidencia": "construir_solucion.py L42 REF_SP y L347; .py 15:23:35, definiciones 15:23:51; HU-13/prueba-catalogos 15:20:30; empaquetado/SolSRV…zip (14:08) con nut_srv_sharepoint/outlook; export-20261214b-app.zip liga nut_srv_sharepoint.",
+   "correccion_sugerida": "Reconstruir con construir_solucion.py, importar en el entorno personal, confirmar con pac una sola referencia por conector y app/flujos ligados; re-ejecutar Prueba Contrato con casos-prueba-flujo.json y casos-hu13-a/b y guardar evidencia. Si Dataverse no conserva mayúsculas, revertir y mantener D",
+   "hu": "HU-02,HU-03,HU-04,HU-13"
+  },
+  {
+   "severidad": "Alta",
+   "componente": "app",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/solucion/empaquetado/export-20261214b-app.zip#CanvasApps/App - Servicios - Captura Legalización",
+   "regla": "P-LITERALES",
+   "descripcion": "La app de captura liga «LST - Servicios - Manifiestos» y «LST - Servicios - Rutas» (catálogo de HU-13) a variables autogeneradas new_shared_sharepointonline_<hash> que no están en la solución, y no a nut_SRV_DatosManifiestos/nut_SRV_DatosRutas, que sí existen. Al promover, esos orígenes quedan con el Id de lista de DEV o sin resolver.",
+   "evidencia": "inspeccionar_solucion.py (inc2-revisor-gobierno-solucion-export.json): 2 altos P-LITERALES; origenes Manifiestos→new_shared_sharepointonline_d263…, Rutas→new_shared_sharepointonline_198c…; Auxiliares sí usa nut_SRV_DatosAuxiliares.",
+   "correccion_sugerida": "En Power Apps Studio (solución abierta) quitar y volver a agregar Manifiestos y Rutas eligiendo las variables nut_SRV_DatosSitio + nut_SRV_DatosManifiestos/nut_SRV_DatosRutas; exportar y comprobar con inspeccionar_solucion.py 0 altos. Puede hacerse con la próxima publicación de la app (D-31).",
+   "hu": "HU-13",
+   "ca": "CA-13.1"
+  },
+  {
+   "severidad": "Alta",
+   "componente": "sharepoint",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/sharepoint/aprovisionar-listas.ps1",
+   "regla": "SP-GUARDA-DEV",
+   "descripcion": "Los scripts PnP no tienen guarda que rechace URL de QA/PRD antes de escribir. Aunque decisiones.md los deja como alternativa al flujo de aprovisionamiento, quien los ejecute podría escribir fuera del entorno de construcción.",
+   "evidencia": "lint_pnp.py: SP-GUARDA-DEV en aprovisionar-listas.ps1 y cargar-datos-sinteticos.ps1 (inc2-revisor-gobierno-pnp-*.json).",
+   "correccion_sugerida": "Agregar al inicio de ambos: if ($SitioDev -match '(?i)(-qa|-prd|prod)') { throw 'Solo DEV' }; o moverlos a una carpeta «alternativa-no-usada» con README si no se van a mantener."
+  },
+  {
+   "severidad": "Media",
+   "componente": "sharepoint",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/sharepoint/cargar-datos-sinteticos.ps1",
+   "regla": "SP-CLIENTID",
+   "descripcion": "Connect-PnPOnline sin -ClientId ni -Tenant del registro NUT-PP-DEV-CLAUDE, sin aviso de PnP sin SLA, sin try/finally ni Disconnect-PnPOnline. Mismo patrón en aprovisionar-listas.ps1.",
+   "evidencia": "lint_pnp.py: SP-CLIENTID/SP-TENANT L22 (cargar) y L54 (aprovisionar); SP-AVISO-PNP; avisos SP-TRY, SP-DESCONECTAR, SP-VERSION.",
+   "correccion_sugerida": "Usar -ClientId y -Tenant de registro_app.py ver (sesión interactiva), agregar el aviso PnP, envolver en try/finally con Disconnect-PnPOnline y #Requires -Modules PnP.PowerShell."
+  },
+  {
+   "severidad": "Media",
+   "componente": "arquitectura",
+   "tipo": "documental",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "2-Arquitectura-y-HUs/04-analisis-solucion/decisiones.md",
+   "regla": "DOC-DECISIONES",
+   "descripcion": "D-30 sigue diciendo que las referencias quedan nut_srv_outlook/nut_srv_sharepoint en minúscula «porque así las guarda Dataverse» y que L-NOMBRE-REF se acepta; la fuente ya usa nut_SRV_*. Ni D-30, ni la memoria ni la bitácora registran el cambio ni su motivo.",
+   "evidencia": "decisiones.md D-30, viñetas 1 y 5; grep nut_srv en memoria-iniciativa.md, retoma.md y bitacora.md: sin mención del renombre.",
+   "correccion_sugerida": "Agregar un «Ajuste (2026-12-14)» a D-30 con el nombre final de las referencias, el resultado de la prueba de importación y la evidencia; actualizar memoria con memoria.py.",
+   "relacionado_con": ""
+  },
+  {
+   "severidad": "Baja",
+   "componente": "solucion",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/solucion/__pycache__/flujo_registrar.cpython-314.pyc",
+   "regla": "P-DLP-REFERENCIA",
+   "descripcion": "Falso positivo: «shared_office365ra» sale del bytecode (shared_office365 seguido de bytes de marshal). Las fuentes solo usan shared_office365 (Outlook, estándar). El .pyc está en .gitignore, pero ensucia cada validación.",
+   "evidencia": "grep office365ra en .py/.json: 0; bytes del .pyc: b'…apis/shared_office365\\xda\\x04type…'.",
+   "correccion_sugerida": "Borrar 3-Desarrollo/solucion/__pycache__ antes de validar (o ejecutar con python -B) y descartar este hallazgo con nota."
+  }
+ ],
+ "lint": [
+  {
+   "archivo": "3-Desarrollo/pruebas/revisiones/inc2-revisor-gobierno-secretos.json",
+   "componente": "solucion"
+  },
+  {
+   "archivo": "3-Desarrollo/pruebas/revisiones/inc2-revisor-gobierno-pa-yaml.json",
+   "componente": "app"
+  }
+ ],
+ "verificados": [],
+ "notas": [
+  "Sin críticos. validar_politicas: 0 críticos/altos; 2 medios (pyc falso positivo → Baja arriba; 7 listas > 6 ya justificado en D-25, no se reporta de nuevo).",
+  "escanear_secretos: 0. validar_pa_yaml --strict: 0. Datos de contrato sintéticos (C00xx, F-xxxx, SIN00x, «Conductor/Cliente Sintético», cédulas 9000000xx); sin correos ni datos reales.",
+  "lint_flujos: 0 errores; L-MANEJO-ERRORES/L-TERMINAR en 4 flujos auxiliares ya registrados como H-001 (no se duplica). Recepción y Configuración responden a la app también en error.",
+  "Renombre de variables completo: sin variables sin inicializar ni referencias a los nombres antiguos. Sin HTTP premium, Google ni personalizados; GUID 617b8a0f… es workflowReferenceName del flujo hijo (id estable de la solución).",
+  "D-31 coherente con data-model y HU-13; nut_SRV_ListaClientes/ListaCausales aún sin consumidor (HU-07/HU-08 pendientes).",
+  "Verificación no concluyente: inspeccionar_solucion.py compara referencias contra 'nut_HEL_sharepoint' (código de unidad erróneo en el validador); su P-NOMBRE no se usa."
+ ]
+}

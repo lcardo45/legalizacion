@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-12-14",
+  "entorno": "PowerPagesDeveloper-113026-155638 (construcción personal)",
+  "app": "App - Servicios - Captura Legalización (2ce32ba0-da19-42af-8679-72a493dbf43e)",
+  "version_publicada_verificada": "3-Desarrollo/evidence/verificacion-publicacion-20261214b.json (conforme, 115 controles)",
+  "dispositivo": "Teléfono de la persona, reproductor Power Apps, cuenta de trabajo (ciudad Cali)",
+  "datos": "Sintéticos (Conductor Sintético Uno · 900000001, manifiesto de 9 dígitos inventado, foto de prueba)",
+  "ejecutor": "La persona que usa el plugin; Claude registra lo que reportó, no lo observó",
+  "reportado": {
+    "recorrido_completo": "Prueba completada según la persona",
+    "envio": "Se mostró «Legalización registrada · manifiesto N · versión V» (CA-01.8)",
+    "reenvio_mismo_manifiesto": "El flujo lo rechazó (duplicado)"
+  },
+  "correcciones_en_la_ronda": [
+    "Franjas de alto fijo (pie, borrador, balance) con FillPortions 0: el pie ocupaba media pantalla",
+    "Galerías en contenedores automáticos con FillPortions 0: pestañas, tablas, efectivo, filas y conductores se repartían el alto"
+  ],
+  "sin_probar_o_pendiente": [
+    "CA-01.1 rama de cuenta no habilitada (scrSinAcceso)",
+    "CA-01.9 envío sin conexión y texto definitivo de la Ley 1581 (hoy provisional)",
+    "CA-18.1 y CA-18.2: PDF no soportado por el control estándar AddMedia (solo JPG y PNG); desviación a decidir",
+    "CA-18.3 tope de comprobantes",
+    "CA-18.6 revisar en la lista Legalizacion Lineas el adjunto y el estado PENDIENTE",
+    "Subtotales del efectivo y círculo de iniciales cortados a la derecha en la captura del 14/12 (sin confirmar tras publicar)"
+  ]
+}

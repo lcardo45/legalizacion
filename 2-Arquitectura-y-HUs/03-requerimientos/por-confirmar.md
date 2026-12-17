@@ -1,0 +1,47 @@
+# Por confirmar con el dueño del proceso
+
+- **HU-01**: el valor de nut_SRV_MaxFilasDetalle por tipo de detalle; ya no lo limita el canal, es solo un tope técnico de seguridad que se fija desde el histórico de 3.782 filas (dueño del proceso).
+- **HU-01**: tipos de documento de los auxiliares externos (cédula de extranjería, PPT o pasaporte pueden ser alfanuméricos); si aplica, se usa TipoDocumento (dueño del proceso).
+- **HU-01**: licencia, MFA, acceso condicional y uso compartido de la cuenta por vehículo (D-20; lo confirma Seguridad de la información o el Arquitecto del CoE, nunca Claude).
+- **HU-02**: qué ciudad sale primero y en qué orden se habilitan las demás en nut_SRV_CiudadesHabilitadas (dueño del proceso; por omisión Cali, D-24).
+- **HU-02**: códigos de operación de cada ciudad, que se guardan como dato de Auxiliares y Rutas (dueño del proceso).
+- **HU-03**: si el código de cliente debe existir en LST - Servicios - Clientes; el sitio regional tiene 12 clientes frente a unos 1.300 del origen (carga con el dueño de la lista, ver HU-13).
+- **HU-03**: si el control $10M aplica también al componente de contado de una ruta mixta (se asume que sí porque tiene componente contado; en ruta CREDITO no aplica, RN-07).
+- **HU-04**: si la factura de referencia de crédito se valida contra un maestro de facturas; no existe maestro en el origen y se asume solo obligatoriedad.
+- **HU-05**: desviación S-04 respecto de VAL-BAL-004 y VAL-REG-004: con la app de captura ya es posible bloquear el envío fuera de tolerancia; se mantiene registrar con marca, como el portal actual, salvo que el dueño del proceso pida el bloqueo en C1-HU.
+- **HU-05**: si un registro fuera de tolerancia puede aprobarse o solo rechazarse; S-04 dice que el auditor lo rechaza con motivo (ver HU-08).
+- **HU-06**: CA-06.5 y CA-06.8 (versión marcada «Posible duplicado» y traspaso de la vigencia) son propuesta del analista según H-02 del dictamen; el dueño del proceso las ratifica en C1-HU.
+- **HU-06**: si el número de manifiesto es único en todo el país; si dos ciudades pueden repetirlo, la versión se identifica por manifiesto y ciudad (D-22; dueño del proceso).
+- **HU-07**: cantidad de auditores y si hay suplentes (dueño del proceso).
+- **HU-08**: textos exactos de los mensajes con el dueño del proceso.
+- **HU-08**: si el motivo «Fuera de tolerancia» existe en el catálogo inicial y la lista completa de motivos (dueño del proceso y auxiliares de control).
+- **HU-08**: si un registro fuera de tolerancia puede aprobarse (S-04 dice que el auditor lo rechaza).
+- **HU-09**: conservación y consulta del histórico de más de 3 meses, y años de retención (Q-12, abierta; dueño del proceso y Arquitecto de Power Platform).
+- **HU-09**: si los conductores necesitan consultar sus legalizaciones desde la app de captura; hoy no está en el alcance (la cuenta del vehículo solo captura).
+- **HU-10**: el logo que lleva el formato (hoy el de Opperar desde una URL de Google): se guarda en la biblioteca de la solución y se referencia por variable de entorno (dueño del proceso).
+- **HU-10**: si Caja necesita alguna vez consultar en línea; hoy solo recibe el formato impreso (A5).
+- **HU-10**: si las seis ciudades usan el mismo F-0073 versión 4 y F-0092 versión 3; se asume que sí y no se crean formatos por ciudad (D-22).
+- **HU-11**: tecnología del tablero con el CoE y el Arquitecto de Power Platform (Definición v1.4 §10) [VERIFICAR en C1-ARQ]: puede requerir licencia de Power BI; se prefiere una opción estándar y, si no, aprobación registrada.
+- **HU-11**: las horas de corte de mañana y tarde (RN-10) y la regla de qué versiones cuentan en cada indicador (se propone: rutas y estados sobre versiones vigentes; rechazos sobre todas las versiones RECHAZADO).
+- **HU-12**: quién es el administrador del personal activo y con qué frecuencia actualiza (alta rotación, Q-06).
+- **HU-12**: si la lista de auxiliares del sitio regional se reutiliza o se mantiene la propia (supuesto S-01; la decisión es del Arquitecto de Power Platform).
+- **HU-12**: si se carga el personal actual desde la pestaña Configuracion; el origen tiene 1.311 filas entre auxiliares, rutas, tipos de consignación y clientes.
+- **HU-12**: quién administra el personal en cada ciudad y si un mismo auxiliar puede trabajar en dos ciudades (se asume que no: si cambia de ciudad, el administrador cambia el dato).
+- **HU-13**: la carga de unos 1.300 clientes en la lista Clientes (el sitio regional tiene 12 registros) y su dueño (dueño de la lista de clientes).
+- **HU-13**: el catálogo inicial de motivos de rechazo con los auxiliares de control.
+- **HU-13**: los tipos de consignación vigentes (hoy en la columna F de Configuracion) y quién los mantiene en el catálogo.
+- **HU-13**: si el dueño de la lista de Rutas acepta agregar la columna Ciudad y las rutas de Bogotá, Medellín, Pereira, Cartagena y Barranquilla; si no, Rutas pasa a lista propia de la solución, sin superar 6 listas (D-22).
+- **HU-14**: conservación del histórico mayor a 3 meses (archivo en lista o biblioteca, exportación o vistas filtradas) y años de retención (Q-12, abierta; dueño del proceso y Arquitecto de Power Platform).
+- **HU-14**: si todo el histórico desde 07/2026 se migra o solo los últimos 3 meses con archivo del resto.
+- **HU-14**: si las filas del origen con el mismo manifiesto se tratan como versiones (CA-14.6 es la propuesta del analista según RN-11).
+- **HU-15**: en C1-ARQ, dónde vive la bitácora de auditoría sin superar 6 listas (campos de la cabecera, historial de versiones o biblioteca).
+- **HU-15**: plazo de conservación de la auditoría (Q-12 y política de retención).
+- **HU-16**: si el PO acepta esta mejora (Propuesta): no figura en la línea base ni en el origen.
+- **HU-16**: si se agrega un flujo programado de resumen diario, solo si la revisión de activadores del origen (Q-09, no clara) encuentra un activador por tiempo.
+- **HU-17**: el valor N de nut_SRV_MaxEnviosDiaCedula (hoy hay hasta 25 rutas por día en total; dueño del proceso).
+- **HU-17**: dónde vive la entrada del envío rechazado dentro del límite de 6 listas (bitácora de HU-15; Arquitecto de Power Platform en C1-ARQ).
+- **HU-17**: plazo de conservación de estas entradas (Seguridad de la información y CoE).
+- **HU-18**: si alguna consignación o pago debe llevar comprobante obligatorio (hoy opcional; dueño del proceso).
+- **HU-18**: los valores de nut_SRV_MaxComprobantes y nut_SRV_MaxTamanoComprobanteMB (propuestos 10 y 5 MB).
+- **HU-19**: el motivo «Comprobante de pago no válido» en el catálogo de causales del dictamen (dueño de la lista de causales; HU-13).
+- **HU-19**: si un comprobante No válido obliga a rechazar o el auditor puede autorizar con observación (se propone que decida el auditor, CA-19.6).

@@ -1,0 +1,12 @@
+{"hallazgos": [{
+  "severidad": "Media",
+  "componente": "flujo",
+  "tipo": "qa",
+  "revisor": "qa-pruebas",
+  "ubicacion": "3-Desarrollo/evidence/lint-flujos-2026-12-14.json#AprovisionarListas,ConfiguracionCaptura,PruebaContratoLegalizacion,RecepcionCapturaLegalizacion",
+  "regla": "L-TERMINAR",
+  "descripcion": "Cuatro flujos tienen manejo puntual (runAfter Failed) pero sin Scope Procesar/Capturar_error y su rama de error no termina con Terminate en Failed: un fallo quedaría como ejecución correcta (GOB-09). Registrar Legalizacion sí está limpio.",
+  "evidencia": "lint-flujos-2026-12-14.json: avisos L-MANEJO-ERRORES y L-TERMINAR en 4 de 5 flujos; 0 errores",
+  "correccion_sugerida": "Envolver en Procesar/Capturar_error y cerrar con Terminate Failed en generar_flujos/construir_solucion; reimportar y revalidar GOB-09.",
+  "hu": "HU-02", "ca": "CA-02.8"
+}]}

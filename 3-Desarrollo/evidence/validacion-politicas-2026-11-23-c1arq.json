@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-11-23 11:41:49-0500",
+  "paquete": "1.5.0",
+  "destino": "unidad",
+  "politica_dlp": "NUT-PP-DLP-BASE",
+  "dlp_referencia": "NUT-PP-DLP-NEGOCIO",
+  "objetivo": "C:\\Users\\ocjrcardona\\Soluciones\\Iniciativas\\SD-2026-0015-liquidador-y-legalizacion-de-caja-cali\\3-Desarrollo",
+  "resumen": {
+    "critico": 0,
+    "alto": 0,
+    "medio": 0,
+    "requiere_aprobacion": 0,
+    "aviso": 0
+  },
+  "hallazgos": []
+}

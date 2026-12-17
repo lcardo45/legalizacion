@@ -1,0 +1,129 @@
+# Plantilla One Nutresa — encabezado de pantalla (título + subtítulo + iniciales del usuario). Equivale a «Cmp - UX - Encabezado».
+ComponentDefinitions:
+  cmpEncabezado:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      Subtitulo:
+        PropertyKind: Input
+        DisplayName: Subtitulo
+        Description: Propiedad personalizada
+        DataType: Text
+        Default: ="Subtítulo de la pantalla"
+      Titulo:
+        PropertyKind: Input
+        DisplayName: Titulo
+        Description: Propiedad personalizada
+        DataType: Text
+        Default: ="Título de la pantalla"
+    Properties:
+      Height: =100
+      Width: =App.Width
+    Children:
+      - cntEncabezado:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            PaddingBottom: =8
+            PaddingLeft: =15
+            PaddingRight: =15
+            PaddingTop: =8
+            Width: =Parent.Width
+          Children:
+            - cntTitulosEncabezado:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                Children:
+                  - lblTituloEncabezado:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =nfTema.Texto
+                        FillPortions: =1
+                        Font: =nfTema.FuenteTitulos
+                        FontWeight: =FontWeight.Semibold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =28
+                        Text: =cmpEncabezado.Titulo
+                  - lblSubtituloEncabezado:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =nfTema.TextoSecundario
+                        FillPortions: =1
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Lighter
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: =cmpEncabezado.Subtitulo
+                        VerticalAlign: =VerticalAlign.Top
+            - cntInicialesEncabezado:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTema.Primario
+                  FillPortions: =0
+                  Height: =50
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  RadiusBottomLeft: =100
+                  RadiusBottomRight: =100
+                  RadiusTopLeft: =100
+                  RadiusTopRight: =100
+                  Width: =50
+                Children:
+                  - lblInicialesEncabezado:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        Align: =Align.Center
+                        Color: =nfTema.SobrePrimario
+                        Font: =nfTema.FuenteTitulos
+                        FontWeight: =FontWeight.Semibold
+                        Height: =Parent.Height
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =17
+                        Text: |-
+                          =With(
+                              {
+                                  nombreSplit: Split(
+                                      User().FullName,
+                                      " "
+                                  )
+                              },
+                              First(
+                                  Split(
+                                      First(nombreSplit).Value,
+                                      ""
+                                  )
+                              ).Value & First(
+                                  Split(
+                                      Last(
+                                          FirstN(
+                                              nombreSplit,
+                                              2
+                                          )
+                                      ).Value,
+                                      ""
+                                  )
+                              ).Value
+                          )
+                        Width: =Parent.Width

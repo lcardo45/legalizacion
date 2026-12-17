@@ -1,0 +1,20 @@
+﻿hu;titulo;App;Flujo;Lista;Reporte;LST - Servicios - Rutas;LST - Servicios - Clientes;LST - Servicios - Causales;LST - Servicios - Auxiliares;LST - Servicios - Legalizaciones;LST - Servicios - Legalizacion Lineas
+HU-01;Capturar la legalización en la app de lienzo con la cuenta del vehículo;X;;;;X;;;X;X;
+HU-02;Validar datos generales y registrar la legalización en el flujo común;;X;;;X;;;X;X;X
+HU-03;Validar los componentes de contado y las novedades;;X;;;;;;;;
+HU-04;Validar los componentes de crédito;;X;;;X;;;;;
+HU-05;Calcular los balances y aplicar la tolerancia de más o menos mil pesos;;X;;;;;;;;
+HU-06;Versionar la legalización tras un rechazo;;X;;;;;;;;
+HU-07;Revisar la bandeja de pendientes y el detalle completo;X;;;;;;;;X;
+HU-08;Aprobar o rechazar con motivo de catálogo y control de concurrencia;X;;;;;;;X;X;
+HU-09;Consultar legalizaciones por manifiesto con todas sus versiones;X;;;;;;;;X;
+HU-10;Imprimir los formatos de contado F-0073 y de crédito F-0092;;X;;;;;;;;
+HU-11;Ver el tablero informativo de legalizaciones;;;;X;X;X;;X;X;
+HU-12;Administrar el personal activo de auxiliares;;;X;;;;;X;X;
+HU-13;Disponer de los catálogos de rutas, clientes, causales y tipos de consignación;;;X;;X;X;X;;X;
+HU-14;Migrar el histórico de legalizaciones con trazabilidad;;X;;;;;;;X;
+HU-15;Registrar la auditoría completa y controlar el acceso por rol;;X;;;X;;;X;X;
+HU-16;Notificar pendientes y rechazos;;X;;;;;;;;
+HU-17;Registrar y avisar los envíos rechazados por validación;;X;;;;;;;X;
+HU-18;Adjuntar comprobantes de pago en la legalización;X;;;;;;;;;
+HU-19;Validar los comprobantes de pago en el dictamen;X;;;;;;;;;

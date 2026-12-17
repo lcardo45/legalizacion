@@ -1,0 +1,280 @@
+{
+  "version": "1.1.0",
+  "fuente": "Colores principales One Nutresa (Colores.ai) y logotipo One Nutresa (Logo One Nutresa.ai), carpeta del proyecto. Manual de marca completo: [PENDIENTE NUTRESA].",
+  "color": {
+    "verde-oscuro": {
+      "hex": "#375738",
+      "pantone": "357C",
+      "rgb": [
+        55,
+        87,
+        56
+      ],
+      "uso": "Color primario: encabezados, botones principales y texto sobre blanco (8,13:1)."
+    },
+    "verde-medio": {
+      "hex": "#628A38",
+      "pantone": "363C",
+      "rgb": [
+        98,
+        138,
+        56
+      ],
+      "uso": "Texto grande (≥ 18,66 px negrita / 24 px), íconos y estados. NO apto para texto normal sobre blanco (4,03:1)."
+    },
+    "verde-claro": {
+      "hex": "#94BB20",
+      "pantone": "376C",
+      "rgb": [
+        148,
+        187,
+        32
+      ],
+      "uso": "Rellenos y acentos con texto oscuro encima (2,24:1 sobre blanco)."
+    },
+    "verde-lima": {
+      "hex": "#D2DE00",
+      "pantone": "389C",
+      "rgb": [
+        210,
+        222,
+        0
+      ],
+      "uso": "Solo acento decorativo; nunca texto ni borde de foco (1,48:1)."
+    },
+    "amarillo": {
+      "hex": "#F5D940",
+      "pantone": "115C",
+      "rgb": [
+        245,
+        217,
+        64
+      ],
+      "uso": "Destacados y avisos con texto negro (14,9:1). Nunca texto sobre blanco."
+    },
+    "gris": {
+      "hex": "#5B5E60",
+      "rgb": [
+        91,
+        94,
+        96
+      ],
+      "uso": "Texto secundario (6,53:1)."
+    },
+    "negro": {
+      "hex": "#000000",
+      "uso": "Texto principal."
+    },
+    "blanco": {
+      "hex": "#FFFFFF",
+      "uso": "Fondos y texto sobre verde oscuro."
+    }
+  },
+  "logotipo": {
+    "archivos": [
+      "assets/logo-one-nutresa.svg",
+      "assets/logo-one-nutresa.png"
+    ],
+    "colores_propios": [
+      "#005A2A",
+      "#029139",
+      "#6EB52C",
+      "#C6D421",
+      "#FEDF08"
+    ],
+    "reglas": "El logotipo conserva sus colores propios (no se recolorea). Úsalo sobre fondo blanco, con área de respeto ≥ la altura de la 'O'. No se usan sus colores como colores de interfaz: la UI usa la paleta principal."
+  },
+  "semantico": {
+    "primario": "#375738",
+    "primario-hover": "#2C462D",
+    "primario-presionado": "#223623",
+    "sobre-primario": "#FFFFFF",
+    "texto": "#000000",
+    "texto-secundario": "#5B5E60",
+    "fondo": "#FFFFFF",
+    "superficie": "#F3F6EE",
+    "superficie-acento": "#E9F1D3",
+    "borde": "#C9D1C2",
+    "foco": "#375738",
+    "acento": "#94BB20",
+    "destacado": "#F5D940",
+    "sobre-destacado": "#000000",
+    "exito": "#375738",
+    "exito-fondo": "#E9F1D3",
+    "advertencia-fondo": "#F5D940",
+    "advertencia-texto": "#000000",
+    "error": "#B3261E",
+    "error-fondo": "#FBE9E7",
+    "info": "#375738",
+    "info-fondo": "#F3F6EE",
+    "neutro": "#5B5E60",
+    "neutro-fondo": "#E6E8E3",
+    "seleccion": "#E9F1D3",
+    "deshabilitado-fondo": "#E6E8E3",
+    "deshabilitado-texto": "#6B6E70",
+    "nota_error": "El rojo de error no es color de marca: es un color funcional obligatorio por accesibilidad (WCAG 1.4.1, los errores no pueden depender solo del verde/amarillo).",
+    "nota_overlay": "Overlay de modales y carga: RGBA(0, 0, 0, 0.4) (nfTema.Overlay). No es un color de texto."
+  },
+  "tipografia": {
+    "marca": "Galano Grotesque (archivo de colores) [VERIFICAR licencia y disponibilidad]",
+    "complementaria": "Poppins (elementos complementarios)",
+    "canvas": "Segoe UI",
+    "canvas_nota": "[VERIFICAR] qué tipografías admite una app de lienzo en los equipos de Nutresa. Mientras tanto el tema usa 'Segoe UI' (respaldo definido aquí) y los títulos en negrita.",
+    "web": "Poppins, 'Segoe UI', Arial, sans-serif",
+    "escala_px": {
+      "xs": 12,
+      "sm": 14,
+      "md": 16,
+      "lg": 20,
+      "xl": 24,
+      "xxl": 32
+    },
+    "pesos": {
+      "regular": 400,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "espaciado_px": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 24,
+    "6": 32,
+    "7": 40,
+    "8": 48
+  },
+  "radio_px": {
+    "sm": 4,
+    "md": 8,
+    "lg": 16,
+    "pastilla": 999
+  },
+  "sombra": {
+    "1": "0 1px 2px rgba(0,0,0,.12)",
+    "2": "0 4px 12px rgba(0,0,0,.12)"
+  },
+  "motivos_graficos": {
+    "chevrones": "»  (doble chevrón de los elementos complementarios) para avance y navegación",
+    "asterisco": "Asterisco/estrella de 8 puntas como acento decorativo, nunca como ícono de acción",
+    "bloques": "Bloques rectangulares con esquina redondeada en verde oscuro con titular en blanco"
+  },
+  "pares": [
+    {
+      "nombre": "Texto principal sobre fondo",
+      "frente": "texto",
+      "fondo": "fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Texto secundario sobre fondo",
+      "frente": "texto-secundario",
+      "fondo": "fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Texto principal sobre superficie",
+      "frente": "texto",
+      "fondo": "superficie",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Texto secundario sobre superficie",
+      "frente": "texto-secundario",
+      "fondo": "superficie",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Botón primario",
+      "frente": "sobre-primario",
+      "fondo": "primario",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Botón primario (hover)",
+      "frente": "sobre-primario",
+      "fondo": "primario-hover",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Botón primario (presionado)",
+      "frente": "sobre-primario",
+      "fondo": "primario-presionado",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Enlace / texto verde sobre fondo",
+      "frente": "primario",
+      "fondo": "fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Aviso (texto negro sobre amarillo)",
+      "frente": "advertencia-texto",
+      "fondo": "advertencia-fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Texto sobre acento verde claro",
+      "frente": "texto",
+      "fondo": "acento",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Error sobre fondo",
+      "frente": "error",
+      "fondo": "fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Error sobre fondo de error",
+      "frente": "error",
+      "fondo": "error-fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Indicador de foco sobre fondo (no textual)",
+      "frente": "foco",
+      "fondo": "fondo",
+      "minimo": 3.0
+    },
+    {
+      "nombre": "Borde de control sobre fondo (no textual)",
+      "frente": "borde",
+      "fondo": "fondo",
+      "minimo": 1.3,
+      "nota": "Los bordes de campos deben acompañarse de etiqueta visible; el borde decorativo no requiere 3:1."
+    },
+    {
+      "nombre": "Éxito sobre fondo de éxito (chip)",
+      "frente": "exito",
+      "fondo": "exito-fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Información sobre fondo de información (chip)",
+      "frente": "info",
+      "fondo": "info-fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Neutro sobre fondo neutro (chip borrador)",
+      "frente": "neutro",
+      "fondo": "neutro-fondo",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Texto principal sobre selección (menú activo)",
+      "frente": "primario",
+      "fondo": "seleccion",
+      "minimo": 4.5
+    },
+    {
+      "nombre": "Texto blanco sobre error (mensaje emergente)",
+      "frente": "sobre-primario",
+      "fondo": "error",
+      "minimo": 4.5
+    }
+  ]
+}

@@ -1,0 +1,890 @@
+{
+ "generado_desde": "data-model.json v4",
+ "nota": "Ejecutar UNA sola vez, después del aprovisionamiento. Solo datos sintéticos.",
+ "total": 25,
+ "pasos": [
+  {
+   "paso": "Ruta 1",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Rutas')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.RutasListItem"
+    },
+    "Title": "RUTA PRUEBA CALI 01",
+    "CodigoOperacion": "OPE-CALI",
+    "Activa": true,
+    "Ciudad": "Cali"
+   }
+  },
+  {
+   "paso": "Ruta 2",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Rutas')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.RutasListItem"
+    },
+    "Title": "RUTA PRUEBA CALI 02",
+    "CodigoOperacion": "OPE-CALI",
+    "Activa": true,
+    "Ciudad": "Cali"
+   }
+  },
+  {
+   "paso": "Ruta 3",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Rutas')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.RutasListItem"
+    },
+    "Title": "RUTA PRUEBA BOGOTA 01",
+    "CodigoOperacion": "OPE-BOG",
+    "Activa": true,
+    "Ciudad": "Bogotá"
+   }
+  },
+  {
+   "paso": "Cliente C0001",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ClientesListItem"
+    },
+    "Title": "Cliente Sintético 01 SAS",
+    "CodigoCliente": "C0001",
+    "Ciudad": "Cali",
+    "Activo": true
+   }
+  },
+  {
+   "paso": "Cliente C0002",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ClientesListItem"
+    },
+    "Title": "Cliente Sintético 02 SAS",
+    "CodigoCliente": "C0002",
+    "Ciudad": "Cali",
+    "Activo": true
+   }
+  },
+  {
+   "paso": "Cliente C0003",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ClientesListItem"
+    },
+    "Title": "Cliente Sintético 03 SAS",
+    "CodigoCliente": "C0003",
+    "Ciudad": "Cali",
+    "Activo": true
+   }
+  },
+  {
+   "paso": "Cliente C0004",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ClientesListItem"
+    },
+    "Title": "Cliente Sintético 04 SAS",
+    "CodigoCliente": "C0004",
+    "Ciudad": "Cali",
+    "Activo": true
+   }
+  },
+  {
+   "paso": "Cliente C0005",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ClientesListItem"
+    },
+    "Title": "Cliente Sintético 05 SAS",
+    "CodigoCliente": "C0005",
+    "Ciudad": "Cali",
+    "Activo": true
+   }
+  },
+  {
+   "paso": "Cliente C0006",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ClientesListItem"
+    },
+    "Title": "Cliente Sintético 06 SAS",
+    "CodigoCliente": "C0006",
+    "Ciudad": "Cali",
+    "Activo": true
+   }
+  },
+  {
+   "paso": "Cliente C0007",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ClientesListItem"
+    },
+    "Title": "Cliente Sintético 07 SAS",
+    "CodigoCliente": "C0007",
+    "Ciudad": "Cali",
+    "Activo": true
+   }
+  },
+  {
+   "paso": "Cliente C0008",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Clientes')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ClientesListItem"
+    },
+    "Title": "Cliente Sintético 08 SAS",
+    "CodigoCliente": "C0008",
+    "Ciudad": "Cali",
+    "Activo": true
+   }
+  },
+  {
+   "paso": "Causal Faltante sin soporte",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Causales')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.CausalesListItem"
+    },
+    "Title": "Faltante sin soporte",
+    "TipoCausal": "Legalización",
+    "Activa": true
+   }
+  },
+  {
+   "paso": "Causal Comprobante ilegible",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Causales')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.CausalesListItem"
+    },
+    "Title": "Comprobante ilegible",
+    "TipoCausal": "Legalización",
+    "Activa": true
+   }
+  },
+  {
+   "paso": "Causal Valor no coincide con el manifiesto",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Causales')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.CausalesListItem"
+    },
+    "Title": "Valor no coincide con el manifiesto",
+    "TipoCausal": "Legalización",
+    "Activa": true
+   }
+  },
+  {
+   "paso": "Manifiesto 730205171",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ManifiestosListItem"
+    },
+    "Title": "730205171",
+    "Placa": "SIN001",
+    "Entregador": "SIN001 - Vehículo - SIN001",
+    "Ciudad": "Cali",
+    "Figura": "deliverers",
+    "FechaCarga": "2026-12-01T06:00:00-05:00",
+    "ValorContado": 1520000.0,
+    "ValorCredito": 950000.0,
+    "ValorRecogidas": 0.0,
+    "ValorCobros": 0.0,
+    "ValorCobrosNoProgramados": 0.0,
+    "Legalizado": false
+   }
+  },
+  {
+   "paso": "Manifiesto 730205172",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ManifiestosListItem"
+    },
+    "Title": "730205172",
+    "Placa": "SIN002",
+    "Entregador": "SIN002 - Vehículo - SIN002",
+    "Ciudad": "Cali",
+    "Figura": "deliverers",
+    "FechaCarga": "2026-12-01T06:00:00-05:00",
+    "ValorContado": 3200000.0,
+    "ValorCredito": 0.0,
+    "ValorRecogidas": 0.0,
+    "ValorCobros": 0.0,
+    "ValorCobrosNoProgramados": 0.0,
+    "Legalizado": false
+   }
+  },
+  {
+   "paso": "Manifiesto 730205173",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Manifiestos')/items",
+   "cuerpo": {
+    "__metadata": {
+     "type": "SP.Data.ManifiestosListItem"
+    },
+    "Title": "730205173",
+    "Placa": "SIN003",
+    "Entregador": "SIN003 - Vehículo - SIN003",
+    "Ciudad": "Cali",
+    "Figura": "deliverers",
+    "FechaCarga": "2026-12-01T06:00:00-05:00",
+    "ValorContado": 0.0,
+    "ValorCredito": 4100000.0,
+    "ValorRecogidas": 0.0,
+    "ValorCobros": 0.0,
+    "ValorCobrosNoProgramados": 0.0,
+    "Legalizado": false
+   }
+  },
+  {
+   "paso": "Auxiliar 900000001 (Cali)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares/Cali"
+     },
+     "UnderlyingObjectType": 0
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Conductor Sintético Uno"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Documento",
+      "FieldValue": "900000001"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "TipoDocumento",
+      "FieldValue": "CC"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Cargo",
+      "FieldValue": "Auxiliar de distribución"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Ciudad",
+      "FieldValue": "Cali"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Operacion",
+      "FieldValue": "OPE-CALI"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Empleador",
+      "FieldValue": "Opperar"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Activo",
+      "FieldValue": "1"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliar 900000002 (Cali)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares/Cali"
+     },
+     "UnderlyingObjectType": 0
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Conductor Sintético Dos"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Documento",
+      "FieldValue": "900000002"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "TipoDocumento",
+      "FieldValue": "CC"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Cargo",
+      "FieldValue": "Auxiliar de distribución"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Ciudad",
+      "FieldValue": "Cali"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Operacion",
+      "FieldValue": "OPE-CALI"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Empleador",
+      "FieldValue": "Opperar"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Activo",
+      "FieldValue": "1"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliar 900000003 (Cali)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares/Cali"
+     },
+     "UnderlyingObjectType": 0
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Conductor Sintético Tres"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Documento",
+      "FieldValue": "900000003"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "TipoDocumento",
+      "FieldValue": "CC"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Cargo",
+      "FieldValue": "Auxiliar de distribución"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Ciudad",
+      "FieldValue": "Cali"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Operacion",
+      "FieldValue": "OPE-CALI"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Empleador",
+      "FieldValue": "Tercero Sintético SAS"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Activo",
+      "FieldValue": "1"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliar 900000004 (Cali)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares/Cali"
+     },
+     "UnderlyingObjectType": 0
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Conductor Sintético Cuatro"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Documento",
+      "FieldValue": "900000004"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "TipoDocumento",
+      "FieldValue": "CC"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Cargo",
+      "FieldValue": "Auxiliar de distribución"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Ciudad",
+      "FieldValue": "Cali"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Operacion",
+      "FieldValue": "OPE-CALI"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Empleador",
+      "FieldValue": "Opperar"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Activo",
+      "FieldValue": "1"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliar 900000005 (Cali)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares/Cali"
+     },
+     "UnderlyingObjectType": 0
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Conductor Sintético Cinco"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Documento",
+      "FieldValue": "900000005"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "TipoDocumento",
+      "FieldValue": "CE"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Cargo",
+      "FieldValue": "Auxiliar de distribución"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Ciudad",
+      "FieldValue": "Cali"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Operacion",
+      "FieldValue": "OPE-CALI"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Empleador",
+      "FieldValue": "Tercero Sintético SAS"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Activo",
+      "FieldValue": "1"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliar 900000006 (Cali)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares/Cali"
+     },
+     "UnderlyingObjectType": 0
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Conductor Sintético Inactivo"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Documento",
+      "FieldValue": "900000006"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "TipoDocumento",
+      "FieldValue": "CC"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Cargo",
+      "FieldValue": "Auxiliar de distribución"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Ciudad",
+      "FieldValue": "Cali"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Operacion",
+      "FieldValue": "OPE-CALI"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Empleador",
+      "FieldValue": "Opperar"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Activo",
+      "FieldValue": "0"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliar 900000101 (Bogotá)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares/Bogotá"
+     },
+     "UnderlyingObjectType": 0
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Conductor Sintético Bogotá"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Documento",
+      "FieldValue": "900000101"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "TipoDocumento",
+      "FieldValue": "CC"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Cargo",
+      "FieldValue": "Auxiliar de distribución"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Ciudad",
+      "FieldValue": "Bogotá"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Operacion",
+      "FieldValue": "OPE-BOG"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Empleador",
+      "FieldValue": "Opperar"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Activo",
+      "FieldValue": "1"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  },
+  {
+   "paso": "Auxiliar 900000201 (Medellín)",
+   "metodo": "POST",
+   "uri": "_api/web/lists/getbytitle('LST%20-%20Servicios%20-%20Auxiliares')/AddValidateUpdateItemUsingPath",
+   "cuerpo": {
+    "listItemCreateInfo": {
+     "__metadata": {
+      "type": "SP.ListItemCreationInformationUsingPath"
+     },
+     "FolderPath": {
+      "__metadata": {
+       "type": "SP.ResourcePath"
+      },
+      "DecodedUrl": "@@RUTA_SITIO@@/Lists/Auxiliares/Medellín"
+     },
+     "UnderlyingObjectType": 0
+    },
+    "formValues": [
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Title",
+      "FieldValue": "Conductor Sintético Medellín"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Documento",
+      "FieldValue": "900000201"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "TipoDocumento",
+      "FieldValue": "CC"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Cargo",
+      "FieldValue": "Auxiliar de distribución"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Ciudad",
+      "FieldValue": "Medellín"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Operacion",
+      "FieldValue": "OPE-MED"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Empleador",
+      "FieldValue": "Opperar"
+     },
+     {
+      "__metadata": {
+       "type": "SP.ListItemFormUpdateValue"
+      },
+      "FieldName": "Activo",
+      "FieldValue": "1"
+     }
+    ],
+    "bNewDocumentUpdate": false
+   }
+  }
+ ]
+}

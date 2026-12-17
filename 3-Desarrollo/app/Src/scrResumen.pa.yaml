@@ -1,0 +1,230 @@
+# Resumen y envío (HU-01: CA-01.6, CA-01.8, CA-01.9; HU-18: CA-18.4, CA-18.6).
+# La app no escribe en las listas: envía el contrato v1.3 al flujo «Recepcion Captura Legalizacion» y muestra su respuesta.
+Screens:
+  scrResumen:
+    Properties:
+      Fill: =nfTema.Superficie
+      OnVisible: |-
+        =UpdateContext({locMensaje: "", locMotivos: "", locEnviado: false})
+    Children:
+      - cntRaizResumen:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTema.Superficie
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+            - cmpEncabezadoResumen:
+                Control: CanvasComponent
+                ComponentName: cmpEncabezado
+                Properties:
+                  Height: =90
+                  Subtitulo: ="Manifiesto " & manifiesto
+                  Titulo: ="Revisar y enviar"
+                  Width: =Parent.Width
+            - cntCuerpoResumen:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =1
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =nfTema.Espacio3
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =nfTema.Espacio4
+                  PaddingLeft: =nfTema.Espacio4
+                  PaddingRight: =nfTema.Espacio4
+                  PaddingTop: =nfTema.Espacio2
+                Children:
+                  - lblAvisoResumen:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =If(locTipoMensaje = "exito", nfTema.Primario, nfTema.Error)
+                        Fill: =If(locTipoMensaje = "exito", nfTema.ExitoFondo, nfTema.ErrorFondo)
+                        Font: =nfTema.Fuente
+                        FontWeight: =FontWeight.Semibold
+                        PaddingBottom: =nfTema.Espacio3
+                        PaddingLeft: =nfTema.Espacio3
+                        PaddingRight: =nfTema.Espacio3
+                        PaddingTop: =nfTema.Espacio3
+                        Size: =nfTema.TamMD
+                        Text: =locMensaje
+                        Visible: =!IsBlank(locMensaje)
+                  - lblMotivosResumen:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =nfTema.Error
+                        Fill: =nfTema.Fondo
+                        Font: =nfTema.Fuente
+                        PaddingLeft: =nfTema.Espacio3
+                        PaddingRight: =nfTema.Espacio3
+                        Text: =locMotivos
+                        Visible: =!IsBlank(locMotivos)
+                  - lblDatosResumen:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =nfTema.Texto
+                        Fill: =nfTema.Fondo
+                        Font: =nfTema.Fuente
+                        PaddingBottom: =nfTema.Espacio3
+                        PaddingLeft: =nfTema.Espacio3
+                        PaddingRight: =nfTema.Espacio3
+                        PaddingTop: =nfTema.Espacio3
+                        Text: |-
+                          ="Conductor: " & gblConductor.Title & Char(10) &
+                          "Fecha: " & Text(dtpFechaDatos.SelectedDate, "dd/mm/yyyy") & Char(10) &
+                          "Placa: " & placa & " · Ruta: " & drpRutaDatos.Selected.Title & Char(10) &
+                          "Tipo: " & If(tipoRuta = "CREDITO", "Crédito exclusiva", hayMixto, "Contado con crédito", "Contado") & Char(10) &
+                          If(esContado, "Contado: " & pesos(totalContado) & " de " & pesos(num(txtValorContadoDatos.Text)) & " · " & etiquetaBalance(difContado) & Char(10), "") &
+                          If(aplicaCredito, "Crédito: " & pesos(totalCredito) & " de " & pesos(num(txtValorCreditoDatos.Text)) & " · " & etiquetaBalance(difCredito) & Char(10), "") &
+                          "Comprobantes adjuntos: " & comprobantesAdjuntos & " (máximo " & maxComprobantes & ")"
+                  - lblErroresResumen:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =nfTema.Error
+                        Fill: =nfTema.ErrorFondo
+                        Font: =nfTema.Fuente
+                        PaddingBottom: =nfTema.Espacio3
+                        PaddingLeft: =nfTema.Espacio3
+                        PaddingRight: =nfTema.Espacio3
+                        PaddingTop: =nfTema.Espacio3
+                        Text: ="Corrige antes de enviar:" & Char(10) & Concat(erroresEnvio, "• " & m, Char(10))
+                        Visible: =CountRows(erroresEnvio) > 0
+                  - lblLeyResumen:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AutoHeight: =true
+                        Color: =nfTema.TextoSecundario
+                        Font: =nfTema.Fuente
+                        Size: =nfTema.TamSM
+                        Text: |-
+                          ="Aviso de tratamiento de datos personales (Ley 1581 de 2012): los datos de esta legalización (conductor, clientes, valores y comprobantes) se usan solo para legalizar la caja de la ruta y para la auditoría de Servicios Nutresa."
+                  - chkAvisoResumen:
+                      Control: ModernCheckbox@1.0.2
+                      Properties:
+                        BasePaletteColor: =nfTema.Primario
+                        Default: =false
+                        Height: =40
+                        Label: ="Leí el aviso de tratamiento de datos personales."
+            - cntAccionesResumen:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  DropShadow: =DropShadow.Regular
+                  Fill: =nfTema.Fondo
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =nfTema.Espacio2
+                  PaddingLeft: =nfTema.Espacio2
+                  PaddingRight: =nfTema.Espacio2
+                Children:
+                  - btnVolverResumen:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Volver al detalle"
+                        Appearance: =ButtonAppearance.Subtle
+                        BasePaletteColor: =nfTema.Primario
+                        FillPortions: =1
+                        Font: =nfTema.Fuente
+                        Height: =44
+                        OnSelect: =Navigate(scrDetalle, ScreenTransition.UnCover)
+                        Text: ="Volver"
+                        Visible: =!locEnviado
+                  - btnEnviarResumen:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Enviar la legalización"
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =nfTema.Primario
+                        DisplayMode: =If(CountRows(erroresEnvio) = 0 && chkAvisoResumen.Checked && !locEnviado, DisplayMode.Edit, DisplayMode.Disabled)
+                        FillPortions: =1
+                        Font: =nfTema.Fuente
+                        Height: =44
+                        OnSelect: |-
+                          =If(
+                              !Connection.Connected,
+                              UpdateContext({locMensaje: "No hay conexión. Vuelve al detalle, guarda el borrador y envía cuando tengas señal.", locTipoMensaje: "error"}),
+                              UpdateContext({locEnviando: true, locMensaje: "", locMotivos: "", locFallo: ""});
+                              IfError(
+                                  Set(
+                                      gblRespuesta,
+                                      'Flow-Servicios-RecepcionCapturaLegalizacion'.Run(
+                                          JSON(
+                                              {
+                                                  versionContrato: gblConfig.versionContrato,
+                                                  idOrigen: Text(GUID()),
+                                                  canal: "APP_CAPTURA",
+                                                  enviadoEn: Now(),
+                                                  cabecera: contratoCabecera,
+                                                  detalles: Table(contratoEfectivo, contratoLineas)
+                                              },
+                                              JSONFormat.Compact
+                                          )
+                                      )
+                                  ),
+                                  UpdateContext({locFallo: FirstError.Message})
+                              );
+                              UpdateContext({locEnviando: false});
+                              If(
+                                  !IsBlank(locFallo),
+                                  UpdateContext({locMensaje: "No se pudo enviar. Tus datos siguen aquí; intenta de nuevo. (" & locFallo & ")", locTipoMensaje: "error"}),
+                                  gblRespuesta.estado = "REGISTRADA",
+                                  IfError(
+                                      ClearData("borradorCab");
+                                      ClearData("borradorLineas");
+                                      ClearData("borradorEfectivo"),
+                                      false
+                                  );
+                                  UpdateContext(
+                                      {
+                                          locEnviado: true,
+                                          locTipoMensaje: "exito",
+                                          locMensaje: "Legalización registrada · manifiesto " & manifiesto & " · versión " & gblRespuesta.version &
+                                              If(num(gblRespuesta.comprobantes) > 0, " · " & gblRespuesta.comprobantes & " comprobantes registrados", "")
+                                      }
+                                  ),
+                                  UpdateContext({locMensaje: "La legalización no se registró. Corrige y vuelve a enviar.", locMotivos: gblRespuesta.motivos, locTipoMensaje: "error"})
+                              )
+                          )
+                        Text: ="Enviar"
+                        Visible: =!locEnviado
+                  - btnNuevaResumen:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Empezar una nueva legalización"
+                        Appearance: =ButtonAppearance.Primary
+                        BasePaletteColor: =nfTema.Primario
+                        FillPortions: =1
+                        Font: =nfTema.Fuente
+                        Height: =44
+                        OnSelect: |-
+                          =Clear(colLineas);
+                          UpdateIf(colEfectivo, true, {cantidad: ""});
+                          Set(gblBorrador, borradorVacio);
+                          Set(gblConductor, {Title: "", Documento: ""});
+                          Set(gblPestana, 0);
+                          Set(gblTabla, "");
+                          Set(gblReiniciar, true);
+                          Set(gblResetDetalle, true);
+                          Reset(chkAvisoResumen);
+                          UpdateContext({locEnviado: false, locMensaje: "", locMotivos: ""});
+                          Navigate(scrDatos, ScreenTransition.UnCover)
+                        Text: ="Nueva legalización"
+                        Visible: =locEnviado
+      - cmpCargandoResumen:
+          Control: CanvasComponent
+          ComponentName: cmpCargando
+          Properties:
+            MensajeEspera: ="Enviando la legalización…"
+            Visible: =locEnviando

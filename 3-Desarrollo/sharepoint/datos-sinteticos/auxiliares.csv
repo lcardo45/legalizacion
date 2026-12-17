@@ -1,0 +1,9 @@
+Title,Documento,TipoDocumento,Cargo,Ciudad,Operacion,Empleador,Activo
+Conductor Sintético Uno,900000001,CC,Auxiliar de distribución,Cali,OPE-CALI,Opperar,1
+Conductor Sintético Dos,900000002,CC,Auxiliar de distribución,Cali,OPE-CALI,Opperar,1
+Conductor Sintético Tres,900000003,CC,Auxiliar de distribución,Cali,OPE-CALI,Tercero Sintético SAS,1
+Conductor Sintético Cuatro,900000004,CC,Auxiliar de distribución,Cali,OPE-CALI,Opperar,1
+Conductor Sintético Cinco,900000005,CE,Auxiliar de distribución,Cali,OPE-CALI,Tercero Sintético SAS,1
+Conductor Sintético Inactivo,900000006,CC,Auxiliar de distribución,Cali,OPE-CALI,Opperar,0
+Conductor Sintético Bogotá,900000101,CC,Auxiliar de distribución,Bogotá,OPE-BOG,Opperar,1
+Conductor Sintético Medellín,900000201,CC,Auxiliar de distribución,Medellín,OPE-MED,Opperar,1

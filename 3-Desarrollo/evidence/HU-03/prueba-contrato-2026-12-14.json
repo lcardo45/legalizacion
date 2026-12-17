@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-12-14",
+  "hu": "HU-03",
+  "flujo": "Flow - Servicios - Prueba Contrato Legalizacion -> Flow - Servicios - Registrar Legalizacion",
+  "entorno": "PowerPagesDeveloper-113026-155638 (personal, datos sintéticos)",
+  "casos": "3-Desarrollo/contrato/casos-prueba-flujo.json (36 casos; esperado calculado con reglas_legalizacion.py)",
+  "cubre": {
+    "CA-03.1": ["26", "28"],
+    "CA-03.2": ["15", "29"],
+    "CA-03.3": ["30"],
+    "CA-03.4": ["26", "31"],
+    "CA-03.5": ["26", "32"],
+    "CA-03.6": ["01", "17", "27", "33", "34"],
+    "CA-03.7": ["26", "35", "36"],
+    "CA-03.8": ["15", "28", "29", "30", "31", "32", "34", "35"]
+  },
+  "nota": "El caso 26 (una fila válida de cada detalle de contado, contado 555.500) cuadra en 0 solo si SOBRANTE_DINERO resta y CONTROL_10M y SOBRANTE_MERCANCIA no afectan el balance (CA-03.4, CA-03.6, CA-03.7). El caso 36 registra un sobrante de mercancía en ruta de crédito sin cambiar el balance de crédito. Los motivos de rechazo se comparan como conjunto completo con la referencia (todas las filas con tipo y número, CA-03.8).",
+  "resultado": {"total": 36, "fallidos": 0, "detalleFallidos": []},
+  "reportado_por": "responsable de la iniciativa (salida de la acción Resumen)",
+  "validadores": {
+    "validar_politicas": "validacion-politicas-2026-12-14.json: 0 críticos, 0 altos, 2 medios conocidos",
+    "lint_flujos": "lint-flujos.json: 11 hallazgos de nomenclatura preexistentes (sin cambios en flujos en esta HU)",
+    "referencia": "test_reglas_legalizacion.py: 37 pruebas OK"
+  }
+}

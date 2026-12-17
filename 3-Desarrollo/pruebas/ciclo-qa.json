@@ -1,0 +1,3201 @@
+{
+ "iniciativa": "SD-2026-0015",
+ "nombre": "Liquidador y Legalización de Caja - Cali",
+ "creado": "2026-12-14 15:25:14-0500",
+ "ronda": 2,
+ "rondas": [
+  {
+   "n": 1,
+   "inicio": "2026-12-14 15:25:14-0500",
+   "nota": "Ronda inicial",
+   "incremento": "",
+   "cierre": "2026-12-14 15:25:15-0500",
+   "foto": {
+    "abiertos": {},
+    "abiertos_crit_alta": 0,
+    "casos": {
+     "pendiente": 166
+    }
+   }
+  },
+  {
+   "n": 2,
+   "inicio": "2026-12-14 15:25:15-0500",
+   "nota": "cierre-ligero QA",
+   "incremento": "2"
+  }
+ ],
+ "criterios": {
+  "max_abiertos": {
+   "Crítica": 0,
+   "Alta": 0
+  },
+  "gobierno_todos_pasan": true,
+  "casos_todos_ejecutados": true,
+  "exigir_dictamen_g5": true,
+  "max_rondas_incremento": 3,
+  "max_intentos_hallazgo": 2,
+  "lote_severidades": [
+   "Media",
+   "Baja"
+  ],
+  "lote_tipos": [
+   "documental"
+  ]
+ },
+ "incrementos": {
+  "2": {
+   "componentes": [
+    "flujo",
+    "lista"
+   ],
+   "hu": [
+    "HU-02",
+    "HU-03",
+    "HU-04",
+    "HU-13"
+   ],
+   "inicio": "2026-12-14 15:25:15-0500",
+   "ronda_inicio": 2
+  }
+ },
+ "incremento_actual": "2",
+ "hallazgos": [
+  {
+   "severidad": "Media",
+   "componente": "flujo",
+   "tipo": "qa",
+   "revisor": "qa-pruebas",
+   "ubicacion": "3-Desarrollo/evidence/lint-flujos-2026-12-14.json#AprovisionarListas,ConfiguracionCaptura,PruebaContratoLegalizacion,RecepcionCapturaLegalizacion",
+   "regla": "L-TERMINAR",
+   "descripcion": "Cuatro flujos tienen manejo puntual (runAfter Failed) pero sin Scope Procesar/Capturar_error y su rama de error no termina con Terminate en Failed: un fallo quedaría como ejecución correcta (GOB-09). Registrar Legalizacion sí está limpio.",
+   "evidencia": "lint-flujos-2026-12-14.json: avisos L-MANEJO-ERRORES y L-TERMINAR en 4 de 5 flujos; 0 errores",
+   "correccion_sugerida": "Envolver en Procesar/Capturar_error y cerrar con Terminate Failed en generar_flujos/construir_solucion; reimportar y revalidar GOB-09.",
+   "hu": "HU-02",
+   "ca": "CA-02.8",
+   "caso": "",
+   "relacionado_con": "",
+   "id_revisor": "",
+   "huella": "621a22df0bf2",
+   "id": "H-001",
+   "ronda_detectado": 2,
+   "ultima_ronda_reportado": 2,
+   "reaperturas": 0,
+   "incremento": "2",
+   "lote": true,
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:14-0500",
+     "estado": "abierto",
+     "nota": "Detectado."
+    }
+   ],
+   "estado": "abierto"
+  },
+  {
+   "severidad": "Alta",
+   "componente": "flujo",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/solucion/construir_solucion.py",
+   "regla": "PA-EVIDENCIA-DEV",
+   "descripcion": "El renombre de referencias de conexión (nut_srv_* → nut_SRV_sharepoint/outlook) y de variables (arr_/str_) se hizo a las 15:23, después de la última prueba en DEV (HU-13, 15:20). No se reconstruyó ni importó: DEV, el paquete y la app siguen con nut_srv_*. La evidencia de HU-02/03/04/13 no corresponde a la fuente actual; riesgo de referencia duplicada o desligada al importar [VERIFICAR].",
+   "evidencia": "construir_solucion.py L42 REF_SP y L347; .py 15:23:35, definiciones 15:23:51; HU-13/prueba-catalogos 15:20:30; empaquetado/SolSRV…zip (14:08) con nut_srv_sharepoint/outlook; export-20261214b-app.zip liga nut_srv_sharepoint.",
+   "correccion_sugerida": "Reconstruir con construir_solucion.py, importar en el entorno personal, confirmar con pac una sola referencia por conector y app/flujos ligados; re-ejecutar Prueba Contrato con casos-prueba-flujo.json y casos-hu13-a/b y guardar evidencia. Si Dataverse no conserva mayúsculas, revertir y mantener D",
+   "hu": "HU-02,HU-03,HU-04,HU-13",
+   "ca": "",
+   "caso": "",
+   "relacionado_con": "",
+   "id_revisor": "",
+   "huella": "e379c7f87591",
+   "id": "H-002",
+   "ronda_detectado": 2,
+   "ultima_ronda_reportado": 2,
+   "reaperturas": 0,
+   "incremento": "2",
+   "lote": false,
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:30:15-0500",
+     "estado": "abierto",
+     "nota": "Detectado."
+    },
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:31:26-0500",
+     "estado": "en_correccion",
+     "nota": "Referencias revertidas a nut_srv_* (D-30); queda solo el renombre de variables arr_/str_ pendiente de reimportar y regresión de 40 casos"
+    },
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:47:54-0500",
+     "estado": "corregido",
+     "nota": "Referencias se mantienen nut_srv_* (D-30); variables arr_/str_ reimportadas; regresión 40/40 corrida 08584043259034443725398348096CU04 (evidence/regresion-inc2-2026-12-14.json)"
+    }
+   ],
+   "estado": "corregido"
+  },
+  {
+   "severidad": "Alta",
+   "componente": "app",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/solucion/empaquetado/export-20261214b-app.zip#CanvasApps/App - Servicios - Captura Legalización",
+   "regla": "P-LITERALES",
+   "descripcion": "La app de captura liga «LST - Servicios - Manifiestos» y «LST - Servicios - Rutas» (catálogo de HU-13) a variables autogeneradas new_shared_sharepointonline_<hash> que no están en la solución, y no a nut_SRV_DatosManifiestos/nut_SRV_DatosRutas, que sí existen. Al promover, esos orígenes quedan con el Id de lista de DEV o sin resolver.",
+   "evidencia": "inspeccionar_solucion.py (inc2-revisor-gobierno-solucion-export.json): 2 altos P-LITERALES; origenes Manifiestos→new_shared_sharepointonline_d263…, Rutas→new_shared_sharepointonline_198c…; Auxiliares sí usa nut_SRV_DatosAuxiliares.",
+   "correccion_sugerida": "En Power Apps Studio (solución abierta) quitar y volver a agregar Manifiestos y Rutas eligiendo las variables nut_SRV_DatosSitio + nut_SRV_DatosManifiestos/nut_SRV_DatosRutas; exportar y comprobar con inspeccionar_solucion.py 0 altos. Puede hacerse con la próxima publicación de la app (D-31).",
+   "hu": "HU-13",
+   "ca": "CA-13.1",
+   "caso": "",
+   "relacionado_con": "",
+   "id_revisor": "",
+   "huella": "dc9dba2fd73f",
+   "id": "H-003",
+   "ronda_detectado": 2,
+   "ultima_ronda_reportado": 2,
+   "reaperturas": 0,
+   "incremento": "2",
+   "lote": false,
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:30:15-0500",
+     "estado": "abierto",
+     "nota": "Detectado."
+    }
+   ],
+   "estado": "abierto"
+  },
+  {
+   "severidad": "Alta",
+   "componente": "sharepoint",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/sharepoint/aprovisionar-listas.ps1",
+   "regla": "SP-GUARDA-DEV",
+   "descripcion": "Los scripts PnP no tienen guarda que rechace URL de QA/PRD antes de escribir. Aunque decisiones.md los deja como alternativa al flujo de aprovisionamiento, quien los ejecute podría escribir fuera del entorno de construcción.",
+   "evidencia": "lint_pnp.py: SP-GUARDA-DEV en aprovisionar-listas.ps1 y cargar-datos-sinteticos.ps1 (inc2-revisor-gobierno-pnp-*.json).",
+   "correccion_sugerida": "Agregar al inicio de ambos: if ($SitioDev -match '(?i)(-qa|-prd|prod)') { throw 'Solo DEV' }; o moverlos a una carpeta «alternativa-no-usada» con README si no se van a mantener.",
+   "hu": "",
+   "ca": "",
+   "caso": "",
+   "relacionado_con": "",
+   "id_revisor": "",
+   "huella": "82a9621855c6",
+   "id": "H-004",
+   "ronda_detectado": 2,
+   "ultima_ronda_reportado": 2,
+   "reaperturas": 0,
+   "incremento": "2",
+   "lote": false,
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:30:15-0500",
+     "estado": "abierto",
+     "nota": "Detectado."
+    },
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:31:17-0500",
+     "estado": "corregido",
+     "nota": "Guarda -match '(?i)(-qa|-prd|prod)' con throw en aprovisionar-listas.ps1 y cargar-datos-sinteticos.ps1; lint_pnp sin SP-GUARDA-DEV"
+    }
+   ],
+   "estado": "corregido"
+  },
+  {
+   "severidad": "Media",
+   "componente": "sharepoint",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/sharepoint/cargar-datos-sinteticos.ps1",
+   "regla": "SP-CLIENTID",
+   "descripcion": "Connect-PnPOnline sin -ClientId ni -Tenant del registro NUT-PP-DEV-CLAUDE, sin aviso de PnP sin SLA, sin try/finally ni Disconnect-PnPOnline. Mismo patrón en aprovisionar-listas.ps1.",
+   "evidencia": "lint_pnp.py: SP-CLIENTID/SP-TENANT L22 (cargar) y L54 (aprovisionar); SP-AVISO-PNP; avisos SP-TRY, SP-DESCONECTAR, SP-VERSION.",
+   "correccion_sugerida": "Usar -ClientId y -Tenant de registro_app.py ver (sesión interactiva), agregar el aviso PnP, envolver en try/finally con Disconnect-PnPOnline y #Requires -Modules PnP.PowerShell.",
+   "hu": "",
+   "ca": "",
+   "caso": "",
+   "relacionado_con": "",
+   "id_revisor": "",
+   "huella": "ae03c3793ed9",
+   "id": "H-005",
+   "ronda_detectado": 2,
+   "ultima_ronda_reportado": 2,
+   "reaperturas": 0,
+   "incremento": "2",
+   "lote": true,
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:30:15-0500",
+     "estado": "abierto",
+     "nota": "Detectado."
+    }
+   ],
+   "estado": "abierto"
+  },
+  {
+   "severidad": "Media",
+   "componente": "arquitectura",
+   "tipo": "documental",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "2-Arquitectura-y-HUs/04-analisis-solucion/decisiones.md",
+   "regla": "DOC-DECISIONES",
+   "descripcion": "D-30 sigue diciendo que las referencias quedan nut_srv_outlook/nut_srv_sharepoint en minúscula «porque así las guarda Dataverse» y que L-NOMBRE-REF se acepta; la fuente ya usa nut_SRV_*. Ni D-30, ni la memoria ni la bitácora registran el cambio ni su motivo.",
+   "evidencia": "decisiones.md D-30, viñetas 1 y 5; grep nut_srv en memoria-iniciativa.md, retoma.md y bitacora.md: sin mención del renombre.",
+   "correccion_sugerida": "Agregar un «Ajuste (2026-12-14)» a D-30 con el nombre final de las referencias, el resultado de la prueba de importación y la evidencia; actualizar memoria con memoria.py.",
+   "hu": "",
+   "ca": "",
+   "caso": "",
+   "relacionado_con": "",
+   "id_revisor": "",
+   "huella": "570aefc3cccf",
+   "id": "H-006",
+   "ronda_detectado": 2,
+   "ultima_ronda_reportado": 2,
+   "reaperturas": 0,
+   "incremento": "2",
+   "lote": true,
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:30:15-0500",
+     "estado": "abierto",
+     "nota": "Detectado."
+    },
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:31:17-0500",
+     "estado": "corregido",
+     "nota": "Ajuste 2026-12-14 en D-30: referencias quedan nut_srv_* (renombre revertido); variables arr_/str_"
+    }
+   ],
+   "estado": "corregido"
+  },
+  {
+   "severidad": "Baja",
+   "componente": "solucion",
+   "tipo": "revision",
+   "revisor": "revisor-gobierno",
+   "ubicacion": "3-Desarrollo/solucion/__pycache__/flujo_registrar.cpython-314.pyc",
+   "regla": "P-DLP-REFERENCIA",
+   "descripcion": "Falso positivo: «shared_office365ra» sale del bytecode (shared_office365 seguido de bytes de marshal). Las fuentes solo usan shared_office365 (Outlook, estándar). El .pyc está en .gitignore, pero ensucia cada validación.",
+   "evidencia": "grep office365ra en .py/.json: 0; bytes del .pyc: b'…apis/shared_office365\\xda\\x04type…'.",
+   "correccion_sugerida": "Borrar 3-Desarrollo/solucion/__pycache__ antes de validar (o ejecutar con python -B) y descartar este hallazgo con nota.",
+   "hu": "",
+   "ca": "",
+   "caso": "",
+   "relacionado_con": "",
+   "id_revisor": "",
+   "huella": "845e54956730",
+   "id": "H-007",
+   "ronda_detectado": 2,
+   "ultima_ronda_reportado": 2,
+   "reaperturas": 0,
+   "incremento": "2",
+   "lote": true,
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:30:15-0500",
+     "estado": "abierto",
+     "nota": "Detectado."
+    },
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:31:26-0500",
+     "estado": "descartado",
+     "nota": "Falso positivo del bytecode .pyc; la guarda no permite borrar __pycache__ (T-BORRADO-INICIATIVA); las fuentes usan shared_office365 estándar"
+    }
+   ],
+   "estado": "descartado"
+  }
+ ],
+ "casos": [
+  {
+   "id": "CP-01.1",
+   "hu": "HU-01",
+   "ca": "CA-01.1",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un teléfono con la cuenta del vehículo",
+   "cuando": "el usuario abre la app",
+   "entonces": "la app inicia con esa cuenta corporativa y muestra la captura; si la cuenta no pertenece al grupo de vehículos, la app muestra «Esta cuenta no está habilitada para registrar legalizaciones.» y no deja capturar",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.2",
+   "hu": "HU-01",
+   "ca": "CA-01.2",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "la pantalla de datos del manifiesto",
+   "cuando": "el conductor elige su nombre",
+   "entonces": "lo selecciona de la lista de auxiliares activos de LST - Servicios - Auxiliares, que muestra nombre y cédula y permite buscar por cualquiera de los dos; el nombre y la cédula no se escriben a mano y quedan en el registro junto con la cuenta del vehículo (VAL-GEN-003)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.3",
+   "hu": "HU-01",
+   "ca": "CA-01.3",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "la pantalla de datos del manifiesto",
+   "cuando": "el conductor la completa",
+   "entonces": "se le piden fecha de operación (por omisión hoy), manifiesto, ruta (lista de rutas autorizadas), tipo de ruta (CONTADO / MIXTA o CRÉDITO EXCLUSIVA), «¿Se entregaron pedidos a crédito en esta ruta?» solo en CONTADO, y el valor de manifiesto de contado, de crédito o ambos según el caso, con los nombres de campo del portal actual (VAL-GEN-001 a VAL-GEN-008; RN-03)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.4",
+   "hu": "HU-01",
+   "ca": "CA-01.4",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "el tipo de ruta",
+   "cuando": "el conductor avanza",
+   "entonces": "ve las pestañas del portal actual: en CONTADO «1. Efectivo», «2. Devoluciones/Ret.», «3. Transacciones», «4. Faltantes & Obs.» y «5. Sobrantes» (más «6. Créditos» si hubo pedidos a crédito), y en CRÉDITO EXCLUSIVA «1. Control Créditos», «2. Dev. Crédito», «3. Desasignados», «4. Faltantes Crédito» y «5. Sobrantes Mercancía»; cada tabla tiene el botón «Agregar» para sumar filas con los campos de la Definición v1.4 §4 y §5, incluida la factura en intercompañía, y debajo de cada tabla un subtotal que se actualiza al digitar (en efectivo: subtotal de billetes, de monedas y total; en sobrantes de mercancía, total de unidades) (VAL-DCE-002, VAL-NCR-002)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.5",
+   "hu": "HU-01",
+   "ca": "CA-01.5",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "el conductor diligencia valores",
+   "cuando": "cambia cualquier cifra",
+   "entonces": "la app muestra en vivo el total declarado, la diferencia y la etiqueta «CUADRADO», «SOBRA DINERO» o «FALTA DINERO» con las reglas del portal actual; es una vista previa y el resultado oficial lo calcula el flujo común (HU-05)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.6",
+   "hu": "HU-01",
+   "ca": "CA-01.6",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una fila incompleta (código sin valor o valor sin código) o un campo obligatorio vacío",
+   "cuando": "el conductor intenta enviar",
+   "entonces": "la app no envía, señala la pestaña y la fila con el error y conserva todo lo diligenciado (VAL-REG-004)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.7",
+   "hu": "HU-01",
+   "ca": "CA-01.7",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización a medias",
+   "cuando": "el conductor elige «Guardar borrador» con un manifiesto de 9 dígitos",
+   "entonces": "se guarda solo en el teléfono, sin LegalizacionId ni estado; «Abrir borrador» restaura la cabecera y todas las tablas, y «Borrar todo y reiniciar» solo afecta la copia local (VAL-BOR-001 a VAL-BOR-006)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.8",
+   "hu": "HU-01",
+   "ca": "CA-01.8",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "el conductor envía",
+   "cuando": "la app invoca el flujo común con el contrato de datos (VersionContrato e IdOrigen generado en la app)",
+   "entonces": "la app no escribe en las listas y muestra la respuesta del flujo: «Legalización registrada · manifiesto N · versión V» y limpia el borrador, o los motivos del rechazo con la pestaña y la fila de cada uno, conservando los datos para corregir (HU-02, HU-17)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.9",
+   "hu": "HU-01",
+   "ca": "CA-01.9",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Permisos",
+   "componentes": [
+    "App"
+   ],
+   "dado": "el conductor va a enviar",
+   "cuando": "abre el resumen final",
+   "entonces": "lee el aviso de tratamiento de datos personales conforme a la Ley 1581 de 2012 y no puede enviar sin marcar que lo leyó; si no hay conexión, la app lo informa y le ofrece guardar el borrador para enviar después",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.10",
+   "hu": "HU-01",
+   "ca": "CA-01.10",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "la cuenta del vehículo pertenece al grupo de vehículos de una ciudad",
+   "cuando": "el conductor abre la app",
+   "entonces": "la app muestra esa ciudad en el encabezado y ofrece solo los conductores activos y las rutas de esa ciudad; la ciudad no la elige ni la escribe el conductor (D-22)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-01.11",
+   "hu": "HU-01",
+   "ca": "CA-01.11",
+   "titulo": "Capturar la legalización en la app de lienzo con la cuenta del vehículo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "la pestaña «3. Transacciones» o «1. Control Créditos»",
+   "cuando": "el conductor registra una consignación o un pago",
+   "entonces": "la fila ofrece «Adjuntar comprobante» según HU-18",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-02.1",
+   "hu": "HU-02",
+   "ca": "CA-02.1",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío sin fecha de operación o con manifiesto que no sea un entero de exactamente 9 dígitos",
+   "cuando": "el flujo lo procesa",
+   "entonces": "no crea registro, LegalizacionId ni estado PENDIENTE y el envío queda registrado según HU-17 con el motivo «Fecha de operación obligatoria» o «El manifiesto debe tener 9 dígitos» (VAL-GEN-001, VAL-GEN-002, VAL-BOR-002; RN-14)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:54-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 03,04; HU-02 prueba-contrato-2026-12-14.json y HU-04 corrida 08584043285846574085353143541CU23 (40/40)"
+    }
+   ]
+  },
+  {
+   "id": "CP-02.2",
+   "hu": "HU-02",
+   "ca": "CA-02.2",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío cuyo conductor elegido tiene una cédula que no es un entero, no existe en el personal activo de LST - Servicios - Auxiliares o fue inactivado después de abrir la app",
+   "cuando": "el flujo lo procesa",
+   "entonces": "rechaza el envío con el motivo «Cédula no corresponde a un auxiliar activo» y no crea registro (VAL-GEN-003; RN-07, RN-27)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:55-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 05,06; HU-02 prueba-contrato-2026-12-14.json y HU-04 corrida 08584043285846574085353143541CU23 (40/40)"
+    }
+   ]
+  },
+  {
+   "id": "CP-02.3",
+   "hu": "HU-02",
+   "ca": "CA-02.3",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío con una ruta que no existe en la lista de rutas autorizadas",
+   "cuando": "el flujo lo procesa",
+   "entonces": "rechaza el envío con el motivo «Ruta no autorizada» (VAL-GEN-004)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:55-0500",
+     "resultado": "pasa",
+     "evidencia": "caso 07; HU-02 prueba-contrato-2026-12-14.json y HU-04 corrida 08584043285846574085353143541CU23 (40/40)"
+    }
+   ]
+  },
+  {
+   "id": "CP-02.4",
+   "hu": "HU-02",
+   "ca": "CA-02.4",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío con tipo de ruta distinto de CONTADO o CREDITO, o con crédito mixto SI en una ruta CREDITO",
+   "cuando": "el flujo lo procesa",
+   "entonces": "rechaza el envío con el motivo «Tipo de ruta no válido» (VAL-GEN-005, VAL-GEN-006; RN-01, RN-02)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:55-0500",
+     "resultado": "pasa",
+     "evidencia": "caso 08; HU-02 prueba-contrato-2026-12-14.json y HU-04 corrida 08584043285846574085353143541CU23 (40/40)"
+    }
+   ]
+  },
+  {
+   "id": "CP-02.5",
+   "hu": "HU-02",
+   "ca": "CA-02.5",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío CONTADO con valor de manifiesto contado menor o igual a 0, o un envío CREDITO o CONTADO mixto con valor de manifiesto crédito menor que 0 o vacío",
+   "cuando": "el flujo lo procesa",
+   "entonces": "lo rechaza; un valor de manifiesto crédito igual a 0 se acepta (VAL-GEN-007, VAL-GEN-008; RN-05)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:56-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 20,21,22; HU-02 prueba-contrato-2026-12-14.json y HU-04 corrida 08584043285846574085353143541CU23 (40/40)"
+    }
+   ]
+  },
+  {
+   "id": "CP-02.6",
+   "hu": "HU-02",
+   "ca": "CA-02.6",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío válido con las observaciones vacías",
+   "cuando": "el flujo lo procesa",
+   "entonces": "las acepta como opcionales y las guarda independientes del comentario del auditor (VAL-GEN-009; RN-26)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:56-0500",
+     "resultado": "pasa",
+     "evidencia": "caso 23; HU-02 prueba-contrato-2026-12-14.json y HU-04 corrida 08584043285846574085353143541CU23 (40/40)"
+    }
+   ]
+  },
+  {
+   "id": "CP-02.7",
+   "hu": "HU-02",
+   "ca": "CA-02.7",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío que cumple todas las validaciones bloqueantes",
+   "cuando": "el flujo lo registra",
+   "entonces": "crea una fila en Legalizaciones con un único LegalizacionId, Estado PENDIENTE, AuditorId, FechaValidacion y ComentarioAuditor vacíos, la ciudad y la operación del registro (D-22) y todas sus líneas en Legalizacion Lineas (VAL-REG-001, VAL-REG-002, VAL-REG-003, VAL-REG-005; RN-09, RN-25)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:56-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 01,02,22,23; HU-02 prueba-contrato-2026-12-14.json y HU-04 corrida 08584043285846574085353143541CU23 (40/40)"
+    }
+   ]
+  },
+  {
+   "id": "CP-02.8",
+   "hu": "HU-02",
+   "ca": "CA-02.8",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Error y reproceso",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "falla una validación bloqueante o la creación de las líneas",
+   "cuando": "el flujo termina con error",
+   "entonces": "no queda cabecera sin líneas ni LegalizacionId asignado, el envío se reprocesa sin duplicar (el identificador del envío generado por la app es único en la columna IdOrigen) y el error queda en el historial de ejecuciones y en la bitácora de auditoría (HU-17) (VAL-REG-004; salvo la tolerancia, ver HU-05)",
+   "evidencia_requerida": "Id de la ejecución fallida, mensaje registrado en la lista de log e id de la ejecución de reproceso · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-02.9",
+   "hu": "HU-02",
+   "ca": "CA-02.9",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío de la app de captura",
+   "cuando": "el flujo lo registra",
+   "entonces": "guarda la cuenta del vehículo tomada de la identidad de quien invocó el flujo (no de un dato enviado por la app) y el conductor elegido (cédula, nombre y vínculo a Auxiliares); si la cuenta no pertenece al grupo de vehículos, rechaza el envío con el motivo «Cuenta no autorizada para registrar legalizaciones» (D-20)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-02.10",
+   "hu": "HU-02",
+   "ca": "CA-02.10",
+   "titulo": "Validar datos generales y registrar la legalización en el flujo común",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío de la app de captura",
+   "cuando": "el flujo lo procesa",
+   "entonces": "toma la ciudad del grupo de vehículos de la cuenta que invocó el flujo, la guarda en la cabecera y en todas sus líneas, y rechaza el envío con el motivo «El conductor no pertenece a la ciudad del vehículo» si la ciudad del conductor elegido en Auxiliares es otra, «Ruta no autorizada para la ciudad» si la ruta es de otra ciudad, o «La ciudad aún no está habilitada» si la ciudad no está en nut_SRV_CiudadesHabilitadas; las reglas de validación son las mismas en todas las ciudades (D-22)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:57-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 09,24,25; HU-02 prueba-contrato-2026-12-14.json y HU-04 corrida 08584043285846574085353143541CU23 (40/40)"
+    }
+   ]
+  },
+  {
+   "id": "CP-03.1",
+   "hu": "HU-03",
+   "ca": "CA-03.1",
+   "titulo": "Validar los componentes de contado y las novedades",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un detalle de efectivo",
+   "cuando": "la denominación no es una de los billetes $100.000, $50.000, $20.000, $10.000, $5.000, $2.000, $1.000 o las monedas $1.000, $500, $200, $100, $50, o la cantidad es decimal o negativa",
+   "entonces": "el flujo rechaza el envío; con cantidad 0 o mayor el valor total de la fila es denominación por cantidad calculado por el flujo (VAL-EFE-001, VAL-EFE-002, VAL-EFE-003; RN-01, RN-23)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:57-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 26,28; HU-03/prueba-contrato 36 casos, 0 fallidos; corrida 40/40 ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-03.2",
+   "hu": "HU-03",
+   "ca": "CA-03.2",
+   "titulo": "Validar los componentes de contado y las novedades",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un detalle de devolución o de consignación",
+   "cuando": "falta el código de cliente, el estado de mercancía (solo BUENO o MAL), el tipo de consignación del maestro o el valor es menor o igual a 0",
+   "entonces": "el flujo rechaza el envío indicando el tipo de detalle y el número de fila (VAL-DEV-001 a VAL-DEV-003, VAL-CON-001 a VAL-CON-003; RN-24)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:58-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 15,29; corrida ...CU23 40/40"
+    }
+   ]
+  },
+  {
+   "id": "CP-03.3",
+   "hu": "HU-03",
+   "ca": "CA-03.3",
+   "titulo": "Validar los componentes de contado y las novedades",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un detalle de retención, nota crédito o desasignado de contado",
+   "cuando": "falta el código de cliente, el valor es menor o igual a 0 o, en nota crédito, falta la factura",
+   "entonces": "el flujo rechaza el envío (VAL-RET-001, VAL-RET-002, VAL-NCR-001 a VAL-NCR-003, VAL-DES-001, VAL-DES-002; RN-17)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:58-0500",
+     "resultado": "pasa",
+     "evidencia": "caso 30; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-03.4",
+   "hu": "HU-03",
+   "ca": "CA-03.4",
+   "titulo": "Validar los componentes de contado y las novedades",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un detalle de faltante SK o de sobrante de dinero",
+   "cuando": "falta el código de cliente, el número SK (faltante), la factura (sobrante) o el valor es menor o igual a 0",
+   "entonces": "el flujo rechaza el envío; el sobrante de dinero queda marcado para restar al balance (VAL-FSK-001 a VAL-FSK-003, VAL-SDI-001 a VAL-SDI-003)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:59-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 26,31; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-03.5",
+   "hu": "HU-03",
+   "ca": "CA-03.5",
+   "titulo": "Validar los componentes de contado y las novedades",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un detalle de intercompañía o salida varia",
+   "cuando": "falta el cliente, la factura o el valor es menor o igual a 0",
+   "entonces": "el flujo rechaza el envío; si es válido conserva la factura y queda marcado para sumar al balance de contado (VAL-DCE-001 a VAL-DCE-003; RN-16)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:59-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 26,32; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-03.6",
+   "hu": "HU-03",
+   "ca": "CA-03.6",
+   "titulo": "Validar los componentes de contado y las novedades",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío con componente de contado",
+   "cuando": "la respuesta del control $10M falta",
+   "entonces": "el flujo lo rechaza; cuando es SI sin detalle, o con un detalle sin código, sin nombre de cliente o con monto menor que el umbral de la variable nut_SRV_UmbralControlEfectivoCOP, entonces lo rechaza; cuando es NO no exige detalle y registra; el control no modifica ningún balance (VAL-10M-001 a VAL-10M-007; RN-15)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:59-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 01,17,27,33,34; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-03.7",
+   "hu": "HU-03",
+   "ca": "CA-03.7",
+   "titulo": "Validar los componentes de contado y las novedades",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un sobrante de mercancía",
+   "cuando": "falta la referencia o la cantidad no es entera",
+   "entonces": "el flujo rechaza el envío con un mensaje que nombra la fila afectada sin fallar la ejecución; la observación es opcional, no se pide cliente y el sobrante no cambia el balance de contado ni el de crédito (VAL-SME-001 a VAL-SME-004; RN-18)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:00-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 26,35,36; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-03.8",
+   "hu": "HU-03",
+   "ca": "CA-03.8",
+   "titulo": "Validar los componentes de contado y las novedades",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío con varias filas inválidas",
+   "cuando": "el flujo lo rechaza",
+   "entonces": "el motivo registrado lista todas las filas con su tipo de detalle y número, de modo que quien lo revise pueda corregir en un solo intento",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:00-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 15,28-32,34,35; motivos como conjunto completo; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-04.1",
+   "hu": "HU-04",
+   "ca": "CA-04.1",
+   "titulo": "Validar los componentes de crédito",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una fila de crédito",
+   "cuando": "el TipoComponente no es CREDITO_SOPORTADO, DEVOLUCION_CREDITO_MALA, DEVOLUCION_CREDITO_BUENA, DESASIGNADO_CREDITO o FALTANTE_CREDITO",
+   "entonces": "el flujo rechaza el envío (VAL-CRE-001; RN-19)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:01-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 38,39; corrida 08584043285846574085353143541CU23 Succeeded 40/40"
+    }
+   ]
+  },
+  {
+   "id": "CP-04.2",
+   "hu": "HU-04",
+   "ca": "CA-04.2",
+   "titulo": "Validar los componentes de crédito",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una fila de crédito",
+   "cuando": "falta el código de cliente o el número de factura de referencia",
+   "entonces": "el flujo rechaza el envío indicando la fila (VAL-CRE-002, VAL-CRE-003; RN-04)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:01-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 38,39; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-04.3",
+   "hu": "HU-04",
+   "ca": "CA-04.3",
+   "titulo": "Validar los componentes de crédito",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una fila de crédito con valor negativo",
+   "cuando": "el flujo la valida",
+   "entonces": "la rechaza; con valor 0 la acepta como registro documental válido (VAL-CRE-004; RN-05, RN-19)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:02-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 37,38,39; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-04.4",
+   "hu": "HU-04",
+   "ca": "CA-04.4",
+   "titulo": "Validar los componentes de crédito",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una fila CREDITO_SOPORTADO, DEVOLUCION_CREDITO_BUENA o DESASIGNADO_CREDITO",
+   "cuando": "se registra",
+   "entonces": "AfectaBalance es Sí; en DEVOLUCION_CREDITO_MALA y FALTANTE_CREDITO es No y la fila se conserva solo como trazabilidad (VAL-CRE-005, VAL-CRE-006; RN-03)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:02-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 01,37; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-04.5",
+   "hu": "HU-04",
+   "ca": "CA-04.5",
+   "titulo": "Validar los componentes de crédito",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una ruta CREDITO o una ruta CONTADO con crédito mixto SI",
+   "cuando": "se validan los componentes",
+   "entonces": "ambas usan los mismos cinco tipos y los mismos campos (RN-03; Definición v1.4 §3)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:02-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 01,18,37,38,39; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-04.6",
+   "hu": "HU-04",
+   "ca": "CA-04.6",
+   "titulo": "Validar los componentes de crédito",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una ruta CONTADO con crédito mixto NO que trae filas de crédito",
+   "cuando": "el flujo la procesa",
+   "entonces": "rechaza el envío con el motivo «La ruta no tiene crédito habilitado» (Definición v1.4 §3)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:03-0500",
+     "resultado": "pasa",
+     "evidencia": "caso 40 «La ruta no tiene crédito habilitado»; corrida ...CU23"
+    }
+   ]
+  },
+  {
+   "id": "CP-05.1",
+   "hu": "HU-05",
+   "ca": "CA-05.1",
+   "titulo": "Calcular los balances y aplicar la tolerancia de más o menos mil pesos",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío de contado con efectivo $1.000.000, consignaciones $500.000, retenciones $50.000 y sobrantes de dinero $30.000",
+   "cuando": "el flujo calcula",
+   "entonces": "TotalLegalizadoContado es $1.520.000, es decir efectivo más devoluciones, consignaciones, desasignados, notas crédito, retenciones, faltantes SK e intercompañía menos sobrantes de dinero (VAL-BAL-001; RN-02)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-05.2",
+   "hu": "HU-05",
+   "ca": "CA-05.2",
+   "titulo": "Calcular los balances y aplicar la tolerancia de más o menos mil pesos",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío de crédito con CREDITO_SOPORTADO $800.000, DEVOLUCION_CREDITO_BUENA $100.000, DESASIGNADO_CREDITO $50.000, DEVOLUCION_CREDITO_MALA $30.000 y FALTANTE_CREDITO $20.000",
+   "cuando": "el flujo calcula",
+   "entonces": "TotalLegalizadoCredito es $950.000 sin sumar los dos informativos (VAL-BAL-002; RN-03)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-05.3",
+   "hu": "HU-05",
+   "ca": "CA-05.3",
+   "titulo": "Calcular los balances y aplicar la tolerancia de más o menos mil pesos",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "la diferencia de cada balance como total menos valor de manifiesto",
+   "cuando": "se evalúa su signo",
+   "entonces": "el resultado es CUADRADO si es 0, SOBRA si es mayor que 0 y FALTA si es menor que 0, y se guardan Total, Diferencia y Resultado de cada balance en la cabecera (VAL-BAL-003; RN-04)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-05.4",
+   "hu": "HU-05",
+   "ca": "CA-05.4",
+   "titulo": "Calcular los balances y aplicar la tolerancia de más o menos mil pesos",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una diferencia de -$1.000 o de $1.000",
+   "cuando": "el flujo evalúa la tolerancia",
+   "entonces": "el registro queda permitido sin marca; con -$1.001 o $1.001 queda marcado «Fuera de tolerancia» (VAL-BAL-004, VAL-BAL-005; RN-04)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-05.5",
+   "hu": "HU-05",
+   "ca": "CA-05.5",
+   "titulo": "Calcular los balances y aplicar la tolerancia de más o menos mil pesos",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío fuera de tolerancia",
+   "cuando": "el flujo lo registra",
+   "entonces": "queda PENDIENTE con la marca «Fuera de tolerancia» visible en la bandeja y no se bloquea el registro; la app ya le mostró al conductor «SOBRA DINERO» o «FALTA DINERO» antes de enviar (S-04)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-05.6",
+   "hu": "HU-05",
+   "ca": "CA-05.6",
+   "titulo": "Calcular los balances y aplicar la tolerancia de más o menos mil pesos",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una ruta mixta",
+   "cuando": "el flujo evalúa los dos balances",
+   "entonces": "cada uno se compara con su propio valor de manifiesto y se marca «Fuera de tolerancia» si cualquiera de los dos supera ±$1.000 (VAL-BAL-006)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-05.7",
+   "hu": "HU-05",
+   "ca": "CA-05.7",
+   "titulo": "Calcular los balances y aplicar la tolerancia de más o menos mil pesos",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío con un valor de manifiesto de contado igual a la suma exacta de sus componentes",
+   "cuando": "se calcula",
+   "entonces": "la diferencia es $0 y el resultado es CUADRADO, sin marca",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-06.1",
+   "hu": "HU-06",
+   "ca": "CA-06.1",
+   "titulo": "Versionar la legalización tras un rechazo",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un manifiesto sin registros previos",
+   "cuando": "el flujo lo registra",
+   "entonces": "la versión es 1, Vigente es Sí, RegistroOrigen es su propio LegalizacionId y RegistroAnterior queda vacío (RN-11)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-06.2",
+   "hu": "HU-06",
+   "ca": "CA-06.2",
+   "titulo": "Versionar la legalización tras un rechazo",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "la versión vigente de un manifiesto está RECHAZADO",
+   "cuando": "llega un envío válido con el mismo manifiesto",
+   "entonces": "el flujo crea un registro nuevo PENDIENTE con versión n+1, RegistroOrigen igual al de la versión 1, RegistroAnterior igual al LegalizacionId rechazado y Vigente Sí (RN-11, RN-14)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-06.3",
+   "hu": "HU-06",
+   "ca": "CA-06.3",
+   "titulo": "Versionar la legalización tras un rechazo",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "se crea la nueva versión",
+   "cuando": "el flujo termina",
+   "entonces": "la versión anterior pasa a Vigente No y conserva sin cambios estado, auditor, fecha de validación, motivo y comentario (RN-11, RN-12)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-06.4",
+   "hu": "HU-06",
+   "ca": "CA-06.4",
+   "titulo": "Versionar la legalización tras un rechazo",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "cualquier manifiesto con varias versiones",
+   "cuando": "se consulta la lista",
+   "entonces": "exactamente una versión tiene Vigente Sí",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-06.5",
+   "hu": "HU-06",
+   "ca": "CA-06.5",
+   "titulo": "Versionar la legalización tras un rechazo",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "la versión vigente de un manifiesto está PENDIENTE o APROBADO",
+   "cuando": "llega un envío válido con el mismo manifiesto",
+   "entonces": "el flujo no lo descarta: registra una versión nueva PENDIENTE marcada «Posible duplicado», con Vigente No y sin cambiar la anterior, y el auditor rechaza la que no corresponda (R-05, R-10)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-06.6",
+   "hu": "HU-06",
+   "ca": "CA-06.6",
+   "titulo": "Versionar la legalización tras un rechazo",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "dos envíos simultáneos del mismo manifiesto rechazado",
+   "cuando": "el flujo los procesa",
+   "entonces": "uno crea la versión n+1 vigente y el otro se registra como versión n+2 marcada «Posible duplicado», sin repetir número de versión",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-06.7",
+   "hu": "HU-06",
+   "ca": "CA-06.7",
+   "titulo": "Versionar la legalización tras un rechazo",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una versión vigente rechazada con el motivo «Envío no válido o suplantación» y otra versión PENDIENTE marcada «Posible duplicado» del mismo manifiesto",
+   "cuando": "se confirma el rechazo",
+   "entonces": "la versión marcada pasa a Vigente Sí y el manifiesto queda libre para el envío legítimo",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-06.8",
+   "hu": "HU-06",
+   "ca": "CA-06.8",
+   "titulo": "Versionar la legalización tras un rechazo",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío rechazado por quedar fuera de tolerancia",
+   "cuando": "el auxiliar corrige y reenvía",
+   "entonces": "la corrección entra como nueva versión vinculada (S-04)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.1",
+   "hu": "HU-07",
+   "ca": "CA-07.1",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un auditor autenticado",
+   "cuando": "abre la bandeja",
+   "entonces": "ve solo las versiones vigentes en estado PENDIENTE, ordenadas de la más antigua a la más reciente por fecha de creación, con manifiesto, versión, fecha de operación, ruta, auxiliar, tipo de ruta, diferencia de contado, diferencia de crédito y marca «Fuera de tolerancia» cuando aplica",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.2",
+   "hu": "HU-07",
+   "ca": "CA-07.2",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "hay legalizaciones con la marca «Fuera de tolerancia»",
+   "cuando": "el auditor filtra por esa marca",
+   "entonces": "la bandeja muestra solo esas legalizaciones",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.3",
+   "hu": "HU-07",
+   "ca": "CA-07.3",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización de la bandeja",
+   "cuando": "el auditor abre el detalle",
+   "entonces": "ve la cabecera con el conductor elegido (nombre y cédula) y la cuenta del vehículo que registró, los balances de contado y de crédito con su etiqueta, y todas las filas de cada componente registrado: efectivo, devoluciones, consignaciones, retenciones, notas crédito, desasignados, faltantes SK, sobrantes de dinero, intercompañía, control $10M, crédito y sobrante de mercancía (VAL-AUD-005)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.4",
+   "hu": "HU-07",
+   "ca": "CA-07.4",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "no hay legalizaciones pendientes",
+   "cuando": "el auditor abre la bandeja",
+   "entonces": "ve el mensaje «No hay legalizaciones pendientes.»",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.5",
+   "hu": "HU-07",
+   "ca": "CA-07.5",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Permisos",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un usuario que no pertenece al grupo de auditores",
+   "cuando": "intenta abrir la bandeja",
+   "entonces": "no ve la opción y no accede a la información de la lista",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.6",
+   "hu": "HU-07",
+   "ca": "CA-07.6",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización que acaba de ser dictaminada",
+   "cuando": "el auditor actualiza la bandeja",
+   "entonces": "ya no aparece en ella",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.7",
+   "hu": "HU-07",
+   "ca": "CA-07.7",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización con la respuesta del control $10M",
+   "cuando": "el auditor ve la bandeja o el detalle",
+   "entonces": "la respuesta SI o NO aparece destacada y, si es SI, el detalle muestra código, nombre y monto de cada cliente (VAL-10M-002; RN-15)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.8",
+   "hu": "HU-07",
+   "ca": "CA-07.8",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "envíos rechazados por la validación",
+   "cuando": "el auditor abre la sección «Envíos rechazados por validación»",
+   "entonces": "ve en solo lectura la fecha, el manifiesto, el motivo de cada error y si ya fue atendido, para informar al auxiliar (HU-17)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.9",
+   "hu": "HU-07",
+   "ca": "CA-07.9",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "la decisión del dueño del proceso de conservar la app de validación actual (sesión 2)",
+   "cuando": "el auditor abre la app",
+   "entonces": "encuentra la misma estructura del módulo «Validación Física de Soportes»: filtros por manifiesto, fecha de operación y tipo de ruta (Contado/Mixta o Crédito exclusiva); pestañas «Pendientes por validar» e «Historial auditado» (fecha de operación, estado, aprobador, fecha de validación y comentario), donde al elegir una legalización se abre completa en solo lectura, sin botones de dictamen ni de impresión; detalle por categoría con sus totales; el recuadro «Observaciones y hallazgos de la verificación» y la «Decisión del auxiliar de control»",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.10",
+   "hu": "HU-07",
+   "ca": "CA-07.10",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un auditor del grupo de auditores de una ciudad",
+   "cuando": "abre la bandeja o el historial",
+   "entonces": "ve solo las legalizaciones de su ciudad y la ciudad aparece en el encabezado como la sede del portal actual; un usuario del grupo nacional elige la ciudad o «Todas» con un filtro delegable por Ciudad (D-22)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-07.11",
+   "hu": "HU-07",
+   "ca": "CA-07.11",
+   "titulo": "Revisar la bandeja de pendientes y el detalle completo",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización con comprobantes de pago",
+   "cuando": "el auditor abre el detalle",
+   "entonces": "cada fila con comprobante muestra «Ver comprobante» y su estado de validación, según HU-19",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.1",
+   "hu": "HU-08",
+   "ca": "CA-08.1",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización PENDIENTE",
+   "cuando": "el auditor marca la casilla «Confirmo la identidad del conductor y los soportes físicos», elige «Autorizar» sin comentario y confirma",
+   "entonces": "el estado pasa a APROBADO y se registran el auditor y la fecha y hora de validación (VAL-AUD-001, VAL-AUD-003; RN-12, RN-13)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.2",
+   "hu": "HU-08",
+   "ca": "CA-08.2",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización PENDIENTE",
+   "cuando": "el auditor intenta aprobar sin marcar la casilla de confirmación",
+   "entonces": "la app lo bloquea con el mensaje «Confirme la identidad del conductor y los soportes físicos para autorizar.» y el estado no cambia (control compensatorio de la cuenta compartida por vehículo; D-20)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.3",
+   "hu": "HU-08",
+   "ca": "CA-08.3",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización PENDIENTE",
+   "cuando": "el auditor rechaza sin motivo o sin comentario",
+   "entonces": "la app lo bloquea con el mensaje «Para rechazar seleccione un motivo e indique un comentario.»; con un motivo del catálogo (incluido «Envío no válido o suplantación») y un comentario, el estado pasa a RECHAZADO y se guardan motivo, comentario, auditor y fecha y hora (VAL-AUD-002, VAL-AUD-003; RN-13)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.4",
+   "hu": "HU-08",
+   "ca": "CA-08.4",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización APROBADO o RECHAZADO",
+   "cuando": "el auditor la abre",
+   "entonces": "la ve en solo lectura, sin botones de aprobar, rechazar ni edición (VAL-AUD-004; RN-12)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.5",
+   "hu": "HU-08",
+   "ca": "CA-08.5",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "dos auditores con la misma legalización abierta",
+   "cuando": "el segundo confirma su dictamen después del primero",
+   "entonces": "la app muestra «Esta legalización ya fue dictaminada o fue reemplazada por otra versión. Actualice la bandeja.» y no modifica el registro (RN-12)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.6",
+   "hu": "HU-08",
+   "ca": "CA-08.6",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Permisos",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un usuario que no es miembro del grupo de auditores",
+   "cuando": "intenta dictaminar por la app o directamente en la lista",
+   "entonces": "la app no ofrece los botones y el flujo de dictamen devuelve acceso denegado sin cambiar el registro; el grupo de auditores es distinto de la lista Auxiliares (R-02)",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.7",
+   "hu": "HU-08",
+   "ca": "CA-08.7",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Permisos",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una cédula de la lista Auxiliares vinculada a un usuario auditor en la columna opcional de vínculo",
+   "cuando": "ese auditor intenta dictaminar una legalización registrada con esa cédula",
+   "entonces": "el flujo de dictamen lo impide con el mensaje «No puede dictaminar legalizaciones de su propia cédula.» y otro auditor sí puede hacerlo (R-02)",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.8",
+   "hu": "HU-08",
+   "ca": "CA-08.8",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización con la marca «Fuera de tolerancia»",
+   "cuando": "el auditor abre el dictamen",
+   "entonces": "la app muestra la advertencia «Esta legalización está fuera de tolerancia» y el catálogo ofrece el motivo «Fuera de tolerancia» para rechazarla (S-04)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.9",
+   "hu": "HU-08",
+   "ca": "CA-08.9",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un auditor de una ciudad",
+   "cuando": "intenta dictaminar una legalización de otra ciudad",
+   "entonces": "el flujo de dictamen devuelve acceso denegado sin cambiar el registro (D-22)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-08.10",
+   "hu": "HU-08",
+   "ca": "CA-08.10",
+   "titulo": "Aprobar o rechazar con motivo de catálogo y control de concurrencia",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización con algún comprobante de pago sin validar",
+   "cuando": "el auditor elige «Autorizar»",
+   "entonces": "la app lo bloquea con el mensaje «Valide todos los comprobantes de pago antes de autorizar.»; si algún comprobante es «No válido», la app lo advierte y ofrece el motivo «Comprobante de pago no válido» para rechazar (HU-19)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.1",
+   "hu": "HU-09",
+   "ca": "CA-09.1",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un criterio de búsqueda que no es un entero de 9 dígitos",
+   "cuando": "el usuario busca",
+   "entonces": "la app muestra «El manifiesto debe tener 9 dígitos.» y no consulta (VAL-QRY-001)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.2",
+   "hu": "HU-09",
+   "ca": "CA-09.2",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un manifiesto de 9 dígitos sin registros",
+   "cuando": "el usuario busca",
+   "entonces": "la app muestra «No se encontró una legalización con ese manifiesto.» (VAL-QRY-002)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.3",
+   "hu": "HU-09",
+   "ca": "CA-09.3",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un manifiesto con varias versiones",
+   "cuando": "el usuario busca",
+   "entonces": "ve todas las versiones con número de versión, estado, fecha de creación, auditor, fecha de validación y motivo, y la versión vigente aparece identificada con la etiqueta «Vigente» (RN-11)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.4",
+   "hu": "HU-09",
+   "ca": "CA-09.4",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una versión seleccionada",
+   "cuando": "el usuario abre el detalle",
+   "entonces": "ve todas las filas registradas de cada componente, sin omitir ninguna (VAL-QRY-006)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.5",
+   "hu": "HU-09",
+   "ca": "CA-09.5",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "cualquier legalización",
+   "cuando": "se consulta",
+   "entonces": "no existe un campo ni un estado «Recibido por Caja» y la consulta no modifica el registro (VAL-QRY-005)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.6",
+   "hu": "HU-09",
+   "ca": "CA-09.6",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "el histórico migrado",
+   "cuando": "el usuario filtra por rango de fechas de operación, ruta, auxiliar o estado dentro de los últimos 3 meses",
+   "entonces": "obtiene el detalle de cada legalización con el mismo nivel de información que una legalización nueva",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.7",
+   "hu": "HU-09",
+   "ca": "CA-09.7",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Permisos",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un usuario sin rol de consulta",
+   "cuando": "intenta abrir la app",
+   "entonces": "no ve legalizaciones",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.8",
+   "hu": "HU-09",
+   "ca": "CA-09.8",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "el módulo de impresión",
+   "cuando": "el usuario lo abre",
+   "entonces": "ve como en el portal actual el buscador por manifiesto y dos listas, «Manifiestos aprobados» y «Pendientes y rechazados», con manifiesto, diferencia, balance, comentario y usuario, de los últimos 3 meses; al elegir uno se abre la vista previa del formato (HU-10)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-09.9",
+   "hu": "HU-09",
+   "ca": "CA-09.9",
+   "titulo": "Consultar legalizaciones por manifiesto con todas sus versiones",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un auxiliar de información de una ciudad",
+   "cuando": "busca o abre el módulo de impresión",
+   "entonces": "solo encuentra legalizaciones de su ciudad; un usuario del grupo nacional filtra por ciudad (D-22)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.1",
+   "hu": "HU-10",
+   "ca": "CA-10.1",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una legalización con componente de contado",
+   "cuando": "el usuario elige «Formato de Caja (Contado)» y luego «Imprimir o guardar en PDF»",
+   "entonces": "el flujo genera el formato F-0073; si no tiene componente de contado, la opción no se ofrece (VAL-QRY-003)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.2",
+   "hu": "HU-10",
+   "ca": "CA-10.2",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una legalización con componente de crédito",
+   "cuando": "el usuario elige «Formato de Cartera (Crédito)» y luego «Imprimir o guardar en PDF»",
+   "entonces": "el flujo genera el formato F-0092; si no tiene componente de crédito, la opción no se ofrece (VAL-QRY-004)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.3",
+   "hu": "HU-10",
+   "ca": "CA-10.3",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una ruta CONTADO con crédito mixto SI",
+   "cuando": "el usuario abre la impresión",
+   "entonces": "dispone de las dos salidas, F-0073 y F-0092, cada una con sus filas (VAL-QRY-007)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.4",
+   "hu": "HU-10",
+   "ca": "CA-10.4",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una legalización con más de 16 devoluciones MAL",
+   "cuando": "se genera el F-0073",
+   "entonces": "el formato muestra todas las filas en su recuadro, que crece sin partir un recuadro entre páginas, sin el límite de 16 de la hoja (VAL-QRY-006; RN-08)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.5",
+   "hu": "HU-10",
+   "ca": "CA-10.5",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una fila de intercompañía o salida varia",
+   "cuando": "se genera el F-0073",
+   "entonces": "la fila conserva el campo Factura (Definición v1.4 §8; RN-16)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.6",
+   "hu": "HU-10",
+   "ca": "CA-10.6",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una legalización PENDIENTE o RECHAZADO",
+   "cuando": "se genera el formato",
+   "entonces": "lleva la marca de agua del formato actual: «Pendiente de aprobación, no válido para legalización en caja» (ámbar) o «Legalización rechazada, no válida para legalización en caja» (rojo); en una APROBADO no hay marca y «Aprobado por» muestra el auditor y la fecha de validación (RN-22)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.7",
+   "hu": "HU-10",
+   "ca": "CA-10.7",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "cualquier formato impreso",
+   "cuando": "se genera",
+   "entonces": "conserva las firmas del formato actual («Entregado por», «Aprobado por» y «Recibido por» en F-0073; «Entregado por (Aux. Dist.)», «Aprobado por» y «Recibido por (Auditor Cartera)» en F-0092) como constancia física, y no cambia ningún dato ni estado del registro (VAL-QRY-005)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.8",
+   "hu": "HU-10",
+   "ca": "CA-10.8",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una legalización con varias versiones",
+   "cuando": "el usuario imprime",
+   "entonces": "el formato muestra el número de versión impresa",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-10.9",
+   "hu": "HU-10",
+   "ca": "CA-10.9",
+   "titulo": "Imprimir los formatos de contado F-0073 y de crédito F-0092",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "cualquier formato",
+   "cuando": "se compara con el formato aprobado actual",
+   "entonces": "conserva el encabezado (logo; «Elaborado por: Analista de mejora continua»; «Aprobado por: Director(a) de operaciones»; código, fecha de revisión y versión), la cabecera (Fecha, Manifiesto, Cédula, Aux. Distri., Ruta y Valor Ruta o Val. Crédito), los recuadros, su orden y sus títulos (F-0073: billetes y monedas, observaciones, «Resumen de Balance General», diferencia final y rótulo, Dev. mal estado, Dev. buen estado, Retenciones, Sobrantes dinero, Consignaciones, Notas crédito, Desasignados, Faltantes SK y la pregunta de recaudos de $10 millones; F-0092: planilla de control y entrega de documentos de cartera, novedades, «Resumen de Balance Cartera», diferencia cartera, facturas soportadas, desasignados crédito, devoluciones crédito informativas y buenas, y faltantes crédito informativos); «Aux. Distri.» es el conductor elegido en la captura",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-11.1",
+   "hu": "HU-11",
+   "ca": "CA-11.1",
+   "titulo": "Ver el tablero informativo de legalizaciones",
+   "tipo": "Funcional",
+   "componentes": [
+    "Reporte"
+   ],
+   "dado": "un usuario del grupo del tablero",
+   "cuando": "lo abre",
+   "entonces": "ve la cantidad de rutas legalizadas, de auxiliares con legalizaciones, de clientes con novedades y de legalizaciones por estado PENDIENTE, APROBADO y RECHAZADO del periodo elegido",
+   "evidencia_requerida": "Valor del visual frente a la consulta de la fuente (solo si la ruta analítica se construye)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-11.2",
+   "hu": "HU-11",
+   "ca": "CA-11.2",
+   "titulo": "Ver el tablero informativo de legalizaciones",
+   "tipo": "Funcional",
+   "componentes": [
+    "Reporte"
+   ],
+   "dado": "legalizaciones dictaminadas",
+   "cuando": "el usuario ve el tiempo de validación",
+   "entonces": "cada valor es la diferencia en minutos entre la fecha de creación y la fecha de validación, agrupada por corte mañana y tarde y por auditor (RN-10)",
+   "evidencia_requerida": "Valor del visual frente a la consulta de la fuente (solo si la ruta analítica se construye)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-11.3",
+   "hu": "HU-11",
+   "ca": "CA-11.3",
+   "titulo": "Ver el tablero informativo de legalizaciones",
+   "tipo": "Funcional",
+   "componentes": [
+    "Reporte"
+   ],
+   "dado": "legalizaciones rechazadas",
+   "cuando": "el usuario ve el rechazo",
+   "entonces": "ve el porcentaje de rechazadas sobre dictaminadas y el porcentaje de rechazadas por cada motivo del catálogo",
+   "evidencia_requerida": "Valor del visual frente a la consulta de la fuente (solo si la ruta analítica se construye)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-11.4",
+   "hu": "HU-11",
+   "ca": "CA-11.4",
+   "titulo": "Ver el tablero informativo de legalizaciones",
+   "tipo": "Funcional",
+   "componentes": [
+    "Reporte"
+   ],
+   "dado": "el tablero",
+   "cuando": "el usuario filtra por rango de fechas, ciudad, ruta, auxiliar, estado u operación",
+   "entonces": "todos los indicadores se recalculan con el filtro",
+   "evidencia_requerida": "Valor del visual frente a la consulta de la fuente (solo si la ruta analítica se construye)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-11.5",
+   "hu": "HU-11",
+   "ca": "CA-11.5",
+   "titulo": "Ver el tablero informativo de legalizaciones",
+   "tipo": "Funcional",
+   "componentes": [
+    "Reporte"
+   ],
+   "dado": "el ranking por auxiliar",
+   "cuando": "se muestra",
+   "entonces": "lleva el rótulo «Solo informativo» y el tablero no muestra metas, semáforos ni los umbrales de 2 %, 5 % ni 15 % del origen",
+   "evidencia_requerida": "Valor del visual frente a la consulta de la fuente (solo si la ruta analítica se construye)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-11.6",
+   "hu": "HU-11",
+   "ca": "CA-11.6",
+   "titulo": "Ver el tablero informativo de legalizaciones",
+   "tipo": "Funcional",
+   "componentes": [
+    "Reporte"
+   ],
+   "dado": "un mismo periodo",
+   "cuando": "se compara el conteo del tablero con el conteo de la lista de legalizaciones",
+   "entonces": "ambas cifras coinciden",
+   "evidencia_requerida": "Valor del visual frente a la consulta de la fuente (solo si la ruta analítica se construye)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-11.7",
+   "hu": "HU-11",
+   "ca": "CA-11.7",
+   "titulo": "Ver el tablero informativo de legalizaciones",
+   "tipo": "Permisos",
+   "componentes": [
+    "Reporte"
+   ],
+   "dado": "un usuario del tablero",
+   "cuando": "intenta modificar un dato",
+   "entonces": "no puede: el acceso es solo de lectura",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Valor del visual frente a la consulta de la fuente (solo si la ruta analítica se construye)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-11.8",
+   "hu": "HU-11",
+   "ca": "CA-11.8",
+   "titulo": "Ver el tablero informativo de legalizaciones",
+   "tipo": "Funcional",
+   "componentes": [
+    "Reporte"
+   ],
+   "dado": "un coordinador del grupo del tablero de una ciudad",
+   "cuando": "abre el tablero",
+   "entonces": "los indicadores se calculan solo con su ciudad; un jefe del grupo nacional ve el total nacional y cada ciudad por separado, con las mismas fórmulas para todas (D-22)",
+   "evidencia_requerida": "Valor del visual frente a la consulta de la fuente (solo si la ruta analítica se construye)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.1",
+   "hu": "HU-12",
+   "ca": "CA-12.1",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "un administrador",
+   "cuando": "agrega un auxiliar con cédula entera, nombre y empleador",
+   "entonces": "queda Activo Sí y puede registrar legalizaciones desde el siguiente envío (RN-27)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.2",
+   "hu": "HU-12",
+   "ca": "CA-12.2",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "un auxiliar existente",
+   "cuando": "el administrador edita su nombre, empleador u operación",
+   "entonces": "el cambio se guarda desde la vista de la lista, sin pasos técnicos ni intervención del equipo de desarrollo (RN-27)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.3",
+   "hu": "HU-12",
+   "ca": "CA-12.3",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "un auxiliar que ya no trabaja",
+   "cuando": "el administrador lo marca Activo No",
+   "entonces": "el flujo de registro rechaza sus nuevos envíos con el motivo «Cédula no corresponde a un auxiliar activo» y sus legalizaciones anteriores se conservan (VAL-GEN-003)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.4",
+   "hu": "HU-12",
+   "ca": "CA-12.4",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "una cédula que ya existe en la lista",
+   "cuando": "el administrador intenta crear otra fila con la misma",
+   "entonces": "la lista lo impide por columna única",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.5",
+   "hu": "HU-12",
+   "ca": "CA-12.5",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "una cédula con letras o decimales",
+   "cuando": "el administrador intenta guardarla",
+   "entonces": "se rechaza porque debe ser un número entero (RN-07)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.6",
+   "hu": "HU-12",
+   "ca": "CA-12.6",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Permisos",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "un usuario que no es administrador",
+   "cuando": "intenta editar la lista",
+   "entonces": "solo puede leer o no accede",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.7",
+   "hu": "HU-12",
+   "ca": "CA-12.7",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "un auxiliar que también es usuario auditor",
+   "cuando": "el administrador lo registra",
+   "entonces": "puede completar la columna opcional «Usuario auditor vinculado», que el flujo de dictamen usa para impedir que ese auditor dictamine sus propias cédulas (HU-08; R-02)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.8",
+   "hu": "HU-12",
+   "ca": "CA-12.8",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "la lista de auxiliares activos",
+   "cuando": "un conductor abre la app de captura",
+   "entonces": "el selector de conductor muestra solo los activos con nombre y cédula; uno marcado Activo No deja de aparecer en la siguiente apertura de la app (HU-01)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-12.9",
+   "hu": "HU-12",
+   "ca": "CA-12.9",
+   "titulo": "Administrar el personal activo de auxiliares",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "un administrador del personal de una ciudad",
+   "cuando": "da de alta o edita un auxiliar",
+   "entonces": "la ciudad queda fija en la suya, solo ve y edita los auxiliares de su ciudad, y el auxiliar aparece en el selector solo para las cuentas de vehículo de esa ciudad (D-22)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-13.1",
+   "hu": "HU-13",
+   "ca": "CA-13.1",
+   "titulo": "Disponer de los catálogos de rutas, clientes, causales y tipos de consignación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "el flujo común",
+   "cuando": "valida la ruta de un envío",
+   "entonces": "consulta la lista Rutas reutilizada, tomada de variable de entorno, y no una copia propia (VAL-GEN-004; S-01)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:03-0500",
+     "resultado": "pasa",
+     "evidencia": "H13-A1 corrida 08584043276211912850189052967CU16; H13-B2 ...CU10 (Ruta no autorizada)"
+    }
+   ]
+  },
+  {
+   "id": "CP-13.2",
+   "hu": "HU-13",
+   "ca": "CA-13.2",
+   "titulo": "Disponer de los catálogos de rutas, clientes, causales y tipos de consignación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "la lista Causales reutilizada",
+   "cuando": "se agrega un motivo de rechazo con tipo «Legalización»",
+   "entonces": "aparece en el catálogo del dictamen sin cambiar la app ni el flujo (RN-13)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:03-0500",
+     "resultado": "pasa",
+     "evidencia": "consulta catálogo TipoCausal=Legalización y Activa devuelve 4 con la nueva; pantalla dictamen con HU-08"
+    }
+   ]
+  },
+  {
+   "id": "CP-13.3",
+   "hu": "HU-13",
+   "ca": "CA-13.3",
+   "titulo": "Disponer de los catálogos de rutas, clientes, causales y tipos de consignación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "un motivo de rechazo desactivado",
+   "cuando": "el auditor rechaza una legalización",
+   "entonces": "ese motivo ya no se ofrece, pero se conserva en las legalizaciones ya rechazadas con él",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:04-0500",
+     "resultado": "pasa",
+     "evidencia": "legalización 47 conserva causal 4; catálogo 3 al desactivar; pantalla dictamen con HU-08"
+    }
+   ]
+  },
+  {
+   "id": "CP-13.4",
+   "hu": "HU-13",
+   "ca": "CA-13.4",
+   "titulo": "Disponer de los catálogos de rutas, clientes, causales y tipos de consignación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "la lista de tipos de consignación",
+   "cuando": "se agrega o se retira un tipo",
+   "entonces": "la validación de VAL-CON-002 en el flujo usa la lista actualizada sin editar el flujo y rechaza todo tipo que no esté en ella; la app de captura muestra las opciones vigentes leídas del catálogo, sin publicar una versión nueva de la app",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:04-0500",
+     "resultado": "pasa",
+     "evidencia": "H13-A1/B1 ...CU16/...CU10; Configuracion Captura corrida 08584043273782534620520197233CU10"
+    }
+   ]
+  },
+  {
+   "id": "CP-13.5",
+   "hu": "HU-13",
+   "ca": "CA-13.5",
+   "titulo": "Disponer de los catálogos de rutas, clientes, causales y tipos de consignación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "la lista Clientes",
+   "cuando": "se consulta el código de un cliente",
+   "entonces": "la lista informa código y nombre y la app los muestra en el detalle (VAL-10M-003, VAL-10M-004)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:04-0500",
+     "resultado": "pasa",
+     "evidencia": "consulta CodigoCliente='C0003' devuelve razón social sintética; detalle con HU-07 (D-31)"
+    }
+   ]
+  },
+  {
+   "id": "CP-13.6",
+   "hu": "HU-13",
+   "ca": "CA-13.6",
+   "titulo": "Disponer de los catálogos de rutas, clientes, causales y tipos de consignación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Lista"
+   ],
+   "dado": "el catálogo de rutas",
+   "cuando": "la app o el flujo lo consultan",
+   "entonces": "cada ruta tiene su ciudad y solo se ofrecen o aceptan las rutas de la ciudad del vehículo; los motivos de rechazo y los tipos de consignación son los mismos para todas las ciudades (D-22)",
+   "evidencia_requerida": "Captura o consulta del elemento en la lista DEV con los valores esperados",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:26:05-0500",
+     "resultado": "pasa",
+     "evidencia": "casos 01 y 24 corrida ...CU23 40/40; H13-A1 ruta con ciudad Cali"
+    }
+   ]
+  },
+  {
+   "id": "CP-14.1",
+   "hu": "HU-14",
+   "ca": "CA-14.1",
+   "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "el histórico extraído",
+   "cuando": "se ejecuta la migración",
+   "entonces": "la cantidad de legalizaciones migradas más las excluidas con motivo es igual a la cantidad de filas del origen y se genera un informe de conciliación",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-14.2",
+   "hu": "HU-14",
+   "ca": "CA-14.2",
+   "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una legalización migrada",
+   "cuando": "se consulta",
+   "entonces": "conserva el identificador del origen en IdOrigen, tiene la fecha de migración y su estado, auditor, fecha de validación y comentario del origen",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-14.3",
+   "hu": "HU-14",
+   "ca": "CA-14.3",
+   "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una fila del origen cuyo JSON de detalle no se puede leer",
+   "cuando": "se migra",
+   "entonces": "las líneas se reconstruyen desde las columnas H a Q y la legalización queda marcada Reconstruido Sí con el resultado de validación «Reconstruido»",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-14.4",
+   "hu": "HU-14",
+   "ca": "CA-14.4",
+   "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una fila con valores de relleno como «S/N» o «HISTÓRICO»",
+   "cuando": "se migra",
+   "entonces": "no se tratan como datos válidos: el campo queda vacío y la legalización queda marcada Reconstruido Sí",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-14.5",
+   "hu": "HU-14",
+   "ca": "CA-14.5",
+   "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una migración ya ejecutada",
+   "cuando": "se vuelve a ejecutar",
+   "entonces": "no duplica registros porque IdOrigen es único",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-14.6",
+   "hu": "HU-14",
+   "ca": "CA-14.6",
+   "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "varias filas del origen con el mismo manifiesto",
+   "cuando": "se migra",
+   "entonces": "se crean versiones ordenadas por fecha de creación con la última como vigente, sin sobrescribir ninguna",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-14.7",
+   "hu": "HU-14",
+   "ca": "CA-14.7",
+   "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "el histórico migrado",
+   "cuando": "el usuario de consulta busca por manifiesto",
+   "entonces": "obtiene los mismos datos que para una legalización nueva y puede consultar en detalle como mínimo los últimos 3 meses (HU-09)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-14.8",
+   "hu": "HU-14",
+   "ca": "CA-14.8",
+   "titulo": "Migrar el histórico de legalizaciones con trazabilidad",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "el histórico de la hoja de Google, que es solo de Cali",
+   "cuando": "se migra",
+   "entonces": "cada legalización y sus líneas quedan con Ciudad Cali y en la carpeta de Cali (D-22)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.1",
+   "hu": "HU-15",
+   "ca": "CA-15.1",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una acción de registrar, crear versión, aprobar, rechazar o migrar",
+   "cuando": "ocurre",
+   "entonces": "queda una entrada con usuario, fecha y hora, acción, estado anterior, estado nuevo y versión (RN-21)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.2",
+   "hu": "HU-15",
+   "ca": "CA-15.2",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una entrada de auditoría",
+   "cuando": "cualquier usuario intenta modificarla o borrarla",
+   "entonces": "el sistema se lo impide; solo es de lectura para el dueño del proceso (RN-21)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.3",
+   "hu": "HU-15",
+   "ca": "CA-15.3",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "la matriz de roles",
+   "cuando": "se prueba",
+   "entonces": "los auditores acceden a bandeja, dictamen e historial auditado en solo lectura, sin impresión; los auxiliares de información a consulta, impresión y tablero; los coordinadores y jefes solo al tablero; el administrador solo a la lista de auxiliares; las cuentas de vehículo solo a la app de captura; Caja a ninguna función (A5)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.4",
+   "hu": "HU-15",
+   "ca": "CA-15.4",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Permisos",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un usuario sin rol",
+   "cuando": "abre la app o una lista",
+   "entonces": "recibe el mensaje de acceso denegado de SharePoint y no ve datos",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.5",
+   "hu": "HU-15",
+   "ca": "CA-15.5",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Permisos",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "la app de captura",
+   "cuando": "se envía una legalización",
+   "entonces": "solo el flujo común con su conexión de servicio escribe en las listas; las cuentas de vehículo leen solo Auxiliares activos y Rutas y no pueden leer Legalizaciones ni Líneas (R-10)",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.6",
+   "hu": "HU-15",
+   "ca": "CA-15.6",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "la lista Auxiliares solo contiene auxiliares de distribución y los auditores son un grupo aparte",
+   "cuando": "se envía una legalización con una cédula que no está activa en Auxiliares",
+   "entonces": "el flujo la rechaza (HU-02), y cuando un auditor vinculado a una cédula intenta dictaminar legalizaciones de esa cédula, entonces el flujo de dictamen lo impide (HU-08; R-02)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.7",
+   "hu": "HU-15",
+   "ca": "CA-15.7",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Permisos",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "cualquier lista de la solución",
+   "cuando": "se revisa la compartición",
+   "entonces": "no existen vínculos para «cualquier persona» ni permisos a usuarios individuales; todo es por grupo de seguridad (R-01)",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.8",
+   "hu": "HU-15",
+   "ca": "CA-15.8",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un registro desde la app de captura",
+   "cuando": "se guarda la legalización y su entrada «ENVIO_RECIBIDO» en la bitácora",
+   "entonces": "ambas conservan la cuenta del vehículo y el conductor elegido, de modo que cada legalización se atribuye a un conductor aunque la cuenta sea compartida (D-20)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.9",
+   "hu": "HU-15",
+   "ca": "CA-15.9",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "los grupos de una ciudad",
+   "cuando": "un usuario de esa ciudad abre la app o la lista",
+   "entonces": "solo lee las legalizaciones, líneas, comprobantes y auxiliares de la carpeta de su ciudad; los grupos nacionales leen todas; las apps se comparten con los grupos de cada ciudad y nunca con usuarios individuales (D-22)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-15.10",
+   "hu": "HU-15",
+   "ca": "CA-15.10",
+   "titulo": "Registrar la auditoría completa y controlar el acceso por rol",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "la validación de un comprobante de pago",
+   "cuando": "el auditor lo marca válido o no válido",
+   "entonces": "queda una entrada «VALIDACION_COMPROBANTE» con usuario, fecha y hora, fila, estado anterior y estado nuevo (HU-19)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-16.1",
+   "hu": "HU-16",
+   "ca": "CA-16.1",
+   "titulo": "Notificar pendientes y rechazos",
+   "tipo": "Notificación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una legalización registrada en PENDIENTE",
+   "cuando": "el flujo termina",
+   "entonces": "envía un correo al grupo de auditores (variable nut_SRV_CorreoAuditores) con asunto «Legalización pendiente · manifiesto» más el número de manifiesto y, si aplica, la frase «Fuera de tolerancia»",
+   "evidencia_requerida": "Captura del correo/mensaje recibido por el destinatario de prueba (asunto, cuerpo, hora) · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-16.2",
+   "hu": "HU-16",
+   "ca": "CA-16.2",
+   "titulo": "Notificar pendientes y rechazos",
+   "tipo": "Notificación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una legalización RECHAZADO",
+   "cuando": "el auditor confirma el dictamen",
+   "entonces": "se envía un aviso a los grupos de las variables nut_SRV_CorreoAuditores y nut_SRV_CorreoInformacion con el manifiesto y el motivo, sin valores monetarios, para que el auxiliar de información avise al auxiliar de distribución",
+   "evidencia_requerida": "Captura del correo/mensaje recibido por el destinatario de prueba (asunto, cuerpo, hora) · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-16.3",
+   "hu": "HU-16",
+   "ca": "CA-16.3",
+   "titulo": "Notificar pendientes y rechazos",
+   "tipo": "Notificación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "cualquier correo de la solución",
+   "cuando": "se genera",
+   "entonces": "no incluye cédulas ni valores monetarios, solo manifiesto, ruta, estado y motivo",
+   "evidencia_requerida": "Captura del correo/mensaje recibido por el destinatario de prueba (asunto, cuerpo, hora) · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-16.4",
+   "hu": "HU-16",
+   "ca": "CA-16.4",
+   "titulo": "Notificar pendientes y rechazos",
+   "tipo": "Error y reproceso",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "falla el envío del correo",
+   "cuando": "el flujo lo detecta",
+   "entonces": "el registro o el dictamen ya guardados no se revierten y el error queda en el historial de ejecuciones",
+   "evidencia_requerida": "Id de la ejecución fallida, mensaje registrado en la lista de log e id de la ejecución de reproceso · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-17.1",
+   "hu": "HU-17",
+   "ca": "CA-17.1",
+   "titulo": "Registrar y avisar los envíos rechazados por validación",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío que la validación rechaza",
+   "cuando": "el flujo termina",
+   "entonces": "no se crea la legalización ni el LegalizacionId y se guarda una entrada en la bitácora de auditoría con la acción «ENVIO_RECHAZADO_VALIDACION», el IdOrigen del envío de la app, la cuenta del vehículo, la ciudad, el manifiesto, la fecha y hora y el motivo de cada error (RNF-10, RN-21)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-17.2",
+   "hu": "HU-17",
+   "ca": "CA-17.2",
+   "titulo": "Registrar y avisar los envíos rechazados por validación",
+   "tipo": "Validación",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío rechazado",
+   "cuando": "se guarda la entrada",
+   "entonces": "el flujo envía un correo al grupo de auditores de la ciudad del envío (correo de la ciudad en nut_SRV_GruposPorCiudad; si falta, nut_SRV_CorreoAuditores) con asunto «Envío rechazado por validación · manifiesto» más el número, y en el cuerpo el tipo de detalle y número de fila de cada error, sin cédula ni valores monetarios",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-17.3",
+   "hu": "HU-17",
+   "ca": "CA-17.3",
+   "titulo": "Registrar y avisar los envíos rechazados por validación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "un envío rechazado",
+   "cuando": "el auditor o el auxiliar de información abre «Envíos rechazados por validación»",
+   "entonces": "ve en solo lectura la fecha, el manifiesto, la cuenta del vehículo, los motivos y el IdOrigen del envío, filtrables por manifiesto y por fecha, para hacer seguimiento con el conductor, que ya vio los motivos en la app (HU-07)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-17.4",
+   "hu": "HU-17",
+   "ca": "CA-17.4",
+   "titulo": "Registrar y avisar los envíos rechazados por validación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "el auxiliar corrige y reenvía",
+   "cuando": "el nuevo envío pasa la validación",
+   "entonces": "la entrada anterior queda como atendida con el LegalizacionId resultante y no se borra",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-17.5",
+   "hu": "HU-17",
+   "ca": "CA-17.5",
+   "titulo": "Registrar y avisar los envíos rechazados por validación",
+   "tipo": "Error y reproceso",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "falla el correo o la escritura en la bitácora",
+   "cuando": "el flujo lo detecta",
+   "entonces": "reintenta según la política del flujo y deja el error en el historial de ejecuciones, sin crear la legalización",
+   "evidencia_requerida": "Id de la ejecución fallida, mensaje registrado en la lista de log e id de la ejecución de reproceso · Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-17.6",
+   "hu": "HU-17",
+   "ca": "CA-17.6",
+   "titulo": "Registrar y avisar los envíos rechazados por validación",
+   "tipo": "Funcional",
+   "componentes": [
+    "Flujo"
+   ],
+   "dado": "una misma cédula envía más legalizaciones en un día que el valor de nut_SRV_MaxEnviosDiaCedula",
+   "cuando": "el flujo cuenta el envío que supera ese valor",
+   "entonces": "avisa al grupo de auditores con la cédula enmascarada y la cantidad, sin bloquear el envío (control contra suplantación; R-10)",
+   "evidencia_requerida": "Id de ejecución del flujo (historial) + captura del elemento resultante en la lista DEV",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-18.1",
+   "hu": "HU-18",
+   "ca": "CA-18.1",
+   "titulo": "Adjuntar comprobantes de pago en la legalización",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una fila de consignación o de pago en la pestaña «3. Transacciones» o en «1. Control Créditos»",
+   "cuando": "el conductor elige «Adjuntar comprobante»",
+   "entonces": "puede tomar una foto con la cámara del teléfono o elegir un archivo JPG, PNG o PDF, y la fila muestra el nombre del archivo y la opción «Quitar»",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-18.2",
+   "hu": "HU-18",
+   "ca": "CA-18.2",
+   "titulo": "Adjuntar comprobantes de pago en la legalización",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un archivo de otro tipo o más grande que nut_SRV_MaxTamanoComprobanteMB",
+   "cuando": "el conductor intenta adjuntarlo",
+   "entonces": "la app no lo acepta y muestra «El comprobante debe ser JPG, PNG o PDF de máximo N MB.»",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-18.3",
+   "hu": "HU-18",
+   "ca": "CA-18.3",
+   "titulo": "Adjuntar comprobantes de pago en la legalización",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "la legalización ya tiene nut_SRV_MaxComprobantes comprobantes",
+   "cuando": "el conductor intenta adjuntar otro",
+   "entonces": "la app no lo permite y muestra «Llegó al máximo de comprobantes por legalización.»",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-18.4",
+   "hu": "HU-18",
+   "ca": "CA-18.4",
+   "titulo": "Adjuntar comprobantes de pago en la legalización",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una fila sin comprobante",
+   "cuando": "el conductor envía",
+   "entonces": "la app envía la legalización igual: el comprobante es opcional en esta versión (D-23)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-18.5",
+   "hu": "HU-18",
+   "ca": "CA-18.5",
+   "titulo": "Adjuntar comprobantes de pago en la legalización",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "comprobantes adjuntos",
+   "cuando": "el conductor guarda el borrador y lo vuelve a abrir",
+   "entonces": "los comprobantes siguen en sus filas; al registrar o al elegir «Borrar todo y reiniciar», se borran del teléfono (RG-01.4)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-18.6",
+   "hu": "HU-18",
+   "ca": "CA-18.6",
+   "titulo": "Adjuntar comprobantes de pago en la legalización",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un envío con comprobantes",
+   "cuando": "el flujo común lo registra",
+   "entonces": "cada archivo queda como adjunto de la línea de su fila, la línea queda con Comprobante adjunto Sí y Estado del comprobante PENDIENTE, y la respuesta de la app indica cuántos comprobantes se registraron",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-18.7",
+   "hu": "HU-18",
+   "ca": "CA-18.7",
+   "titulo": "Adjuntar comprobantes de pago en la legalización",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un envío cuyo comprobante no cumple tipo, tamaño o cantidad (por ejemplo, si se saltó la validación de la app)",
+   "cuando": "el flujo común lo procesa",
+   "entonces": "rechaza el envío con el motivo «Comprobante de pago no válido en la fila N», sin crear la legalización, y lo registra según HU-17",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-18.8",
+   "hu": "HU-18",
+   "ca": "CA-18.8",
+   "titulo": "Adjuntar comprobantes de pago en la legalización",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización rechazada que se corrige",
+   "cuando": "el conductor envía la nueva versión",
+   "entonces": "adjunta de nuevo los comprobantes que correspondan y la versión anterior conserva los suyos sin cambios (HU-06)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-19.1",
+   "hu": "HU-19",
+   "ca": "CA-19.1",
+   "titulo": "Validar los comprobantes de pago en el dictamen",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización PENDIENTE con comprobantes",
+   "cuando": "el auditor abre el detalle",
+   "entonces": "cada fila de consignación o pago muestra un ícono de comprobante, su estado (Pendiente, Válido o No válido) y un contador «Comprobantes: validados X de N»",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-19.2",
+   "hu": "HU-19",
+   "ca": "CA-19.2",
+   "titulo": "Validar los comprobantes de pago en el dictamen",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una fila con comprobante",
+   "cuando": "el auditor elige «Ver comprobante»",
+   "entonces": "se abre la foto o el PDF en grande dentro de la app, junto al valor, la referencia y el tipo de consignación de la fila",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-19.3",
+   "hu": "HU-19",
+   "ca": "CA-19.3",
+   "titulo": "Validar los comprobantes de pago en el dictamen",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un comprobante abierto",
+   "cuando": "el auditor lo marca «Válido»",
+   "entonces": "queda en estado Válido; si lo marca «No válido», la app exige una observación antes de guardarlo",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-19.4",
+   "hu": "HU-19",
+   "ca": "CA-19.4",
+   "titulo": "Validar los comprobantes de pago en el dictamen",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "el dictamen",
+   "cuando": "el auditor confirma «Autorizar» o «Rechazar»",
+   "entonces": "el flujo de dictamen guarda el estado y la observación de cada comprobante junto con el dictamen y registra un evento «VALIDACION_COMPROBANTE» por cada comprobante (HU-15)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-19.5",
+   "hu": "HU-19",
+   "ca": "CA-19.5",
+   "titulo": "Validar los comprobantes de pago en el dictamen",
+   "tipo": "Validación",
+   "componentes": [
+    "App"
+   ],
+   "dado": "algún comprobante en estado Pendiente",
+   "cuando": "el auditor elige «Autorizar»",
+   "entonces": "la app lo bloquea con el mensaje «Valide todos los comprobantes de pago antes de autorizar.» (HU-08)",
+   "evidencia_requerida": "Captura del mensaje mostrado y comprobación de que el elemento no se guardó · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-19.6",
+   "hu": "HU-19",
+   "ca": "CA-19.6",
+   "titulo": "Validar los comprobantes de pago en el dictamen",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "algún comprobante No válido",
+   "cuando": "el auditor elige «Autorizar»",
+   "entonces": "la app advierte «Hay comprobantes no válidos» y ofrece el motivo de rechazo «Comprobante de pago no válido»; la decisión final es del auditor y queda registrada",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-19.7",
+   "hu": "HU-19",
+   "ca": "CA-19.7",
+   "titulo": "Validar los comprobantes de pago en el dictamen",
+   "tipo": "Funcional",
+   "componentes": [
+    "App"
+   ],
+   "dado": "una legalización APROBADO o RECHAZADO",
+   "cuando": "se abre en el historial auditado",
+   "entonces": "los comprobantes y sus estados se ven en solo lectura, sin opción de cambiarlos (HU-07)",
+   "evidencia_requerida": "Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "CP-19.8",
+   "hu": "HU-19",
+   "ca": "CA-19.8",
+   "titulo": "Validar los comprobantes de pago en el dictamen",
+   "tipo": "Permisos",
+   "componentes": [
+    "App"
+   ],
+   "dado": "un auditor de otra ciudad o un usuario sin rol",
+   "cuando": "intenta ver un comprobante",
+   "entonces": "no accede: el adjunto tiene los permisos de la carpeta de la ciudad de la legalización (D-22)",
+   "evidencia_requerida": "Captura con el usuario de prueba del rol (ve / no ve, puede / no puede) · Captura de la pantalla con el resultado (Playwright en evidence/playwright/ o manual)",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "GOB-01",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Conectores",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "La solución exportada",
+   "cuando": "se ejecuta validar_politicas.py sobre 3-Desarrollo",
+   "entonces": "0 hallazgos críticos contra la DLP vigente del entorno: sin conectores de Google ni personalizados; todo premium (HTTP, Dataverse, AI Builder…) con aprobación registrada",
+   "evidencia_requerida": "evidence/validacion-politicas-<sello>.json sin críticos",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:53-0500",
+     "resultado": "pasa",
+     "evidencia": "3-Desarrollo/evidence/validacion-politicas-2026-12-14.json: 0 críticos, 0 altos, 2 medios (P-DLP-REFERENCIA en .pyc, P-NOMBRE 7 listas)"
+    }
+   ]
+  },
+  {
+   "id": "GOB-02",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Variables de entorno",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "La fuente de flujos y app",
+   "cuando": "se buscan URL, Id de lista, GUID y correos literales",
+   "entonces": "Todo valor que cambia entre ambientes usa nut_<COD>_* o referencias de conexión",
+   "evidencia_requerida": "Salida de validar_politicas.py (P-LITERALES = 0) y lista de variables de la solución",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:53-0500",
+     "resultado": "pasa",
+     "evidencia": "validacion-politicas 2026-12-14 sin críticos/altos; HU-13: 0 GUID literal en definiciones (nut_SRV_ListaRutas)"
+    }
+   ]
+  },
+  {
+   "id": "GOB-03",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Nomenclatura",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "La solución y sus componentes",
+   "cuando": "se revisan los nombres",
+   "entonces": "Sol/App/Flow/Agt/LST/variables cumplen §8.2",
+   "evidencia_requerida": "Salida de validar_politicas.py (P-NOMBRE = 0) o inspeccionar_solucion.py",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "GOB-04",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Datos sintéticos",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "Las listas de DEV",
+   "cuando": "se revisa el contenido cargado",
+   "entonces": "Solo datos sintéticos o anonimizados; sin cédulas, salarios ni correos reales de terceros",
+   "evidencia_requerida": "CSV de datos_sinteticos.py con semilla y captura de la lista DEV",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:54-0500",
+     "resultado": "pasa",
+     "evidencia": "Casos 40 y HU-13 con datos sintéticos (cédula 900000001, SIN001, Cliente Sintético); entorno personal DEV"
+    }
+   ]
+  },
+  {
+   "id": "GOB-05",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Permisos",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "La app y las listas",
+   "cuando": "se revisa con quién se comparten",
+   "entonces": "Uso compartido solo por grupos de seguridad; nunca con toda la organización",
+   "evidencia_requerida": "Captura de «Compartir» de la app y de permisos de las listas",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "GOB-06",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Accesibilidad",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "Cada pantalla de la app",
+   "cuando": "se ejecuta el comprobador de accesibilidad de Power Apps",
+   "entonces": "Sin errores; contraste ≥ 4,5:1 desde los tokens; todos los controles con etiqueta accesible",
+   "evidencia_requerida": "Captura del comprobador por pantalla + informe de verificar_contraste.py",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "GOB-07",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Verificador de soluciones",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "El paquete no administrado",
+   "cuando": "se ejecuta pac solution check (revisar_solucion.ps1)",
+   "entonces": "Sin hallazgos de severidad crítica; SARIF guardado en evidence/",
+   "evidencia_requerida": "evidence/checker-<sello>/*.sarif",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "GOB-08",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Secretos",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "El repositorio de la iniciativa",
+   "cuando": "se ejecuta escanear_secretos.py",
+   "entonces": "Sin credenciales, tokens ni cadenas de conexión",
+   "evidencia_requerida": "evidence/secretos-<sello>.json sin hallazgos",
+   "resultado": "pasa",
+   "historial": [
+    {
+     "ronda": 2,
+     "fecha": "2026-12-14 15:25:54-0500",
+     "resultado": "pasa",
+     "evidencia": "3-Desarrollo/evidence/secretos-2026-12-14.json: hallazgos []"
+    }
+   ]
+  },
+  {
+   "id": "GOB-09",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Errores y reproceso",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "Un flujo con falla forzada",
+   "cuando": "se provoca un error controlado",
+   "entonces": "El ámbito Capturar_error registra la entrada en la lista nut_<COD>_ListaLog (flujo, mensaje, id de ejecución), envía el correo al buzón nut_<COD>_CorreoSoporte, el elemento queda en «Error» con mensaje e intentos y el reproceso lo recupera",
+   "evidencia_requerida": "Id de la ejecución fallida y de la de reproceso + captura de la entrada en nut_<COD>_ListaLog + captura del correo recibido en nut_<COD>_CorreoSoporte",
+   "resultado": "pendiente",
+   "historial": []
+  },
+  {
+   "id": "GOB-10",
+   "hu": "Gobierno",
+   "ca": "Política v6.0",
+   "titulo": "Sin enlaces vivos a Google",
+   "tipo": "Gobierno",
+   "componentes": [
+    "Solución"
+   ],
+   "dado": "La fuente de app, flujos, datos y documentos (3-Desarrollo)",
+   "cuando": "se ejecuta homologacion-google/scripts/enlaces_google.py <iniciativa> --estricto",
+   "entonces": "0 enlaces vivos a Google o AppSheet (docs, drive, forms, script, sites, looker, imágenes de AppSheet) ni conectores de Google; los «revisar» justificados",
+   "evidencia_requerida": "evidence/enlaces-google-<fecha>.json con resultado «pasa»",
+   "resultado": "pendiente",
+   "historial": []
+  }
+ ]
+}

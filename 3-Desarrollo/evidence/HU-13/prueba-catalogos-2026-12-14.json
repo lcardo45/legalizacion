@@ -1,0 +1,43 @@
+{
+  "fecha": "2026-12-14",
+  "hu": "HU-13",
+  "entorno": "PowerPagesDeveloper-113026-155638 (personal, datos sintéticos) · sitio nut_SRV_SitioUrl (sites/opperar_legalizacion)",
+  "cambios_construccion": "Ninguno en listas ni flujos: el flujo común y «Configuracion Captura» ya leían los catálogos en tiempo de ejecución. Se agregaron los casos de prueba casos-hu13-a.json y casos-hu13-b.json (generar_casos.py --hu13) y se encendió «Flow - Servicios - Configuracion Captura», que estaba apagado.",
+  "cambios_catalogo_prueba": [
+    "Fase A: Rutas + «RUTA PRUEBA HU13» (Id 4, Cali, activa); Causales + «Causal prueba HU13» (Id 4, Legalización, activa); TipoConsignacion + opción «PRUEBA HU13»",
+    "Fase B: Rutas Id 4 Activa = No; Causales Id 4 Activa = No; opción «PRUEBA HU13» retirada",
+    "Estado final: la opción retirada y la ruta y la causal de prueba inactivas (se conservan porque la legalización 47 las referencia)"
+  ],
+  "casos": {
+    "CA-13.1": {
+      "resultado": "pasa",
+      "evidencia": "La acción Leer_ruta del flujo común usa el parámetro nut_SRV_ListaRutas (sin Id literal: 0 apariciones del GUID en las definiciones); el valor sale de listas.generado.json (construir_solucion.py › variables). H13-A1: la ruta recién agregada se acepta sin cambiar el flujo (corrida 08584043276211912850189052967CU16). H13-B2: la misma ruta desactivada se rechaza con «Ruta no autorizada» (corrida 08584043274751861492854471676CU10)."
+    },
+    "CA-13.2": {
+      "resultado": "pasa (catálogo); pantalla del dictamen con la HU-08",
+      "evidencia": "Al agregar «Causal prueba HU13» con tipo Legalización, la consulta del catálogo del dictamen (TipoCausal = 'Legalización' y Activa = 1) devuelve 4 causales, entre ellas la nueva, sin cambiar app ni flujo."
+    },
+    "CA-13.3": {
+      "resultado": "pasa (datos); pantalla del dictamen con la HU-08",
+      "evidencia": "La legalización 47 (de H13-A1) quedó con MotivoRechazo = causal 4; el rechazo se simuló por REST porque el dictamen es de la HU-08. Al desactivar la causal 4, el catálogo devuelve 3 causales y la legalización 47 conserva «Causal prueba HU13» en su búsqueda."
+    },
+    "CA-13.4": {
+      "resultado": "pasa",
+      "evidencia": "Flujo: H13-A1 acepta el tipo «PRUEBA HU13» recién agregado; H13-B1 lo rechaza al retirarlo («CONSIGNACION fila 1: tipo de consignación no válido»), sin editar el flujo. App: «Configuracion Captura» (corrida 08584043273782534620520197233CU10) devolvió tiposConsignacion = BANCOLOMBIA;DAVIVIENDA;BANCO DE BOGOTA;NEQUI;POR_CONFIRMAR;PRUEBA HU13, que la app usa en drpTipoConsFilaDetalle (App.pa.yaml › tiposConsignacion) sin publicar una versión nueva."
+    },
+    "CA-13.5": {
+      "resultado": "pasa (lista); mostrarlo en el detalle va con la HU-07 (decisión D-31)",
+      "evidencia": "La consulta CodigoCliente = 'C0003' devuelve el código C0003 y la razón social «Cliente Sintético 03 SAS»."
+    },
+    "CA-13.6": {
+      "resultado": "pasa",
+      "evidencia": "Flujo: los casos 01 (ruta de Cali aceptada) y 24 (ruta de Bogotá rechazada con «Ruta no autorizada para la ciudad») de la corrida 08584043285846574085353143541CU23 (40/40) y H13-A1 (ruta nueva con ciudad Cali). App: scrDatos filtra las rutas con Activa && Ciudad.Value = ciudadCuenta. Causales y tipos de consignación no tienen ciudad: son nacionales (D-22)."
+    }
+  },
+  "corridas": {
+    "fase_a": {"archivo": "3-Desarrollo/contrato/casos-hu13-a.json", "corrida": "08584043276211912850189052967CU16", "total": 1, "fallidos": 0},
+    "fase_b": {"archivo": "3-Desarrollo/contrato/casos-hu13-b.json", "corrida": "08584043274751861492854471676CU10", "total": 2, "fallidos": 0},
+    "configuracion_captura": "08584043273782534620520197233CU10"
+  },
+  "pendiente_aparte": "«Flow - Servicios - Recepcion Captura Legalizacion» sigue apagado: no afecta a la HU-13."
+}

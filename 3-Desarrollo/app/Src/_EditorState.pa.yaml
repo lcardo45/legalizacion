@@ -1,0 +1,12 @@
+# Orden de pantallas y componentes en Studio · App - Servicios - Captura Legalizacion.
+EditorState:
+  ScreensOrder:
+    - scrCarga
+    - scrSinAcceso
+    - scrDatos
+    - scrDetalle
+    - scrResumen
+  ComponentDefinitionsOrder:
+    - cmpEncabezado
+    - cmpCargando
+    - cmpFondoModal

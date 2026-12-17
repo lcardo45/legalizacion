@@ -1,0 +1,30 @@
+{
+  "fecha": "2026-12-14",
+  "incremento": 2,
+  "motivo": "Regresión tras reimportar la solución con las variables renombradas (arr_Resultados, str_IdLista, arr_Ciudades) en 4 flujos (H-002). Referencias de conexión sin cambio (nut_srv_*, D-30).",
+  "entorno": "PowerPagesDeveloper-113026-155638 (personal, datos sintéticos)",
+  "importacion": {
+    "paquete": "3-Desarrollo/solucion/empaquetado/SolSRVLiquidadorLegalizacionCaja.zip",
+    "comando": "pac solution import --environment https://orgc18482b9.crm.dynamics.com --publish-changes",
+    "resultado": "Solution Imported successfully",
+    "diferencias_con_lo_importado": "Solo Workflows de AprovisionarListas, ConfiguracionCaptura, PruebaContratoLegalizacion y RecepcionCapturaLegalizacion",
+    "verificacion": "pac power-automate list-cloud-flows --json: arr_Resultados presente en Prueba Contrato y arr_Ciudades en Recepcion Captura"
+  },
+  "apagar_encender": {
+    "Flow - Servicios - Registrar Legalizacion": "Off → On",
+    "Flow - Servicios - Prueba Contrato Legalizacion": "Off → On",
+    "Flow - Servicios - Configuracion Captura": "Off → On",
+    "Flow - Servicios - Aprovisionar Listas": "Sin cambio (On; solo para crear listas)",
+    "Flow - Servicios - Recepcion Captura Legalizacion": "Sin cambio: sigue apagado (Draft), igual que al cierre de la hija 8"
+  },
+  "corrida": {
+    "flujo": "Flow - Servicios - Prueba Contrato Legalizacion -> Flow - Servicios - Registrar Legalizacion",
+    "casos": "3-Desarrollo/contrato/casos-prueba-flujo.json (40 casos)",
+    "id": "08584043259034443725398348096CU04",
+    "inicio": "2026-12-14 15:43",
+    "duracion": "00:02:54",
+    "estado": "Succeeded",
+    "resumen": {"total": 40, "fallidos": 0}
+  },
+  "ejecutado_por": "Claude, en el portal (Claude in Chrome) con la sesión de la persona, con su autorización en el chat"
+}

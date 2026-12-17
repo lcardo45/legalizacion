@@ -1,0 +1,43 @@
+{
+ "fecha": "2026-12-14",
+ "hu": "HU-17",
+ "flujo": "Flow - Servicios - Registrar Legalizacion (vía Flow - Servicios - Prueba Contrato Legalizacion)",
+ "entorno": "PowerPagesDeveloper-113026-155638, sitio sites/opperar_legalizacion, datos sintéticos",
+ "casos": "3-Desarrollo/contrato/casos-hu17.json (cédula sintética 900000001, ciudad Cali, manifiestos 739917001-003)",
+ "resumen_prueba": {
+  "total": 4,
+  "fallidos": 0,
+  "detalleFallidos": []
+ },
+ "reportado_por": "responsable de la iniciativa (salida de Resumen y bandeja de correo)",
+ "criterios": {
+  "CA-17.1": {
+   "estado": "cumple",
+   "evidencia": "Casos H17-1, H17-3 y H17-4 rechazados con motivo 'Ruta no autorizada' (Evento_rechazo ENVIO_RECHAZADO_VALIDACION)"
+  },
+  "CA-17.2": {
+   "estado": "cumple",
+   "evidencia": "Llegaron los correos «Envío rechazado por validación · manifiesto N» al destinatario de prueba (fallback nut_SRV_CorreoAuditores)"
+  },
+  "CA-17.3": {
+   "estado": "cumple por construcción; falta confirmar visualmente",
+   "evidencia": "La vista «Envíos rechazados por validación» la crea el flujo de aprovisionamiento desde data-model.json; el correo apunta a ella"
+  },
+  "CA-17.4": {
+   "estado": "cumple (sin errores en la ejecución); falta ver Atendido en la lista",
+   "evidencia": "H17-2 registró el manifiesto 739917001 corregido; Marcar_atendidos no falló (si fallara, Fallo_de_aviso deja la ejecución en error y el caso habría salido como FALLO_FLUJO)"
+  },
+  "CA-17.5": {
+   "estado": "cumple por diseño; no se forzó un fallo",
+   "evidencia": "Reintentos exponenciales (4, PT10S) en bitácora y correos; Fallo_de_aviso termina en Failed con código AvisoFallido; Aviso_soporte en la rama de error"
+  },
+  "CA-17.6": {
+   "estado": "cumple",
+   "evidencia": "Cuarto envío del día de la misma cédula disparó la alerta con cédula enmascarada; el envío no se bloqueó"
+  }
+ },
+ "verificaciones_pendientes": [
+  "Ver la vista «Envíos rechazados por validación» y Atendido/LegalizacionResultante del manifiesto 739917001"
+ ],
+ "nota": "La lectura directa con PnP no aplica: D-28 construye sin PnP y el sitio registrado en config/DEV.json es otro."
+}

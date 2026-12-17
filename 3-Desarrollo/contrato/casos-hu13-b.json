@@ -1,0 +1,217 @@
+{
+ "generado_por": "generar_casos.py --hu13 (fase B)",
+ "casos": [
+  {
+   "nombre": "H13-B1 tipo retirado del catálogo se rechaza (CA-13.4)",
+   "ciudad": "Cali",
+   "contrato": {
+    "versionContrato": "1.3",
+    "idOrigen": "5b0c2f6e-0d6e-4c1a-9a51-000000000001",
+    "canal": "PRUEBA_CONTRATO",
+    "enviadoEn": "2026-12-01T17:30:00-05:00",
+    "cabecera": {
+     "fechaOperacion": "2026-12-01",
+     "manifiesto": "730205171",
+     "origenManifiesto": "CELUWEB",
+     "placa": "SIN001",
+     "cedulaAuxiliar": "900000001",
+     "nombreConductor": "Conductor Sintético Uno",
+     "ruta": "RUTA PRUEBA CALI 01",
+     "tipoRuta": "CONTADO",
+     "tieneCreditoMixto": true,
+     "valorManifiestoContado": 1520000,
+     "valorManifiestoCredito": 950000,
+     "control10M": "NO",
+     "observaciones": null,
+     "aceptoAvisoDatos": true
+    },
+    "detalles": [
+     {
+      "tipoLinea": "EFECTIVO",
+      "numeroFila": 1,
+      "tipoDenominacion": "BILLETE",
+      "denominacion": 50000,
+      "cantidad": 20
+     },
+     {
+      "tipoLinea": "CONSIGNACION",
+      "numeroFila": 1,
+      "codigoCliente": "C0001",
+      "tipoConsignacion": "PRUEBA HU13",
+      "valor": 500000,
+      "comprobante": {
+       "nombreArchivo": "consignacion-1.jpg",
+       "tamanoBytes": 120000,
+       "contenidoBase64": "Q09NUFJPQkFOVEUgU0lOVEVUSUNPIERFIFBSVUVCQQ=="
+      }
+     },
+     {
+      "tipoLinea": "RETENCION",
+      "numeroFila": 1,
+      "codigoCliente": "C0002",
+      "valor": 50000
+     },
+     {
+      "tipoLinea": "SOBRANTE_DINERO",
+      "numeroFila": 1,
+      "codigoCliente": "C0003",
+      "factura": "F-1001",
+      "valor": 30000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 1,
+      "tipoComponenteCredito": "CREDITO_SOPORTADO",
+      "codigoCliente": "C0004",
+      "factura": "F-2001",
+      "valor": 800000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 2,
+      "tipoComponenteCredito": "DEVOLUCION_CREDITO_BUENA",
+      "codigoCliente": "C0005",
+      "factura": "F-2002",
+      "valor": 100000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 3,
+      "tipoComponenteCredito": "DESASIGNADO_CREDITO",
+      "codigoCliente": "C0006",
+      "factura": "F-2003",
+      "valor": 50000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 4,
+      "tipoComponenteCredito": "DEVOLUCION_CREDITO_MALA",
+      "codigoCliente": "C0007",
+      "factura": "F-2004",
+      "valor": 30000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 5,
+      "tipoComponenteCredito": "FALTANTE_CREDITO",
+      "codigoCliente": "C0008",
+      "factura": "F-2005",
+      "valor": 20000
+     }
+    ]
+   },
+   "esperado": {
+    "valido": false,
+    "errores": [
+     "CONSIGNACION fila 1: tipo de consignación no válido"
+    ]
+   }
+  },
+  {
+   "nombre": "H13-B2 ruta desactivada en el catálogo se rechaza (CA-13.1)",
+   "ciudad": "Cali",
+   "contrato": {
+    "versionContrato": "1.3",
+    "idOrigen": "5b0c2f6e-0d6e-4c1a-9a51-000000000001",
+    "canal": "PRUEBA_CONTRATO",
+    "enviadoEn": "2026-12-01T17:30:00-05:00",
+    "cabecera": {
+     "fechaOperacion": "2026-12-01",
+     "manifiesto": "730205171",
+     "origenManifiesto": "CELUWEB",
+     "placa": "SIN001",
+     "cedulaAuxiliar": "900000001",
+     "nombreConductor": "Conductor Sintético Uno",
+     "ruta": "RUTA PRUEBA HU13",
+     "tipoRuta": "CONTADO",
+     "tieneCreditoMixto": true,
+     "valorManifiestoContado": 1520000,
+     "valorManifiestoCredito": 950000,
+     "control10M": "NO",
+     "observaciones": null,
+     "aceptoAvisoDatos": true
+    },
+    "detalles": [
+     {
+      "tipoLinea": "EFECTIVO",
+      "numeroFila": 1,
+      "tipoDenominacion": "BILLETE",
+      "denominacion": 50000,
+      "cantidad": 20
+     },
+     {
+      "tipoLinea": "CONSIGNACION",
+      "numeroFila": 1,
+      "codigoCliente": "C0001",
+      "tipoConsignacion": "BANCOLOMBIA",
+      "valor": 500000,
+      "comprobante": {
+       "nombreArchivo": "consignacion-1.jpg",
+       "tamanoBytes": 120000,
+       "contenidoBase64": "Q09NUFJPQkFOVEUgU0lOVEVUSUNPIERFIFBSVUVCQQ=="
+      }
+     },
+     {
+      "tipoLinea": "RETENCION",
+      "numeroFila": 1,
+      "codigoCliente": "C0002",
+      "valor": 50000
+     },
+     {
+      "tipoLinea": "SOBRANTE_DINERO",
+      "numeroFila": 1,
+      "codigoCliente": "C0003",
+      "factura": "F-1001",
+      "valor": 30000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 1,
+      "tipoComponenteCredito": "CREDITO_SOPORTADO",
+      "codigoCliente": "C0004",
+      "factura": "F-2001",
+      "valor": 800000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 2,
+      "tipoComponenteCredito": "DEVOLUCION_CREDITO_BUENA",
+      "codigoCliente": "C0005",
+      "factura": "F-2002",
+      "valor": 100000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 3,
+      "tipoComponenteCredito": "DESASIGNADO_CREDITO",
+      "codigoCliente": "C0006",
+      "factura": "F-2003",
+      "valor": 50000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 4,
+      "tipoComponenteCredito": "DEVOLUCION_CREDITO_MALA",
+      "codigoCliente": "C0007",
+      "factura": "F-2004",
+      "valor": 30000
+     },
+     {
+      "tipoLinea": "CREDITO",
+      "numeroFila": 5,
+      "tipoComponenteCredito": "FALTANTE_CREDITO",
+      "codigoCliente": "C0008",
+      "factura": "F-2005",
+      "valor": 20000
+     }
+    ]
+   },
+   "esperado": {
+    "valido": false,
+    "errores": [
+     "Ruta no autorizada"
+    ]
+   }
+  }
+ ]
+}
