@@ -8,7 +8,6 @@
 | Entorno de construcción | `NUT-PP-SRV-DEV` (único entorno en el que construye el plugin) |
 | Categoría funcional | Automatización |
 | Origen en Google Workspace | Apps Script + Google Sheets (URLs por determinar) |
-| Dueño del proceso | Jose Ramiro Cardona Perez |
 | Acelerador a cargo | por determinar (digital-master) |
 | Creada | 2026-11-19 con el plugin Acelerador One To Leap v0.8.1 · paquete de políticas v1.3.3 |
 
